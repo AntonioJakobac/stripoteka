@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+# Server i sajt su posebni repozitorijumi (stripoteka-api, stripoteka-web)
+api/
+web/
+
 # Paketi i napravljeni fajlovi (prave se ponovo komandom)
 node_modules/
 dist/

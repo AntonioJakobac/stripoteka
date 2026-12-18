@@ -41,6 +41,15 @@ Izdanje je u središtu: na njega se kače serijal, autori i police. Ocena i utis
 
 Strelica ide od jednog ka mnogima: jedan izdavač ima mnogo serijala, jedno izdanje ima mnogo stavki na policama. Korisnik ima najviše jednu ocenu i utisak po delu; prosečna ocena dela računa se iz svih njih. Uz ovo postoji i tabela sesija za prijavu. Tačna polja i tipovi biće u Prisma šemi u `stripoteka-api`.
 
+U kodu i bazi tabele imaju engleska imena:
+
+| Na crtežu | U kodu i bazi |
+| --- | --- |
+| Izdavač, Serijal, Izdanje, Delo | `Publisher`, `Series`, `Edition`, `Work` |
+| Autor, Autor na izdanju | `Author`, `EditionAuthor` |
+| Korisnik, Stavka police, Ocena i utisak | `User`, `ShelfItem`, `Rating` |
+| Sesija | `Session` |
+
 ## Nalog i prava
 
 Prijava je naša, u NestJS-u: email i lozinka sada, Google nalog kasnije. Pravila proverava server pri svakom zahtevu; sajt samo sakriva dugmad.
@@ -134,16 +143,20 @@ Server i sajt su u dva odvojena repozitorijuma, a postojeći `stripoteka` ostaje
 | `stripoteka-api` | NestJS server, Prisma šema i migracije, testovi servera |
 | `stripoteka-web` | Next.js sajt, testovi sajta |
 
+Lokalno su `stripoteka-api` i `stripoteka-web` u folderima `api/` i `web/` unutar foldera repozitorijuma `stripoteka`, ali ostaju posebni repozitorijumi (`stripoteka` ih ignoriše). Tako se glavni `CLAUDE.md` učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u njima.
+
+Sve u kodu i git-u je na engleskom (imena, tabele, commit poruke), a tekst na sajtu i adrese stranica na srpskom.
+
 **Kako sajt i server znaju isti oblik podataka:** server automatski opisuje sve svoje adrese i podatke (OpenAPI, preko Swagger-a), a sajt iz tog opisa pravi TypeScript tipove komandom. Tako ne prepisujemo tipove ručno u dva repozitorijuma.
 
 **Server (`stripoteka-api`), jedan modul po delu:**
 
 ```
 prisma/schema.prisma      šema baze
-src/izdavaci  serijali  izdanja  dela  autori
-src/nalog                 registracija, prijava, sesije
-src/police  ocene  utisci
-src/pretraga  uvoz  slike
+src/publishers  series  editions  works  authors
+src/auth                  registracija, prijava, sesije
+src/shelves  ratings      police, ocene i utisci
+src/search  import  covers
 test/                     testovi celog servera
 ```
 
