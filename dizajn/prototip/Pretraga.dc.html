@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Rezultati pretrage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
+a{color:#1C1730}a:hover{color:#9F2113}
+.kartica:hover{background:#FFF6D6!important}
+</style>
+</helmet>
+<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
+<dc-import name="Zaglavlje" active="pretraga" trazi="{{ false }}" hint-size="100%,76px"></dc-import>
+<main>
+<section style="background-color: #8CCBC8; background-image: radial-gradient(circle, #6FB5B2 30%, transparent 32%); background-size: 16px 16px; border-bottom: 3px solid #1C1730">
+<div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 40px max(16px, 4%) 36px; display: flex; flex-wrap: wrap; align-items: end; gap: 18px 48px">
+<div style="flex: 1 1 360px; min-width: 0"><p style="margin: 0 0 4px; font-weight: 800">Katalog</p><h1 style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08">Pretraga</h1></div>
+<form onSubmit="{{ stop }}" style="flex: 1.4 1 420px; min-width: 0">
+<label for="q" style="display: block; font-weight: 800; margin-bottom: 8px">Naslov, serijal, autor ili izdavač</label>
+<div style="display: flex; border: 3px solid #1C1730; background: #fff; border-radius: 999px; overflow: hidden; box-shadow: 4px 4px 0 #1C1730">
+<input id="q" type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Na primer: Kapetan Bura" style="flex: 1; min-width: 0; border: 0; padding: 0 22px; height: 54px; font: inherit; color: #1C1730; background: transparent">
+<button type="submit" style="border: 0; border-left: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 24px; cursor: pointer">Traži</button>
+</div>
+<p style="margin: 10px 0 0; font-size: 15px; font-weight: 700">Radi i latinicom i ćirilicom, sa kvačicama ili bez njih.</p>
+</form>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 40px max(16px, 4%) 64px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px">
+<aside aria-label="Filteri" style="flex: 1 1 250px; min-width: 0; max-width: 300px; box-sizing: border-box; background: #F6A8A0; border: 3px solid #1C1730; border-radius: 18px; padding: 22px 22px 26px">
+<h2 style="margin: 0 0 6px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Suzi izbor</h2>
+<sc-for list="{{ grupe }}" as="g" hint-placeholder-count="3"><fieldset style="border: 0; margin: 18px 0 0; padding: 0; min-width: 0">
+<legend style="padding: 0; margin-bottom: 10px; font-weight: 800">{{ g.ime }}</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 10px"><sc-for list="{{ g.v }}" as="v" hint-placeholder-count="3"><button type="button" onClick="{{ v.klik }}" aria-pressed="{{ v.on }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 0 8px 0 16px; border: 3px solid #1C1730; border-radius: 999px; background: {{ v.bg }}; color: {{ v.ink }}; box-shadow: {{ v.sh }}; transform: {{ v.tr }}; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{ v.n }}<span style="min-width: 26px; line-height: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: {{ v.bj }}; color: #1C1730; font-size: 14px; font-weight: 800">{{ v.c }}</span></button></sc-for></div>
+</fieldset></sc-for>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px">
+<h2 aria-live="polite" style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15">{{ naslov }}</h2>
+<div style="display: flex; align-items: center; gap: 10px"><label for="red" style="font-weight: 800">Poredaj</label>
+<span style="position: relative; display: inline-block"><select id="red" value="{{ sort }}" onChange="{{ setSort }}" style="appearance: none; -webkit-appearance: none; height: 48px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; font: inherit; font-weight: 700; padding: 0 46px 0 18px; cursor: pointer"><option value="ocena">Najbolje ocenjeni</option><option value="godina">Najnoviji</option><option value="broj">Po serijalu i broju</option></select><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="position: absolute; right: 18px; top: 16px; pointer-events: none"><path d="M2 5l6 6 6-6" fill="none" stroke="#1C1730" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
+</div>
+<sc-if value="{{ imaFiltera }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px"><span style="font-weight: 700">Uključeno:</span><sc-for list="{{ aktivni }}" as="f" hint-placeholder-count="1"><button type="button" class="dugme" onClick="{{ f.klik }}" aria-label="Skini filter {{ f.n }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 18px; border: 3px solid #1C1730; border-radius: 999px; background: #1C1730; color: #FFC52E; box-shadow: 4px 4px 0 #CF3321; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">{{ f.n }}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="#FFC52E" stroke-width="3" stroke-linecap="round"></path></svg></button></sc-for><button type="button" onClick="{{ skiniSve }}" style="min-height: 44px; border: 0; background: transparent; color: #1C1730; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0 8px">Skini sve</button></div></sc-if>
+
+<sc-if value="{{ ima }}" hint-placeholder-val="{{ true }}"><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px"><sc-for list="{{ lista }}" as="r" hint-placeholder-count="6"><li style="min-width: 0"><a href="Strip.dc.html" class="kartica" style="display: flex; gap: 16px; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 14px; border: 3px solid #1C1730; border-radius: 16px; background: #fff; color: #1C1730; text-decoration: none">
+<span style="width: 92px; flex: none; box-shadow: 4px 4px 0 #1C1730"><dc-import name="Korica" art="{{ r.art }}" hint-size="92px,129px"></dc-import></span>
+<span style="flex: 1; min-width: 0; display: block; line-height: 1.35"><span style="display: block; font-size: 15px; font-weight: 800; color: #0E6A73">{{ r.s }}, {{ r.n }}</span><span style="display: block; margin: 2px 0 6px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 20px; line-height: 1.2">{{ r.t }}</span><span style="display: block; font-weight: 700">{{ r.iz }}, {{ r.g }}.</span><span style="display: block; font-size: 15px">{{ r.au }}</span></span>
+<span style="width: 58px; flex: none"><dc-import name="Prasak" value="{{ r.o }}" hint-size="58px,58px"></dc-import></span>
+</a></li></sc-for></ul></sc-if>
+<sc-if value="{{ nema }}" hint-placeholder-val="{{ false }}"><div style="border: 3px dashed #1C1730; border-radius: 18px; padding: 32px; text-align: center"><p style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 24px">Hm… ništa.</p><p style="margin: 0 0 18px">Probaj kraće ime, drugo slovo ili skini neki filter.</p><button type="button" class="dugme" onClick="{{ skiniSve }}" style="min-height: 48px; border: 3px solid #1C1730; border-radius: 999px; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 22px; box-shadow: 4px 4px 0 #1C1730; cursor: pointer">Skini sve filtere</button></div></sc-if>
+</div>
+</section>
+</main>
+<dc-import name="Podnozje" hint-size="100%,150px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1150}}'>
+class Component extends DCLogic {
+state = { q: 'Lukin', sort: 'ocena', sel: { s: [], a: [], i: ['Plavi vagon'] } };
+renderVals() {
+const { q, sort, sel } = this.state;
+// izmišljeni katalog: korica, naslov, serijal, broj, izdavač, godina, autori, ocena
+const K = [
+['bura', 'Svetionik koji ne spava', 'Kapetan Bura', 'broj 12', 'Plavi vagon', 2024, ['Vesna Murat', 'Damir Lukin'], '4,6'],
+['bura', 'Ostrvo bez imena', 'Kapetan Bura', 'broj 11', 'Plavi vagon', 2024, ['Vesna Murat', 'Damir Lukin'], '4,3'],
+['bura', 'Prva plima', 'Kapetan Bura', 'broj 1', 'Plavi vagon', 2022, ['Vesna Murat', 'Damir Lukin'], '4,1'],
+['bura', 'Knjiga četvrta', 'Kapetan Bura', 'brojevi 10 do 12', 'Plavi vagon', 2025, ['Vesna Murat', 'Damir Lukin'], '4,7'],
+['orbita', 'Tiha strana Meseca', 'Orbita 9', 'broj 6', 'Plavi vagon', 2025, ['Lena Kovač', 'Damir Lukin'], '4,2'],
+['orbita', 'Kiseonik za dvoje', 'Orbita 9', 'broj 5', 'Plavi vagon', 2025, ['Lena Kovač', 'Damir Lukin'], '4,0'],
+['vuk', 'Zima na planini', 'Vuk sa Rtnja', 'broj 3', 'Kula izdanja', 2025, ['Bojan Selimović', 'Damir Lukin'], '4,4'],
+['vuk', 'Trag u snegu', 'Vuk sa Rtnja', 'broj 1', 'Kula izdanja', 2023, ['Bojan Selimović', 'Damir Lukin'], '4,5'],
+['magla', 'Kiša nad kejom', 'Inspektor Magla', 'broj 12', 'Treći kadar', 2025, ['Nikola Ban', 'Iva Grubor'], '4,4'],
+['ponoc', 'Sat bez kazaljki', 'Ponoćna smena', 'broj 10', 'Treći kadar', 2025, ['Iva Grubor'], '4,8'],
+['potok', 'Most od pepela', 'Crni Potok', 'broj 14', 'Kula izdanja', 2025, ['Toma Vrbić'], '4,5'],
+['dvojka', 'Gužva na okretnici', 'Dvojka ne staje', 'broj 5', 'Plavi vagon', 2024, ['Ognjen Pap'], '4,1'],
+['tranzistor', 'Statika', 'Tranzistor', 'broj 8', 'Kula izdanja', 2023, ['Sara Lindić'], '3,9']
+].map(([art, t, s, n, iz, g, a, o]) => ({ art, t, s, n, iz, g, a, o, au: a.join(', '), br: parseInt(n.replace(/\D+/g, ' ').trim(), 10) || 0 }));
+const fold = x => x.toLowerCase().replace(/[čć]/g, 'c').replace(/ž/g, 'z').replace(/š/g, 's').replace(/đ/g, 'dj');
+const qq = fold(q.trim());
+const poUpitu = K.filter(r => !qq || fold([r.t, r.s, r.iz, r.au].join(' ')).includes(qq));
+const vr = { s: r => [r.s], a: r => r.a, i: r => [r.iz] };
+const prolazi = (r, osim) => Object.keys(sel).every(k => k === osim || !sel[k].length || vr[k](r).some(v => sel[k].includes(v)));
+const prebaci = (k, v) => () => this.setState(st => ({ sel: { ...st.sel, [k]: st.sel[k].includes(v) ? st.sel[k].filter(x => x !== v) : [...st.sel[k], v] } }));
+const grupa = (k, ime) => {
+const baza = poUpitu.filter(r => prolazi(r, k)), broj = {};
+baza.forEach(r => vr[k](r).forEach(v => { broj[v] = (broj[v] || 0) + 1; }));
+sel[k].forEach(v => { if (!(v in broj)) broj[v] = 0; });
+return { ime, v: Object.keys(broj).sort((x, y) => broj[y] - broj[x] || x.localeCompare(y)).map(n => { const on = sel[k].includes(n); return { n, c: broj[n], on: on ? 'true' : 'false', bg: on ? '#1C1730' : '#fff', ink: on ? '#FFC52E' : '#1C1730', bj: on ? '#FFC52E' : '#F4EEDF', sh: on ? 'none' : '4px 4px 0 #1C1730', tr: on ? 'translate(4px, 4px)' : 'none', klik: prebaci(k, n) }; }) };
+};
+const num = o => parseFloat(o.replace(',', '.'));
+const red = { ocena: (x, y) => num(y.o) - num(x.o), godina: (x, y) => y.g - x.g || y.br - x.br, broj: (x, y) => x.s.localeCompare(y.s) || x.br - y.br }[sort];
+const lista = poUpitu.filter(r => prolazi(r, null)).sort(red);
+const m = lista.length, rec = m % 10 === 1 && m % 100 !== 11 ? 'strip' : m % 10 > 1 && m % 10 < 5 && (m % 100 < 12 || m % 100 > 14) ? 'stripa' : 'stripova';
+const aktivni = [];
+Object.keys(sel).forEach(k => sel[k].forEach(n => aktivni.push({ n, klik: prebaci(k, n) })));
+return {
+q, setQ: e => this.setState({ q: e.target.value }), stop: e => e.preventDefault(),
+sort, setSort: e => this.setState({ sort: e.target.value }),
+grupe: [grupa('s', 'Serijal'), grupa('a', 'Autor'), grupa('i', 'Izdavač')],
+naslov: m + ' ' + rec + (qq ? ' za „' + q.trim() + '“' : ' u katalogu'),
+lista, ima: m > 0, nema: m === 0, aktivni, imaFiltera: aktivni.length > 0,
+skiniSve: () => this.setState({ sel: { s: [], a: [], i: [] } })
+};
+}
+}
+</script>
+</body>
+</html>

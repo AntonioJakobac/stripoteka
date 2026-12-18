@@ -27,18 +27,35 @@ Prva verzija pravi se za čitaoce i kolekcionare. Izdavači i prodavci dolaze ka
 | Urednik (admin) | Ti, kasnije i pomoćnici | Da dodaje i ispravlja stripove, serijale i izdavače |
 | Izdavač (kasnije) | Domaća izdavačka kuća | Da najavi nova izdanja i vidi interes čitalaca |
 
+## Šta može ko
+
+Sajt radi i bez naloga. Nalog treba samo za sopstvene police, ocene i utiske. Stripove u bazu unose samo urednici (admini), u posebnom admin delu.
+
+| Radnja | Bez naloga | Sa nalogom | Urednik (admin) |
+| --- | --- | --- | --- |
+| Pretraga i katalog | da | da | da |
+| Stranice stripa, serijala i izdavača | da | da | da |
+| Ocene i utisci drugih | čita | čita | čita |
+| Tuđi profil i police | vidi | vidi | vidi |
+| Svoje police | ne | da | da |
+| Ocena i utisak | ne | da | da |
+| Oznaka „imam“ i kompletnost serijala | ne | da | da |
+| Admin deo: unos i izmena stripova, serijala i izdavača | ne | ne | da |
+
+Posetilac bez naloga ne vidi dugmad za policu i ocenu. Umesto njih piše „Prijavi se da vodiš svoju policu i ocenjuješ stripove“, sa linkom na prijavu.
+
 ## Prva verzija (MVP)
 
 Prva verzija je web sajt sa osam funkcija. Cilj: da korisnik može da nađe strip, doda ga na svoju policu i oceni ga. Sve ostalo čeka.
 
-- [ ] **Nalog:** registracija i prijava emailom (kasnije i Google nalogom)
+- [ ] **Nalog:** registracija i prijava emailom (kasnije i Google nalogom); pri registraciji korisnik bira javno ime na polici. Potreban samo za police, ocene i utiske; sve ostalo radi i bez naloga
 - [ ] **Katalog:** stripovi, serijali i izdavači koje unosi urednik
-- [ ] **Pretraga:** po naslovu, serijalu, autoru i izdavaču
+- [ ] **Pretraga:** po naslovu, serijalu, autoru i izdavaču, iz polja u zaglavlju svake stranice
 - [ ] **Stranica stripa:** naslovna slika, izdavač, godina, broj, autori, ocene i utisci
-- [ ] **Moje police:** „Imam“, „Pročitao sam“, „Želim“
+- [ ] **Moje police:** „Imam“, „Pročitao sam“, „Želim“. Police su javne: svako može da ih vidi
 - [ ] **Ocena i utisak:** ocena od 1 do 5 i kratak tekst
 - [ ] **Stranica serijala:** svi brojevi po redu, sa oznakom koje korisnik ima
-- [ ] **Admin panel:** unos i izmena stripova, serijala i izdavača
+- [ ] **Admin panel:** unos i izmena stripova, serijala i izdavača, dostupan samo urednicima (adminima)
 
 Šta namerno nije u prvoj verziji: praćenje drugih korisnika, komentari, mobilna aplikacija, uvoz podataka od izdavača.
 
@@ -66,11 +83,11 @@ Prva verzija ima osam ekrana. Ovo je spisak za dizajn: svaki red postaje jedan e
 | --- | --- |
 | Početna | Pretraga, nova izdanja, najbolje ocenjeni stripovi |
 | Rezultati pretrage | Lista stripova sa slikom, naslovom, izdavačem i godinom |
-| Strip | Naslovna slika, podaci o izdanju, dugme „Dodaj na policu“, ocena, utisci |
+| Strip | Naslovna slika, podaci o izdanju, dugme „Dodaj na policu“, ocena, utisci. Posetilac bez naloga umesto dugmadi vidi poziv na prijavu |
 | Serijal | Svi brojevi po redu, označeni oni koje korisnik ima, procenat kompletnosti |
 | Izdavač | Opis izdavača i svi njegovi serijali |
-| Moj profil i police | Tri police, broj stripova, poslednje ocene |
-| Prijava i registracija | Email i lozinka |
+| Profil i police | Tri police, broj stripova, poslednje ocene. Isti ekran za svoj i tuđi profil; tuđi nema dugmad za izmenu |
+| Prijava i registracija | Email i lozinka; pri registraciji i ime na polici |
 | Admin: unos stripa | Forma za strip, serijal i izdavača, otpremanje slike |
 
 ## Podaci o stripovima
@@ -85,6 +102,7 @@ Najveći posao nije kod, već katalog: na početku ga ručno unosi urednik. Za p
 - **Autor** (scenarista, crtač, kolorista) je vezan za izdanje
 - **Isti strip, više izdanja:** ista priča može izaći kod više izdavača. Zato postoji i **Delo** (originalna priča), a izdanja su njegova domaća verzija
 - **Korisnik** ima police, a na policama su izdanja, ne dela
+- **Ocena i utisak** idu na delo, ne na izdanje: korisnik ocenjuje priču jednom, a sva izdanja iste priče pokazuju iste ocene i utiske
 
 **Odakle podaci:** ručni unos, sajtovi izdavača, a kasnije predlozi korisnika. Slike naslovnih strana treba koristiti uz dozvolu izdavača.
 
@@ -125,6 +143,7 @@ Najveći rizik je prazan katalog: bez stripova u bazi niko neće ostati.
 - **Strani stripovi:** neprevedena strana izdanja nisu u prvoj verziji, dolaze kasnije.
 - **Zarada:** na početku besplatno. Kasnije dobrovoljne donacije, a oglasi izdavača kad bude dovoljno korisnika.
 - **Ime:** Stripoteka.
+- **Nalog:** sajt radi i bez naloga; nalog treba samo za police, ocene i utiske. Police su javne.
 
 **Otvoreno pitanje:**
 

@@ -14,7 +14,7 @@ body{margin:0}
 </style>
 </helmet>
 <nav aria-label="Meni aplikacije" style="height: 84px; box-sizing: border-box; background: #FFC52E; border-top: 3px solid #1C1730; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 14px; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.2; font-weight: 800">
-<sc-for list="{{ l }}" as="i" hint-placeholder-count="4"><a href="{{ i.href }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: {{ i.ink }}; background: {{ i.bg }}; border-radius: 6px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="{{ i.d }}"></path></svg>{{ i.n }}</a></sc-for>
+<sc-for list="{{ l }}" as="i" hint-placeholder-count="4"><a href="{{ i.href }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: {{ i.ink }}; background: {{ i.bg }}; border-radius: 16px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="{{ i.d }}"></path></svg>{{ i.n }}</a></sc-for>
 </nav>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["pocetna","serijal","police"],"default":"pocetna"},"$preview":{"width":390,"height":84}}'>

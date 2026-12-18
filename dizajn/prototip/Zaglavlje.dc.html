@@ -11,20 +11,38 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
+.trazi:focus-within{outline:3px solid #1C1730;outline-offset:3px}
+.trazi input{outline:none}
+.trazi a:hover{background:#0E6A73!important}
 </style>
 </helmet>
-<header style="background: #FFC52E; border-bottom: 3px solid #1C1730; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; box-sizing: border-box; padding: 12px calc(max(0px, (100% - 1240px) / 2) + max(16px, 4%)); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px">
+<header style="background: #FFC52E; border-bottom: 3px solid #1C1730; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; box-sizing: border-box; padding: 11px calc(max(0px, (100% - 1240px) / 2) + max(16px, 4%)); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px">
 <a href="Main.dc.html" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 25px; line-height: 48px; color: #1C1730; text-decoration: none; margin-right: auto">Stripoteka</a>
-<nav aria-label="Glavni meni" style="display: flex; flex-wrap: wrap; gap: 4px 6px">
-<sc-for list="{{ links }}" as="l" hint-placeholder-count="3"><a href="{{ l.href }}" style="font-weight: 700; text-decoration: none; color: {{ l.ink }}; background: {{ l.bg }}; padding: 0 16px; line-height: 44px; border-radius: 4px">{{ l.name }}</a></sc-for>
+<sc-if value="{{ trazi }}" hint-placeholder-val="{{ true }}"><form role="search" onSubmit="{{ stop }}" class="trazi" style="position: relative; flex: 1 1 220px; max-width: 400px; min-width: 0; height: 50px; box-sizing: border-box; display: flex; border: 3px solid #1C1730; border-radius: 999px; background: #FFFFFF; box-shadow: 4px 4px 0 #1C1730; overflow: hidden">
+<label for="zq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Pretraži katalog</label>
+<input id="zq" type="search" name="q" placeholder="Strip, serijal, autor ili izdavač" style="flex: 1; min-width: 0; border: 0; padding: 0 12px 0 20px; font: inherit; color: #1C1730; background: transparent">
+<a href="Pretraga.dc.html" aria-label="Traži u katalogu" style="flex: none; width: 56px; display: grid; place-items: center; border-left: 3px solid #1C1730; background: #1C1730; color: #FFC52E"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="9.5" cy="9.5" r="6.5"></circle><path d="M14.5 14.5l5 5"></path></svg></a>
+</form></sc-if>
+<nav aria-label="Glavni meni" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px">
+<sc-for list="{{ links }}" as="l" hint-placeholder-count="3"><a href="{{ l.href }}" style="font-weight: 700; text-decoration: none; color: {{ l.ink }}; background: {{ l.bg }}; padding: 0 18px; line-height: 44px; border-radius: 999px">{{ l.name }}</a></sc-for>
+<sc-if value="{{ gost }}" hint-placeholder-val="{{ false }}"><a href="Prijava.dc.html" class="dugme" style="margin-left: 8px; font-weight: 800; text-decoration: none; color: #FFFFFF; background: #CF3321; padding: 0 22px; line-height: 38px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730">Prijavi se</a></sc-if>
 </nav>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["pocetna","serijal","police"],"default":"pocetna"},"$preview":{"width":1280,"height":76}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["pocetna","serijal","police"],"default":"pocetna"},"gost":{"editor":"boolean","default":false},"trazi":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":76}}'>
 class Component extends DCLogic {
 renderVals() {
 const a = this.props.active ?? 'pocetna';
-return { links: [['pocetna', 'Početna', 'Main'], ['serijal', 'Serijali', 'Serijal'], ['police', 'Moje police', 'Police']].map(([k, name, f]) => ({ name, href: f + '.dc.html', bg: k === a ? '#1C1730' : 'transparent', ink: k === a ? '#FFC52E' : '#1C1730' })) };
+// gost: posetilac bez naloga nema svoje police, umesto njih vidi „Prijavi se“
+const gost = this.props.gost === true || this.props.gost === 'true';
+const L = [['pocetna', 'Početna', 'Main'], ['serijal', 'Serijali', 'Serijal'], ['police', 'Moje police', 'Police']].filter(l => !gost || l[0] !== 'police');
+// trazi: polje za pretragu kataloga; stranica Pretraga ga gasi jer ima svoje veliko polje
+const trazi = !(this.props.trazi === false || this.props.trazi === 'false');
+return { gost, trazi, stop: e => e.preventDefault(), links: L.map(([k, name, f]) => ({ name, href: f + '.dc.html', bg: k === a ? '#1C1730' : 'transparent', ink: k === a ? '#FFC52E' : '#1C1730' })) };
 }
 }
 </script>

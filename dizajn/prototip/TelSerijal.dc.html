@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
 a{color:#1C1730}a:hover{color:#9F2113}
 </style>
 </helmet>
@@ -25,7 +29,7 @@ a{color:#1C1730}a:hover{color:#9F2113}
 </section>
 <section style="padding: 18px 20px 24px">
 <h2 aria-live="polite" style="margin: 0 0 12px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.2">{{ naslov }}</h2>
-<div style="display: grid; gap: 10px"><sc-for list="{{ fale }}" as="f" hint-placeholder-count="7"><div style="border: 3px solid #1C1730; background: #fff; display: flex; align-items: center; gap: 10px; padding: 8px 10px"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 24px; width: 46px; text-align: center; flex: none; color: #CF3321">{{ f.n }}</span><b style="flex: 1; min-width: 0; line-height: 1.25">{{ f.t }}</b><button type="button" onClick="{{ f.klik }}" style="flex: none; min-height: 44px; border: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 14px; border-radius: 4px; cursor: pointer">Imam ga</button></div></sc-for></div>
+<div style="display: grid; gap: 10px"><sc-for list="{{ fale }}" as="f" hint-placeholder-count="7"><div style="border: 3px solid #1C1730; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 24px; width: 46px; text-align: center; flex: none; color: #CF3321">{{ f.n }}</span><b style="flex: 1; min-width: 0; line-height: 1.25">{{ f.t }}</b><button type="button" class="dugme" onClick="{{ f.klik }}" style="flex: none; min-height: 44px; border: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 16px; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; cursor: pointer">Imam ga</button></div></sc-for></div>
 </section></main>
 <dc-import name="TelMeni" active="serijal" hint-size="390px,84px"></dc-import>
 </div>

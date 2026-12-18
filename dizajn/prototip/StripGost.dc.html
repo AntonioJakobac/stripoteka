@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Stranica stripa za posetioca</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
+a{color:#1C1730}a:hover{color:#9F2113}
+</style>
+</helmet>
+<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
+<dc-import name="Zaglavlje" active="strip" gost="{{ true }}" hint-size="100%,76px"></dc-import>
+<main>
+<section style="display: flex; flex-wrap: wrap; border-bottom: 3px solid #1C1730">
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; background-color: #8CCBC8; background-image: radial-gradient(circle, #6FB5B2 30%, transparent 32%); background-size: 16px 16px; padding: 56px 32px 64px; display: grid; place-items: center">
+<div style="width: min(100%, 360px); position: relative; box-shadow: 12px 12px 0 #1C1730">
+<dc-import name="Korica" art="bura" hint-size="360px,504px"></dc-import>
+<div style="position: absolute; left: -22px; bottom: -22px; width: 112px"><dc-import name="Prasak" value="4,6" hint-size="112px,112px"></dc-import></div>
+</div></div>
+<div style="flex: 1.4 1 480px; min-width: 0; box-sizing: border-box; padding: 48px max(16px, 4%) 48px clamp(16px, 4vw, 56px)">
+<a href="Serijal.dc.html" style="font-weight: 800">Kapetan Bura, broj 12 od 24</a>
+<h1 style="margin: 8px 0 12px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; text-wrap: balance">Svetionik koji ne spava</h1>
+<p style="margin: 0 0 22px; max-width: 60ch; font-size: 18px">Svetionik na ostrvu Galeb svetli i danju, a čuvara niko nije video tri nedelje. Bura pristaje po olujnom moru i shvata da svetlo ne doziva brodove, nego nešto ispod njih.</p>
+<p style="margin: 0 0 18px; font-size: 18px"><b>4,6 od 5</b>, ocenilo 348 čitalaca</p>
+<div style="max-width: 620px; box-sizing: border-box; background: #FFC52E; border: 3px solid #1C1730; border-radius: 18px; box-shadow: 8px 8px 0 #1C1730; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+<div aria-hidden="true" style="flex: none; display: grid; gap: 6px; justify-items: start"><span style="transform: rotate(-6deg); background: #F4EEDF; border: 3px dashed #1C1730; color: #1C1730; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 15px; line-height: 1; padding: 8px 10px">Imam</span><span style="transform: rotate(4deg); margin-left: 16px; background: #F4EEDF; border: 3px dashed #1C1730; color: #1C1730; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 15px; line-height: 1; padding: 8px 10px">Želim</span></div>
+<p style="flex: 1 1 220px; min-width: 0; margin: 0; font-weight: 800; font-size: 19px; line-height: 1.35">Prijavi se da vodiš svoju policu i ocenjuješ stripove</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px"><a href="Prijava.dc.html" class="dugme" style="display: inline-block; background: #CF3321; color: #FFFFFF; font-weight: 800; text-decoration: none; padding: 0 26px; line-height: 46px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730">Prijavi se</a><a href="Prijava.dc.html" style="font-weight: 800; line-height: 44px">Napravi nalog</a></div>
+</div>
+<dl style="margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(40%, 170px), 1fr)); gap: 0 24px; border-top: 3px solid #1C1730">
+<div style="padding: 12px 0"><dt style="font-size: 15px">Scenario</dt><dd style="margin: 0; font-weight: 800">Vesna Murat</dd></div>
+<div style="padding: 12px 0"><dt style="font-size: 15px">Crtež</dt><dd style="margin: 0; font-weight: 800">Damir Lukin</dd></div>
+<div style="padding: 12px 0"><dt style="font-size: 15px">Izdavač</dt><dd style="margin: 0; font-weight: 800">Plavi vagon</dd></div>
+<div style="padding: 12px 0"><dt style="font-size: 15px">Godina</dt><dd style="margin: 0; font-weight: 800">2024.</dd></div>
+<div style="padding: 12px 0"><dt style="font-size: 15px">Strana</dt><dd style="margin: 0; font-weight: 800">96, crno-belo</dd></div>
+<div style="padding: 12px 0"><dt style="font-size: 15px">Cena</dt><dd style="margin: 0; font-weight: 800">490 din.</dd></div>
+</dl></div></section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 52px max(16px, 4%); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 44px">
+<div style="flex: 1 1 290px; min-width: 0; max-width: 380px"><h2 style="margin: 0 0 20px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Zaviri unutra</h2><div style="border: 3px solid #1C1730; box-shadow: 8px 8px 0 #1C1730; margin-right: 8px; transform: rotate(-1deg)"><dc-import name="Tabla" hint-size="290px,394px"></dc-import></div><p style="margin: 22px 0 0">Strana 48, tuš Damira Lukina.</p></div>
+<div style="flex: 999 1 420px; min-width: 0">
+<h2 style="margin: 0 0 20px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15">Utisci čitalaca</h2>
+<sc-for list="{{ utisci }}" as="u" hint-placeholder-count="3"><article style="display: flex; gap: 22px; margin-bottom: 22px; align-items: flex-start">
+<span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 58px; height: 58px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 50%; background: {{ u.bg }}; color: {{ u.ink }}; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 22px; line-height: 1">{{ u.sl }}</span>
+<div style="flex: 1; min-width: 0; position: relative; background: #fff; border: 3px solid #1C1730; border-radius: 26px; padding: 16px 22px">
+<svg aria-hidden="true" width="26" height="28" viewBox="0 0 26 28" style="position: absolute; left: -24px; top: 16px"><path d="M24 2 L2 8 L24 24" fill="#fff" stroke="#1C1730" stroke-width="3" stroke-linejoin="round"></path><path d="M23.5 3.5V23" stroke="#fff" stroke-width="5"></path></svg>
+<a href="Profil.dc.html" style="font-weight: 800">{{ u.ko }}</a> <span>daje {{ u.o }} od 5</span><p style="margin: 4px 0 0; font-size: 18px; overflow-wrap: anywhere">{{ u.txt }}</p></div></article></sc-for>
+<p style="margin: 8px 0 0; border: 3px dashed #1C1730; border-radius: 26px; padding: 14px 22px">Utiske pišu čitaoci sa nalogom. <a href="Prijava.dc.html" style="font-weight: 800">Prijavi se</a> i dodaj svoj.</p>
+</div>
+<aside style="flex: 1 1 270px; min-width: 0">
+<h2 style="margin: 0 0 20px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Ista priča, druga izdanja</h2>
+<sc-for list="{{ izdanja }}" as="i" hint-placeholder-count="2"><div style="display: flex; gap: 16px; align-items: center; border-top: 3px solid #1C1730; padding: 14px 0"><span style="width: 70px; flex: none"><dc-import name="Korica" art="bura" hint-size="70px,98px"></dc-import></span><span><b>{{ i.n }}</b><br>{{ i.o }}</span></div></sc-for>
+<h2 style="margin: 26px 0 16px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Ako ti je ovo leglo</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><a href="Strip.dc.html" aria-label="Vuk sa Rtnja"><dc-import name="Korica" art="vuk" hint-size="100%,140px"></dc-import></a><a href="Strip.dc.html" aria-label="Inspektor Magla"><dc-import name="Korica" art="magla" hint-size="100%,140px"></dc-import></a><a href="Strip.dc.html" aria-label="Orbita 9"><dc-import name="Korica" art="orbita" hint-size="100%,140px"></dc-import></a></div>
+</aside></section>
+</main>
+<dc-import name="Podnozje" hint-size="100%,150px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1530}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+utisci: [{ ko: 'Jelena', sl: 'J', bg: '#FFC52E', ink: '#1C1730', o: 5, txt: 'Poslednjih deset strana bez ijedne reči, a sve mi je jasno. Crtež nosi priču.' }, { ko: 'Stefan', sl: 'S', bg: '#0E6A73', ink: '#fff', o: 4, txt: 'Najbolji broj posle osmice. Čudovište je moglo da se pojavi i ranije.' }, { ko: 'Amra', sl: 'A', bg: '#F6A8A0', ink: '#1C1730', o: 5, txt: 'Tuš u sceni oluje je neverovatan. Kupila sam dva primerka, jedan za poklon.' }],
+izdanja: [{ n: 'Tvrdi povez, 2025.', o: 'Plavi vagon, brojevi 10 do 12' }, { n: 'Meki povez, 2024.', o: 'Plavi vagon, na ćirilici' }]
+};
+}
+}
+</script>
+</body>
+</html>

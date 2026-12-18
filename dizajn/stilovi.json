@@ -41,7 +41,11 @@
   "linija": 3,
   "uglovi": {
     "kadar": 0,
-    "dugme": 4,
+    "korica": 0,
+    "kartica": 18,
+    "red": 16,
+    "dugme": 999,
+    "polje": 999,
     "oblacic": 26
   },
   "senka": {
@@ -62,5 +66,12 @@
     "3": "Može!",
     "4": "Tras!",
     "5": "BUM!"
+  },
+  "senkaDugmeta": {
+    "x": 4,
+    "y": 4,
+    "zamucenje": 0,
+    "boja": "#1C1730",
+    "naKlik": "dugme se pomeri 4 px dole desno i senka nestane"
   }
 }

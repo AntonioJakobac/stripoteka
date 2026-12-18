@@ -147,6 +147,60 @@
    "w": 140,
    "h": 140,
    "title": "Sitnice na polici"
+  },
+  "Pretraga.dc.html": {
+   "x": 0,
+   "y": 5725,
+   "w": 1280,
+   "h": 1150,
+   "title": "Rezultati pretrage",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Izdavac.dc.html": {
+   "x": 1360,
+   "y": 5725,
+   "w": 1280,
+   "h": 1580,
+   "title": "Izdavač",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Prijava.dc.html": {
+   "x": 2720,
+   "y": 5725,
+   "w": 1280,
+   "h": 990,
+   "title": "Prijava i registracija",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Admin.dc.html": {
+   "x": 4080,
+   "y": 5725,
+   "w": 1280,
+   "h": 1770,
+   "title": "Urednik: unos stripa",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Profil.dc.html": {
+   "x": 5440,
+   "y": 5725,
+   "w": 1280,
+   "h": 2190,
+   "title": "Tuđi profil i police",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StripGost.dc.html": {
+   "x": 6800,
+   "y": 5725,
+   "w": 1280,
+   "h": 1530,
+   "title": "Stranica stripa bez naloga",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "order": [
@@ -167,7 +221,13 @@
   "Panorama.dc.html",
   "Fotelja.dc.html",
   "Tabla.dc.html",
-  "Sitnica.dc.html"
+  "Sitnica.dc.html",
+  "Pretraga.dc.html",
+  "Izdavac.dc.html",
+  "Prijava.dc.html",
+  "Admin.dc.html",
+  "Profil.dc.html",
+  "StripGost.dc.html"
  ],
  "notes": {
   "web": {
@@ -195,6 +255,13 @@
    "x": 0,
    "y": 4325,
    "text": "Delovi koji se ponavljaju",
+   "kind": "title1",
+   "maxW": 1840
+  },
+  "web2": {
+   "x": 0,
+   "y": 5425,
+   "text": "Web sajt: pretraga, izdavač, nalog i urednik",
    "kind": "title1",
    "maxW": 1840
   }

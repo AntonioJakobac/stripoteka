@@ -4,7 +4,8 @@ Mesto gde ljubitelji stripa sa Balkana vode svoju kolekciju: šta imaju, šta su
 
 Projekat je u pripremi. Za sada su gotovi plan i dizajn, a aplikacija još nije počela da se pravi.
 
-- [plan.md](plan.md): plan proizvoda
+- [docs/plan.md](docs/plan.md): plan proizvoda
+- [docs/tehnicki.md](docs/tehnicki.md): tehnički dokument
 - [dizajn/stilovi.json](dizajn/stilovi.json): boje, fontovi i razmaci za sajt i mobilnu aplikaciju
 - [dizajn/prototip](dizajn/prototip): kopija ekrana iz prototipa
 

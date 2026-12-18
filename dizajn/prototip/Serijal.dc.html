@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
 a{color:#1C1730}a:hover{color:#9F2113}
 </style>
 </helmet>
@@ -35,12 +39,12 @@ a{color:#1C1730}a:hover{color:#9F2113}
 <section style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 32px max(16px, 4%) 60px; display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
 <div style="flex: 999 1 560px; min-width: 0">
 <h2 aria-live="polite" style="margin: 0 0 18px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">{{ naslov }}</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px"><sc-for list="{{ fale }}" as="f" hint-placeholder-count="7"><div style="border: 3px solid #1C1730; background: #fff; display: flex; align-items: center; gap: 14px; padding: 12px"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 26px; width: 48px; text-align: center; flex: none; color: #CF3321">{{ f.n }}</span><span style="flex: 1; min-width: 0; font-weight: 800; line-height: 1.25">{{ f.t }}</span><button type="button" onClick="{{ f.klik }}" style="flex: none; min-height: 44px; border: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 14px; border-radius: 4px; cursor: pointer">Imam ga</button></div></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px"><sc-for list="{{ fale }}" as="f" hint-placeholder-count="7"><div style="border: 3px solid #1C1730; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 14px; padding: 12px 16px 12px 12px"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 26px; width: 48px; text-align: center; flex: none; color: #CF3321">{{ f.n }}</span><span style="flex: 1; min-width: 0; font-weight: 800; line-height: 1.25">{{ f.t }}</span><button type="button" class="dugme" onClick="{{ f.klik }}" style="flex: none; min-height: 44px; border: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 18px; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; cursor: pointer">Imam ga</button></div></sc-for></div>
 </div>
-<aside style="flex: 1 1 290px; min-width: 0; background: #F6A8A0; border: 3px solid #1C1730; box-sizing: border-box; padding: 24px">
+<aside style="flex: 1 1 290px; min-width: 0; background: #F6A8A0; border: 3px solid #1C1730; border-radius: 18px; box-sizing: border-box; padding: 24px">
 <div style="display: flex; gap: 22px; align-items: center"><span style="width: 120px; flex: none; box-shadow: 5px 5px 0 #1C1730"><dc-import name="Korica" art="bura" hint-size="120px,168px"></dc-import></span><span style="width: 92px"><dc-import name="Prasak" value="4,5" hint-size="92px,92px"></dc-import></span></div>
 <dl style="margin: 22px 0 18px; display: grid; gap: 10px"><div><dt style="font-size: 15px">Izdavač</dt><dd style="margin: 0; font-weight: 800">Plavi vagon</dd></div><div><dt style="font-size: 15px">Autori</dt><dd style="margin: 0; font-weight: 800">Vesna Murat i Damir Lukin</dd></div><div><dt style="font-size: 15px">Izlazi</dt><dd style="margin: 0; font-weight: 800">Od 2022, serijal je završen</dd></div></dl>
-<a href="Strip.dc.html" style="display: block; text-align: center; background: #1C1730; color: #FFC52E; font-weight: 800; text-decoration: none; line-height: 48px; border-radius: 4px">Otvori broj 12</a>
+<a href="Strip.dc.html" class="dugme" style="display: block; text-align: center; background: #1C1730; color: #FFC52E; font-weight: 800; text-decoration: none; line-height: 48px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730">Otvori broj 12</a>
 </aside></section>
 </main>
 <dc-import name="Podnozje" hint-size="100%,150px"></dc-import>

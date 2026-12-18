@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Prijava i registracija</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
+a{color:#1C1730}a:hover{color:#9F2113}
+.polje:focus{outline:3px solid #FFC52E;outline-offset:2px}
+</style>
+</helmet>
+<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
+<dc-import name="Zaglavlje" active="prijava" gost="{{ true }}" hint-size="100%,76px"></dc-import>
+<main style="max-width: 1100px; margin: 0 auto; box-sizing: border-box; padding: 56px max(16px, 4%) 72px; display: flex; flex-wrap: wrap; gap: 32px 40px">
+
+<div style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; background: #fff; border: 3px solid #1C1730; border-radius: 18px; box-shadow: 8px 8px 0 #1C1730; padding: 32px">
+<div style="display: flex; border: 3px solid #1C1730; border-radius: 999px; background: #F4EEDF; padding: 4px; gap: 4px"><sc-for list="{{ tabovi }}" as="t" hint-placeholder-count="2"><button type="button" onClick="{{ t.klik }}" aria-pressed="{{ t.on }}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: {{ t.bg }}; color: {{ t.ink }}; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 16px; cursor: pointer">{{ t.n }}</button></sc-for></div>
+<h1 aria-live="polite" style="margin: 24px 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.15">{{ naslov }}</h1>
+<p style="margin: 0 0 18px">{{ podnaslov }}</p>
+<form onSubmit="{{ stop }}" style="display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{ reg }}" hint-placeholder-val="{{ false }}"><div><label for="ime" style="display: block; font-weight: 800; margin-bottom: 8px">Ime na polici</label><input id="ime" class="polje" autocomplete="nickname" aria-describedby="ime-opis" placeholder="Na primer: Jelena" style="width: 100%; height: 52px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; padding: 0 22px; font: inherit"><p id="ime-opis" style="margin: 6px 0 0 22px; font-size: 15px">Vide ga drugi čitaoci; od njega je adresa tvoje police.</p></div></sc-if>
+<div><label for="email" style="display: block; font-weight: 800; margin-bottom: 8px">Email</label><input id="email" class="polje" type="email" autocomplete="email" placeholder="ime@primer.rs" style="width: 100%; height: 52px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; padding: 0 22px; font: inherit"></div>
+<div><label for="lozinka" style="display: block; font-weight: 800; margin-bottom: 8px">Lozinka</label>
+<div style="position: relative"><input id="lozinka" class="polje" type="{{ tip }}" autocomplete="{{ ac }}" aria-describedby="loz-opis" style="width: 100%; height: 52px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; padding: 0 64px 0 22px; font: inherit"><button type="button" onClick="{{ oko }}" aria-label="{{ okoTekst }}" aria-pressed="{{ vidiS }}" style="position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #1C1730; cursor: pointer; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12Z"></path><circle cx="12" cy="12" r="3.2"></circle><path d="M3 3l18 18" opacity="{{ crta }}"></path></svg></button></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 6px 0 0 22px; font-size: 15px"><span id="loz-opis">{{ lozOpis }}</span><sc-if value="{{ prij }}" hint-placeholder-val="{{ true }}"><a href="#" style="font-weight: 700">Zaboravio si lozinku?</a></sc-if></div></div>
+<button type="submit" class="dugme" style="margin-top: 6px; min-height: 56px; border: 3px solid #1C1730; border-radius: 999px; background: #CF3321; color: #fff; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 18px; box-shadow: 4px 4px 0 #1C1730; cursor: pointer">{{ dugme }}</button>
+</form>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 14px; margin: 24px 0; font-weight: 800"><span style="flex: 1; height: 3px; background: #1C1730; border-radius: 3px"></span>ili<span style="flex: 1; height: 3px; background: #1C1730; border-radius: 3px"></span></div>
+<button type="button" disabled aria-describedby="uskoro" style="width: 100%; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 12px; border: 3px dashed #1C1730; border-radius: 999px; background: #F4EEDF; color: #1C1730; font: inherit; font-weight: 800; cursor: not-allowed; padding: 0 16px">Prijavi se Google nalogom<span id="uskoro" style="font-size: 14px; line-height: 26px; padding: 0 10px; border: 2px solid #1C1730; border-radius: 999px; background: #FFC52E; transform: rotate(-4deg)">uskoro</span></button>
+<p style="margin: 20px 0 0; text-align: center">{{ pitanje }} <button type="button" onClick="{{ prebaci }}" style="min-height: 44px; border: 0; background: transparent; color: #1C1730; font: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0 4px">{{ prebaciTekst }}</button></p>
+</div>
+
+<aside style="flex: 1 1 360px; min-width: 0; box-sizing: border-box; background: #0E6A73; color: #F4EEDF; border: 3px solid #1C1730; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<div><p style="margin: 0 0 10px; display: inline-block; font-weight: 800; line-height: 30px; padding: 0 14px; border-radius: 999px; background: #FFC52E; color: #1C1730">Zašto nalog?</p><h2 style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; text-wrap: balance">Tvoja polica te čeka</h2></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 20px">
+<li style="display: flex; gap: 16px; align-items: center"><span aria-hidden="true" style="flex: none; width: 120px; display: grid; justify-items: start; gap: 4px"><span style="transform: rotate(-6deg); background: #F4EEDF; border: 3px solid #CF3321; color: #CF3321; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 14px; line-height: 1; padding: 6px 8px">Imam</span><span style="transform: rotate(4deg); margin-left: 18px; background: #F4EEDF; border: 3px solid #0E6A73; outline: 2px solid #F4EEDF; color: #0E6A73; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 14px; line-height: 1; padding: 6px 8px">Pročitano</span></span><span>Udari pečat „Imam“, „Pročitano“ ili „Želim“ na svaki broj.</span></li>
+<li style="display: flex; gap: 16px; align-items: center"><span aria-hidden="true" style="flex: none; width: 120px; display: flex; justify-content: center"><span style="width: 64px; display: block"><dc-import name="Prasak" value="5" hint-size="64px,64px"></dc-import></span></span><span>Oceni prascima od „Jao!“ do „BUM!“ i napiši svoj utisak.</span></li>
+<li style="display: flex; gap: 16px; align-items: center"><span aria-hidden="true" style="flex: none; width: 120px; height: 60px; display: flex; align-items: flex-end; justify-content: center"><span style="width: 14px; height: 54px; border: 2px solid #1C1730; background: #FFC52E"></span><span style="width: 14px; height: 60px; border: 2px solid #1C1730; margin-left: -2px; background: #CF3321"></span><span style="width: 14px; height: 50px; border: 2px dashed #F4EEDF; margin-left: -2px"></span><span style="width: 14px; height: 57px; border: 2px solid #1C1730; margin-left: -2px; background: #F6A8A0"></span><span style="width: 14px; height: 52px; border: 2px solid #1C1730; margin-left: -2px; background: #FFC52E"></span></span><span>Vidi koji brojevi ti fale do cele slike na hrbatima.</span></li>
+</ul>
+<p style="margin: auto 0 0; background: #F4EEDF; color: #1C1730; border: 3px solid #1C1730; border-radius: 26px; padding: 16px 22px">Bez naloga i dalje možeš da pretražuješ katalog, čitaš utiske i gledaš tuđe police.</p>
+</aside>
+</main>
+<dc-import name="Podnozje" hint-size="100%,150px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":990}}'>
+class Component extends DCLogic {
+state = { tab: 'prijava', vidi: false };
+renderVals() {
+const { tab, vidi } = this.state, reg = tab === 'registracija';
+const idi = k => () => this.setState({ tab: k });
+return {
+tabovi: [['prijava', 'Prijava'], ['registracija', 'Registracija']].map(([k, n]) => ({ n, on: k === tab ? 'true' : 'false', bg: k === tab ? '#1C1730' : 'transparent', ink: k === tab ? '#FFC52E' : '#1C1730', klik: idi(k) })),
+reg, prij: !reg,
+naslov: reg ? 'Napravi nalog' : 'Dobro došao nazad',
+podnaslov: reg ? 'Treba ti samo email i lozinka.' : 'Tvoje police su tamo gde si ih ostavio.',
+dugme: reg ? 'Napravi nalog' : 'Prijavi se',
+lozOpis: reg ? 'Najmanje 8 znakova.' : '',
+ac: reg ? 'new-password' : 'current-password',
+pitanje: reg ? 'Već imaš nalog?' : 'Nemaš nalog?',
+prebaciTekst: reg ? 'Prijavi se' : 'Registruj se',
+prebaci: idi(reg ? 'prijava' : 'registracija'),
+vidi, crta: vidi ? '1' : '0', vidiS: vidi ? 'true' : 'false', tip: vidi ? 'text' : 'password', okoTekst: vidi ? 'Sakrij lozinku' : 'Prikaži lozinku',
+oko: () => this.setState(s => ({ vidi: !s.vidi })),
+stop: e => e.preventDefault()
+};
+}
+}
+</script>
+</body>
+</html>

@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
 a{color:#1C1730}a:hover{color:#9F2113}
 </style>
 </helmet>
@@ -23,7 +27,7 @@ a{color:#1C1730}a:hover{color:#9F2113}
 <section style="background: #F4EEDF; color: #1C1730; border-top: 3px solid #1C1730; padding: 20px">
 <div style="display: flex; gap: 18px; align-items: center"><span style="width: 104px; flex: none; box-shadow: 5px 5px 0 #1C1730"><dc-import name="Korica" art="orbita" hint-size="104px,146px"></dc-import></span>
 <div style="flex: 1; min-width: 0"><p style="margin: 0; font-weight: 800">Orbita 9, broj 6</p><h2 aria-live="polite" style="margin: 2px 0 6px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 25px; line-height: 1.15">{{ vest }}</h2><p style="margin: 0">{{ opis }}</p></div></div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px"><sc-for list="{{ dugmad }}" as="d" hint-placeholder-count="2"><button type="button" onClick="{{ d.klik }}" aria-pressed="{{ d.on }}" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 16px; min-height: 54px; border: 3px solid {{ d.c }}; border-radius: 4px; background: {{ d.bg }}; color: {{ d.ink }}; cursor: pointer">{{ d.n }}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px"><sc-for list="{{ dugmad }}" as="d" hint-placeholder-count="2"><button type="button" class="dugme" onClick="{{ d.klik }}" aria-pressed="{{ d.on }}" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 16px; min-height: 54px; border: 3px solid {{ d.c }}; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; background: {{ d.bg }}; color: {{ d.ink }}; cursor: pointer">{{ d.n }}</button></sc-for></div>
 </section></main>
 <dc-import name="TelMeni" active="sken" hint-size="390px,84px"></dc-import>
 </div>

@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
 a{color:#1C1730}a:hover{color:#9F2113}
 </style>
 </helmet>
@@ -30,7 +34,7 @@ a{color:#1C1730}a:hover{color:#9F2113}
 <h1 style="margin: 8px 0 12px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; text-wrap: balance">Svetionik koji ne spava</h1>
 <p style="margin: 0 0 22px; max-width: 60ch; font-size: 18px">Svetionik na ostrvu Galeb svetli i danju, a čuvara niko nije video tri nedelje. Bura pristaje po olujnom moru i shvata da svetlo ne doziva brodove, nego nešto ispod njih.</p>
 <h2 style="margin: 0 0 10px; font-size: 18px">Udari pečat</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-for list="{{ pecati }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.klik }}" aria-pressed="{{ p.on }}" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 17px; min-height: 52px; padding: 0 20px; cursor: pointer; border: 3px solid {{ p.c }}; background: {{ p.bg }}; color: {{ p.ink }}; border-radius: 4px">{{ p.n }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-for list="{{ pecati }}" as="p" hint-placeholder-count="3"><button type="button" class="dugme" onClick="{{ p.klik }}" aria-pressed="{{ p.on }}" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 17px; min-height: 52px; padding: 0 20px; cursor: pointer; border: 3px solid {{ p.c }}; background: {{ p.bg }}; color: {{ p.ink }}; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730">{{ p.n }}</button></sc-for></div>
 <h2 style="margin: 28px 0 8px; font-size: 18px">Koliko je prasnulo?</h2>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px"><sc-for list="{{ ocene }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.klik }}" aria-label="Ocena {{ o.n }} od 5" aria-pressed="{{ o.on }}" style="width: 60px; height: 60px; padding: 2px; border: 0; background: transparent; cursor: pointer"><dc-import name="Prasak" value="{{ o.n }}" fill="{{ o.f }}" hint-size="56px,56px"></dc-import></button></sc-for><span aria-live="polite" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 26px; margin-left: 10px; color: #9F2113">{{ zvuk }}</span></div>
 <dl style="margin: 30px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(40%, 170px), 1fr)); gap: 0 24px; border-top: 3px solid #1C1730">
@@ -52,8 +56,8 @@ a{color:#1C1730}a:hover{color:#9F2113}
 <svg aria-hidden="true" width="26" height="28" viewBox="0 0 26 28" style="position: absolute; left: -24px; top: 16px"><path d="M24 2 L2 8 L24 24" fill="#fff" stroke="#1C1730" stroke-width="3" stroke-linejoin="round"></path><path d="M23.5 3.5V23" stroke="#fff" stroke-width="5"></path></svg>
 <b>{{ u.ko }}</b> <span>daje {{ u.o }} od 5</span><p style="margin: 4px 0 0; font-size: 18px; overflow-wrap: anywhere">{{ u.txt }}</p></div></article></sc-for>
 <form onSubmit="{{ posalji }}" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px"><label for="utisak" style="width: 100%; font-weight: 800">Tvoj utisak</label>
-<input id="utisak" value="{{ txt }}" onChange="{{ pisi }}" placeholder="Bez otkrivanja kraja, molimo" style="flex: 1 1 240px; min-width: 0; height: 52px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 26px; background: #fff; color: #1C1730; padding: 0 20px; font: inherit">
-<button type="submit" style="border: 3px solid #1C1730; background: #CF3321; color: #fff; font: inherit; font-weight: 800; padding: 0 24px; min-height: 52px; border-radius: 4px; cursor: pointer">Objavi utisak</button></form>
+<input id="utisak" value="{{ txt }}" onChange="{{ pisi }}" placeholder="Bez otkrivanja kraja, molimo" style="flex: 1 1 240px; min-width: 0; height: 52px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; padding: 0 22px; font: inherit">
+<button type="submit" class="dugme" style="border: 3px solid #1C1730; background: #CF3321; color: #fff; font: inherit; font-weight: 800; padding: 0 24px; min-height: 52px; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; cursor: pointer">Objavi utisak</button></form>
 </div>
 <aside style="flex: 1 1 270px; min-width: 0">
 <h2 style="margin: 0 0 20px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Ista priča, druga izdanja</h2>
