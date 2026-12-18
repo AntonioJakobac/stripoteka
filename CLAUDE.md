@@ -14,12 +14,13 @@ Onlajn verzije su glavne, a `docs/` su kopije za čitanje. Kad se neka odluka pr
 ## Raspored foldera
 
 ```
-Stripoteka/   ovaj repo: dokumenti, dizajn, agenti
-├── api/      repo stripoteka-api (NestJS, Prisma, PostgreSQL), pravila u api/CLAUDE.md
-└── web/      repo stripoteka-web (Next.js), pravila u web/CLAUDE.md
+stripoteka/   jedan repozitorijum za ceo projekat
+├── api/      server (NestJS, Prisma, PostgreSQL), pravila u api/CLAUDE.md
+├── web/      sajt (Next.js), pravila u web/CLAUDE.md
+├── docs/     plan, tehnički dokument, specifikacije
+├── dizajn/   kopija dizajna i stilovi
+└── .claude/  agenti
 ```
-
-`api/` i `web/` su posebni git repozitorijumi i ne ulaze u ovaj repo.
 
 ## Jezik
 
@@ -46,7 +47,7 @@ Stripoteka/   ovaj repo: dokumenti, dizajn, agenti
 ## Kako radimo: feature po feature
 
 1. **Specifikacija:** `docs/specs/<feature>.md`, napisana na osnovu plana, tehničkog dokumenta i dizajna. Korisnik je odobrava pre koda.
-2. **Grana:** `feature/<name>` u repou kojeg se feature tiče (`api/` ili `web/`).
+2. **Grana:** `feature/<name>`; jedna grana može da obuhvati i `api/` i `web/`.
 3. **Implementacija** u malim koracima, jedna stvar odjednom. Posle svake izmene pokreni build, lint i testove.
 4. **Pull request** sa kratkim opisom šta je urađeno i kako se proverava. Pregled i merge radi korisnik.
 
