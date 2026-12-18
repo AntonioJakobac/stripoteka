@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Telefon: donji meni</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<nav aria-label="Meni aplikacije" style="height: 84px; box-sizing: border-box; background: #FFC52E; border-top: 3px solid #1C1730; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 8px 14px; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 14px; line-height: 1.2; font-weight: 800">
+<sc-for list="{{ l }}" as="i" hint-placeholder-count="4"><a href="{{ i.href }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: {{ i.ink }}; background: {{ i.bg }}; border-radius: 6px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="{{ i.d }}"></path></svg>{{ i.n }}</a></sc-for>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["pocetna","serijal","police"],"default":"pocetna"},"$preview":{"width":390,"height":84}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'pocetna';
+return { l: [['pocetna', 'Početna', 'TelPocetna', 'M3 12L13 3L23 12 M6 10V23H20V10 M11 23V16H15V23'], ['serijal', 'Serijali', 'TelSerijal', 'M4 4H9V22H4Z M9 4H14V22H9Z M15 6L19.500 5L22 21L17.500 22Z'], ['sken', 'Skeniraj', 'TelSkener', 'M3 8V3H8 M18 3H23V8 M23 18V23H18 M8 23H3V18 M8 8V18 M11.500 8V18 M14 8V18 M18 8V18'], ['police', 'Police', 'Police', 'M3 22H23 M3 11H23 M6 3V11 M10 3V11 M15 5V11 M7 14V22 M12 15V22 M17 14V22']].map(([k, n, f, d]) => ({ n, d, href: f + '.dc.html', bg: k === a ? '#1C1730' : 'transparent', ink: k === a ? '#FFC52E' : '#1C1730' })) };
+}
+}
+</script>
+</body>
+</html>

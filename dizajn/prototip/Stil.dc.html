@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Stilovi za web i telefon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1730}a:hover{color:#9F2113}
+</style>
+</helmet>
+<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-bottom: 3px solid #1C1730"><sc-for list="{{ boje }}" as="b" hint-placeholder-count="7"><div style="background: {{ b.h }}; color: {{ b.i }}; padding: 110px 16px 16px; line-height: 1.35"><b style="display: block; font-size: 19px">{{ b.n }}</b>{{ b.h }}<br>{{ b.u }}</div></sc-for></section>
+<section style="padding: 44px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 44px 56px">
+<div><h1 style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 52px; line-height: 1.08">Čudo na polici</h1><p style="margin: 10px 0 0">Dela Gothic One: naslovi, pečati, ocene. Web 52 / 36 / 24, telefon 32 / 28 / 21.</p>
+<p style="margin: 26px 0 0; font-size: 22px"><b>Šuma, đak, ćuk, žaba, džep.</b> Ljubav, njuška, čežnja.</p><p style="margin: 6px 0 0">Sofia Sans: tekst i dugmad, 16 do 18.</p>
+<p style="margin: 22px 0 0; font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2">Kapetan Bura 17, Crni Potok 8</p><p style="margin: 4px 0 0">Sofia Sans Condensed: hrbati i brojevi.</p></div>
+<div style="display: grid; gap: 28px; align-content: start">
+<div><h2 style="margin: 0 0 12px; font-size: 18px">Pečati: prazan i udaren</h2><div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-for list="{{ pecati }}" as="p" hint-placeholder-count="6"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 17px; line-height: 46px; padding: 0 18px; border: 3px solid {{ p.c }}; border-radius: 4px; background: {{ p.bg }}; color: {{ p.ink }}">{{ p.n }}</span></sc-for></div></div>
+<div><h2 style="margin: 0 0 8px; font-size: 18px">Ocena je prasak, sa zvukom</h2><div style="display: flex; flex-wrap: wrap; gap: 14px"><sc-for list="{{ zvuci }}" as="z" hint-placeholder-count="5"><div style="width: 76px; text-align: center; font-weight: 800"><dc-import name="Prasak" value="{{ z.o }}" hint-size="76px,76px"></dc-import>{{ z.t }}</div></sc-for></div></div>
+<div><h2 style="margin: 0 0 12px; font-size: 18px">Dugmad, 44 px i više</h2><div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" style="border: 3px solid #1C1730; background: #CF3321; color: #fff; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 4px">Glavno dugme</button><button type="button" style="border: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 4px">Sporedno</button><button type="button" style="border: 3px solid #1C1730; background: #1C1730; color: #FFC52E; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 4px">Link dugme</button></div></div>
+</div></section>
+<section style="background: #8CCBC8; border-top: 3px solid #1C1730; padding: 32px 48px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 40px">
+<div><div style="height: 76px; background: #fff; border: 3px solid #1C1730"></div><p style="margin: 14px 0 0"><b>Kadar.</b> Linija 3 px, uglovi ravni, dugmad 4 px.</p></div>
+<div><div style="height: 76px; background: #FFC52E; border: 3px solid #1C1730; box-sizing: border-box; width: calc(100% - 8px); box-shadow: 8px 8px 0 #1C1730"></div><p style="margin: 20px 0 0"><b>Senka.</b> Puna boja, bez zamućenja, dole desno.</p></div>
+<div><div style="height: 76px; box-sizing: border-box; background-color: #CF3321; background-image: radial-gradient(circle, #9F2113 30%, transparent 32%); background-size: 14px 14px; border: 3px solid #1C1730"></div><p style="margin: 14px 0 0"><b>Raster.</b> Tačkice kao u staroj štampi, samo u pozadini.</p></div>
+<div><div style="height: 76px; display: flex; align-items: flex-end; gap: 8px"><sc-for list="{{ razmak }}" as="r" hint-placeholder-count="6"><span style="width: {{ r }}; height: {{ r }}; background: #1C1730"></span></sc-for></div><p style="margin: 14px 0 0"><b>Razmaci.</b> 4, 8, 12, 20, 32 i 52 px.</p></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":950}}'>
+class Component extends DCLogic {
+renderVals() {
+const P = [['Imam', '#CF3321'], ['Pročitano', '#0E6A73'], ['Želim', '#1C1730']];
+return {
+boje: [['Tuš', '#1C1730', '#F4EEDF', 'Linije i tekst'], ['Lampa', '#FFC52E', '#1C1730', 'Zaglavlje, ocene'], ['Fotelja', '#CF3321', '#FFFFFF', 'Glavna dugmad'], ['Petrolej', '#0E6A73', '#FFFFFF', 'Zid sobe'], ['Puder', '#F6A8A0', '#1C1730', 'Zid iza polica'], ['Orah', '#B8622B', '#1C1730', 'Police, ramovi'], ['Nebo', '#8CCBC8', '#1C1730', 'Iza korica'], ['Papir', '#F4EEDF', '#1C1730', 'Podloga']].map(([n, h, i, u]) => ({ n, h, i, u })),
+pecati: P.flatMap(([n, c]) => [{ n, c, bg: '#fff', ink: c }, { n, c, bg: c, ink: '#fff' }]),
+zvuci: [['1', 'Jao!'], ['2', 'Hm…'], ['3', 'Može!'], ['4', 'Tras!'], ['5', 'BUM!']].map(([o, t]) => ({ o, t })),
+razmak: ['4px', '8px', '12px', '20px', '32px', '52px']
+};
+}
+}
+</script>
+</body>
+</html>

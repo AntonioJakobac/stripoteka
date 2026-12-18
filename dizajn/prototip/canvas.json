@@ -1,0 +1,203 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-18T12:00:00Z"
+ },
+ "title": "Stripoteka retro ekrani",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2755,
+   "title": "Početna",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Strip.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 1602,
+   "title": "Stranica stripa",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Serijal.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 1355,
+   "title": "Serijal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Police.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 1828,
+   "title": "Moje police",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TelPocetna.dc.html": {
+   "x": 0,
+   "y": 3215,
+   "w": 390,
+   "h": 844,
+   "title": "Telefon: Početna",
+   "is_interactive": true
+  },
+  "TelStrip.dc.html": {
+   "x": 470,
+   "y": 3215,
+   "w": 390,
+   "h": 844,
+   "title": "Telefon: Strip",
+   "is_interactive": true
+  },
+  "TelSerijal.dc.html": {
+   "x": 940,
+   "y": 3215,
+   "w": 390,
+   "h": 844,
+   "title": "Telefon: Serijal",
+   "is_interactive": true
+  },
+  "TelSkener.dc.html": {
+   "x": 1410,
+   "y": 3215,
+   "w": 390,
+   "h": 844,
+   "title": "Telefon: Skener",
+   "is_interactive": true
+  },
+  "Stil.dc.html": {
+   "x": 2040,
+   "y": 3215,
+   "w": 1280,
+   "h": 950,
+   "title": "Stilovi za web i telefon"
+  },
+  "Korica.dc.html": {
+   "x": 0,
+   "y": 4625,
+   "w": 200,
+   "h": 280,
+   "title": "Korica"
+  },
+  "Prasak.dc.html": {
+   "x": 280,
+   "y": 4625,
+   "w": 96,
+   "h": 96,
+   "title": "Ocena"
+  },
+  "TelMeni.dc.html": {
+   "x": 456,
+   "y": 4625,
+   "w": 390,
+   "h": 84,
+   "title": "Donji meni"
+  },
+  "Zaglavlje.dc.html": {
+   "x": 926,
+   "y": 4625,
+   "w": 1280,
+   "h": 75,
+   "title": "Zaglavlje"
+  },
+  "Podnozje.dc.html": {
+   "x": 926,
+   "y": 4780,
+   "w": 1280,
+   "h": 100,
+   "title": "Podnožje"
+  },
+  "Panorama.dc.html": {
+   "x": 2286,
+   "y": 4625,
+   "w": 1200,
+   "h": 320,
+   "title": "Slika na hrbatima"
+  },
+  "Fotelja.dc.html": {
+   "x": 3566,
+   "y": 4625,
+   "w": 380,
+   "h": 500,
+   "title": "Fotelja za čitanje"
+  },
+  "Tabla.dc.html": {
+   "x": 4026,
+   "y": 4625,
+   "w": 300,
+   "h": 408,
+   "title": "Crno-bela tabla"
+  },
+  "Sitnica.dc.html": {
+   "x": 4406,
+   "y": 4625,
+   "w": 140,
+   "h": 140,
+   "title": "Sitnice na polici"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Strip.dc.html",
+  "Serijal.dc.html",
+  "Police.dc.html",
+  "TelPocetna.dc.html",
+  "TelStrip.dc.html",
+  "TelSerijal.dc.html",
+  "TelSkener.dc.html",
+  "Stil.dc.html",
+  "Korica.dc.html",
+  "Prasak.dc.html",
+  "TelMeni.dc.html",
+  "Zaglavlje.dc.html",
+  "Podnozje.dc.html",
+  "Panorama.dc.html",
+  "Fotelja.dc.html",
+  "Tabla.dc.html",
+  "Sitnica.dc.html"
+ ],
+ "notes": {
+  "web": {
+   "x": 0,
+   "y": -300,
+   "text": "Web sajt",
+   "kind": "title1",
+   "maxW": 1840
+  },
+  "tel": {
+   "x": 0,
+   "y": 2915,
+   "text": "Mobilna aplikacija",
+   "kind": "title1",
+   "maxW": 1700
+  },
+  "stil": {
+   "x": 2040,
+   "y": 2915,
+   "text": "Zajednički stilovi",
+   "kind": "title1",
+   "maxW": 1280
+  },
+  "delovi": {
+   "x": 0,
+   "y": 4325,
+   "text": "Delovi koji se ponavljaju",
+   "kind": "title1",
+   "maxW": 1840
+  }
+ },
+ "designSystems": []
+}

@@ -1,0 +1,17 @@
+# Lozinke i ključevi nikad ne idu na GitHub
+.env
+.env.*
+!.env.example
+
+# Paketi i napravljeni fajlovi (prave se ponovo komandom)
+node_modules/
+dist/
+build/
+.next/
+coverage/
+*.log
+
+# Lična podešavanja i sistemski fajlovi
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

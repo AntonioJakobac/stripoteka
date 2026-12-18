@@ -1,0 +1,66 @@
+{
+  "boje": {
+    "tus": "#1C1730",
+    "lampa": "#FFC52E",
+    "fotelja": "#CF3321",
+    "petrolej": "#0E6A73",
+    "puder": "#F6A8A0",
+    "orah": "#B8622B",
+    "orahTamni": "#6B3218",
+    "nebo": "#8CCBC8",
+    "papir": "#F4EEDF",
+    "bela": "#FFFFFF"
+  },
+  "fontovi": {
+    "naslov": "Dela Gothic One",
+    "tekst": "Sofia Sans",
+    "hrbat": "Sofia Sans Condensed"
+  },
+  "velicine": {
+    "web": {
+      "naslov1": 52,
+      "naslov2": 36,
+      "naslov3": 24,
+      "tekst": 17
+    },
+    "telefon": {
+      "naslov1": 32,
+      "naslov2": 28,
+      "naslov3": 21,
+      "tekst": 16
+    }
+  },
+  "razmaci": [
+    4,
+    8,
+    12,
+    20,
+    32,
+    52
+  ],
+  "linija": 3,
+  "uglovi": {
+    "kadar": 0,
+    "dugme": 4,
+    "oblacic": 26
+  },
+  "senka": {
+    "x": 8,
+    "y": 8,
+    "zamucenje": 0,
+    "boja": "#1C1730"
+  },
+  "najmanjeDugme": 44,
+  "pecati": {
+    "imam": "#CF3321",
+    "procitano": "#0E6A73",
+    "zelim": "#1C1730"
+  },
+  "zvukoviOcena": {
+    "1": "Jao!",
+    "2": "Hm…",
+    "3": "Može!",
+    "4": "Tras!",
+    "5": "BUM!"
+  }
+}
