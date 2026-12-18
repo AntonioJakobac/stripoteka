@@ -39,7 +39,7 @@ Izdanje je u središtu: na njega se kače serijal, autori i police. Ocena i utis
   - **Korisnik** (email, ime, lozinka, urednik da ili ne) → **Stavka police** (imam, pročitao ili želim) ← izdanje.
   - **Korisnik** → **Ocena i utisak** (ocena 1 do 5, utisak; jedna po korisniku) ← delo.
 
-Strelica ide od jednog ka mnogima: jedan izdavač ima mnogo serijala, jedno izdanje ima mnogo stavki na policama. Korisnik ima najviše jednu ocenu i utisak po delu; prosečna ocena dela računa se iz svih njih. Uz ovo postoji i tabela sesija za prijavu. Tačna polja i tipovi biće u Prisma šemi u `stripoteka-api`.
+Strelica ide od jednog ka mnogima: jedan izdavač ima mnogo serijala, jedno izdanje ima mnogo stavki na policama. Korisnik ima najviše jednu ocenu i utisak po delu; prosečna ocena dela računa se iz svih njih. Uz ovo postoji i tabela sesija za prijavu. Tačna polja i tipovi biće u Prisma šemi u `api/`.
 
 U kodu i bazi tabele imaju engleska imena:
 
@@ -75,7 +75,7 @@ Stripove, serijale i izdavače unose i menjaju samo urednici (admini), u admin d
 
 - **Šta je u njemu:** unos i izmena izdanja, serijala, izdavača, autora i dela, otpremanje korica, masovni uvoz i brisanje neprikladnih utisaka.
 - **Zaštita na dva mesta:** sajt sakriva link ka admin delu i vraća na početnu svakoga ko nije urednik; server odbija svaku izmenu kataloga od nekog ko nije urednik (greška 403), i kad neko zaobiđe sajt.
-- **Kako neko postaje urednik:** nema registracije za urednike. Urednik se prvo registruje kao običan korisnik, a onda mu komanda u `stripoteka-api` (npr. `npm run postavi-urednika -- email`) dodeli ulogu. Dodela uloge iz samog admin dela čeka kasniju verziju.
+- **Kako neko postaje urednik:** nema registracije za urednike. Urednik se prvo registruje kao običan korisnik, a onda mu komanda u `api/` (npr. `npm run postavi-urednika -- email`) dodeli ulogu. Dodela uloge iz samog admin dela čeka kasniju verziju.
 
 ## Pretraga
 
@@ -135,21 +135,22 @@ Primer je izmišljen. JSON fajl ima ista polja, kao lista objekata.
 
 ## Struktura projekta
 
-Server i sajt su u dva odvojena repozitorijuma, a postojeći `stripoteka` ostaje za plan, dizajn i dokumente.
+Sve je u jednom repozitorijumu, `stripoteka`: server, sajt, dokumenti i dizajn, svaki u svom folderu.
 
-| Repozitorijum | Šta je u njemu |
+| Folder | Šta je u njemu |
 | --- | --- |
-| `stripoteka` | Plan proizvoda, tehnički dokument, dizajn, agenti |
-| `stripoteka-api` | NestJS server, Prisma šema i migracije, testovi servera |
-| `stripoteka-web` | Next.js sajt, testovi sajta |
+| `api/` | NestJS server, Prisma šema i migracije, testovi servera |
+| `web/` | Next.js sajt, testovi sajta |
+| `docs/`, `dizajn/` | Plan, tehnički dokument, specifikacije feature-a, dizajn |
+| `.claude/` | Agenti dizajner, developer i tester |
 
-Lokalno su `stripoteka-api` i `stripoteka-web` u folderima `api/` i `web/` unutar foldera repozitorijuma `stripoteka`, ali ostaju posebni repozitorijumi (`stripoteka` ih ignoriše). Tako se glavni `CLAUDE.md` učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u njima.
+Glavni `CLAUDE.md` u korenu se učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u tim folderima. Izmena koja dira i server i sajt ide u isti pull request.
 
 Sve u kodu i git-u je na engleskom (imena, tabele, commit poruke), a tekst na sajtu i adrese stranica na srpskom.
 
-**Kako sajt i server znaju isti oblik podataka:** server automatski opisuje sve svoje adrese i podatke (OpenAPI, preko Swagger-a), a sajt iz tog opisa pravi TypeScript tipove komandom. Tako ne prepisujemo tipove ručno u dva repozitorijuma.
+**Kako sajt i server znaju isti oblik podataka:** server automatski opisuje sve svoje adrese i podatke (OpenAPI, preko Swagger-a), a sajt iz tog opisa pravi TypeScript tipove komandom. Tako ne prepisujemo tipove ručno na dva mesta.
 
-**Server (`stripoteka-api`), jedan modul po delu:**
+**Server (`api/`), jedan modul po delu:**
 
 ```
 prisma/schema.prisma      šema baze
@@ -192,5 +193,4 @@ Za sada sve radi samo lokalno, a hosting biramo pred zatvorenu betu.
 - [ ] Servis za slanje mejlova za zaboravljenu lozinku, npr. Resend ili Postmark.
 - [ ] Da li korisnik mora da potvrdi email pre nego što napravi policu?
 - [ ] Da li korisnici mogu da prijave neprikladan utisak uredniku, ili to čeka kasniju verziju?
-- [ ] Imena novih repozitorijuma: predlog `stripoteka-api` i `stripoteka-web`.
 - [ ] Da li čuvamo istoriju izmena kataloga (ko je i kada menjao), kad bude više urednika?

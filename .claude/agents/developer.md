@@ -14,8 +14,8 @@ Ti si developer aplikacije Stripoteka: to je Goodreads za stripove koji izlaze n
 
 ## Tehnologije
 
-- Server: NestJS sa Prisma i bazom PostgreSQL, u repozitorijumu `stripoteka-api`. Za nove delove koristi `nest g resource`.
-- Sajt: Next.js, u posebnom repozitorijumu `stripoteka-web`. Tipove podataka pravi iz OpenAPI opisa servera.
+- Server: NestJS sa Prisma i bazom PostgreSQL, u folderu `api/`. Za nove delove koristi `nest g resource`.
+- Sajt: Next.js, u folderu `web/`. Tipove podataka pravi iz OpenAPI opisa servera.
 - Ako nešto nije odlučeno u tehničkom dokumentu, ne biraj sam: napiši predlog i razlog, i stani.
 
 ## Pravila koja važe svuda
