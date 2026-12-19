@@ -1,0 +1,34 @@
+# api: server Stripoteke
+
+NestJS 12 server. Opšta pravila su u `../CLAUDE.md`, a moduli i model podataka u `../docs/tehnicki.md`.
+
+## Komande
+
+Pokreću se iz foldera `api/`:
+
+- `npm run start:dev`: pokreće server na http://localhost:3000 i ponovo ga pokreće posle svake izmene
+- `npm run build`: build
+- `npm run lint`: lint (oxlint)
+- `npm test`: unit testovi (Vitest)
+- `npm run test:e2e`: e2e testovi
+- `npm run format`: formatiranje (Prettier)
+
+Posle svake izmene pokreni build, lint i testove.
+
+## NestJS 12
+
+- Verzija je verovatno novija od onoga što znaš. Kad nisi siguran, proveri dokumentaciju: https://docs.nestjs.com/llms.txt
+- Projekat je ESM: relativni importi se završavaju sa `.js`, a `__dirname` ne postoji (koristi `import.meta.dirname`).
+- Testovi su u Vitest-u, pa se mock pravi sa `vi.fn()`, ne sa `jest.fn()`.
+- Za bazu, sesije i slično prvo pogledaj da li Nest ima svoj paket. Svaki novi paket se dodaje tek kad korisnik odobri.
+
+## Raspored
+
+- `src/main.ts` pravi aplikaciju i sluša na portu `PORT` (podrazumevano 3000).
+- `src/app.module.ts` je glavni modul i uvozi sve ostale.
+- Unit testovi stoje pored koda kao `*.spec.ts`, a e2e testovi su u `test/`.
+- Svaki deo servera je poseban modul u `src/` (spisak je u tehničkom dokumentu).
+
+## Testovi
+
+Ako zadatak kaže kako da se testira, uradi tako. Ako ne kaže, testiraj ono što si menjao, malim testovima, bez širokih e2e testova.

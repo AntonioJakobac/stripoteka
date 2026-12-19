@@ -18,7 +18,8 @@ Sajt je Next.js, server je NestJS, a baza je PostgreSQL preko Prisme. Sve se pi�
 | Rad sa bazom | Prisma | Cela šema baze na jednom mestu, migracije i tipovi za TypeScript |
 | Prijava | Passport, sesije u bazi | Sve je kod nas i besplatno; Google nalog se kasnije dodaje istom bibliotekom |
 | Slike korica | Disk pri razvoju, S3 skladište kasnije | Na početku najjednostavnije; S3 (npr. Cloudflare R2) kad sajt bude javan |
-| Testovi | Jest i Supertest (server), Playwright (sajt) | Jest dolazi uz NestJS; Playwright klikne kroz sajt kao korisnik |
+| Testovi | Vitest i Supertest (server), Playwright (sajt) | Vitest dolazi uz NestJS 12 i brži je; Playwright klikne kroz sajt kao korisnik |
+| Provera koda | oxlint i Prettier (server) | Dolaze podešeni uz NestJS 12; oxlint je brz i hvata greške kao zaboravljen await |
 | Lokalna baza | Docker | Baza se pokreće jednom komandom, ista kod svakog ko radi na projektu |
 
 Verzije biramo kad postavljamo projekte: najnovija stabilna verzija svake tehnologije u tom trenutku.
