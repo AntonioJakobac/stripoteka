@@ -1,6 +1,6 @@
 # Prikaz kataloga
 
-- **Status:** čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/catalog-api`, pa `feature/catalog-web`
 - **Ekrani:** `StripGost`, `Serijal`, `Izdavac`, `Zaglavlje`, `Podnozje`, `TelStrip` i `TelSerijal` u `dizajn/prototip/`
 

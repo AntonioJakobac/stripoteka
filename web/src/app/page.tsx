@@ -1,8 +1,21 @@
-export default function Home() {
+import { Container } from '@/components/container';
+import { SeriesGrid } from '@/components/series-grid';
+import { getAllSeries } from '@/lib/api';
+
+export default async function HomePage() {
+  const series = await getAllSeries();
+
   return (
-    <main className="p-8">
-      <h1 className="font-title text-5xl">Stripoteka</h1>
-      <p className="mt-3">Tvoja kućna kolekcija stripova. Uskoro!</p>
-    </main>
+    <Container className="pt-12 pb-14">
+      <h1 className="font-title text-[clamp(32px,4.2vw,52px)] leading-[1.08]">
+        Serijali
+      </h1>
+      <p className="mt-3 mb-8 text-lg">Svi serijali u katalogu, po abecedi.</p>
+      {series.length > 0 ? (
+        <SeriesGrid series={series} />
+      ) : (
+        <p>U katalogu još nema serijala.</p>
+      )}
+    </Container>
   );
 }
