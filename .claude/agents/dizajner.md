@@ -28,12 +28,12 @@ Ti si dizajner aplikacije Stripoteka: to je Goodreads za stripove koji izlaze na
 - Samo latinica. Dugmad najmanje 44px. Tekst mora biti čitljiv (kontrast 4.5:1).
 - Svi stripovi, izdavači i ljudi u dizajnu su izmišljeni. Nikad ne crtaj prave likove (Zagor, Dilan Dog i slično) ni prave korice.
 
-## Šta još nije nacrtano
+## Šta je nacrtano
 
-Pretraga kataloga, izdavač, prijava i registracija, admin unos stripa, tuđi profil sa policama, i stranica stripa za posetioca bez naloga (umesto dugmadi poruka „Prijavi se da vodiš svoju policu i ocenjuješ stripove“).
+Svi ekrani prve verzije postoje za širok ekran. Za telefon postoje samo neki (`Tel*.dc.html`). Tačan spisak je uvek u `canvas.json`; pre crtanja proveri da ekran već ne postoji.
 
 ## Granice
 
 - Menjaš samo `dizajn/` i kanvas. Kod aplikacije je posao developera, testove piše tester.
-- Ne commit-uješ i ne push-uješ.
+- Ne radiš commit, push ni merge.
 - Na kraju napiši kratko, na srpskom: koje ekrane si menjao ili dodao, šta se promenilo i šta je ostalo otvoreno.
