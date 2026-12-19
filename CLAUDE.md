@@ -8,6 +8,8 @@ Stripoteka je mesto gde ljubitelji stripa sa Balkana vode evidenciju o stripovim
 - Tehnički dokument: `docs/tehnicki.md` (glavna verzija: https://claude.ai/artifact/TzZBSyRCzLRjf8hFsmBtE4)
 - Dizajn: https://claude.ai/artifact/JK1CUT3itho944RKkE1iRT, lokalna kopija `dizajn/prototip/`, stilovi `dizajn/stilovi.json`
 - Specifikacije feature-a: `docs/specs/`
+- Tehničke odluke (ADR): `docs/adr/`, spisak u `docs/adr/README.md`
+- Lekcije, objašnjenja za učenje: `docs/lekcije/`
 
 Onlajn verzije su glavne, a `docs/` su kopije za čitanje. Kad se neka odluka promeni, menja se i dokument, da kod i dokumenti ne kažu različite stvari.
 
@@ -17,7 +19,7 @@ Onlajn verzije su glavne, a `docs/` su kopije za čitanje. Kad se neka odluka pr
 stripoteka/   jedan repozitorijum za ceo projekat
 ├── api/      server (NestJS, Prisma, PostgreSQL), pravila u api/CLAUDE.md
 ├── web/      sajt (Next.js), pravila u web/CLAUDE.md
-├── docs/     plan, tehnički dokument, specifikacije
+├── docs/     plan, tehnički dokument, specifikacije, odluke (adr), lekcije
 ├── dizajn/   kopija dizajna i stilovi
 └── .claude/  agenti
 ```
@@ -43,6 +45,8 @@ stripoteka/   jedan repozitorijum za ceo projekat
 - **YAGNI:** ne pravi ništa što nije u planu ni u specifikaciji feature-a.
 - Komentari u kodu samo kad su zaista neophodni, i tada objašnjavaju zašto, ne šta.
 - Nove biblioteke (npm paketi) se ne dodaju bez pitanja.
+- Svaki nov ili izbačen paket i svaka veća tehnička promena dobija ADR u `docs/adr/`, u istom commit-u. Prihvaćen ADR se ne prepravlja; nova odluka je nov ADR.
+- Pre pokretanja generatora proveri u privremenom folderu šta dodaje u projekat.
 
 ## Kako radimo: feature po feature
 

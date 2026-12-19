@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+@import './fonts.css';
+
+/* Values come from dizajn/stilovi.json. The default Tailwind palette is off, so only these colors exist. */
+@theme {
+  --color-*: initial;
+  --color-ink: #1c1730;
+  --color-lamp: #ffc52e;
+  --color-armchair: #cf3321;
+  --color-petrol: #0e6a73;
+  --color-powder: #f6a8a0;
+  --color-walnut: #b8622b;
+  --color-walnut-dark: #6b3218;
+  --color-sky: #8ccbc8;
+  --color-paper: #f4eedf;
+  --color-white: #ffffff;
+
+  --font-title: 'Dela Gothic One', sans-serif;
+  --font-sans: 'Sofia Sans', sans-serif;
+  --font-spine: 'Sofia Sans Condensed', sans-serif;
+
+  --radius-card: 18px;
+  --radius-row: 16px;
+  --radius-bubble: 26px;
+
+  --shadow-panel: 8px 8px 0 #1c1730;
+  --shadow-button: 4px 4px 0 #1c1730;
+}
