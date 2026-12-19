@@ -1,0 +1,9 @@
+{
+  "name": "stripoteka",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "api",
+    "web"
+  ]
+}

@@ -143,6 +143,7 @@ Sve je u jednom repozitorijumu, `stripoteka`: server, sajt, dokumenti i dizajn, 
 | --- | --- |
 | `api/` | NestJS server, Prisma šema i migracije, testovi servera |
 | `web/` | Next.js sajt, testovi sajta |
+| `packages/schemas/` | Pravila za forme (zod šeme), koriste ih i server i sajt |
 | `docs/`, `dizajn/` | Plan, tehnički dokument, specifikacije feature-a, odluke (`docs/adr/`), lekcije, dizajn |
 | `.claude/` | Agenti dizajner, developer i tester |
 
