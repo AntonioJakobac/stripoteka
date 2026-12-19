@@ -5,6 +5,7 @@ const SITE_URL = 'http://localhost:3101';
 
 export default defineConfig({
   testDir: 'tests',
+  globalTeardown: './tests/delete-accounts.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
@@ -17,7 +18,13 @@ export default defineConfig({
     {
       command: 'npm run seed && node dist/main.js',
       cwd: '../api',
-      env: { PORT: '3100' },
+      env: {
+        PORT: '3100',
+        SITE_ORIGIN: SITE_URL,
+        // All tests share one address, so only the limit per email stays as it is.
+        SIGN_INS_PER_ADDRESS: '10000',
+        SIGN_UPS_PER_ADDRESS: '10000',
+      },
       url: `${API_URL}/series`,
     },
     {
