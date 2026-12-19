@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Catalog: entered only by editors
+
+model Publisher {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  name        String
+  website     String?
+  description String?
+  series      Series[]
+}
+
+model Series {
+  id          Int       @id @default(autoincrement())
+  slug        String    @unique
+  name        String
+  altNames    String[]
+  finished    Boolean   @default(false)
+  publisherId Int
+  publisher   Publisher @relation(fields: [publisherId], references: [id])
+  editions    Edition[]
+
+  @@index([publisherId])
+}
+
+model Edition {
+  id           Int             @id @default(autoincrement())
+  slug         String          @unique
+  title        String
+  number       Int?
+  year         Int?
+  pageCount    Int?
+  coverPath    String?
+  coverSource  String?
+  coverAllowed Boolean         @default(false)
+  seriesId     Int
+  series       Series          @relation(fields: [seriesId], references: [id])
+  workId       Int
+  work         Work            @relation(fields: [workId], references: [id])
+  authors      EditionAuthor[]
+  shelfItems   ShelfItem[]
+
+  @@index([seriesId])
+  @@index([workId])
+}
+
+model Work {
+  id       Int       @id @default(autoincrement())
+  title    String
+  year     Int?
+  editions Edition[]
+  ratings  Rating[]
+}
+
+model Author {
+  id       Int             @id @default(autoincrement())
+  name     String
+  editions EditionAuthor[]
+}
+
+enum AuthorRole {
+  WRITER
+  ARTIST
+  COLORIST
+}
+
+model EditionAuthor {
+  editionId Int
+  edition   Edition    @relation(fields: [editionId], references: [id], onDelete: Cascade)
+  authorId  Int
+  author    Author     @relation(fields: [authorId], references: [id])
+  role      AuthorRole
+
+  @@id([editionId, authorId, role])
+  @@index([authorId])
+}
+
+// Users and what they keep
+
+model User {
+  id           Int         @id @default(autoincrement())
+  email        String      @unique
+  shelfName    String      @unique
+  passwordHash String
+  isEditor     Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  shelfItems   ShelfItem[]
+  ratings      Rating[]
+  sessions     Session[]
+}
+
+enum Shelf {
+  OWNED
+  READ
+  WANTED
+}
+
+// One row per shelf, so the same edition can be both OWNED and READ.
+model ShelfItem {
+  id        Int      @id @default(autoincrement())
+  shelf     Shelf
+  createdAt DateTime @default(now())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  editionId Int
+  edition   Edition  @relation(fields: [editionId], references: [id])
+
+  @@unique([userId, editionId, shelf])
+  @@index([editionId])
+}
+
+model Rating {
+  id        Int      @id @default(autoincrement())
+  value     Int
+  review    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workId    Int
+  work      Work     @relation(fields: [workId], references: [id])
+
+  @@unique([userId, workId])
+  @@index([workId])
+}
+
+// The cookie holds a random token; only its hash is stored, so a leaked database cannot be used to log in.
+model Session {
+  id        Int      @id @default(autoincrement())
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
