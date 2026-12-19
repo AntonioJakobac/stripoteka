@@ -26,9 +26,11 @@ Posle svake izmene pokreni build, lint i testove.
 - `src/components/`: delovi koje koristi više stranica. Delovi jedne stranice su u podfolderu, npr. `components/series/`.
 - `src/services/http/`: jedino mesto koje zove server, na adresi `API_URL`. Po jedan servis za svaki deo servera, npr. `series.ts`; svi nasleđuju `ApiBase` i vraćaju `ApiError` kad poziv ne uspe. Axios se koristi samo u `api-base.ts`.
 - `src/lib/page-data.ts`: način na koji stranica zove servis. `pageDataBySlug` je za stranice koje možda ne postoje: kad server vrati 404, prikazuje se „Nema te stranice“. `pageData` je za stranice koje uvek postoje, kao početna. Sve ostale greške prikazuju „Nešto je puklo“.
-- `src/proxy.ts`: radi pre svake stranice. Neispravne adrese, npr. `/strip/100%`, šalje na „Nema te stranice“.
+- `src/lib/visitor.ts`: `getVisitor()` kaže ko gleda stranicu: prijavljen korisnik, `guest` ili `unknown`, kad server nije odgovorio. Na `unknown` stranica ne tvrdi ništa.
+- `src/lib/sign-in-path.ts`: link na prijavu i provera kuda se posle nje vraća. Adresu iz `?nazad=` uvek propusti kroz `safeBackPath`.
+- `src/proxy.ts`: radi pre svake stranice. Pozive browsera na `/api/...` prosleđuje serveru, a neispravne adrese, npr. `/strip/100%`, šalje na „Nema te stranice“.
 - `src/lib/plural.ts`: slaganje broja i imenice (1 broj, 2 broja, 5 brojeva).
-- `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije.
+- `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije. Nalog napravljen u testu ima email sa prefiksom `TEST_EMAIL_PREFIX` i briše se na kraju.
 - Stranica ne sme da dobije `loading.tsx` ako može da vrati 404: tada Next pošalje 200 pre nego što sazna da stranice nema.
 
 ## Podaci, forme i stanje
@@ -37,7 +39,9 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 
 - Javne stranice kataloga zovu servis na serveru, kroz `pageData` ili `pageDataBySlug`.
 - Podaci koje korisnik menja ili traži (police, ocene, pretraga) idu kroz React Query hookove u `src/hooks/queries/`.
-- Svaka forma ima svoj hook u `src/hooks/forms/`: polja, greške i slanje. Komponenta samo crta.
+- Svaka forma ima svoj hook u `src/hooks/forms/`, napravljen od zajedničkog `use-form.ts` i zod šeme iz `@stripoteka/schemas`. Komponenta samo crta, a polje je `FormField`.
+- Greška je kod; tekst za nju je u `src/lib/error-texts.ts`. Novi kod sa servera mora da dobije tekst, inače forma kaže „Nešto je puklo“.
+- Posle prijave i odjave stranica se učita ponovo (`window.location`), da ništa na njoj ne ostane od prethodnog korisnika.
 - Forma proverava unos dok korisnik kuca (najmanja i najveća dužina, dozvoljeni znakovi), a greška piše ispod polja. Polje koje nije dirano nema grešku, a za email greška čeka izlazak iz polja. Dugme za slanje ili nastavak je isključeno dok unos nije ispravan i dok se forma šalje.
 - Stanje ekrana koje deli više komponenti ide u Redux Toolkit slice, u `src/store/`. Podaci sa servera ne idu u Redux.
 - Jedan fajl ima jednu ulogu. Kad naraste, deli se.
