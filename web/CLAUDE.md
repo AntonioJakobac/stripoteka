@@ -6,17 +6,40 @@ Next.js 16 sajt (App Router). Opšta pravila su u `../CLAUDE.md`, a spisak stran
 
 Pokreću se iz foldera `web/`:
 
-- `npm run dev`: pokreće sajt na http://localhost:3001
+- `npm run dev`: pokreće sajt na http://localhost:3001. Podatke uzima sa servera, pa mora da radi i `npm run start:dev` u `api/`
 - `npm run build`: build, proverava i tipove
 - `npm run lint`: lint (oxlint)
 - `npm run format`: formatiranje (Prettier)
+- `npm run test:e2e`: build i Playwright testovi. Sami pokreću server i sajt; mora da radi Docker sa bazom, a u `api/` da postoji `.env`
+- `npm run api-types`: pravi `src/lib/api-types.ts` od `../api/openapi.json`. Pokreni kad se server promeni; CI odbija zastareo fajl
 
-Posle svake izmene pokreni build i lint.
+Posle svake izmene pokreni build, lint i testove.
 
 ## Next.js 16
 
 - Verzija je verovatno novija od onoga što znaš. Pre pisanja koda pogledaj uputstvo u `node_modules/next/dist/docs/`.
 - `agentRules` i `agentUpgrade` u `next.config.ts` ostaju isključeni, inače `next dev` pravi svoj `AGENTS.md`.
+
+## Raspored
+
+- `src/app/`: stranice. Svaka stranica sama uzima svoje podatke i ima svoj naslov i opis. Veći delovi stranice su u komponentama.
+- `src/components/`: delovi koje koristi više stranica. Delovi jedne stranice su u podfolderu, npr. `components/series/`.
+- `src/services/http/`: jedino mesto koje zove server, na adresi `API_URL`. Po jedan servis za svaki deo servera, npr. `series.ts`; svi nasleđuju `ApiBase` i vraćaju `ApiError` kad poziv ne uspe. Axios se koristi samo u `api-base.ts`.
+- `src/lib/page-data.ts`: način na koji stranica zove servis. `pageDataBySlug` je za stranice koje možda ne postoje: kad server vrati 404, prikazuje se „Nema te stranice“. `pageData` je za stranice koje uvek postoje, kao početna. Sve ostale greške prikazuju „Nešto je puklo“.
+- `src/proxy.ts`: radi pre svake stranice. Neispravne adrese, npr. `/strip/100%`, šalje na „Nema te stranice“.
+- `src/lib/plural.ts`: slaganje broja i imenice (1 broj, 2 broja, 5 brojeva).
+- `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije.
+- Stranica ne sme da dobije `loading.tsx` ako može da vrati 404: tada Next pošalje 200 pre nego što sazna da stranice nema.
+
+## Podaci, forme i stanje
+
+Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se dodaju kad prvi put zatrebaju.
+
+- Javne stranice kataloga zovu servis na serveru, kroz `pageData` ili `pageDataBySlug`.
+- Podaci koje korisnik menja ili traži (police, ocene, pretraga) idu kroz React Query hookove u `src/hooks/queries/`.
+- Svaka forma ima svoj hook u `src/hooks/forms/`: polja, greške i slanje. Komponenta samo crta.
+- Stanje ekrana koje deli više komponenti ide u Redux Toolkit slice, u `src/store/`. Podaci sa servera ne idu u Redux.
+- Jedan fajl ima jednu ulogu. Kad naraste, deli se.
 
 ## Stilovi
 

@@ -59,16 +59,39 @@ jobs:
     defaults:
       run:
         working-directory: web
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: |
+            web/package-lock.json
+            api/package-lock.json
       - run: npm ci
-      - run: npx prettier --check "src/**/*.{ts,tsx,css}" "*.ts"
+      - run: npx prettier --check "{src,tests}/**/*.{ts,tsx,css}" "*.ts"
+      - run: npm run api-types
+      - run: git diff --exit-code src/lib/api-types.ts
       - run: npm run lint
-      - run: npm run build
+      # The browser tests run against the real API and its test data.
+      - run: npm ci && npx prisma generate && npx prisma migrate deploy
+        working-directory: api
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:e2e

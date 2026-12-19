@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { SiteFooter } from '@/components/site-footer';
+import { SiteHeader } from '@/components/site-header';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Stripoteka',
+  title: { default: 'Stripoteka', template: '%s | Stripoteka' },
   description:
     'Mesto gde ljubitelji stripa sa Balkana vode svoju kolekciju: šta imaju, šta su pročitali i šta im fali.',
 };
@@ -10,7 +12,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="sr-Latn">
-      <body className="bg-paper font-sans text-ink">{children}</body>
+      <body className="flex min-h-dvh flex-col bg-paper font-sans text-[17px] leading-normal wrap-anywhere text-ink">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
