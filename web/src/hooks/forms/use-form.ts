@@ -22,14 +22,19 @@ type Options<Data> = {
   lateFields?: (keyof Data & string)[];
 };
 
-function serverErrorsFrom(error: unknown): FormError[] {
+function serverErrorsFrom(
+  error: unknown,
+  form: HTMLFormElement | null,
+): FormError[] {
   const errors = error instanceof ApiError ? error.errors : undefined;
   const understood =
     Array.isArray(errors) &&
     errors.length > 0 &&
     errors.every(
       (item: Partial<FormError> | null) =>
-        typeof item?.code === 'string' && Object.hasOwn(errorTexts, item.code),
+        typeof item?.code === 'string' &&
+        Object.hasOwn(errorTexts, item.code) &&
+        (!item.field || !!form?.elements.namedItem(item.field)),
     );
   return understood ? (errors as FormError[]) : [{ code: BROKEN }];
 }
@@ -115,7 +120,7 @@ export function useForm<Data extends Record<string, string>>({
     try {
       await send(check.data);
     } catch (error) {
-      setServerErrors(serverErrorsFrom(error));
+      setServerErrors(serverErrorsFrom(error, formRef.current));
       setSending(false);
     }
   };

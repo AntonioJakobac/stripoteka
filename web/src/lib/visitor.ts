@@ -15,9 +15,11 @@ export const getVisitor = cache(async (): Promise<Visitor> => {
     return 'guest';
   }
   try {
-    return await accountApi.getCurrent(
+    const account: Account | null = await accountApi.getCurrent(
       `${SESSION_COOKIE}=${encodeURIComponent(session.value)}`,
     );
+    // A broken answer must not break the header, which is on every page.
+    return account?.shelfName ? account : 'unknown';
   } catch (error) {
     return error instanceof ApiError && error.status === 401
       ? 'guest'
