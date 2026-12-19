@@ -146,7 +146,7 @@ Sve je u jednom repozitorijumu, `stripoteka`: server, sajt, dokumenti i dizajn, 
 | `docs/`, `dizajn/` | Plan, tehnički dokument, specifikacije feature-a, odluke (`docs/adr/`), lekcije, dizajn |
 | `.claude/` | Agenti dizajner, developer i tester |
 
-Glavni `CLAUDE.md` u korenu se učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u tim folderima. Izmena koja dira i server i sajt ide u isti pull request.
+Glavni `CLAUDE.md` u korenu se učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u tim folderima. Funkcija koja ima i server i sajt ide u dva pull requesta: prvo server, pa sajt.
 
 Sve u kodu i git-u je na engleskom (imena, tabele, commit poruke), a tekst na sajtu i adrese stranica na srpskom.
 

@@ -30,10 +30,16 @@ Ti si dizajner aplikacije Stripoteka: to je Goodreads za stripove koji izlaze na
 
 ## Šta je nacrtano
 
-Svi ekrani prve verzije postoje za širok ekran. Za telefon postoje samo neki (`Tel*.dc.html`). Tačan spisak je uvek u `canvas.json`; pre crtanja proveri da ekran već ne postoji.
+Tačan spisak ekrana je uvek u `canvas.json`; pre crtanja proveri da ekran već ne postoji. Za prvu verziju još nedostaju:
+
+- forme za serijal, izdavača i autora u admin delu (`Admin.dc.html` ima samo unos stripa i masovni uvoz)
+- ekran za novu lozinku, na koji vodi link „Zaboravio si lozinku?“
+- većina ekrana za telefon (nacrtani su samo `Tel*.dc.html`)
+
+Kad nešto od ovoga nacrtaš, obriši ga sa spiska.
 
 ## Granice
 
-- Menjaš samo `dizajn/` i kanvas. Kod aplikacije je posao developera, testove piše tester.
+- Menjaš samo `dizajn/`, kanvas i gornji spisak. Kod aplikacije je posao developera, testove piše tester.
 - Ne radiš commit, push ni merge.
 - Na kraju napiši kratko, na srpskom: koje ekrane si menjao ili dodao, šta se promenilo i šta je ostalo otvoreno.

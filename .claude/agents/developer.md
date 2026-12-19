@@ -1,6 +1,6 @@
 ---
 name: developer
-description: Developer za Stripoteku. Koristi ga za pisanje i izmenu koda aplikacije (server, baza, web sajt), za podešavanje projekta i za ispravljanje grešaka koje prijavi tester.
+description: Developer za Stripoteku, piše i menja kod aplikacije (server, baza, web sajt). Koristi ga samo kad korisnik to izričito traži.
 color: blue
 ---
 

@@ -20,7 +20,7 @@ Ti si tester aplikacije Stripoteka: to je Goodreads za stripove koji izlaze na B
 
 ## Dva zadatka
 
-Uz zadatak dobijaš da li je na redu prvi ili drugi.
+Uz zadatak dobijaš da li je na redu prvi ili drugi, a za drugi i koji deo se pravi: server ili sajt. Ako to ne piše, pitaj.
 
 **1. Pre koda: traženje rupa u specifikaciji** (`docs/specs/<ime>.md`)
 
@@ -31,7 +31,8 @@ Uz zadatak dobijaš da li je na redu prvi ili drugi.
 **2. Posle koda: testovi po specifikaciji**
 
 - Očekivani rezultat uzimaš iz specifikacije, ne iz koda. Ako se razlikuju, to je greška koju prijavljuješ, a ne test koji prilagođavaš.
-- Svako pravilo ima bar jedan test, i ime testa počinje brojem pravila (`rule 12: ...`).
+- Pokrivaš samo pravila za deo koji se pravi. Pravila za drugi deo navedi u izveštaju kao neproverena.
+- Svako takvo pravilo ima bar jedan test, i ime testa počinje brojem pravila (`rule 12: ...`).
 - Server: Vitest i Supertest u `api/test/`. Sajt: Playwright u `web/tests/`. Komande su u `api/CLAUDE.md` i `web/CLAUDE.md`.
 - Pokreni i testove koji već postoje.
 

@@ -7,7 +7,7 @@ Svaka funkcija prolazi istih sedam koraka. Korisnik odlučuje na tri mesta: šta
 | 1. Izbor | **korisnik** | jedna stavka iz plana | zna se šta se radi, a šta ne |
 | 2. Specifikacija | Claude piše, tester traži rupe, **korisnik odobrava** | `docs/specs/<ime>.md` | nema otvorenih pitanja |
 | 3. Kod | Claude | grana `feature/<ime>` i mali commitovi | build i lint prolaze |
-| 4. Testovi | tester | test za svako pravilo iz specifikacije | svi testovi prolaze |
+| 4. Testovi | tester | test za svako pravilo iz specifikacije koje se tiče ovog dela | svi testovi prolaze |
 | 5. Pull request | Claude | opis: šta je urađeno i kako se proverava | PR je otvoren |
 | 6. Pregled koda | `/code-review` | spisak primedbi | svaka je ispravljena ili objašnjena, a pregledan je i poslednji commit |
 | 7. Merge | **korisnik** | izmena u `main` | lokalna grana je obrisana |
@@ -66,7 +66,7 @@ Agent kreće bez znanja o dosadašnjem razgovoru. Zato ga zovemo samo tamo gde j
 
 Poseban agent za pregled koda nam ne treba: `/code-review` već gleda kod bez znanja kako je nastao.
 
-Kad funkcija ima i server i sajt, svaki deo je poseban pull request: prvo server, pa sajt. Koraci od 3 do 7 se tada ponavljaju.
+Kad funkcija ima i server i sajt, svaki deo je poseban pull request: prvo server, pa sajt. Koraci od 3 do 7 se tada ponavljaju, a testovi pokrivaju samo pravila za deo koji se tada pravi.
 
 Agenti ne rade commit, push ni merge. Njihova uputstva su u `.claude/agents/`. Kad se promeni odluka koja piše u njima, menjaju se i ona.
 
