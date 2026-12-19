@@ -1,0 +1,416 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/publishers/{slug}": {
+      "get": {
+        "operationId": "PublishersController_findOne",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublisherDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Publishers"
+        ]
+      }
+    },
+    "/series": {
+      "get": {
+        "operationId": "SeriesController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SeriesListItemDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Series"
+        ]
+      }
+    },
+    "/series/{slug}": {
+      "get": {
+        "operationId": "SeriesController_findOne",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeriesDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Series"
+        ]
+      }
+    },
+    "/editions/{slug}": {
+      "get": {
+        "operationId": "EditionsController_findOne",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EditionDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Editions"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Stripoteka API",
+    "description": "",
+    "version": "1",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "SeriesSummaryDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "finished": {
+            "type": "boolean"
+          },
+          "editionCount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "finished",
+          "editionCount"
+        ]
+      },
+      "PublisherDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeriesSummaryDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "website",
+          "description",
+          "series"
+        ]
+      },
+      "LinkDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name"
+        ]
+      },
+      "SeriesListItemDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "finished": {
+            "type": "boolean"
+          },
+          "editionCount": {
+            "type": "number"
+          },
+          "publisher": {
+            "$ref": "#/components/schemas/LinkDto"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "finished",
+          "editionCount",
+          "publisher"
+        ]
+      },
+      "SeriesEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "coverPath": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "year",
+          "coverPath"
+        ]
+      },
+      "SeriesDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "finished": {
+            "type": "boolean"
+          },
+          "publisher": {
+            "$ref": "#/components/schemas/LinkDto"
+          },
+          "editions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeriesEditionDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "description",
+          "finished",
+          "publisher",
+          "editions"
+        ]
+      },
+      "AuthorRole": {
+        "type": "string",
+        "enum": [
+          "WRITER",
+          "ARTIST",
+          "COLORIST"
+        ]
+      },
+      "EditionAuthorDto": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AuthorRole"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "name"
+        ]
+      },
+      "OtherEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "publisher": {
+            "$ref": "#/components/schemas/LinkDto"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "year",
+          "publisher"
+        ]
+      },
+      "EditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "pageCount": {
+            "type": "number",
+            "nullable": true
+          },
+          "coverPath": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "description": "The story, shared by every edition of the same work."
+          },
+          "series": {
+            "$ref": "#/components/schemas/LinkDto"
+          },
+          "publisher": {
+            "$ref": "#/components/schemas/LinkDto"
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditionAuthorDto"
+            }
+          },
+          "otherEditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OtherEditionDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "year",
+          "pageCount",
+          "coverPath",
+          "description",
+          "series",
+          "publisher",
+          "authors",
+          "otherEditions"
+        ]
+      }
+    }
+  }
+}
