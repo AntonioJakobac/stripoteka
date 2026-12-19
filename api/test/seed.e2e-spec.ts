@@ -96,6 +96,29 @@ describe('seedCatalog (e2e)', () => {
     ).toEqual([[`${PREFIX}Damir`, 'ARTIST']]);
   });
 
+  it('splits a story when the editions no longer share it', async () => {
+    const workDescription = 'Opis.';
+    await seedCatalog(prisma, createCatalog({ workDescription }));
+
+    await seedCatalog(
+      prisma,
+      createCatalog({ workDescription, work: undefined }),
+    );
+
+    const editions = await prisma.edition.findMany({
+      where: { slug: { startsWith: PREFIX } },
+      select: {
+        slug: true,
+        work: { select: { title: true, description: true } },
+      },
+      orderBy: { slug: 'asc' },
+    });
+    expect(editions).toEqual([
+      { slug: first, work: { title: `${PREFIX}Prvo`, description: 'Opis.' } },
+      { slug: second, work: { title: `${PREFIX}Drugo`, description: null } },
+    ]);
+  });
+
   it.each([first, second])(
     'keeps the story together when %s is added back',
     async (slug) => {

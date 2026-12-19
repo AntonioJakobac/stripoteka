@@ -39,9 +39,12 @@ export async function seedCatalog(
         if (workId === undefined) {
           const data = { title: edition.title, description: workDescription };
           const savedId = savedWorkIds.get(workKey);
-          ({ id: workId } = savedId
-            ? await prisma.work.update({ where: { id: savedId }, data })
-            : await prisma.work.create({ data }));
+          // Editions that used to share a story may be two stories now.
+          const isTaken = [...workIds.values()].some((id) => id === savedId);
+          ({ id: workId } =
+            savedId && !isTaken
+              ? await prisma.work.update({ where: { id: savedId }, data })
+              : await prisma.work.create({ data }));
           workIds.set(workKey, workId);
         }
 
