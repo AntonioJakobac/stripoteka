@@ -1,48 +1,48 @@
 import { PrismaService } from '../prisma/prisma.service.js';
 import { SeedPublisher } from './catalog.js';
 
+// Prisma skips missing fields, so a value removed from the catalog must be set to null.
+const emptyPublisher = { website: null, description: null };
+const emptySeries = { description: null, finished: false };
+const emptyEdition = { number: null, year: null, pageCount: null };
+
+/** Adds what is missing and updates what is already there, but deletes nothing. */
 export async function seedCatalog(
   prisma: PrismaService,
   catalog: SeedPublisher[],
 ) {
-  const workIds = await findSavedWorks(prisma, catalog);
+  const savedWorkIds = await findSavedWorks(prisma, catalog);
+  const workIds = new Map<string, number>();
 
   for (const { series: seriesList, ...publisher } of catalog) {
     const { id: publisherId } = await prisma.publisher.upsert({
       where: { slug: publisher.slug },
       create: publisher,
-      update: publisher,
+      update: { ...emptyPublisher, ...publisher },
     });
 
     for (const { editions, ...series } of seriesList) {
       const { id: seriesId } = await prisma.series.upsert({
         where: { slug: series.slug },
         create: { ...series, publisherId },
-        update: { ...series, publisherId },
+        update: { ...emptySeries, ...series, publisherId },
       });
 
       for (const {
         work,
-        workDescription,
+        workDescription = null,
         authors = [],
         ...edition
       } of editions) {
-        const existing = await prisma.edition.findUnique({
-          where: { slug: edition.slug },
-        });
-        if (existing) {
-          continue;
-        }
-
-        const workId =
-          (work ? workIds.get(work) : undefined) ??
-          (
-            await prisma.work.create({
-              data: { title: edition.title, description: workDescription },
-            })
-          ).id;
-        if (work) {
-          workIds.set(work, workId);
+        const workKey = work ?? edition.slug;
+        let workId = workIds.get(workKey);
+        if (workId === undefined) {
+          const data = { title: edition.title, description: workDescription };
+          const savedId = savedWorkIds.get(workKey);
+          ({ id: workId } = savedId
+            ? await prisma.work.update({ where: { id: savedId }, data })
+            : await prisma.work.create({ data }));
+          workIds.set(workKey, workId);
         }
 
         const authorRows = [];
@@ -50,12 +50,20 @@ export async function seedCatalog(
           const { id: authorId } = await findOrCreateAuthor(prisma, name);
           authorRows.push({ authorId, role });
         }
-        await prisma.edition.create({
-          data: {
+        await prisma.edition.upsert({
+          where: { slug: edition.slug },
+          create: {
             ...edition,
             seriesId,
             workId,
             authors: { create: authorRows },
+          },
+          update: {
+            ...emptyEdition,
+            ...edition,
+            seriesId,
+            workId,
+            authors: { deleteMany: {}, create: authorRows },
           },
         });
       }
@@ -65,19 +73,17 @@ export async function seedCatalog(
 
 /** Without this, adding back a deleted edition would split its story in two. */
 async function findSavedWorks(prisma: PrismaService, catalog: SeedPublisher[]) {
-  const workBySlug = new Map(
+  const workKeys = new Map(
     catalog
       .flatMap(({ series }) => series)
       .flatMap(({ editions }) => editions)
-      .flatMap(({ slug, work }) => (work ? [[slug, work] as const] : [])),
+      .map(({ slug, work }) => [slug, work ?? slug]),
   );
   const saved = await prisma.edition.findMany({
-    where: { slug: { in: [...workBySlug.keys()] } },
+    where: { slug: { in: [...workKeys.keys()] } },
     select: { slug: true, workId: true },
   });
-  return new Map(
-    saved.map(({ slug, workId }) => [workBySlug.get(slug), workId]),
-  );
+  return new Map(saved.map(({ slug, workId }) => [workKeys.get(slug), workId]));
 }
 
 async function findOrCreateAuthor(prisma: PrismaService, name: string) {

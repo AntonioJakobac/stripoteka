@@ -1,6 +1,6 @@
 import { AuthorRole } from '../generated/prisma/enums.js';
 
-type SeedEdition = {
+export type SeedEdition = {
   slug: string;
   title: string;
   number?: number;
@@ -9,6 +9,7 @@ type SeedEdition = {
   authors?: [name: string, role: AuthorRole][];
   /** Editions with the same work are the same story. */
   work?: string;
+  /** Belongs on the first edition of the work. */
   workDescription?: string;
 };
 
