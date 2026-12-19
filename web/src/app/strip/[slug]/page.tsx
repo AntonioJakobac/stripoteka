@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { EditionHeader } from '@/components/edition/edition-header';
 import { OtherEditions } from '@/components/edition/other-editions';
-import { pageData } from '@/lib/page-data';
+import { pageDataBySlug } from '@/lib/page-data';
 import { editionsApi } from '@/services/http/editions';
 
-const getEdition = pageData((slug: string) => editionsApi.getBySlug(slug));
+const getEdition = pageDataBySlug((slug: string) =>
+  editionsApi.getBySlug(slug),
+);
 
 export async function generateMetadata({
   params,

@@ -12,7 +12,7 @@ Svi pozivi servera su bili u jednom fajlu, `web/src/lib/api.ts`. Sa prijavom, po
 
 Svaki deo servera dobija svoj servis u `web/src/services/http/`, npr. `series.ts`. Svi nasleđuju `ApiBase` iz `api-base.ts`, koji jedini zna za axios: adresu servera, čekanje od 5 sekundi i pretvaranje greške u `ApiError`.
 
-Servis ne zna ko ga zove. Stranice ga zovu kroz `pageData` iz `web/src/lib/page-data.ts`, koji za 404 otvara „Nema te stranice“.
+Servis ne zna ko ga zove. Stranice ga zovu kroz `pageData` ili `pageDataBySlug` iz `web/src/lib/page-data.ts`. Drugi je za stranice koje možda ne postoje: za 404 otvara „Nema te stranice“.
 
 Ovo zamenjuje deo [ADR 0013](0013-tipovi-iz-openapi-opisa.md) o `fetch`-u i fajlu `api.ts`. Pravljenje tipova iz opisa servera ostaje isto.
 

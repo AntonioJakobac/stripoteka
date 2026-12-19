@@ -2,11 +2,13 @@ import type { Metadata } from 'next';
 import { Container } from '@/components/container';
 import { PublisherHeader } from '@/components/publisher/publisher-header';
 import { SeriesGrid } from '@/components/series-grid';
-import { pageData } from '@/lib/page-data';
+import { pageDataBySlug } from '@/lib/page-data';
 import { countOf, SERIES } from '@/lib/plural';
 import { publishersApi } from '@/services/http/publishers';
 
-const getPublisher = pageData((slug: string) => publishersApi.getBySlug(slug));
+const getPublisher = pageDataBySlug((slug: string) =>
+  publishersApi.getBySlug(slug),
+);
 
 export async function generateMetadata({
   params,

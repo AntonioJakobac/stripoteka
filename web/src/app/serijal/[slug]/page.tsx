@@ -4,11 +4,11 @@ import { Container } from '@/components/container';
 import { Fact } from '@/components/fact';
 import { EditionList } from '@/components/series/edition-list';
 import { SeriesHeader } from '@/components/series/series-header';
-import { pageData } from '@/lib/page-data';
+import { pageDataBySlug } from '@/lib/page-data';
 import { countOf, ISSUE } from '@/lib/plural';
 import { seriesApi } from '@/services/http/series';
 
-const getSeries = pageData((slug: string) => seriesApi.getBySlug(slug));
+const getSeries = pageDataBySlug((slug: string) => seriesApi.getBySlug(slug));
 
 export async function generateMetadata({
   params,

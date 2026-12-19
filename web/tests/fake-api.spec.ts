@@ -103,6 +103,21 @@ for (const [name, body] of Object.entries({
   });
 }
 
+test('rule 13: the home page never says that it does not exist', async ({
+  page,
+}) => {
+  await withFakeApi(
+    (_request, reply) => {
+      reply.writeHead(404).end('{}');
+    },
+    async () => {
+      const response = await page.goto('/');
+      expect(response?.status()).toBe(500);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(BROKEN);
+    },
+  );
+});
+
 test('asks the API once for a page and its title', async ({ page }) => {
   const requests: (string | undefined)[] = [];
   const edition = {

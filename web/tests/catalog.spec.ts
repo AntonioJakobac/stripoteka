@@ -188,6 +188,9 @@ for (const path of [
   '/serijal/nema-ga',
   '/izdavac/nema-ga',
   '/strip/Čudo%20100%25',
+  '/strip/100%',
+  '/serijal/a%ZZ',
+  '/izdavac/%E0%A4%A',
   '/nema-je',
 ]) {
   test(`rule 12: ${path} is not found`, async ({ page }) => {
