@@ -50,8 +50,8 @@ describe('Catalog (e2e)', () => {
     const base = { seriesId: series.id, workId: single.id };
     await prisma.edition.createMany({
       data: [
-        { ...base, slug: `${PREFIX}b`, title: 'Bez broja B', year: 2021 },
-        { ...base, slug: `${PREFIX}a`, title: 'Bez broja A', year: 2021 },
+        { ...base, slug: `${PREFIX}cudo`, title: 'Čudo', year: 2021 },
+        { ...base, slug: `${PREFIX}cvet`, title: 'Cvet', year: 2021 },
         { ...base, slug: `${PREFIX}old`, title: 'Bez broja, star', year: 1999 },
         { ...base, slug: `${PREFIX}10`, title: 'Deseti', number: 10 },
         {
@@ -139,8 +139,8 @@ describe('Catalog (e2e)', () => {
         '10',
         'reprint',
         'old',
-        'a',
-        'b',
+        'cvet',
+        'cudo',
       ]);
     });
 
@@ -204,6 +204,15 @@ describe('Catalog (e2e)', () => {
           },
         ],
       });
+    });
+
+    it('orders other editions by year, then in Serbian order', async () => {
+      const { body } = await get(`/editions/${PREFIX}old`).expect(200);
+
+      const { otherEditions } = body as { otherEditions: { slug: string }[] };
+      expect(otherEditions.map(({ slug }) => slug.replace(PREFIX, ''))).toEqual(
+        ['cvet', 'cudo', '10'],
+      );
     });
 
     it('returns the cover when we have permission', async () => {

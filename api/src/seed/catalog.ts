@@ -20,7 +20,7 @@ type SeedSeries = {
   editions: SeedEdition[];
 };
 
-type SeedPublisher = {
+export type SeedPublisher = {
   slug: string;
   name: string;
   website?: string;

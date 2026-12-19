@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { sortByName } from '../common/sort-by-name.js';
+import { sortByName } from '../common/sorting.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { PublisherDto } from './publishers.dto.js';
 

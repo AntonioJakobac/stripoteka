@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { sortByName } from '../common/sort-by-name.js';
+import { compareNumbers, compareText, sortByName } from '../common/sorting.js';
 import { visibleCover } from '../common/visible-cover.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { SeriesDto, SeriesListItemDto } from './series.dto.js';
@@ -43,11 +43,6 @@ export class SeriesService {
             coverPath: true,
             coverAllowed: true,
           },
-          orderBy: [
-            { number: { sort: 'asc', nulls: 'last' } },
-            { year: { sort: 'asc', nulls: 'last' } },
-            { title: 'asc' },
-          ],
         },
       },
     });
@@ -57,10 +52,17 @@ export class SeriesService {
 
     return {
       ...series,
-      editions: series.editions.map(({ coverAllowed, coverPath, ...item }) => ({
-        ...item,
-        coverPath: visibleCover({ coverPath, coverAllowed }),
-      })),
+      editions: series.editions
+        .toSorted(
+          (a, b) =>
+            compareNumbers(a.number, b.number) ||
+            compareNumbers(a.year, b.year) ||
+            compareText(a.title, b.title),
+        )
+        .map(({ coverAllowed, coverPath, ...item }) => ({
+          ...item,
+          coverPath: visibleCover({ coverPath, coverAllowed }),
+        })),
     };
   }
 }

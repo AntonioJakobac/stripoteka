@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { sortByName } from '../common/sort-by-name.js';
+import { compareNumbers, compareText, sortByName } from '../common/sorting.js';
 import { visibleCover } from '../common/visible-cover.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { EditionDto } from './editions.dto.js';
@@ -36,10 +36,6 @@ export class EditionsService {
                 year: true,
                 series: { select: { publisher: link } },
               },
-              orderBy: [
-                { year: { sort: 'asc', nulls: 'last' } },
-                { title: 'asc' },
-              ],
             },
           },
         },
@@ -60,10 +56,15 @@ export class EditionsService {
       authors: sortByName(
         authors.map(({ author, role }) => ({ name: author.name, role })),
       ),
-      otherEditions: work.editions.map(({ series: other, ...item }) => ({
-        ...item,
-        publisher: other.publisher,
-      })),
+      otherEditions: work.editions
+        .toSorted(
+          (a, b) =>
+            compareNumbers(a.year, b.year) || compareText(a.title, b.title),
+        )
+        .map(({ series: other, ...item }) => ({
+          ...item,
+          publisher: other.publisher,
+        })),
     };
   }
 }
