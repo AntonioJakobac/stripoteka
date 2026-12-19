@@ -294,8 +294,9 @@ Prisma tada:
 
 1. uporedi šemu sa bazom i vidi šta je novo;
 2. napravi fajl `prisma/migrations/20261219120000_add_series/migration.sql`;
-3. izvrši ga na bazi;
-4. ponovo generiše Prisma Client (vidi ispod).
+3. izvrši ga na bazi.
+
+Posle toga uvek pokreni i `npx prisma generate` (vidi ispod).
 
 Sadržaj tog fajla izgleda otprilike ovako:
 
@@ -321,7 +322,7 @@ Pravilo: **staru migraciju nikad ne menjaj.** Ako nešto treba ispraviti, pravi 
 npx prisma generate
 ```
 
-Prisma čita šemu i piše TypeScript kod u `src/generated/prisma/`. Taj kod ne menjamo i ne ide u git, jer se uvek može ponovo generisati. `migrate dev` ga pokreće sam posle svake migracije; ručno ga pokrećeš kad preuzmeš projekat ili kad editor ne vidi novo polje.
+Prisma čita šemu i piše TypeScript kod u `src/generated/prisma/`. Taj kod ne menjamo i ne ide u git, jer se uvek može ponovo generisati. Pokrećeš ga kad preuzmeš projekat i posle svake migracije: u Prismi 7 `migrate dev` to ne radi sam, iako u njegovoj pomoći piše da radi.
 
 ### Upiti sa Prisma Client-om
 
@@ -513,9 +514,10 @@ npm run start:dev
 ### Kad menjaš šemu (npr. dodaješ polje `pageCount` izdanju)
 
 1. U `schema.prisma` dodaš `pageCount Int?` u `model Edition`.
-2. `npx prisma migrate dev --name add_edition_page_count`: nova migracija, izmena baze i novi Client koji zna za `pageCount`.
-3. Koristiš ga u kodu: `prisma.edition.update({ where: { id: 42 }, data: { pageCount: 48 } })`.
-4. Build, lint, testovi, pa commit šeme **i** nove migracije zajedno.
+2. `npx prisma migrate dev --name add_edition_page_count`: nova migracija i izmena baze.
+3. `npx prisma generate`: Client sada zna za `pageCount`.
+4. Koristiš ga u kodu: `prisma.edition.update({ where: { id: 42 }, data: { pageCount: 48 } })`.
+5. Build, lint, testovi, pa commit šeme **i** nove migracije zajedno.
 
 ---
 

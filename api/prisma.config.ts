@@ -1,9 +1,5 @@
-import { existsSync } from 'node:fs';
+import './src/load-env.js';
 import { defineConfig, env } from 'prisma/config';
-
-if (existsSync('.env')) {
-  process.loadEnvFile();
-}
 
 export default defineConfig({
   schema: 'prisma/schema.prisma',

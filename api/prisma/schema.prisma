@@ -23,6 +23,7 @@ model Series {
   slug        String    @unique
   name        String
   altNames    String[]
+  description String?
   finished    Boolean   @default(false)
   publisherId Int
   publisher   Publisher @relation(fields: [publisherId], references: [id])
@@ -53,11 +54,12 @@ model Edition {
 }
 
 model Work {
-  id       Int       @id @default(autoincrement())
-  title    String
-  year     Int?
-  editions Edition[]
-  ratings  Rating[]
+  id          Int       @id @default(autoincrement())
+  title       String
+  year        Int?
+  description String?
+  editions    Edition[]
+  ratings     Rating[]
 }
 
 model Author {
