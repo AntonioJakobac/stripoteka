@@ -55,7 +55,7 @@ Ceo proces, sa kriterijumima kad je funkcija gotova: `docs/proces.md`. Ukratko:
 1. **Specifikacija:** `docs/specs/<feature>.md`, napisana na osnovu plana, tehničkog dokumenta i dizajna. Korisnik je odobrava pre koda.
 2. **Grana:** `feature/<name>`; jedna grana može da obuhvati i `api/` i `web/`.
 3. **Implementacija** u malim koracima, jedna stvar odjednom. Posle svake izmene pokreni build, lint i testove.
-4. **Pull request** sa kratkim opisom šta je urađeno i kako se proverava. Otvara ga Claude (`gh`), zatim ide `/code-review`, a merge radi korisnik.
+4. **Pull request** sa kratkim opisom šta je urađeno i kako se proverava. Otvara ga Claude (`gh`), zatim ide `/code-review`, koji se ponavlja posle novih commit-a, a merge radi korisnik.
 
 Ako nešto nije odlučeno u dokumentima ili specifikaciji, ne biraj sam: predloži rešenje sa razlogom i pitaj.
 
