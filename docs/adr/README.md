@@ -14,6 +14,7 @@ Jedan fajl je jedna tehnička odluka. Šta je ADR i kad se piše: [../lekcije/st
 | [0008](0008-tailwind.md) | Tailwind za stilove | 2026-12-19 | prihvaćeno |
 | [0009](0009-fontovi-u-projektu.md) | Fontovi se čuvaju u projektu | 2026-12-19 | prihvaćeno |
 | [0010](0010-provere-na-githubu.md) | Automatske provere na GitHub-u i zaštita grane `main` | 2026-12-19 | prihvaćeno |
+| [0011](0011-openapi-opis-servera.md) | Server sam opisuje svoje adrese (OpenAPI) | 2026-12-19 | prihvaćeno |
 
 ## Kako se dodaje nova odluka
 
