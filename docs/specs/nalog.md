@@ -69,7 +69,7 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 | `POST /auth/sign-out` | kolačić | 204 i briše kolačić, i kad sesije više nema |
 | `GET /me` | kolačić | 200 i korisnika, ili 401 |
 
-Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška je `{ "errors": [{ "field": "email", "code": "EMAIL_TAKEN" }] }`; kad se ne odnosi na jedno polje, nema `field`. Polje koje nedostaje ili nije tekst dobija isti kod kao pogrešno popunjeno: pri registraciji `SHELF_NAME_LENGTH`, `EMAIL_INVALID` i `PASSWORD_LENGTH`, a pri prijavi `EMAIL_REQUIRED` i `PASSWORD_REQUIRED`.
+Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška je `{ "errors": [{ "field": "email", "code": "EMAIL_TAKEN" }] }`; kad se ne odnosi na jedno polje, nema `field`. Polje koje nedostaje ili nije tekst dobija isti kod kao pogrešno popunjeno: pri registraciji `SHELF_NAME_LENGTH`, `EMAIL_INVALID` i `PASSWORD_LENGTH`, a pri prijavi `EMAIL_REQUIRED` i `PASSWORD_REQUIRED`. Kod nemaju 401 sa `GET /me`, 403 iz pravila 23 ni 400 za zahtev koji nije JSON: sajtu je tu dovoljan status.
 
 | Status | Kod | Tekst na sajtu |
 | --- | --- | --- |
