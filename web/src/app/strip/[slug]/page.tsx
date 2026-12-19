@@ -50,7 +50,7 @@ export default async function ComicPage({
           <Link href={`/serijal/${series.slug}`} className="font-extrabold">
             {number === null ? series.name : `${series.name}, broj ${number}`}
           </Link>
-          <h1 className="mt-2 mb-3 font-title text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance break-words">
+          <h1 className="mt-2 mb-3 font-title text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
             {title}
           </h1>
           {description && <p className="max-w-[60ch] text-lg">{description}</p>}

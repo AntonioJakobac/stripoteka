@@ -7,7 +7,7 @@ export function BlankCover({ title }: { title: string }) {
       className="@container aspect-[5/7] w-full overflow-hidden border-2 border-ink bg-paper"
     >
       <div className="h-[8cqw] border-b-2 border-ink bg-lamp" />
-      <div className="line-clamp-6 px-[8cqw] pt-[8cqw] font-title text-[11cqw] leading-[1.15] break-words">
+      <div className="line-clamp-6 px-[8cqw] pt-[8cqw] font-title text-[11cqw] leading-[1.15]">
         {title}
       </div>
     </div>

@@ -7,7 +7,7 @@ export function Fact({ label, children }: Props) {
   return (
     <div>
       <dt className="text-[15px]">{label}</dt>
-      <dd className="font-extrabold break-words">{children}</dd>
+      <dd className="font-extrabold">{children}</dd>
     </div>
   );
 }

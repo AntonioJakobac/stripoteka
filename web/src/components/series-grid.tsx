@@ -19,7 +19,7 @@ export function SeriesGrid({ series }: Props) {
               <BlankCover title={name} />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="mb-2 font-title text-[22px] leading-tight break-words">
+              <h3 className="mb-2 font-title text-[22px] leading-tight">
                 {/* The link covers the whole card, so a tap anywhere opens it. */}
                 <Link
                   href={`/serijal/${slug}`}
@@ -40,7 +40,7 @@ export function SeriesGrid({ series }: Props) {
             <span className="font-bold">{countOf(editionCount, ISSUE)}</span>
             <span
               aria-hidden
-              className={`${buttonClass} group-hover:-translate-0.5`}
+              className={`${buttonClass} pointer-events-none group-hover:-translate-0.5`}
             >
               Otvori serijal
             </span>

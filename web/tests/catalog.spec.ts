@@ -172,6 +172,17 @@ test('rule 10: the home page lists all series with their publishers', async ({
   await expect(page).toHaveURL('/serijal/kapetan-bura');
 });
 
+test('the button on a series card opens the series', async ({ page }) => {
+  await page.goto('/');
+
+  const button = page.getByText('Otvori serijal').first();
+  const box = (await button.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page).toHaveURL('/serijal/crni-potok');
+});
+
 for (const path of [
   '/strip/nema-ga',
   '/serijal/nema-ga',

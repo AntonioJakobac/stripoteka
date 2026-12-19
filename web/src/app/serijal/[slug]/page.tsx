@@ -31,7 +31,7 @@ export default async function SeriesPage({
       <section className="border-b-3 border-ink bg-petrol text-paper">
         <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 py-11">
           <div className="min-w-0 flex-[1_1_min(100%,460px)]">
-            <h1 className="font-title text-[clamp(32px,5vw,60px)] leading-[1.05] break-words">
+            <h1 className="font-title text-[clamp(32px,5vw,60px)] leading-[1.05]">
               {name}
             </h1>
             {description && (
@@ -66,7 +66,7 @@ export default async function SeriesPage({
                         {number}
                       </span>
                     )}
-                    <span className="min-w-0 leading-tight break-words">
+                    <span className="min-w-0 leading-tight">
                       <span className="font-extrabold">{title}</span>
                       {year !== null && (
                         <span className="block text-[15px]">{year}.</span>

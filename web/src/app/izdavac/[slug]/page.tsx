@@ -30,7 +30,7 @@ export default async function PublisherPage({
         <Container className="flex flex-wrap items-center gap-x-10 gap-y-7 py-12">
           <div className="min-w-0 flex-[1.6_1_min(100%,420px)]">
             <p className="font-extrabold">Izdavač</p>
-            <h1 className="mt-1 font-title text-[clamp(32px,4.6vw,54px)] leading-[1.05] break-words">
+            <h1 className="mt-1 font-title text-[clamp(32px,4.6vw,54px)] leading-[1.05]">
               {name}
             </h1>
             {description && (
