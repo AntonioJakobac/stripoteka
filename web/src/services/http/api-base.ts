@@ -14,15 +14,25 @@ export class ApiError extends Error {
   }
 }
 
+const TIMEOUT_MS = 5000;
+
 const client = axios.create({
   baseURL: process.env.API_URL ?? 'http://localhost:3000',
-  timeout: 5000,
+  // Both are needed, or axios returns a broken body as plain text.
+  responseType: 'json',
+  transitional: { silentJSONParsing: false },
 });
 
 export abstract class ApiBase {
   protected async get<T>(path: string): Promise<T> {
     try {
-      const { data } = await client.get<T>(path);
+      const { data, status } = await client.get<T | ''>(path, {
+        // The axios `timeout` option keeps waiting while data trickles in.
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (data === '') {
+        throw new ApiError(`GET ${path}: empty response`, status);
+      }
       return data;
     } catch (error) {
       if (axios.isAxiosError(error)) {

@@ -65,6 +65,11 @@ const stuckServers: Record<string, RequestListener> = {
   'stops halfway through the answer': (_request, reply) => {
     reply.setHeader('Content-Type', 'application/json').write('{');
   },
+  'sends its answer too slowly': (_request, reply) => {
+    reply.setHeader('Content-Type', 'application/json');
+    const timer = setInterval(() => reply.write(' '), 250);
+    reply.on('close', () => clearInterval(timer));
+  },
 };
 
 for (const [name, listener] of Object.entries(stuckServers)) {
@@ -75,6 +80,26 @@ for (const [name, listener] of Object.entries(stuckServers)) {
         timeout: 3_000,
       });
     });
+  });
+}
+
+for (const [name, body] of Object.entries({
+  empty: '',
+  'not JSON': '<h1>Proxy</h1>',
+})) {
+  test(`rule 13: an answer that is ${name} is an error`, async ({ page }) => {
+    await withFakeApi(
+      (_request, reply) => {
+        reply.end(body);
+      },
+      async () => {
+        const response = await page.goto('/');
+        expect(response?.status()).toBe(500);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          BROKEN,
+        );
+      },
+    );
   });
 }
 
