@@ -91,6 +91,7 @@ model User {
   id           Int         @id @default(autoincrement())
   email        String      @unique
   shelfName    String      @unique
+  slug         String      @unique
   passwordHash String
   isEditor     Boolean     @default(false)
   createdAt    DateTime    @default(now())
@@ -136,12 +137,13 @@ model Rating {
 
 // The cookie holds a random token; only its hash is stored, so a leaked database cannot be used to log in.
 model Session {
-  id        Int      @id @default(autoincrement())
-  tokenHash String   @unique
-  expiresAt DateTime
-  createdAt DateTime @default(now())
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id           String   @id
+  createdAt    DateTime
+  expiresAt    DateTime
+  lastActiveAt DateTime
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
+  @@index([expiresAt])
 }

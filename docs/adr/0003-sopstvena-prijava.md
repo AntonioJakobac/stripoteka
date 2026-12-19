@@ -1,7 +1,7 @@
 # 0003: Sopstvena prijava, sesije u bazi
 
 - **Datum:** 2026-12-18
-- **Status:** prihvaćeno
+- **Status:** paket zamenjen sa [0018](0018-nestjs-authentication.md); sopstvena prijava i sesije u bazi i dalje važe
 - **Paketi:** passport (dodaje se kad se bude radio nalog)
 
 ## Problem
