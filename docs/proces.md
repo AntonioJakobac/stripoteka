@@ -41,6 +41,7 @@ Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocen
 - Jedan pull request je jedna celina. Ako pređe oko 400 redova koda (bez `package-lock.json` i generisanih fajlova), delimo ga.
 - Primedbe iz pregleda prvo vidi korisnik. Ispravke idu na istu granu.
 - Ako testovi ne prolaze, to piše u pull requestu. Ništa se ne prećutkuje.
+- GitHub na svakom pull requestu sam pokreće provere `api` i `web`. Dok obe nisu zelene, merge nije moguć ([ADR 0010](adr/0010-provere-na-githubu.md)).
 
 ## Agenti
 
@@ -55,7 +56,7 @@ Prvu funkciju Claude radi sam. Posle nje odlučujemo koje korake preuzimaju agen
 
 Agenti ne rade commit, push ni merge.
 
-## Predlog redosleda funkcija
+## Redosled funkcija
 
 1. **Prikaz kataloga:** stranice izdavača, serijala i stripa, sa izmišljenim probnim podacima.
 2. **Nalog:** registracija i prijava.
@@ -65,8 +66,3 @@ Agenti ne rade commit, push ni merge.
 6. **Ocene i utisci.**
 
 Katalog je prvi jer sve ostalo zavisi od njega, a čitanje kataloga ne traži nalog.
-
-## Još nije odlučeno
-
-- **Automatske provere na GitHub-u (CI):** build, lint i testovi na svakom pull requestu. Predlog je da se dodaju pre prve funkcije, dok je projekat mali.
-- **Zaštita grane `main`:** GitHub odbija direktan push. Predlog je da se uključi zajedno sa CI.
