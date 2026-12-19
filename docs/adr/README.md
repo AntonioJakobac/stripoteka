@@ -1,0 +1,23 @@
+# Odluke (ADR)
+
+Jedan fajl je jedna tehnička odluka. Šta je ADR i kad se piše: [../lekcije/sta-je-adr.md](../lekcije/sta-je-adr.md).
+
+| Broj | Odluka | Datum | Status |
+| --- | --- | --- | --- |
+| [0001](0001-jedan-repozitorijum.md) | Jedan repozitorijum za server i sajt | 2026-12-18 | prihvaćeno |
+| [0002](0002-osnovne-tehnologije.md) | Next.js, NestJS, PostgreSQL i Prisma | 2026-12-18 | prihvaćeno |
+| [0003](0003-sopstvena-prijava.md) | Sopstvena prijava, sesije u bazi | 2026-12-18 | prihvaćeno |
+| [0004](0004-nestjs-bez-dodataka.md) | NestJS bez dodataka iz generatora | 2026-12-19 | prihvaćeno |
+| [0005](0005-baza-u-dockeru.md) | Lokalna baza u Docker-u | 2026-12-19 | prihvaćeno |
+| [0006](0006-prisma-7-sa-adapterom.md) | Prisma 7 sa adapterom za PostgreSQL | 2026-12-19 | prihvaćeno |
+| [0007](0007-nextjs-najmanja-varijanta.md) | Next.js u najmanjoj varijanti | 2026-12-19 | prihvaćeno |
+| [0008](0008-tailwind.md) | Tailwind za stilove | 2026-12-19 | prihvaćeno |
+| [0009](0009-fontovi-u-projektu.md) | Fontovi se čuvaju u projektu | 2026-12-19 | prihvaćeno |
+
+## Kako se dodaje nova odluka
+
+1. Napravi fajl `docs/adr/<sledeći broj>-<kratko-ime>.md` sa delovima Problem, Odluka, Druge mogućnosti i Posledice.
+2. Dodaj red u tabelu iznad.
+3. Commituj ga zajedno sa izmenom koju opisuje.
+
+Prihvaćena odluka se ne prepravlja. Kad je nova zameni, u staroj se menja samo status: `zamenjeno sa <broj>`.
