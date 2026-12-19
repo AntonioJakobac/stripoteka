@@ -1,6 +1,6 @@
 import { text } from 'node:stream/consumers';
 
-const GIT_PUSH = /(^|[\n;&|(])\s*git(\.exe)?(\s+-\S+(\s+("[^"]*"|'[^']*'|[^\s-]\S*))?)*\s+push\b/;
+const GIT_PUSH = /(^|[\n;&|({])\s*git(\.exe)?(\s+-\S+(\s+("[^"]*"|'[^']*'|[^\s-]\S*))?)*\s+push\b/;
 
 const { tool_input } = JSON.parse(await text(process.stdin));
 
