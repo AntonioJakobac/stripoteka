@@ -33,14 +33,14 @@ Izdanje je u središtu: na njega se kače serijal, autori i police. Ocena i utis
 - **Katalog (unosi urednik):**
   - **Izdavač** (naziv, sajt, opis) → više **serijala**.
   - **Serijal** (naziv, drugi nazivi, izlazi ili završen) → više **izdanja**.
-  - **Izdanje** (naslov, broj, godina, cena, strana, korica).
+  - **Izdanje** (naslov, broj, godina, strana, korica).
   - **Delo** (originalna priča: naslov, godina) → više izdanja.
   - **Autor** (ime i prezime) → **Autor na izdanju** (uloga: scenario, crtež ili boja) ← izdanje.
 - **Korisnici:**
   - **Korisnik** (email, ime, lozinka, urednik da ili ne) → **Stavka police** (imam, pročitao ili želim) ← izdanje.
   - **Korisnik** → **Ocena i utisak** (ocena 1 do 5, utisak; jedna po korisniku) ← delo.
 
-Strelica ide od jednog ka mnogima: jedan izdavač ima mnogo serijala, jedno izdanje ima mnogo stavki na policama. Korisnik ima najviše jednu ocenu i utisak po delu; prosečna ocena dela računa se iz svih njih. Uz ovo postoji i tabela sesija za prijavu. Tačna polja i tipovi biće u Prisma šemi u `api/`.
+Strelica ide od jednog ka mnogima: jedan izdavač ima mnogo serijala, jedno izdanje ima mnogo stavki na policama. Korisnik ima najviše jednu ocenu i utisak po delu; prosečna ocena dela računa se iz svih njih. Uz ovo postoji i tabela sesija za prijavu. Svako izdanje pripada serijalu (samostalni album je serijal sa jednim izdanjem) i ima svoje delo. Isto izdanje može biti na polici „imam“ i „pročitao“ u isto vreme; „imam“ sklanja „želim“. Cenu ne vodimo. Tačna polja i tipovi su u Prisma šemi u `api/`.
 
 U kodu i bazi tabele imaju engleska imena:
 
@@ -127,9 +127,9 @@ Urednik unosi izdanja na dva načina: jedno po jedno kroz formu, ili mnogo odjed
 Jedan red je jedno izdanje. Više autora se odvaja znakom `|`, a uloga ide posle dvotačke. Korice se dodaju posle uvoza, kroz formu.
 
 ```csv
-izdavac,serijal,broj,naslov,godina,cena,strana,autori,delo
-Plavi vagon,Kapetan Bura,12,Svetionik koji ne spava,2024,490,96,Vesna Murat:scenario|Damir Lukin:crtež,Svetionik koji ne spava
-Plavi vagon,Kapetan Bura,13,Ostrvo bez senke,2024,490,96,Vesna Murat:scenario|Damir Lukin:crtež,Ostrvo bez senke
+izdavac,serijal,broj,naslov,godina,strana,autori,delo
+Plavi vagon,Kapetan Bura,12,Svetionik koji ne spava,2024,96,Vesna Murat:scenario|Damir Lukin:crtež,Svetionik koji ne spava
+Plavi vagon,Kapetan Bura,13,Ostrvo bez senke,2024,96,Vesna Murat:scenario|Damir Lukin:crtež,Ostrvo bez senke
 ```
 
 Primer je izmišljen. JSON fajl ima ista polja, kao lista objekata.

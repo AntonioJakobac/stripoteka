@@ -23,6 +23,21 @@ PostgreSQL 18 radi u Docker-u (`docker-compose.yml`). Podešavanja su u `.env`, 
 - `docker compose stop`: zaustavlja bazu, podaci ostaju
 - `docker compose down -v`: briše bazu sa svim podacima (samo kad korisnik to traži)
 
+## Prisma
+
+Šema je u `prisma/schema.prisma`, a migracije u `prisma/migrations/`. Server bazu koristi samo preko `PrismaService` (`src/prisma/`). Generisani kod je u `src/generated/prisma/`; ne menja se ručno i nije u git-u.
+
+- `npx prisma migrate dev --name <ime>`: posle izmene šeme pravi novu migraciju, menja bazu i ponovo generiše kod
+- `npx prisma generate`: ponovo generiše kod (npr. posle `git pull`)
+- `npx prisma studio`: pregled podataka u browseru
+- Ne pokreći `npx prisma init`: u projekat ubacuje skill-ove koje ne želimo.
+
+Pravila:
+
+- Postojeća migracija se nikad ne menja; ispravka je nova migracija.
+- Šema i njena migracija idu u isti commit.
+- Pravila koja šema ne može da izrazi proverava servis: ocena je od 1 do 5, a dodavanje na policu „imam“ uklanja „želim“.
+
 ## NestJS 12
 
 - Verzija je verovatno novija od onoga što znaš. Kad nisi siguran, proveri dokumentaciju: https://docs.nestjs.com/llms.txt

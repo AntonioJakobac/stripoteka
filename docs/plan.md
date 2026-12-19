@@ -98,7 +98,7 @@ Najveći posao nije kod, već katalog: na početku ga ručno unosi urednik. Za p
 
 - **Izdavač** objavljuje više serijala (npr. Veseli četvrtak, Darkwood, System Comics, Čarobna knjiga, Libellus)
   - **Serijal** ima više brojeva ili albuma (npr. Zagor, Teks Viler, Dilan Dog)
-    - **Izdanje** je jedan konkretan broj: naslov, broj, godina, cena, naslovna slika, broj strana
+    - **Izdanje** je jedan konkretan broj: naslov, broj, godina, naslovna slika, broj strana
 - **Autor** (scenarista, crtač, kolorista) je vezan za izdanje
 - **Isti strip, više izdanja:** ista priča može izaći kod više izdavača. Zato postoji i **Delo** (originalna priča), a izdanja su njegova domaća verzija
 - **Korisnik** ima police, a na policama su izdanja, ne dela
