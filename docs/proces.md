@@ -50,9 +50,9 @@ Da proces ne zavisi od pamćenja, deo pravila čuvaju alati:
 
 - **GitHub** ne dozvoljava push na `main`, ni merge dok provere nisu zelene.
 - **Hook** je komanda koju Claude Code sam pokrene kad se nešto desi. Naš posle svakog `git push` podseti Claude-a da sačeka CI i ponovi pregled.
-- **Zabrana** za `gh pr merge`: merge radi korisnik.
+- **Zabrana** za `gh pr merge`: merge radi korisnik. Zabrana hvata uobičajenu komandu, ali nije potpuna brava, pa pravilo važi i za sve druge načine.
 
-Hook i zabrana su u `.claude/settings.json`.
+Hook i zabrana su podešeni u `.claude/settings.json`, a kod hook-a je u `.claude/hooks/`.
 
 ## Agenti
 

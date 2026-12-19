@@ -9,24 +9,12 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(git push *)",
-            "shell": "bash",
-            "command": "echo '{\"hookSpecificOutput\": {\"hookEventName\": \"PostToolUse\", \"additionalContext\": \"New commits were pushed. If this branch has a pull request, wait for CI and run /code-review on the new commits before calling it ready to merge (docs/proces.md).\"}}'"
-          }
-        ]
-      },
-      {
-        "matcher": "PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "PowerShell(git push *)",
-            "shell": "bash",
-            "command": "echo '{\"hookSpecificOutput\": {\"hookEventName\": \"PostToolUse\", \"additionalContext\": \"New commits were pushed. If this branch has a pull request, wait for CI and run /code-review on the new commits before calling it ready to merge (docs/proces.md).\"}}'"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/review-reminder.mjs\"",
+            "shell": "bash"
           }
         ]
       }
