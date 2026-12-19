@@ -9,7 +9,7 @@ Svaka funkcija prolazi istih sedam koraka. Korisnik odlučuje na tri mesta: šta
 | 3. Kod | Claude | grana `feature/<ime>` i mali commitovi | build i lint prolaze |
 | 4. Testovi | Claude | test za svako pravilo iz specifikacije | svi testovi prolaze |
 | 5. Pull request | Claude | opis: šta je urađeno i kako se proverava | PR je otvoren |
-| 6. Pregled koda | `/code-review` | spisak primedbi | svaka je ispravljena ili objašnjena |
+| 6. Pregled koda | `/code-review` | spisak primedbi | svaka je ispravljena ili objašnjena, a pregledan je i poslednji commit |
 | 7. Merge | **korisnik** | izmena u `main` | lokalna grana je obrisana |
 
 Posle svakog koraka korisnik dobija kratko objašnjenje: šta je urađeno, zašto i šta je novo za učenje.
@@ -39,9 +39,20 @@ Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocen
 ## Pravila za pull request
 
 - Jedan pull request je jedna celina. Ako pređe oko 400 redova koda (bez `package-lock.json` i generisanih fajlova), delimo ga.
+- Testovi i pregled koda su obavezni na svakom pull requestu. Spreman je za merge tek kad je CI zelen i kad je pregledan i poslednji commit, pa se posle ispravki pregled ponavlja.
 - Primedbe iz pregleda prvo vidi korisnik. Ispravke idu na istu granu.
 - Ako testovi ne prolaze, to piše u pull requestu. Ništa se ne prećutkuje.
 - GitHub na svakom pull requestu sam pokreće provere `api` i `web`. Dok obe nisu zelene, merge nije moguć ([ADR 0010](adr/0010-provere-na-githubu.md)).
+
+## Šta se čuva samo
+
+Da proces ne zavisi od pamćenja, deo pravila čuvaju alati:
+
+- **GitHub** ne dozvoljava push na `main`, ni merge dok provere nisu zelene.
+- **Hook** je komanda koju Claude Code sam pokrene kad se nešto desi. Naš posle svakog `git push` podseti Claude-a da sačeka CI i ponovi pregled.
+- **Zabrana** za `gh pr merge`: merge radi korisnik. Zabrana hvata uobičajenu komandu, ali nije potpuna brava, pa pravilo važi i za sve druge načine.
+
+Hook i zabrana su podešeni u `.claude/settings.json`, a kod hook-a je u `.claude/hooks/`.
 
 ## Agenti
 
