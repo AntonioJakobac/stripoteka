@@ -23,6 +23,7 @@ Jedan fajl je jedna tehnička odluka. Šta je ADR i kad se piše: [../lekcije/st
 | [0017](0017-zajednicke-zod-seme.md) | Pravila za forme su zajedničke zod šeme | 2026-12-19 | prihvaćeno |
 | [0018](0018-nestjs-authentication.md) | Prijava preko `@nestjs/authentication` | 2026-12-19 | prihvaćeno |
 | [0019](0019-ogranicenje-pokusaja.md) | Broj pokušaja ograničava `@nestjs/throttler` | 2026-12-19 | prihvaćeno |
+| [0020](0020-browser-zove-server-preko-sajta.md) | Browser zove server preko sajta, kroz React Query | 2026-12-19 | prihvaćeno |
 
 ## Kako se dodaje nova odluka
 

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { type AxiosRequestConfig } from 'axios';
 import type { components } from '@/lib/api-types';
 
 export type Schemas = components['schemas'];
@@ -8,6 +8,8 @@ export class ApiError extends Error {
     message: string,
     /** Missing when the server never answered. */
     readonly status?: number,
+    /** What the server said is wrong. Not checked, because a broken server can send anything. */
+    readonly errors?: unknown,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -17,28 +19,49 @@ export class ApiError extends Error {
 const TIMEOUT_MS = 5000;
 
 const client = axios.create({
-  baseURL: process.env.API_URL ?? 'http://localhost:3000',
+  // The browser does not know the address of the API; src/proxy.ts passes /api on to it.
+  baseURL:
+    typeof window === 'undefined'
+      ? (process.env.API_URL ?? 'http://localhost:3000')
+      : '/api',
   // Both are needed, or axios returns a broken body as plain text.
   responseType: 'json',
   transitional: { silentJSONParsing: false },
 });
 
+type Options = { timeoutMs?: number; headers?: Record<string, string> };
+
 export abstract class ApiBase {
-  protected async get<T>(path: string): Promise<T> {
+  protected get<T>(path: string, options?: Options) {
+    return this.request<T>({ method: 'GET', url: path }, options);
+  }
+
+  protected post<T>(path: string, data?: unknown, options?: Options) {
+    return this.request<T>({ method: 'POST', url: path, data }, options);
+  }
+
+  private async request<T>(
+    config: AxiosRequestConfig,
+    { timeoutMs = TIMEOUT_MS, headers }: Options = {},
+  ): Promise<T> {
+    const name = `${config.method} ${config.url}`;
     try {
-      const { data, status } = await client.get<T | ''>(path, {
+      const { data, status } = await client.request<T | ''>({
+        ...config,
+        headers,
         // The axios `timeout` option keeps waiting while data trickles in.
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(timeoutMs),
       });
-      if (data === '') {
-        throw new ApiError(`GET ${path}: empty response`, status);
+      if (data === '' && status !== 204) {
+        throw new ApiError(`${name}: empty response`, status);
       }
-      return data;
+      return data as T;
     } catch (error) {
-      if (axios.isAxiosError(error)) {
+      if (axios.isAxiosError<{ errors?: unknown } | null>(error)) {
         throw new ApiError(
-          `GET ${path}: ${error.message}`,
+          `${name}: ${error.message}`,
           error.response?.status,
+          error.response?.data?.errors,
         );
       }
       throw error;
