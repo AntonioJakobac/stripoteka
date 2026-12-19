@@ -17,7 +17,7 @@ Sajt je Next.js, server je NestJS, a baza je PostgreSQL preko Prisme. Sve se pi�
 | Server (API) | NestJS | Jasna podela na module; `nest g resource` pravi osnovu za svaki deo |
 | Baza | PostgreSQL | Dobro čuva povezane podatke (izdavač → serijal → izdanje) i ima ugrađenu pretragu teksta |
 | Rad sa bazom | Prisma | Cela šema baze na jednom mestu, migracije i tipovi za TypeScript |
-| Prijava | Passport, sesije u bazi | Sve je kod nas i besplatno; Google nalog se kasnije dodaje istom bibliotekom |
+| Prijava | @nestjs/authentication, sesije u bazi | Sve je kod nas i besplatno; Google nalog se kasnije dodaje istim paketom |
 | Slike korica | Disk pri razvoju, S3 skladište kasnije | Na početku najjednostavnije; S3 (npr. Cloudflare R2) kad sajt bude javan |
 | Testovi | Vitest i Supertest (server), Playwright (sajt) | Vitest dolazi uz NestJS 12 i brži je; Playwright klikne kroz sajt kao korisnik |
 | Provera koda | oxlint i Prettier (server i sajt) | Ista pravila u celom projektu; oxlint je brz i hvata greške kao zaboravljen await |
@@ -56,7 +56,7 @@ U kodu i bazi tabele imaju engleska imena:
 
 Prijava je naša, u NestJS-u: email i lozinka sada, Google nalog kasnije. Pravila proverava server pri svakom zahtevu; sajt samo sakriva dugmad.
 
-- **Lozinka** se čuva samo šifrovana (argon2), nikad kao tekst.
+- **Lozinka** se čuva samo šifrovana (scrypt), nikad kao tekst.
 - **Sesija** se čuva u bazi, a browser dobija kolačić koji JavaScript ne može da pročita (httpOnly). Odjava briše sesiju.
 - **Zaboravljena lozinka** šalje link na email, koji važi jedan sat. Za to treba servis za slanje mejlova (otvoreno pitanje).
 - **Uloge** su tri: posetilac (bez naloga), korisnik i urednik. Ulogu urednika dodeljuje komanda na serveru (vidi Admin deo).

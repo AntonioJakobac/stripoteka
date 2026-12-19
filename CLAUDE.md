@@ -28,6 +28,7 @@ stripoteka/   jedan repozitorijum za ceo projekat
 `api/`, `web/` i `packages/*` su jedan npm workspace:
 
 - Paketi se instaliraju samo iz korena, komandom `npm install`. Ona pravi i build šema.
+- Nov paket se upiše u `package.json` foldera koji ga koristi, pa se u korenu pokrene `npm install`. `npm install <paket> -w api` puca zbog greške u npm-u.
 - Posle izmene u `packages/schemas` pokreni tamo `npm run build`, `npm run lint` i `npm test`. Bez build-a server i sajt vide staru šemu.
 - U `packages/schemas` idu samo pravila za podatke koje sajt šalje. Tipove odgovora sajt dobija iz `openapi.json` (ADR 0017).
 

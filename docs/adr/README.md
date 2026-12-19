@@ -6,7 +6,7 @@ Jedan fajl je jedna tehnička odluka. Šta je ADR i kad se piše: [../lekcije/st
 | --- | --- | --- | --- |
 | [0001](0001-jedan-repozitorijum.md) | Jedan repozitorijum za server i sajt | 2026-12-18 | prihvaćeno |
 | [0002](0002-osnovne-tehnologije.md) | Next.js, NestJS, PostgreSQL i Prisma | 2026-12-18 | prihvaćeno |
-| [0003](0003-sopstvena-prijava.md) | Sopstvena prijava, sesije u bazi | 2026-12-18 | prihvaćeno |
+| [0003](0003-sopstvena-prijava.md) | Sopstvena prijava, sesije u bazi | 2026-12-18 | paket zamenjen sa 0018 |
 | [0004](0004-nestjs-bez-dodataka.md) | NestJS bez dodataka iz generatora | 2026-12-19 | prihvaćeno |
 | [0005](0005-baza-u-dockeru.md) | Lokalna baza u Docker-u | 2026-12-19 | prihvaćeno |
 | [0006](0006-prisma-7-sa-adapterom.md) | Prisma 7 sa adapterom za PostgreSQL | 2026-12-19 | prihvaćeno |
@@ -21,6 +21,8 @@ Jedan fajl je jedna tehnička odluka. Šta je ADR i kad se piše: [../lekcije/st
 | [0015](0015-axios-i-api-servisi.md) | Sajt zove server kroz API servise (axios) | 2026-12-19 | prihvaćeno |
 | [0016](0016-gde-sajt-drzi-podatke.md) | Gde sajt drži podatke | 2026-12-19 | prihvaćeno |
 | [0017](0017-zajednicke-zod-seme.md) | Pravila za forme su zajedničke zod šeme | 2026-12-19 | prihvaćeno |
+| [0018](0018-nestjs-authentication.md) | Prijava preko `@nestjs/authentication` | 2026-12-19 | prihvaćeno |
+| [0019](0019-ogranicenje-pokusaja.md) | Broj pokušaja ograničava `@nestjs/throttler` | 2026-12-19 | prihvaćeno |
 
 ## Kako se dodaje nova odluka
 
