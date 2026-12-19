@@ -43,4 +43,8 @@ export class UsersRepository {
       throw error;
     }
   }
+
+  async delete(id: number) {
+    await this.prisma.user.delete({ where: { id } });
+  }
 }

@@ -33,7 +33,13 @@ export class AuthService {
       );
     }
 
-    await this.sessions.signIn(String(user.id));
+    try {
+      await this.sessions.signIn(String(user.id));
+    } catch (error) {
+      // Otherwise the next try would say that the name and the email are taken.
+      await this.users.delete(user.id);
+      throw error;
+    }
     return { shelfName, slug };
   }
 

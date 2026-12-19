@@ -1,5 +1,6 @@
 import { PasswordHasher } from '@nestjs/authentication';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { SessionsRepository } from '../src/auth/sessions.repository.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import {
   accountForm,
@@ -150,6 +151,18 @@ describe('Account (e2e)', () => {
       const password = '📚'.repeat(128);
 
       await signUp({ ...form('bytes'), password }).expect(201);
+    });
+
+    it('rule 1: a sign-up that fails halfway can be sent again', async () => {
+      vi.spyOn(
+        app.get(SessionsRepository),
+        'createSession',
+      ).mockRejectedValueOnce(new Error('The database is gone.'));
+
+      const failed = await signUp(form('halfway')).expect(500);
+
+      expect(cookieOf(failed)).toBe('');
+      await signUp(form('halfway')).expect(201);
     });
 
     /** Both requests pass the first check before either one saves its account. */
