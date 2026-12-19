@@ -15,6 +15,14 @@ Pokreću se iz foldera `api/`:
 
 Posle svake izmene pokreni build, lint i testove.
 
+## Baza
+
+PostgreSQL 18 radi u Docker-u (`docker-compose.yml`). Podešavanja su u `.env`, napravljenom od `.env.example`; `.env` nikad ne ide u git.
+
+- `docker compose up -d`: pokreće bazu u pozadini
+- `docker compose stop`: zaustavlja bazu, podaci ostaju
+- `docker compose down -v`: briše bazu sa svim podacima (samo kad korisnik to traži)
+
 ## NestJS 12
 
 - Verzija je verovatno novija od onoga što znaš. Kad nisi siguran, proveri dokumentaciju: https://docs.nestjs.com/llms.txt
