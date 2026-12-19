@@ -41,6 +41,7 @@ Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocen
 - Jedan pull request je jedna celina. Ako pređe oko 400 redova koda (bez `package-lock.json` i generisanih fajlova), delimo ga.
 - Testovi i pregled koda su obavezni na svakom pull requestu. Spreman je za merge tek kad je CI zelen i kad je pregledan i poslednji commit, pa se posle ispravki pregled ponavlja.
 - Primedbe iz pregleda prvo vidi korisnik. Ispravke idu na istu granu.
+- Kad se pregleda specifikacija, greška u pravilima se ispravlja odmah. Detalj koji se tiče samo koda ostavlja se za pull request sa kodom, gde ga hvataju testovi.
 - Ako testovi ne prolaze, to piše u pull requestu. Ništa se ne prećutkuje.
 - GitHub na svakom pull requestu sam pokreće provere `api` i `web`. Dok obe nisu zelene, merge nije moguć ([ADR 0010](adr/0010-provere-na-githubu.md)).
 

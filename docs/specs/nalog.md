@@ -37,8 +37,8 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 
 9. Pogrešan email i pogrešna lozinka daju isti odgovor. Server radi istu proveru lozinke i kad nalog ne postoji, pa se ni po vremenu ne vidi razlika. Pre toga se proverava samo da polja nisu prazna.
 10. Broje se svi pokušaji, i uspešni. Za 15 minuta sa iste adrese dozvoljeno je 5 prijava za isti email i 30 ukupno, a za sat vremena 30 registracija. Brojevi se menjaju podešavanjem. Ograničenje ne važi za katalog, a restart servera sme da ga poništi.
-11. Korisnik ostaje prijavljen i kad zatvori browser. Odjavljuje se sam posle 30 dana bez posete, a najkasnije posle 90 dana.
-12. Odjava važi samo za taj uređaj, i stari kolačić posle nje ne radi. Korisnik ostaje na istoj stranici, sada kao posetilac. Odjava uspeva i kad je sesija već istekla. Ako server ne uspe da obriše sesiju, vraća grešku i ne briše kolačić, pa korisnik ostaje prijavljen i vidi poruku iz pravila 20.
+11. Korisnik ostaje prijavljen i kad zatvori browser. Odjavljuje se sam posle 30 dana bez posete, a najkasnije posle 90 dana. Kolačić traje 90 dana, a dane bez posete meri baza.
+12. Odjava važi samo za taj uređaj, i stari kolačić posle nje ne radi. Korisnik ostaje na istoj stranici, sada kao posetilac. Odjava uspeva i kad je sesija već istekla. Server prvo briše sesiju, pa tek onda kolačić. Ako brisanje sesije ne uspe, vraća grešku i ne dira kolačić, pa korisnik ostaje prijavljen i vidi poruku iz pravila 20.
 
 **Sajt**
 
@@ -46,15 +46,15 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 14. Posle prijave ili registracije korisnik se vraća na stranicu sa koje je došao (`?nazad=/strip/...`), i kad je usput promenio karticu. `nazad` mora da ostane na našem sajtu i ne sme da vodi na `/prijava` ni `/api`; inače ide na početnu. Ne prolaze ni `//primer.rs`, `/\primer.rs` ni `nazad` naveden dva puta.
 15. Prijavljen korisnik koji otvori `/prijava` ide odmah na `nazad` ili na početnu, po istom pravilu.
 16. Zaglavlje posetiocu prikazuje „Prijavi se“, a prijavljenom njegovo ime na polici i dugme „Odjavi se“. Predugačko ime se skraćuje sa tri tačke. Tačno stanje je već u HTML-u koji sajt pošalje, pa nema treptaja.
-17. Istekla sesija (401) znači posetilac, pa se vidi „Prijavi se“. Ako podaci o korisniku ne stignu za 2 sekunde ili stigne neka druga greška, stranica se prikazuje normalno, a zaglavlje nema ni „Prijavi se“ ni ime. Bez kolačića sajt ne pita server ko je prijavljen.
+17. Istekla sesija (401) znači posetilac, pa se vidi „Prijavi se“. Ako podaci o korisniku ne stignu za 2 sekunde ili stigne neka druga greška, stranica se prikazuje normalno, a zaglavlje nema ni „Prijavi se“ ni ime. Tada se ne vidi ni poziv iz pravila 18, a `/prijava` prikazuje formu. Bez kolačića sajt ne pita server ko je prijavljen.
 18. Na stranici stripa posetilac vidi „Prijavi se da vodiš svoju policu i ocenjuješ stripove“, sa linkovima za prijavu i registraciju. Prijavljen korisnik taj poziv ne vidi.
-19. Dugme za slanje je isključeno dok sva polja nisu ispravna, dok se forma šalje i dok stranica nije spremna; tada ne radi ni Enter. Zato dupli klik ne šalje dva zahteva, a lozinka nikad ne ide u adresu stranice.
+19. Dugme za slanje je isključeno dok sva polja nisu ispravna, dok se forma šalje i dok stranica nije spremna; tada ne radi ni Enter. Zato dupli klik ne šalje dva zahteva, a lozinka nikad ne ide u adresu stranice. Čim postane spremna, forma proverava i ono što je već u poljima, npr. kad ih popuni browser.
 20. Kad server ne radi, odgovori nešto neočekivano ili ćuti duže od 10 sekundi, forma kaže „Nešto je puklo, probaj ponovo“, a upisano ostaje.
 21. Greške prikazuje sajt, ne browser. Dugme sa okom prikazuje i sakriva lozinku. Naslovi su „Prijava | Stripoteka“ i „Registracija | Stripoteka“. Stranica radi na telefonu širine 390 px i može da se popuni samo tastaturom.
 
 **Zaštita**
 
-22. O prijavljenom korisniku server vraća samo ime na polici i adresu profila. Ključ sesije ide samo u kolačić. Lozinke, njihovog šifrovanog oblika i ključa sesije nema ni u odgovoru ni u logu, ni posle greške.
+22. O prijavljenom korisniku server vraća samo ime na polici i adresu profila. Ključ sesije ide samo u kolačić, sa oznakama `HttpOnly`, `Secure` i `SameSite=Lax`, i kod nas lokalno. Lozinke, njihovog šifrovanog oblika i ključa sesije nema ni u odgovoru ni u logu, ni posle greške.
 23. Server zna adresu našeg sajta iz podešavanja. Upis koji browser pošalje sa drugog sajta dobija 403 pre nego što se išta promeni, na svim adresama: i pri registraciji, prijavi i odjavi.
 24. Svaka adresa servera bez prijave vraća 401, osim onih označenih kao javne: katalog, registracija, prijava i odjava.
 
@@ -69,7 +69,7 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 | `POST /auth/sign-out` | kolačić | 204 i briše kolačić, i kad sesije više nema |
 | `GET /me` | kolačić | 200 i korisnika, ili 401 |
 
-Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška je `{ "errors": [{ "field": "email", "code": "EMAIL_TAKEN" }] }`; kad se ne odnosi na jedno polje, nema `field`.
+Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška je `{ "errors": [{ "field": "email", "code": "EMAIL_TAKEN" }] }`; kad se ne odnosi na jedno polje, nema `field`. Polje koje nedostaje ili nije tekst dobija isti kod kao pogrešno popunjeno: pri registraciji `SHELF_NAME_LENGTH`, `EMAIL_INVALID` i `PASSWORD_LENGTH`, a pri prijavi `EMAIL_REQUIRED` i `PASSWORD_REQUIRED`.
 
 | Status | Kod | Tekst na sajtu |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška 
 
 **Izmena baze:** `User` dobija jedinstveno polje `slug` (adresa profila). `Session` dobija vreme poslednje posete, a njen ključ postaje šifrovan oblik kolačića.
 
-**Browser i server:** browser zove `/api/...` na adresi sajta, a `web/src/proxy.ts` prosleđuje zahtev serveru. Adresa servera se čita pri pokretanju sajta, ne pri build-u. Sajt uz zahtev šalje adresu posetioca, a server joj veruje samo kad zahtev stigne od sajta.
+**Browser i server:** browser zove `/api/...` na adresi sajta, a `web/src/proxy.ts` prosleđuje zahtev serveru. Adresa servera se čita pri pokretanju sajta, ne pri build-u. Sajt uz zahtev šalje adresu posetioca, a server joj veruje samo kad zahtev stigne sa mrežne adrese sajta. Ta adresa je podešavanje servera; lokalno je to isti računar.
 
 **Pravila za forme:** oblik podataka (kodovi sa statusom 400) opisan je jednom, zod šemama u novom folderu `packages/schemas`. Koriste ih i server i sajt. Tu ide samo ono što sajt šalje; tipove odgovora sajt i dalje dobija iz `openapi.json`.
 
@@ -115,8 +115,8 @@ Prvi pull request, zajedničke šeme:
 Drugi pull request, server:
 
 2. Izmena šeme, migracija i pravljenje adrese profila od imena.
-3. Registracija, prijava, odjava i `GET /me`; katalog označen kao javan.
-4. Ograničenje pokušaja, OpenAPI opis i testovi za pravila 1 do 12 i 22 do 24, u delu koji radi server. Test za pravilo 24 prolazi kroz sve adrese iz `openapi.json`.
+3. Registracija, prijava, odjava i `GET /me`; katalog označen kao javan. U `main.ts` se uključuju provera zod šema, koja vraća greške u našem obliku, i zaštita iz pravila 23.
+4. Ograničenje pokušaja, OpenAPI opis i testovi za pravila 1 do 12 i 22 do 24, u delu koji radi server. Test za pravilo 24 prolazi kroz sve adrese iz `openapi.json`, a za pravilo 10 proverava i da se izmišljena adresa posetioca odbacuje kad zahtev ne stiže od sajta.
 5. Skill `add-endpoint`: koraci za dodavanje adrese na serveru, napisani prema ovom kodu.
 
 Treći pull request, sajt:

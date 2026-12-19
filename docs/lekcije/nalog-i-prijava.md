@@ -186,12 +186,18 @@ export type SignUp = z.infer<typeof signUpSchema>;   // { shelfName: string; pas
 
 Poslednji red je najlepši deo: TypeScript tip nastaje iz pravila, pa se ne piše dvaput.
 
-**Izabrali smo** zod. Nest 12 ga podržava bez dodatnog koda:
+**Izabrali smo** zod. Nest 12 ga podržava bez dodatnih paketa. Provera se jednom uključi za ceo server, a onda svaka adresa kaže koju šemu koristi:
 
 ```ts
+// main.ts
+app.useGlobalPipes(new StandardSchemaValidationPipe());
+
+// kontroler
 @Post('sign-up')
 signUp(@Body({ schema: signUpSchema }) body: SignUp) {}
 ```
+
+Oba dela su obavezna. Bez prvog reda Nest šemu samo zapamti, a ne proveri ništa, pa bi i neispravni podaci prošli.
 
 Mana je što stranica sa formom postaje veća, u našoj probi za oko 30 KB.
 
