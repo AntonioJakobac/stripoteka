@@ -38,6 +38,7 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 - Javne stranice kataloga zovu servis na serveru, kroz `pageData` ili `pageDataBySlug`.
 - Podaci koje korisnik menja ili traži (police, ocene, pretraga) idu kroz React Query hookove u `src/hooks/queries/`.
 - Svaka forma ima svoj hook u `src/hooks/forms/`: polja, greške i slanje. Komponenta samo crta.
+- Forma proverava unos dok korisnik kuca (najmanja i najveća dužina, dozvoljeni znakovi), a greška piše ispod polja. Polje koje nije dirano nema grešku, a za email greška čeka izlazak iz polja. Dugme za slanje ili nastavak je isključeno dok unos nije ispravan i dok se forma šalje.
 - Stanje ekrana koje deli više komponenti ide u Redux Toolkit slice, u `src/store/`. Podaci sa servera ne idu u Redux.
 - Jedan fajl ima jednu ulogu. Kad naraste, deli se.
 

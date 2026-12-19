@@ -28,17 +28,17 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 2. Ime na polici ima od 3 do 30 znakova: slova latinice (a–z i č, ć, ž, š, đ), cifre, razmak i crtica. Počinje i završava se slovom ili cifrom. Razmaci na krajevima se brišu, više razmaka zaredom postaje jedan, i tek onda se meri dužina.
 3. Od imena nastaje adresa profila: mala slova, bez kvačica (đ postaje dj), a razmaci i crtice zaredom postaju jedna crtica. „Čika Đorđe“ postaje `cika-djordje`. Ime je zauzeto ako je njegova adresa zauzeta: „Jelena“ i „jelena“, ili „Ana Marija“ i „Ana-Marija“, ne mogu da postoje zajedno.
 4. Imena čija je adresa `admin`, `urednik` ili `stripoteka` su uvek zauzeta, da se niko ne predstavlja kao mi.
-5. Email se čuva malim slovima i bez razmaka na krajevima, i može da ima samo jedan nalog. Prolazi „ Jelena@Primer.rs “. Ne prolaze `jelena`, `jelena@`, `jelena@primer`, `a b@primer.rs` ni duži od 254 znaka.
+5. Email se svuda svodi na mala slova i bez razmaka na krajevima: pri registraciji, pri prijavi i kad se broje pokušaji. Jedan email može da ima samo jedan nalog. Prolazi „ Jelena@Primer.rs “. Ne prolaze `jelena`, `jelena@`, `jelena@primer`, `a b@primer.rs` ni duži od 254 znaka.
 6. Lozinka ima od 8 do 128 znakova, bez drugih uslova. Ne skraćuje se i razmaci se ne brišu.
-7. Greška piše ispod svog polja, jedna po polju, a upisano ostaje. Prvo se prikazuju sve greške u obliku podataka, odmah i bez slanja serveru, a kad ih nema, sva zauzeta polja. Server ista pravila proverava i sam.
+7. Oblik podataka se proverava dok korisnik kuca. Greška se pojavi ispod polja čim počne da ga popunjava, jedna po polju, i nestane čim je unos ispravan. Polje koje još nije dirao nema grešku. Jedino greška za email čeka da korisnik izađe iz polja, jer nijedan email nije ispravan dok se ne dopiše do kraja. Zauzeto ime i email javlja server tek posle slanja, oba odjednom; ta poruka nestaje kad korisnik promeni polje, a ostalo upisano ostaje. Server sva pravila proverava i sam.
 8. Kad dvoje u istom trenutku traže isto ime ili email, jedan dobija nalog, a drugi poruku da je zauzeto.
 
 **Prijava i odjava**
 
 9. Pogrešan email i pogrešna lozinka daju isti odgovor. Server radi istu proveru lozinke i kad nalog ne postoji, pa se ni po vremenu ne vidi razlika. Pre toga se proverava samo da polja nisu prazna.
-10. Broje se svi pokušaji, i uspešni. Za 15 minuta sa iste adrese dozvoljeno je 5 prijava za isti email i 30 ukupno, a za sat vremena 10 registracija. Brojevi se menjaju podešavanjem. Ograničenje ne važi za katalog, a restart servera sme da ga poništi.
+10. Broje se svi pokušaji, i uspešni. Za 15 minuta sa iste adrese dozvoljeno je 5 prijava za isti email i 30 ukupno, a za sat vremena 30 registracija. Brojevi se menjaju podešavanjem. Ograničenje ne važi za katalog, a restart servera sme da ga poništi.
 11. Korisnik ostaje prijavljen i kad zatvori browser. Odjavljuje se sam posle 30 dana bez posete, a najkasnije posle 90 dana.
-12. Odjava važi samo za taj uređaj, i stari kolačić posle nje ne radi. Korisnik ostaje na istoj stranici, sada kao posetilac. Ako odjava ne uspe, ostaje prijavljen i vidi poruku iz pravila 20.
+12. Odjava važi samo za taj uređaj, i stari kolačić posle nje ne radi. Korisnik ostaje na istoj stranici, sada kao posetilac. Odjava uspeva i kad je sesija već istekla. Ako server ne uspe da obriše sesiju, vraća grešku i ne briše kolačić, pa korisnik ostaje prijavljen i vidi poruku iz pravila 20.
 
 **Sajt**
 
@@ -46,16 +46,16 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 14. Posle prijave ili registracije korisnik se vraća na stranicu sa koje je došao (`?nazad=/strip/...`), i kad je usput promenio karticu. `nazad` mora da ostane na našem sajtu i ne sme da vodi na `/prijava` ni `/api`; inače ide na početnu. Ne prolaze ni `//primer.rs`, `/\primer.rs` ni `nazad` naveden dva puta.
 15. Prijavljen korisnik koji otvori `/prijava` ide odmah na `nazad` ili na početnu, po istom pravilu.
 16. Zaglavlje posetiocu prikazuje „Prijavi se“, a prijavljenom njegovo ime na polici i dugme „Odjavi se“. Predugačko ime se skraćuje sa tri tačke. Tačno stanje je već u HTML-u koji sajt pošalje, pa nema treptaja.
-17. Ako podaci o korisniku ne stignu za 2 sekunde ili stigne greška, stranica se prikazuje normalno, a zaglavlje nema ni „Prijavi se“ ni ime. Bez kolačića sajt ne pita server ko je prijavljen.
+17. Istekla sesija (401) znači posetilac, pa se vidi „Prijavi se“. Ako podaci o korisniku ne stignu za 2 sekunde ili stigne neka druga greška, stranica se prikazuje normalno, a zaglavlje nema ni „Prijavi se“ ni ime. Bez kolačića sajt ne pita server ko je prijavljen.
 18. Na stranici stripa posetilac vidi „Prijavi se da vodiš svoju policu i ocenjuješ stripove“, sa linkovima za prijavu i registraciju. Prijavljen korisnik taj poziv ne vidi.
-19. Dok se forma šalje, dugme je isključeno, pa dupli klik ne šalje dva zahteva. Lozinka nikad ne ide u adresu stranice, ni kad se forma pošalje pre nego što se stranica učita do kraja.
+19. Dugme za slanje je isključeno dok sva polja nisu ispravna, dok se forma šalje i dok stranica nije spremna; tada ne radi ni Enter. Zato dupli klik ne šalje dva zahteva, a lozinka nikad ne ide u adresu stranice.
 20. Kad server ne radi, odgovori nešto neočekivano ili ćuti duže od 10 sekundi, forma kaže „Nešto je puklo, probaj ponovo“, a upisano ostaje.
 21. Greške prikazuje sajt, ne browser. Dugme sa okom prikazuje i sakriva lozinku. Naslovi su „Prijava | Stripoteka“ i „Registracija | Stripoteka“. Stranica radi na telefonu širine 390 px i može da se popuni samo tastaturom.
 
 **Zaštita**
 
 22. O prijavljenom korisniku server vraća samo ime na polici i adresu profila. Ključ sesije ide samo u kolačić. Lozinke, njihovog šifrovanog oblika i ključa sesije nema ni u odgovoru ni u logu, ni posle greške.
-23. Server zna adresu našeg sajta iz podešavanja. Upis koji browser pošalje sa drugog sajta dobija 403, i na javnim adresama.
+23. Server zna adresu našeg sajta iz podešavanja. Upis koji browser pošalje sa drugog sajta dobija 403 pre nego što se išta promeni, na svim adresama: i pri registraciji, prijavi i odjavi.
 24. Svaka adresa servera bez prijave vraća 401, osim onih označenih kao javne: katalog, registracija, prijava i odjava.
 
 **Svesna odluka:** registracija otkriva da email već ima nalog. Da to sakrijemo, morali bismo da šaljemo mejlove.
@@ -66,7 +66,7 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 | --- | --- | --- |
 | `POST /auth/sign-up` | `shelfName`, `email`, `password` | 201, korisnika i kolačić |
 | `POST /auth/sign-in` | `email`, `password` | 200, korisnika i kolačić. Nova prijava u istom browseru zamenjuje staru |
-| `POST /auth/sign-out` | kolačić | uvek 204 i briše kolačić |
+| `POST /auth/sign-out` | kolačić | 204 i briše kolačić, i kad sesije više nema |
 | `GET /me` | kolačić | 200 i korisnika, ili 401 |
 
 Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška je `{ "errors": [{ "field": "email", "code": "EMAIL_TAKEN" }] }`; kad se ne odnosi na jedno polje, nema `field`.
@@ -99,7 +99,7 @@ Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška 
 
 | Paket | Gde | Zašto |
 | --- | --- | --- |
-| `@nestjs/authentication` | `api/` | Nestov paket za prijavu: sesije u našoj bazi, šifrovanje lozinki i zaštita iz pravila 9, 22 i 23. Kasnije i Google i nova lozinka |
+| `@nestjs/authentication` | `api/` | Nestov paket za prijavu: sesije u našoj bazi, šifrovanje lozinki i zaštita iz pravila 9 i 22. Kasnije i Google i nova lozinka. Pravilo 23 pokriva zaštita koja već postoji u Nest-u |
 | `@nestjs/throttler` | `api/` | Nestov paket za ograničenje broja pokušaja (pravilo 10) |
 | `zod` | `packages/schemas` | Pravila za forme, ista za server i sajt. Nest ih podržava bez dodatnih paketa |
 | `@tanstack/react-query` | `web/` | Već dogovoren u ADR 0016 |
@@ -121,7 +121,7 @@ Drugi pull request, server:
 
 Treći pull request, sajt:
 
-6. Prosleđivanje `/api/...`, React Query i servis za nalog.
+6. Prosleđivanje `/api/...`, React Query i servis za nalog. `ApiBase` dobija vreme čekanja po pozivu (pravila 17 i 20); uobičajenih 5 sekundi ostaje.
 7. Stranica `/prijava`, zaglavlje i poziv na stranici stripa.
 8. Playwright testovi za pravila 1, 7, 9, 10 i 12 do 21.
 9. Skill `add-page`: koraci za dodavanje stranice, napisani prema ovom kodu.
