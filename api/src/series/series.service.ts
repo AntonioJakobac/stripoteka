@@ -1,23 +1,15 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { compareNumbers, compareText, sortByName } from '../common/sorting.js';
 import { visibleCover } from '../common/visible-cover.js';
-import { PrismaService } from '../prisma/prisma.service.js';
 import { SeriesDto, SeriesListItemDto } from './series.dto.js';
+import { SeriesRepository } from './series.repository.js';
 
 @Injectable()
 export class SeriesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly repository: SeriesRepository) {}
 
   async findAll(): Promise<SeriesListItemDto[]> {
-    const series = await this.prisma.series.findMany({
-      select: {
-        slug: true,
-        name: true,
-        finished: true,
-        publisher: { select: { slug: true, name: true } },
-        _count: { select: { editions: true } },
-      },
-    });
+    const series = await this.repository.findAll();
 
     return sortByName(series).map(({ _count, ...item }) => ({
       ...item,
@@ -26,26 +18,7 @@ export class SeriesService {
   }
 
   async findOne(slug: string): Promise<SeriesDto> {
-    const series = await this.prisma.series.findUnique({
-      where: { slug },
-      select: {
-        slug: true,
-        name: true,
-        description: true,
-        finished: true,
-        publisher: { select: { slug: true, name: true } },
-        editions: {
-          select: {
-            slug: true,
-            title: true,
-            number: true,
-            year: true,
-            coverPath: true,
-            coverAllowed: true,
-          },
-        },
-      },
-    });
+    const series = await this.repository.findBySlug(slug);
     if (!series) {
       throw new NotFoundException();
     }

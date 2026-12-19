@@ -1,0 +1,42 @@
+import { Injectable } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service.js';
+
+const link = { select: { slug: true, name: true } } as const;
+
+@Injectable()
+export class EditionsRepository {
+  constructor(private readonly prisma: PrismaService) {}
+
+  findBySlug(slug: string) {
+    return this.prisma.edition.findUnique({
+      where: { slug },
+      select: {
+        slug: true,
+        title: true,
+        number: true,
+        year: true,
+        pageCount: true,
+        coverPath: true,
+        coverAllowed: true,
+        series: { select: { slug: true, name: true, publisher: link } },
+        authors: {
+          select: { role: true, author: { select: { name: true } } },
+        },
+        work: {
+          select: {
+            description: true,
+            editions: {
+              where: { slug: { not: slug } },
+              select: {
+                slug: true,
+                title: true,
+                year: true,
+                series: { select: { publisher: link } },
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+}

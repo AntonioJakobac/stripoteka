@@ -432,19 +432,34 @@ export class PrismaModule {}
 ### Modul koji koristi bazu: izdanja
 
 ```ts
-// src/editions/editions.service.ts
-import { Injectable, NotFoundException } from '@nestjs/common';
+// src/editions/editions.repository.ts
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
-export class EditionsService {
+export class EditionsRepository {
   constructor(private readonly prisma: PrismaService) {}   // NestJS ubaci PrismaService
 
-  async findOne(id: number) {
-    const edition = await this.prisma.edition.findUnique({
+  findById(id: number) {
+    return this.prisma.edition.findUnique({
       where: { id },
       include: { series: { include: { publisher: true } } },
     });
+  }
+}
+```
+
+```ts
+// src/editions/editions.service.ts
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { EditionsRepository } from './editions.repository.js';
+
+@Injectable()
+export class EditionsService {
+  constructor(private readonly repository: EditionsRepository) {}
+
+  async findOne(id: number) {
+    const edition = await this.repository.findById(id);
     if (!edition) {
       throw new NotFoundException();   // sajt dobija grešku 404
     }
@@ -472,16 +487,17 @@ export class EditionsController {
 Podela posla:
 
 - **Controller:** adrese i ulazni podaci. Ne zna za bazu.
-- **Service:** pravila („izdanje ne postoji → 404“, „samo urednik menja katalog“) i pozivi Prisme.
+- **Service:** pravila („izdanje ne postoji → 404“, „samo urednik menja katalog“). Ne zna za Prismu.
+- **Repository:** upiti u bazu. Ne zna za pravila.
 - **PrismaService:** veza sa bazom.
 
 ### Kako se ovo testira
 
-U unit testu servis ne treba pravu bazu: umesto `PrismaService` dobije lažnu verziju napravljenu sa `vi.fn()`:
+U unit testu servis ne treba pravu bazu: umesto repository klase dobije lažnu verziju napravljenu sa `vi.fn()`:
 
 ```ts
-const prisma = { edition: { findUnique: vi.fn().mockResolvedValue(null) } };
-const service = new EditionsService(prisma as never);
+const repository = { findById: vi.fn().mockResolvedValue(null) };
+const service = new EditionsService(repository as never);
 
 await expect(service.findOne(99)).rejects.toThrow(NotFoundException);
 ```

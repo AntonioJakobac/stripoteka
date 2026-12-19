@@ -26,7 +26,7 @@ PostgreSQL 18 radi u Docker-u (`docker-compose.yml`). Podešavanja su u `.env`, 
 
 ## Prisma
 
-Šema je u `prisma/schema.prisma`, a migracije u `prisma/migrations/`. Server bazu koristi samo preko `PrismaService` (`src/prisma/`). Generisani kod je u `src/generated/prisma/`; ne menja se ručno i nije u git-u.
+Šema je u `prisma/schema.prisma`, a migracije u `prisma/migrations/`. Bazu preko `PrismaService` (`src/prisma/`) koriste samo `*.repository.ts` klase, probni podaci (`src/seed/`) i testovi. Generisani kod je u `src/generated/prisma/`; ne menja se ručno i nije u git-u.
 
 - `npx prisma migrate dev --name <ime>`: posle izmene šeme pravi novu migraciju i menja bazu
 - `npx prisma generate`: ponovo generiše kod. Pokreni ga posle svake migracije i posle `git pull`; `migrate dev` to ne radi sam
@@ -51,7 +51,7 @@ Pravila:
 
 - `src/main.ts` pravi aplikaciju i sluša na portu `PORT` (podrazumevano 3000).
 - `src/app.module.ts` je glavni modul i uvozi sve ostale.
-- Svaki modul ima kontroler (adrese), servis (pravila i baza) i `*.dto.ts` (oblik odgovora). Server vraća samo polja iz DTO-a, nikad ceo red iz baze.
+- Svaki modul ima kontroler (adrese), servis (pravila), repository (upiti u bazu) i `*.dto.ts` (oblik odgovora). Kontroler zove servis, a servis zove repository; servis nikad ne koristi Prismu direktno (ADR 0012). Server vraća samo polja iz DTO-a, nikad ceo red iz baze.
 - E2e testovi dele lokalnu bazu: svaki red koji dodaju ima svoj prefiks i briše se na kraju.
 - Unit testovi stoje pored koda kao `*.spec.ts`, a e2e testovi su u `test/`.
 - Svaki deo servera je poseban modul u `src/` (spisak je u tehničkom dokumentu).

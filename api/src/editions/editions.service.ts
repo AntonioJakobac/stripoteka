@@ -1,46 +1,15 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { compareNumbers, compareText, sortByName } from '../common/sorting.js';
 import { visibleCover } from '../common/visible-cover.js';
-import { PrismaService } from '../prisma/prisma.service.js';
 import { EditionDto } from './editions.dto.js';
-
-const link = { select: { slug: true, name: true } } as const;
+import { EditionsRepository } from './editions.repository.js';
 
 @Injectable()
 export class EditionsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly repository: EditionsRepository) {}
 
   async findOne(slug: string): Promise<EditionDto> {
-    const edition = await this.prisma.edition.findUnique({
-      where: { slug },
-      select: {
-        slug: true,
-        title: true,
-        number: true,
-        year: true,
-        pageCount: true,
-        coverPath: true,
-        coverAllowed: true,
-        series: { select: { slug: true, name: true, publisher: link } },
-        authors: {
-          select: { role: true, author: { select: { name: true } } },
-        },
-        work: {
-          select: {
-            description: true,
-            editions: {
-              where: { slug: { not: slug } },
-              select: {
-                slug: true,
-                title: true,
-                year: true,
-                series: { select: { publisher: link } },
-              },
-            },
-          },
-        },
-      },
-    });
+    const edition = await this.repository.findBySlug(slug);
     if (!edition) {
       throw new NotFoundException();
     }
