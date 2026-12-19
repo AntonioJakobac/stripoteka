@@ -146,7 +146,7 @@ Sve je u jednom repozitorijumu, `stripoteka`: server, sajt, dokumenti i dizajn, 
 | `docs/`, `dizajn/` | Plan, tehnički dokument, specifikacije feature-a, odluke (`docs/adr/`), lekcije, dizajn |
 | `.claude/` | Agenti dizajner, developer i tester |
 
-Glavni `CLAUDE.md` u korenu se učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u tim folderima. Izmena koja dira i server i sajt ide u isti pull request.
+Glavni `CLAUDE.md` u korenu se učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u tim folderima. Funkcija koja ima i server i sajt ide u dva pull requesta: prvo server, pa sajt.
 
 Sve u kodu i git-u je na engleskom (imena, tabele, commit poruke), a tekst na sajtu i adrese stranica na srpskom.
 
@@ -188,6 +188,7 @@ Za sada sve radi samo lokalno, a hosting biramo pred zatvorenu betu.
 
 - **Tajni podaci** (lozinka baze, ključevi) su samo u `.env` fajlu, koji ne ide na GitHub; u repozitorijumu je `.env.example` sa praznim vrednostima.
 - **Predlozi za hosting**, da se odluči pred betu: jednostavan servis koji se povezuje sa GitHub-om (Railway ili Render, oko 5 do 20 evra mesečno), ili svoj server (Hetzner VPS, oko 5 evra, ali više podešavanja). Cene su okvirne i treba ih proveriti tada.
+- **Proveriti kad izaberemo hosting:** šta posetilac vidi kad server ne radi. Posrednik ispred servera (program koji prosleđuje zahteve) može tada sam da odgovori 404, pa bi sajt za postojeći strip rekao „Nema te stranice“ umesto „Nešto je puklo“. Sajt treba da veruje samo odgovoru 404 koji je poslao naš server.
 
 ## Otvorena pitanja
 

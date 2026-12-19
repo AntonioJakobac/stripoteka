@@ -5,9 +5,9 @@ Svaka funkcija prolazi istih sedam koraka. Korisnik odlučuje na tri mesta: šta
 | Korak | Ko radi | Šta nastaje | Gotovo je kad |
 | --- | --- | --- | --- |
 | 1. Izbor | **korisnik** | jedna stavka iz plana | zna se šta se radi, a šta ne |
-| 2. Specifikacija | Claude piše, **korisnik odobrava** | `docs/specs/<ime>.md` | nema otvorenih pitanja |
+| 2. Specifikacija | Claude piše, tester traži rupe, **korisnik odobrava** | `docs/specs/<ime>.md` | nema otvorenih pitanja |
 | 3. Kod | Claude | grana `feature/<ime>` i mali commitovi | build i lint prolaze |
-| 4. Testovi | Claude | test za svako pravilo iz specifikacije | svi testovi prolaze |
+| 4. Testovi | tester | test za svako pravilo iz specifikacije koje se tiče ovog dela | svi testovi prolaze |
 | 5. Pull request | Claude | opis: šta je urađeno i kako se proverava | PR je otvoren |
 | 6. Pregled koda | `/code-review` | spisak primedbi | svaka je ispravljena ili objašnjena, a pregledan je i poslednji commit |
 | 7. Merge | **korisnik** | izmena u `main` | lokalna grana je obrisana |
@@ -56,16 +56,19 @@ Hook i zabrana su podešeni u `.claude/settings.json`, a kod hook-a je u `.claud
 
 ## Agenti
 
-Prvu funkciju Claude radi sam. Posle nje odlučujemo koje korake preuzimaju agenti, na osnovu toga gde je zaista zapinjalo. Početni predlog:
+Agent kreće bez znanja o dosadašnjem razgovoru. Zato ga zovemo samo tamo gde je svež pogled prednost. Dogovoreno posle prve funkcije:
 
-| Korak | Agent | Zašto baš tu |
+| Agent | Kada | Zašto |
 | --- | --- | --- |
-| Ekrani kojih nema u dizajnu | dizajner | poznaje stil i kanvas |
-| Kod | developer | samo kad su delovi nezavisni, npr. server i sajt u isto vreme |
-| Testovi | tester | piše ih po specifikaciji, ne po kodu |
-| Pregled koda | reviewer (još ne postoji) | ne zna kako je kod nastao, pa lakše vidi grešku |
+| tester | uvek, dva puta: pre koda traži rupe u specifikaciji, posle koda piše testove po njoj | većina grešaka u katalogu bila je u retkim slučajevima kojih nije bilo u specifikaciji |
+| dizajner | samo kad ekrana nema u dizajnu | poznaje stil i kanvas |
+| developer | za sada ne | sajt čeka server, pa nema posla koji može da ide u isto vreme |
 
-Agenti ne rade commit, push ni merge.
+Poseban agent za pregled koda nam ne treba: `/code-review` već gleda kod bez znanja kako je nastao.
+
+Kad funkcija ima i server i sajt, svaki deo je poseban pull request: prvo server, pa sajt. Koraci od 3 do 7 se tada ponavljaju, a testovi pokrivaju samo pravila za deo koji se tada pravi.
+
+Agenti ne rade commit, push ni merge. Njihova uputstva su u `.claude/agents/`. Kad se promeni odluka koja piše u njima, menjaju se i ona.
 
 ## Redosled funkcija
 
