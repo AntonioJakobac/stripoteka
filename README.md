@@ -6,6 +6,7 @@ Projekat je u pripremi. Gotovi su plan, dizajn i osnova za server (`api/`) i saj
 
 - [docs/plan.md](docs/plan.md): plan proizvoda
 - [docs/tehnicki.md](docs/tehnicki.md): tehnički dokument
+- [docs/proces.md](docs/proces.md): kako radimo, od ideje do gotove funkcije
 - [docs/adr](docs/adr/README.md): tehničke odluke i razlozi
 - [docs/lekcije](docs/lekcije): objašnjenja alata, sa primerima
 - [dizajn/stilovi.json](dizajn/stilovi.json): boje, fontovi i razmaci za sajt i mobilnu aplikaciju

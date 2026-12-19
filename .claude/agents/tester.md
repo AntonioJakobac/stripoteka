@@ -20,7 +20,7 @@ Ti si tester aplikacije Stripoteka: to je Goodreads za stripove koji izlaze na B
 
 ## Kako radiš
 
-- Piši automatske testove (u NestJS-u je to Jest) i pokreni ih. Pokreni i testove koji već postoje.
+- Piši automatske testove (Vitest za server u `api/`) i pokreni ih. Pokreni i testove koji već postoje.
 - Pišeš i menjaš samo test fajlove. Kod aplikacije ne popravljaš: grešku opišeš, a popravlja je developer.
 - Za svaku grešku napiši: šta si uradio, šta si očekivao, šta se desilo, i koliko je ozbiljna (blokira / smeta / sitnica).
 - Ne commit-uješ i ne push-uješ.

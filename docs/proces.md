@@ -1,0 +1,72 @@
+# Kako radimo: od ideje do gotove funkcije
+
+Svaka funkcija prolazi istih sedam koraka. Korisnik odlučuje na tri mesta: šta se radi, da li je specifikacija dobra i da li izmena ulazi u `main`.
+
+| Korak | Ko radi | Šta nastaje | Gotovo je kad |
+| --- | --- | --- | --- |
+| 1. Izbor | **korisnik** | jedna stavka iz plana | zna se šta se radi, a šta ne |
+| 2. Specifikacija | Claude piše, **korisnik odobrava** | `docs/specs/<ime>.md` | nema otvorenih pitanja |
+| 3. Kod | Claude | grana `feature/<ime>` i mali commitovi | build i lint prolaze |
+| 4. Testovi | Claude | test za svako pravilo iz specifikacije | svi testovi prolaze |
+| 5. Pull request | Claude | opis: šta je urađeno i kako se proverava | PR je otvoren |
+| 6. Pregled koda | `/code-review` | spisak primedbi | svaka je ispravljena ili objašnjena |
+| 7. Merge | **korisnik** | izmena u `main` | lokalna grana je obrisana |
+
+Posle svakog koraka korisnik dobija kratko objašnjenje: šta je urađeno, zašto i šta je novo za učenje.
+
+## Šta piše u specifikaciji
+
+Specifikacija je kratka, najviše dve strane:
+
+- **Šta i za koga:** jedna ili dve rečenice.
+- **Šta ne radimo sada:** da funkcija ne poraste usput.
+- **Pravila:** numerisana, svako takvo da može da se proveri testom.
+- **Ko šta sme:** posetilac, korisnik, urednik.
+- **Adrese i podaci:** šta server prima i vraća, i koje tabele se menjaju.
+- **Ekrani:** koji ekran iz dizajna, i šta se vidi kad nema podataka ili kad dođe do greške.
+- **Koraci:** redosled kojim se pravi.
+
+Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocenjivanje.“
+
+## Kad je funkcija gotova
+
+- Svako pravilo iz specifikacije je ispunjeno i ima test.
+- Build, lint i svi testovi prolaze.
+- Stranica je pogledana u browseru, na širokom ekranu i na širini telefona.
+- Zabrane proverava server, ne samo sajt.
+- Nov paket ima ADR, a izmenjena odluka je upisana i u dokumente.
+
+## Pravila za pull request
+
+- Jedan pull request je jedna celina. Ako pređe oko 400 redova koda (bez `package-lock.json` i generisanih fajlova), delimo ga.
+- Primedbe iz pregleda prvo vidi korisnik. Ispravke idu na istu granu.
+- Ako testovi ne prolaze, to piše u pull requestu. Ništa se ne prećutkuje.
+
+## Agenti
+
+Prvu funkciju Claude radi sam. Posle nje odlučujemo koje korake preuzimaju agenti, na osnovu toga gde je zaista zapinjalo. Početni predlog:
+
+| Korak | Agent | Zašto baš tu |
+| --- | --- | --- |
+| Ekrani kojih nema u dizajnu | dizajner | poznaje stil i kanvas |
+| Kod | developer | samo kad su delovi nezavisni, npr. server i sajt u isto vreme |
+| Testovi | tester | piše ih po specifikaciji, ne po kodu |
+| Pregled koda | reviewer (još ne postoji) | ne zna kako je kod nastao, pa lakše vidi grešku |
+
+Agenti ne rade commit, push ni merge.
+
+## Predlog redosleda funkcija
+
+1. **Prikaz kataloga:** stranice izdavača, serijala i stripa, sa izmišljenim probnim podacima.
+2. **Nalog:** registracija i prijava.
+3. **Admin deo:** unos i izmena kataloga. Traži nalog, jer samo urednik sme da menja.
+4. **Pretraga.**
+5. **Police.**
+6. **Ocene i utisci.**
+
+Katalog je prvi jer sve ostalo zavisi od njega, a čitanje kataloga ne traži nalog.
+
+## Još nije odlučeno
+
+- **Automatske provere na GitHub-u (CI):** build, lint i testovi na svakom pull requestu. Predlog je da se dodaju pre prve funkcije, dok je projekat mali.
+- **Zaštita grane `main`:** GitHub odbija direktan push. Predlog je da se uključi zajedno sa CI.
