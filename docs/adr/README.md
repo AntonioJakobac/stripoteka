@@ -20,6 +20,7 @@ Jedan fajl je jedna tehnička odluka. Šta je ADR i kad se piše: [../lekcije/st
 | [0014](0014-playwright-testovi.md) | Sajt se testira u pravom browseru (Playwright) | 2026-12-19 | prihvaćeno |
 | [0015](0015-axios-i-api-servisi.md) | Sajt zove server kroz API servise (axios) | 2026-12-19 | prihvaćeno |
 | [0016](0016-gde-sajt-drzi-podatke.md) | Gde sajt drži podatke | 2026-12-19 | prihvaćeno |
+| [0017](0017-zajednicke-zod-seme.md) | Pravila za forme su zajedničke zod šeme | 2026-12-19 | prihvaćeno |
 
 ## Kako se dodaje nova odluka
 

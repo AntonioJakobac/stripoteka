@@ -42,8 +42,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: api/package-lock.json
+      # Installs all workspaces and builds packages/schemas.
       - run: npm ci
+        working-directory: .
+      - run: npx prettier --check "{src,test}/**/*.ts" && npm run lint && npm test
+        working-directory: packages/schemas
       - run: npx prisma generate
       - run: npx prettier --check "src/**/*.ts" "test/**/*.ts" "!src/generated/**"
       - run: npm run lint
@@ -82,16 +85,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: |
-            web/package-lock.json
-            api/package-lock.json
       - run: npm ci
+        working-directory: .
       - run: npx prettier --check "{src,tests}/**/*.{ts,tsx,css}" "*.ts"
       - run: npm run api-types
       - run: git diff --exit-code src/lib/api-types.ts
       - run: npm run lint
       # The browser tests run against the real API and its test data.
-      - run: npm ci && npx prisma generate && npx prisma migrate deploy
+      - run: npx prisma generate && npx prisma migrate deploy
         working-directory: api
       - run: npx playwright install --with-deps --only-shell chromium
       - run: npm run test:e2e

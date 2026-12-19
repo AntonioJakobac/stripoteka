@@ -19,10 +19,17 @@ Onlajn verzije su glavne, a `docs/` su kopije za čitanje. Kad se neka odluka pr
 stripoteka/   jedan repozitorijum za ceo projekat
 ├── api/      server (NestJS, Prisma, PostgreSQL), pravila u api/CLAUDE.md
 ├── web/      sajt (Next.js), pravila u web/CLAUDE.md
+├── packages/ kod koji dele server i sajt (zod šeme za forme)
 ├── docs/     plan, tehnički dokument, specifikacije, odluke (adr), lekcije
 ├── dizajn/   kopija dizajna i stilovi
 └── .claude/  agenti
 ```
+
+`api/`, `web/` i `packages/*` su jedan npm workspace:
+
+- Paketi se instaliraju samo iz korena, komandom `npm install`. Ona pravi i build šema.
+- Posle izmene u `packages/schemas` pokreni tamo `npm run build`, `npm run lint` i `npm test`. Bez build-a server i sajt vide staru šemu.
+- U `packages/schemas` idu samo pravila za podatke koje sajt šalje. Tipove odgovora sajt dobija iz `openapi.json` (ADR 0017).
 
 ## Jezik
 

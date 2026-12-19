@@ -511,8 +511,8 @@ E2e testovi rade sa pravom bazom u Docker-u, da proverimo i SQL i pravila baze.
 ### Prvi put, na novom računaru
 
 ```bash
+npm install                    # u korenu projekta: skine pakete za server i sajt
 cd api
-npm install                    # skine pakete
 cp .env.example .env           # pa u .env upiši svoju lozinku na dva mesta
 docker compose up -d           # pokrene bazu
 npx prisma migrate dev         # napravi sve tabele iz migracija
