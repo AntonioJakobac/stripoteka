@@ -1,6 +1,9 @@
 import { Container } from '@/components/container';
 import { SeriesGrid } from '@/components/series-grid';
-import { getAllSeries } from '@/lib/api';
+import { pageData } from '@/lib/page-data';
+import { seriesApi } from '@/services/http/series';
+
+const getAllSeries = pageData(() => seriesApi.getAll());
 
 export default async function HomePage() {
   const series = await getAllSeries();

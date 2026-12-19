@@ -22,12 +22,23 @@ Posle svake izmene pokreni build, lint i testove.
 
 ## Raspored
 
-- `src/app/`: stranice. Svaka stranica sama uzima svoje podatke i ima svoj naslov i opis.
-- `src/components/`: delovi koje koristi više stranica.
-- `src/lib/api.ts`: jedino mesto koje zove server, na adresi `API_URL`. Kad server vrati 404, prikazuje se „Nema te stranice“, a za druge greške „Nešto je puklo“.
+- `src/app/`: stranice. Svaka stranica sama uzima svoje podatke i ima svoj naslov i opis. Veći delovi stranice su u komponentama.
+- `src/components/`: delovi koje koristi više stranica. Delovi jedne stranice su u podfolderu, npr. `components/series/`.
+- `src/services/http/`: jedino mesto koje zove server, na adresi `API_URL`. Po jedan servis za svaki deo servera, npr. `series.ts`; svi nasleđuju `ApiBase` i vraćaju `ApiError` kad poziv ne uspe. Axios se koristi samo u `api-base.ts`.
+- `src/lib/page-data.ts`: `pageData` je način na koji stranica zove servis. Kad server vrati 404, prikazuje se „Nema te stranice“, a za druge greške „Nešto je puklo“.
 - `src/lib/plural.ts`: slaganje broja i imenice (1 broj, 2 broja, 5 brojeva).
 - `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije.
 - Stranica ne sme da dobije `loading.tsx` ako može da vrati 404: tada Next pošalje 200 pre nego što sazna da stranice nema.
+
+## Podaci, forme i stanje
+
+Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se dodaju kad prvi put zatrebaju.
+
+- Javne stranice kataloga zovu servis na serveru, kroz `pageData`.
+- Podaci koje korisnik menja ili traži (police, ocene, pretraga) idu kroz React Query hookove u `src/hooks/queries/`.
+- Svaka forma ima svoj hook u `src/hooks/forms/`: polja, greške i slanje. Komponenta samo crta.
+- Stanje ekrana koje deli više komponenti ide u Redux Toolkit slice, u `src/store/`. Podaci sa servera ne idu u Redux.
+- Jedan fajl ima jednu ulogu. Kad naraste, deli se.
 
 ## Stilovi
 

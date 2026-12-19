@@ -1,0 +1,28 @@
+import Link from 'next/link';
+import { BlankCover } from '@/components/blank-cover';
+import type { Edition } from '@/services/http/editions';
+import { EditionFacts } from './edition-facts';
+
+export function EditionHeader({ edition }: { edition: Edition }) {
+  const { title, number, description, series } = edition;
+
+  return (
+    <section className="flex flex-wrap border-b-3 border-ink">
+      <div className="dots-sky grid flex-[1_1_340px] place-items-center px-8 pt-8 pb-10 md:pt-14 md:pb-16">
+        <div className="w-full max-w-52 shadow-panel md:max-w-90">
+          <BlankCover title={title} />
+        </div>
+      </div>
+      <div className="min-w-0 flex-[1.4_1_min(100%,480px)] px-[max(16px,4%)] py-6 md:py-12">
+        <Link href={`/serijal/${series.slug}`} className="font-extrabold">
+          {number === null ? series.name : `${series.name}, broj ${number}`}
+        </Link>
+        <h1 className="mt-2 mb-3 font-title text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
+          {title}
+        </h1>
+        {description && <p className="max-w-[60ch] text-lg">{description}</p>}
+        <EditionFacts edition={edition} />
+      </div>
+    </section>
+  );
+}

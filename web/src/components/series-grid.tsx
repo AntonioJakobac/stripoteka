@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import type { SeriesSummary } from '@/lib/api';
 import { countOf, ISSUE } from '@/lib/plural';
+import type { SeriesSummary } from '@/services/http/series';
 import { BlankCover } from './blank-cover';
 import { buttonClass } from './button-class';
 

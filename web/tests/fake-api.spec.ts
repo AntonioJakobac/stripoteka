@@ -28,6 +28,7 @@ const replyWith =
   };
 
 const BROKEN = 'Nešto je puklo, probaj ponovo';
+const BROKEN_TITLE = 'Nešto je puklo | Stripoteka';
 
 test('rule 13: says something broke, and recovers on retry', async ({
   page,
@@ -45,20 +46,37 @@ test('rule 13: says something broke, and recovers on retry', async ({
     await expect(page.getByRole('main')).toContainText(
       'U katalogu još nema serijala.',
     );
+    await expect(page).toHaveTitle('Stripoteka');
   });
 });
 
-test('rule 13: gives up on a server that never answers', async ({ page }) => {
-  await withFakeApi(
-    () => {},
-    async () => {
+for (const path of ['/', '/strip/x', '/serijal/x', '/izdavac/x']) {
+  test(`rule 16: ${path} has a title when the server is down`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(BROKEN);
+    await expect(page).toHaveTitle(BROKEN_TITLE);
+  });
+}
+
+const stuckServers: Record<string, RequestListener> = {
+  'never answers': () => {},
+  'stops halfway through the answer': (_request, reply) => {
+    reply.setHeader('Content-Type', 'application/json').write('{');
+  },
+};
+
+for (const [name, listener] of Object.entries(stuckServers)) {
+  test(`rule 13: gives up on a server that ${name}`, async ({ page }) => {
+    await withFakeApi(listener, async () => {
       await page.goto('/strip/x', { waitUntil: 'commit', timeout: 8_000 });
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(BROKEN, {
         timeout: 3_000,
       });
-    },
-  );
-});
+    });
+  });
+}
 
 test('asks the API once for a page and its title', async ({ page }) => {
   const requests: (string | undefined)[] = [];
