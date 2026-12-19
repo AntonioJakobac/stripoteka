@@ -50,11 +50,23 @@ Pravila:
 ## Raspored
 
 - `src/main.ts` pravi aplikaciju i sluša na portu `PORT` (podrazumevano 3000).
+- `src/configure-app.ts` uključuje zaštite i provere koje važe za ceo server. Koriste ga i `main.ts` i testovi.
+- `src/settings.ts` čita podešavanja iz okruženja. Novo podešavanje ide tu i u `.env.example`.
 - `src/app.module.ts` je glavni modul i uvozi sve ostale.
 - Svaki modul ima kontroler (adrese), servis (pravila), repository (upiti u bazu) i `*.dto.ts` (oblik odgovora). Kontroler zove servis, a servis zove repository; servis nikad ne koristi Prismu direktno (ADR 0012). Server vraća samo polja iz DTO-a, nikad ceo red iz baze.
 - E2e testovi dele lokalnu bazu: svaki red koji dodaju ima svoj prefiks i briše se na kraju.
 - Unit testovi stoje pored koda kao `*.spec.ts`, a e2e testovi su u `test/`.
 - Svaki deo servera je poseban modul u `src/` (spisak je u tehničkom dokumentu).
+
+## Adrese
+
+Za dodavanje adrese koristi skill `add-endpoint`.
+
+- Svaka adresa traži prijavu, osim kad ima `@Public()`. Javna može da bude samo ako to piše u specifikaciji.
+- Ko je prijavljen daje `@CurrentUser()`. Korisnika nikad ne uzimaj iz tela ili adrese zahteva.
+- Podatke iz forme proverava zod šema iz `@stripoteka/schemas`: `@Body({ schema })`.
+- Greška koju sajt prikazuje je kod, ne tekst: `apiError(status, [{ field, code }])`.
+- `GET` nikad ne menja podatke, jer zaštita od tuđih sajtova proverava samo ostale metode.
 
 ## Testovi
 
