@@ -80,7 +80,7 @@ Agenti ne rade commit, push ni merge. Njihova uputstva su u `.claude/agents/`. K
 
 1. **Prikaz kataloga:** stranice izdavača, serijala i stripa, sa izmišljenim probnim podacima.
 2. **Nalog:** registracija i prijava.
-3. **Admin deo:** unos i izmena kataloga. Traži nalog, jer samo urednik sme da menja.
+3. **Admin deo**, u tri funkcije: unos kataloga, korice, masovni uvoz. Traži nalog, jer samo urednik sme da menja.
 4. **Pretraga.**
 5. **Police.**
 6. **Ocene i utisci.**
