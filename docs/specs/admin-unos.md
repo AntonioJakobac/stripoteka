@@ -1,6 +1,6 @@
 # Admin: unos kataloga
 
-- **Status:** predlog
+- **Status:** odobreno
 - **Grane:** `feature/admin-api`, pa `feature/admin-web`
 - **Ekrani:** `Admin` u `dizajn/prototip/`; spiskove i forme za serijal, izdavača i autora tek treba nacrtati
 
@@ -143,7 +143,7 @@ Serijal ima i oznaku „završen“. Greška u redu autora kaže i koji je red.
 
 ## Izmene drugih dokumenata
 
-Uz prvi pull request sa kodom: pravilo 22 u `nalog.md` (`isEditor`), a u tehničkom dokumentu ime komande i to da posetilac sa `/admin` ide na prijavu, a ne na početnu.
+Uz prvi pull request sa kodom: pravilo 22 u `nalog.md` (`isEditor`), a u tehničkom dokumentu ime komande, brisanje (pravila 26 i 27) i to da posetilac sa `/admin` ide na prijavu, a ne na početnu.
 
 ## Novi paketi
 
