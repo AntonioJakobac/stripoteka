@@ -41,6 +41,14 @@ const replyWith =
 
 const BROKEN_TITLE = 'Nešto je puklo | Stripoteka';
 
+const SESSION = {
+  name: '__Host-sid',
+  value: 'x',
+  domain: 'localhost',
+  path: '/',
+  secure: true,
+};
+
 const edition = {
   title: 'Naslov',
   number: null,
@@ -158,13 +166,6 @@ test('asks the API once for a page and its title', async ({ page }) => {
 });
 
 test.describe('account', () => {
-  const SESSION = {
-    name: '__Host-sid',
-    value: 'x',
-    domain: 'localhost',
-    path: '/',
-    secure: true,
-  };
   const account = { shelfName: 'Jelena', slug: 'jelena' };
 
   /** The comic always opens; `answer` is for everything else. */
@@ -370,4 +371,228 @@ test.describe('on a phone', () => {
       await expectNoSidewaysScroll(page);
     });
   }
+});
+
+test.describe('admin', () => {
+  const editor = { shelfName: 'Jelena', slug: 'jelena', isEditor: true };
+  const publisher = { id: 1, name: 'Izdavač' };
+  const series = { id: 1, name: 'Serijal', publisher };
+  const comic = (id: number) => ({
+    id,
+    slug: `s-${id}`,
+    title: `Naslov ${id}`,
+    number: id,
+    year: 2024,
+    series,
+  });
+  const noComics = { items: [], total: 0, page: 1, lastPage: 1 };
+
+  const LISTS = {
+    '/admin': 'stripa',
+    '/admin/serijali': 'serijala',
+    '/admin/izdavaci': 'izdavača',
+    '/admin/autori': 'autora',
+  };
+  const PATHS = Object.keys(LISTS);
+
+  const editorAnd =
+    (answer: RequestListener): RequestListener =>
+    (request, reply) => {
+      const listener = request.url === '/me' ? replyWith(editor) : answer;
+      listener(request, reply);
+    };
+
+  const serverError: RequestListener = (_request, reply) => {
+    reply.writeHead(500).end('{}');
+  };
+
+  test.beforeEach(({ context }) => context.addCookies([SESSION]));
+
+  for (const path of PATHS) {
+    test(`rule 4: ${path} says something broke when nobody knows who is looking`, async ({
+      page,
+    }) => {
+      const expectBroken = async () => {
+        const response = await page.goto(path);
+        expect(response?.status()).toBe(500);
+        await expect(page).toHaveURL(path);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          BROKEN,
+        );
+        await expect(page).toHaveTitle(BROKEN_TITLE);
+        await expect(header(page)).toHaveText('StripotekaSerijali');
+      };
+      await expectBroken();
+      await withFakeApi(serverError, expectBroken);
+      await withFakeApi(() => {}, expectBroken);
+    });
+  }
+
+  test('rule 4: the panel recovers on retry', async ({ page }) => {
+    await page.goto('/admin');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(BROKEN);
+    await withFakeApi(editorAnd(replyWith(noComics)), async () => {
+      await page.getByRole('button', { name: 'Probaj ponovo' }).click();
+      await expect(page.getByRole('main')).toContainText(
+        'Još nema nijednog stripa.',
+      );
+    });
+  });
+
+  test('rule 28: a list that does not arrive is an error, not an empty list', async ({
+    page,
+  }) => {
+    await withFakeApi(editorAnd(serverError), async () => {
+      for (const path of PATHS) {
+        await page.goto(path);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          BROKEN,
+        );
+        await expect(page.getByRole('main')).not.toContainText('Još nema');
+      }
+    });
+  });
+
+  test('rule 5: no link to the panel when the server does not say who is an editor', async ({
+    page,
+  }) => {
+    const unclear = { shelfName: editor.shelfName, slug: editor.slug };
+    await withFakeApi(
+      (request, reply) => {
+        const body = request.url === '/me' ? unclear : edition;
+        replyWith(body)(request, reply);
+      },
+      async () => {
+        await page.goto('/strip/x');
+        await expectSignedIn(page, editor.shelfName);
+        await expect(header(page)).not.toContainText('Urednički panel');
+      },
+    );
+  });
+
+  test('rule 28: an empty list says so', async ({ page }) => {
+    await withFakeApi(
+      editorAnd((request, reply) => {
+        const isPaged = request.url?.startsWith('/admin/editions');
+        replyWith(isPaged ? noComics : [])(request, reply);
+      }),
+      async () => {
+        for (const [path, name] of Object.entries(LISTS)) {
+          await page.goto(path);
+          await expect(page.getByRole('main')).toContainText(
+            `Još nema nijednog ${name}.`,
+          );
+          await expect(page.getByRole('table')).toHaveCount(0);
+        }
+      },
+    );
+  });
+
+  test('rule 28: moving through the pages keeps the search', async ({
+    page,
+  }) => {
+    const searches = new Set<string | null>();
+    const q = 'č & 50%+#';
+    const main = page.getByRole('main');
+    const expectPage = async (number: number, first: string) => {
+      await expect(main).toContainText(`Strana ${number} od 3`);
+      await expect(main.getByRole('rowheader')).toHaveCount(50);
+      await expect(main.getByRole('rowheader').first()).toContainText(first);
+      await expect(page.getByRole('searchbox')).toHaveValue(q);
+    };
+    await withFakeApi(
+      editorAnd((request, reply) => {
+        const { searchParams } = new URL(request.url ?? '', 'http://x');
+        searches.add(searchParams.get('q'));
+        const number = Number(searchParams.get('page') ?? 1);
+        const items = Array.from({ length: 50 }, (_, index) =>
+          comic(200 - number * 50 - index),
+        );
+        const body = { items, total: 150, page: number, lastPage: 3 };
+        replyWith(body)(request, reply);
+      }),
+      async () => {
+        await page.goto(`/admin?q=${encodeURIComponent(q)}`);
+        await expectPage(1, 'Naslov 150');
+        await main.getByRole('link', { name: 'Sledeća' }).click();
+        await expectPage(2, 'Naslov 100');
+        await main.getByRole('link', { name: 'Sledeća' }).click();
+        await expectPage(3, 'Naslov 50');
+        await expect(main.getByRole('link', { name: 'Sledeća' })).toHaveCount(
+          0,
+        );
+        await main.getByRole('link', { name: 'Prethodna' }).click();
+        await expectPage(2, 'Naslov 100');
+      },
+    );
+    expect([...searches]).toEqual([q]);
+  });
+
+  test('rule 28: the total agrees with its noun', async ({ page }) => {
+    let total = 0;
+    await withFakeApi(
+      editorAnd((request, reply) => {
+        const body = { items: [comic(1)], total, page: 1, lastPage: 1 };
+        replyWith(body)(request, reply);
+      }),
+      async () => {
+        for (const text of [
+          '1 strip',
+          '2 stripa',
+          '5 stripova',
+          '11 stripova',
+          '21 strip',
+        ]) {
+          total = Number.parseInt(text, 10);
+          await page.goto('/admin');
+          await expect(
+            page.getByRole('main').getByText(text, { exact: true }),
+          ).toBeVisible();
+        }
+      },
+    );
+  });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    const word = 'Najnesrazmernodugačkijiizmišljeninaslov'.repeat(3);
+    const longPublisher = { id: 1, name: word };
+    const longSeries = { id: 1, name: word, publisher: longPublisher };
+    const longComic = {
+      ...comic(1),
+      title: word,
+      number: 9999,
+      series: longSeries,
+    };
+    const answers: [name: string, path: string, body: unknown][] = [
+      [
+        '/admin',
+        '/admin',
+        { items: [longComic], total: 99999, page: 500, lastPage: 2000 },
+      ],
+      ['/admin/serijali', '/admin/serijali', [longSeries]],
+      ['/admin/izdavaci', '/admin/izdavaci', [longPublisher]],
+      ['/admin/autori', '/admin/autori', [longPublisher]],
+      ['a search', `/admin?q=${encodeURIComponent(word)}`, noComics],
+    ];
+
+    for (const [name, path, body] of answers) {
+      test(`rule 8: a very long word does not widen ${name}`, async ({
+        page,
+      }) => {
+        await withFakeApi(editorAnd(replyWith(body)), async () => {
+          await page.goto(path);
+          await expect(page.getByRole('main')).toContainText(word);
+        });
+        await expectNoSidewaysScroll(page);
+        // The table hides what does not fit, so the width of the page is not enough.
+        const cells = page.getByRole('main').locator('table, th, td');
+        const cut = await cells.evaluateAll(
+          (all) => all.filter((e) => e.scrollWidth > e.clientWidth + 1).length,
+        );
+        expect(cut).toBe(0);
+      });
+    }
+  });
 });

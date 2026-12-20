@@ -1,3 +1,4 @@
+import Form from 'next/form';
 import Link from 'next/link';
 import { buttonClass } from '@/components/button-class';
 import { COMIC, countOf } from '@/lib/plural';
@@ -8,7 +9,7 @@ export function EditionsSearch({ search, total }: Props) {
   return (
     <>
       <search>
-        <form
+        <Form
           action="/admin"
           className="mb-5 flex flex-wrap items-end gap-x-4 gap-y-3"
         >
@@ -29,7 +30,7 @@ export function EditionsSearch({ search, total }: Props) {
           <button type="submit" className={`${buttonClass} min-h-13`}>
             Traži
           </button>
-        </form>
+        </Form>
       </search>
       <div className="mb-2 flex min-h-11 flex-wrap items-center gap-x-5 gap-y-1 font-extrabold">
         <p>
