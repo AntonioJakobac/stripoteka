@@ -6,4 +6,6 @@ const press =
 
 export const buttonClass = `${shape} ${press} bg-ink text-lamp shadow-[4px_4px_0_var(--color-armchair)] hover:text-lamp`;
 
+export const whiteButtonClass = `${shape} ${press} bg-white text-ink shadow-button hover:text-ink`;
+
 export const redButtonClass = `${shape} ${press} bg-armchair text-white shadow-button hover:text-white`;

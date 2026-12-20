@@ -4,6 +4,8 @@ import { SignInLink } from './account/sign-in-link';
 import { SignOutButton } from './account/sign-out-button';
 import { Container } from './container';
 
+const menuLinkClass = 'rounded-full px-4 leading-11 font-bold no-underline';
+
 export async function SiteHeader() {
   const visitor = await getVisitor();
 
@@ -17,13 +19,15 @@ export async function SiteHeader() {
           Stripoteka
         </Link>
         <div className="flex max-w-full min-w-0 flex-wrap items-center justify-end gap-x-3.5 gap-y-2">
-          <nav aria-label="Glavni meni">
-            <Link
-              href="/"
-              className="inline-block rounded-full px-4 leading-11 font-bold no-underline"
-            >
+          <nav aria-label="Glavni meni" className="flex flex-wrap">
+            <Link href="/" className={menuLinkClass}>
               Serijali
             </Link>
+            {typeof visitor === 'object' && visitor.isEditor && (
+              <Link href="/admin" className={menuLinkClass}>
+                Urednički panel
+              </Link>
+            )}
           </nav>
           {visitor === 'guest' && <SignInLink />}
           {typeof visitor === 'object' && (
