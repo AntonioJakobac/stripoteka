@@ -27,7 +27,11 @@ const client = axios.create({
   transitional: { silentJSONParsing: false },
 });
 
-type Options = { timeoutMs?: number; headers?: Record<string, string> };
+type Options = {
+  timeoutMs?: number;
+  headers?: Record<string, string>;
+  params?: Record<string, string | undefined>;
+};
 
 export abstract class ApiBase {
   protected get<T>(path: string, options?: Options) {
@@ -40,13 +44,14 @@ export abstract class ApiBase {
 
   private async request<T>(
     config: AxiosRequestConfig,
-    { timeoutMs = TIMEOUT_MS, headers }: Options = {},
+    { timeoutMs = TIMEOUT_MS, headers, params }: Options = {},
   ): Promise<T> {
     const name = `${config.method} ${config.url}`;
     try {
       const { data, status } = await client.request<T | ''>({
         ...config,
         headers,
+        params,
         // The axios `timeout` option keeps waiting while data trickles in.
         signal: AbortSignal.timeout(timeoutMs),
       });

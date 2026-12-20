@@ -5,7 +5,7 @@ import {
   type Locator,
   type Page,
 } from '@playwright/test';
-import { TEST_EMAIL_PREFIX } from './delete-accounts';
+import { runSql, TEST_EMAIL_PREFIX } from './database';
 
 export const COMIC = '/strip/kapetan-bura-12';
 export const BROKEN = 'Nešto je puklo, probaj ponovo';
@@ -30,6 +30,15 @@ export async function createAccount(
 ) {
   const response = await request.post('/api/auth/sign-up', { data: account });
   expect(response.status()).toBe(201);
+  return account;
+}
+
+/** Like `npm run editor -- add <email>` in api/, without another build. */
+export async function createEditor(request: APIRequestContext) {
+  const account = await createAccount(request);
+  runSql(
+    `UPDATE "User" SET "isEditor" = true WHERE "email" = '${account.email}';`,
+  );
   return account;
 }
 

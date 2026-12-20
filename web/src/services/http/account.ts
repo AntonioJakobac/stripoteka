@@ -2,6 +2,7 @@ import type { SignIn, SignUp } from '@stripoteka/schemas';
 import { ApiBase, type Schemas } from './api-base';
 
 export type Account = Schemas['AccountDto'];
+export type CurrentUser = Schemas['CurrentUserDto'];
 
 const FORM = { timeoutMs: 10_000 };
 
@@ -20,7 +21,7 @@ class AccountApi extends ApiBase {
 
   /** For pages made on the server, which have to pass on the visitor's cookie. */
   getCurrent(cookie: string) {
-    return this.get<Account>('/me', {
+    return this.get<CurrentUser>('/me', {
       timeoutMs: 2000,
       headers: { Cookie: cookie },
     });

@@ -5,6 +5,7 @@ type Forms = [one: string, few: string, many: string];
 
 export const ISSUE: Forms = ['broj', 'broja', 'brojeva'];
 export const SERIES: Forms = ['serijal', 'serijala', 'serijala'];
+export const COMIC: Forms = ['strip', 'stripa', 'stripova'];
 export const EDITION: Forms = ['izdanje', 'izdanja', 'izdanja'];
 
 export function pluralize(count: number, [one, few, many]: Forms) {

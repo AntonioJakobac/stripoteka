@@ -28,10 +28,11 @@ Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e 
 - `src/services/http/`: jedino mesto koje zove server, na adresi `API_URL`. Po jedan servis za svaki deo servera, npr. `series.ts`; svi nasleđuju `ApiBase` i vraćaju `ApiError` kad poziv ne uspe. Axios se koristi samo u `api-base.ts`.
 - `src/lib/page-data.ts`: način na koji stranica zove servis. `pageDataBySlug` je za stranice koje možda ne postoje: kad server vrati 404, prikazuje se „Nema te stranice“. `pageData` je za stranice koje uvek postoje, kao početna. Sve ostale greške prikazuju „Nešto je puklo“.
 - `src/lib/visitor.ts`: `getVisitor()` kaže ko gleda stranicu: prijavljen korisnik, `guest` ili `unknown`, kad server nije odgovorio. Na `unknown` stranica ne tvrdi ništa.
+- `src/lib/require-editor.ts`: svaka stranica pod `/admin` prvo zove `requireEditor(adresa)`. Posetioca šalje na prijavu, običnog korisnika na početnu, a uredniku vraća kolačić za pozive servera. Nije u `admin/layout.tsx` jer se on ne pokreće ponovo pri prelasku na drugu stranicu.
 - `src/lib/sign-in-path.ts`: link na prijavu i provera kuda se posle nje vraća. Adresu iz `?nazad=` uvek propusti kroz `safeBackPath`.
 - `src/proxy.ts`: radi pre svake stranice. Pozive browsera na `/api/...` prosleđuje serveru, a neispravne adrese, npr. `/strip/100%`, šalje na „Nema te stranice“.
 - `src/lib/plural.ts`: slaganje broja i imenice (1 broj, 2 broja, 5 brojeva).
-- `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije. Nalog napravljen u testu ima email sa prefiksom `TEST_EMAIL_PREFIX` i briše se na kraju.
+- `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije. Nalog napravljen u testu ima email sa prefiksom `TEST_EMAIL_PREFIX` i briše se na kraju. Testovi koji dodaju zapise u katalog su u `admin-*.spec.ts` i rade tek posle svih ostalih; samo njih pokreće `npm run test:e2e -- admin-lists.spec.ts --no-deps`.
 - Stranica ne sme da dobije `loading.tsx` ako može da vrati 404: tada Next pošalje 200 pre nego što sazna da stranice nema.
 
 ## Podaci, forme i stanje

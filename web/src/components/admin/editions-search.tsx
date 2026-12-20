@@ -1,0 +1,49 @@
+import { randomUUID } from 'node:crypto';
+import Form from 'next/form';
+import Link from 'next/link';
+import { buttonClass } from '@/components/button-class';
+import { COMIC, countOf } from '@/lib/plural';
+
+type Props = { search: string; total: number };
+
+export function EditionsSearch({ search, total }: Props) {
+  return (
+    <>
+      <search>
+        <Form
+          action="/admin"
+          className="mb-5 flex flex-wrap items-end gap-x-4 gap-y-3"
+        >
+          <div className="min-w-0 flex-[0_1_460px]">
+            <label htmlFor="q" className="mb-2 block font-extrabold">
+              Traži po naslovu i serijalu
+            </label>
+            <input
+              // A new input each time the page is made, or it would keep text that was typed but not searched.
+              key={randomUUID()}
+              id="q"
+              name="q"
+              type="search"
+              defaultValue={search}
+              className="h-13 w-full rounded-full border-3 border-ink bg-white px-[22px] outline-offset-2 outline-lamp focus:outline-3"
+            />
+          </div>
+          <button type="submit" className={`${buttonClass} min-h-13`}>
+            Traži
+          </button>
+        </Form>
+      </search>
+      <div className="mb-2 flex min-h-11 flex-wrap items-center gap-x-5 gap-y-1 font-extrabold">
+        <p>
+          {countOf(total, COMIC)}
+          {search && ` za „${search}“`}
+        </p>
+        {search && (
+          <Link href="/admin" className="leading-11 underline-offset-4">
+            Prikaži sve stripove
+          </Link>
+        )}
+      </div>
+    </>
+  );
+}

@@ -29,7 +29,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 1. Urednik se registruje kao i svi, a ulogu mu dodeljuje komanda u `api/`: `npm run editor -- add <email>`. `npm run editor -- remove <email>` je oduzima. Email se svodi na isti oblik kao pri prijavi. Komanda ispisuje ime na polici naloga koji je promenila, da se vidi da je pravi. Ako naloga nema, to kaže i ništa ne menja. Ponovljena komanda nije greška.
 2. Uloga se čita iz baze pri svakom zahtevu, pa promena važi odmah, bez nove prijave.
 3. Sve adrese servera pod `/admin` traže urednika: bez prijave vraćaju 401, a običnom korisniku 403, i kad su polja neispravna ili zapis ne postoji. Pre toga se proverava samo da zahtev nije sa tuđeg sajta (403) i da je ispravan JSON (400).
-4. Na sajtu posetilac sa `/admin...` ide na prijavu i posle nje se vraća, a običan korisnik ide na početnu. Kad se ne zna ko gleda, jer server ne odgovara, piše „Nešto je puklo“. Uredniku nepostojeći ili neispravan id prikazuje „Nema te stranice“.
+4. Na sajtu posetilac sa `/admin...` ide na prijavu i posle nje se vraća, a običan korisnik ide na početnu. Kad se ne zna ko gleda, jer server ne odgovara, piše „Nešto je puklo“. Uredniku nepostojeći ili neispravan id prikazuje „Nema te stranice“. Adresa koja ne postoji ni za koga, npr. `/admin/nema`, svima prikazuje „Nema te stranice“.
 5. Samo urednik u zaglavlju vidi link „Urednički panel“, a na stranici stripa, serijala i izdavača link „Izmeni“, pored naslova.
 
 **Sva polja**
