@@ -10,11 +10,11 @@ const second = `${PREFIX}second`;
 const createCatalog = (edition: Partial<SeedEdition>): SeedPublisher[] => [
   {
     slug: `${PREFIX}publisher`,
-    name: 'E2E izdavač',
+    name: `${PREFIX}izdavač`,
     series: [
       {
         slug: `${PREFIX}series`,
-        name: 'E2E serijal',
+        name: `${PREFIX}serijal`,
         editions: [
           { slug: first, title: `${PREFIX}Prvo`, work: 'story', ...edition },
           { slug: second, title: `${PREFIX}Drugo`, work: 'story' },
@@ -114,7 +114,7 @@ describe('seedCatalog (e2e)', () => {
   it('writes nothing when an editor already used the name of a publisher', async () => {
     const taken = `${PREFIX}taken`;
     await prisma.publisher.create({
-      data: { slug: taken, name: 'e2e IZDAVAČ' },
+      data: { slug: taken, name: `${PREFIX}IZDAVAČ` },
     });
 
     await expect(seedCatalog(prisma, catalog)).rejects.toThrow(taken);
@@ -128,8 +128,8 @@ describe('seedCatalog (e2e)', () => {
     await prisma.publisher.create({
       data: {
         slug: `${PREFIX}publisher`,
-        name: 'E2E izdavač',
-        series: { create: { slug: taken, name: 'e2e SERIJAL' } },
+        name: `${PREFIX}izdavač`,
+        series: { create: { slug: taken, name: `${PREFIX}SERIJAL` } },
       },
     });
 
