@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { AuthorForm } from '@stripoteka/schemas';
+import { inCatalogTransaction } from '../prisma/catalog-transaction.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 const select = { id: true, name: true } as const;
@@ -17,14 +18,20 @@ export class AdminAuthorsRepository {
   }
 
   create(form: AuthorForm) {
-    return this.prisma.author.create({ data: form, select });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      transaction.author.create({ data: form, select }),
+    );
   }
 
   update(id: number, form: AuthorForm) {
-    return this.prisma.author.update({ where: { id }, data: form, select });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      transaction.author.update({ where: { id }, data: form, select }),
+    );
   }
 
   delete(id: number) {
-    return this.prisma.author.delete({ where: { id }, select: { id: true } });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      transaction.author.delete({ where: { id }, select: { id: true } }),
+    );
   }
 }

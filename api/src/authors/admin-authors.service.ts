@@ -18,8 +18,9 @@ export class AdminAuthorsService {
     if (search === '') {
       return authors;
     }
+    const text = search.toLowerCase();
     return authors
-      .filter(({ name }) => name.toLowerCase().includes(search))
+      .filter(({ name }) => name.toLowerCase().includes(text))
       .slice(0, MAX_SUGGESTIONS);
   }
 

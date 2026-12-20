@@ -228,6 +228,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/admin/editions': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminEditionsController_findPage'];
+    put?: never;
+    post: operations['AdminEditionsController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/admin/editions/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminEditionsController_findOne'];
+    put: operations['AdminEditionsController_update'];
+    post?: never;
+    delete: operations['AdminEditionsController_delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/admin/works': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminWorksController_findAll'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -240,6 +288,8 @@ export interface components {
       /** @description Missing when the error is not about one field. */
       field?: string;
       code: string;
+      /** @description The page address of the record that is in the way, for a link. */
+      slug?: string;
     };
     ApiErrorsDto: {
       errors: components['schemas']['ApiErrorDto'][];
@@ -349,6 +399,51 @@ export interface components {
       publisher: components['schemas']['LinkDto'];
       authors: components['schemas']['EditionAuthorDto'][];
       otherEditions: components['schemas']['OtherEditionDto'][];
+    };
+    AdminEditionListItemDto: {
+      id: number;
+      slug: string;
+      title: string;
+      number: number | null;
+      year: number | null;
+      series: components['schemas']['AdminSeriesListItemDto'];
+    };
+    AdminEditionPageDto: {
+      items: components['schemas']['AdminEditionListItemDto'][];
+      /** @description How many editions match the search, on all pages. */
+      total: number;
+      page: number;
+      lastPage: number;
+    };
+    EditionWorkDto: {
+      id: number;
+      title: string;
+      year: number | null;
+      description: string | null;
+      /** @description A change of the story shows on all of these. */
+      editionCount: number;
+    };
+    AdminEditionDto: {
+      id: number;
+      slug: string;
+      title: string;
+      number: number | null;
+      year: number | null;
+      series: components['schemas']['AdminSeriesListItemDto'];
+      pageCount: number | null;
+      authors: components['schemas']['EditionAuthorDto'][];
+      work: components['schemas']['EditionWorkDto'];
+    };
+    WorkEditionDto: {
+      title: string;
+      number: number | null;
+      seriesName: string;
+    };
+    AdminWorkDto: {
+      id: number;
+      title: string;
+      year: number | null;
+      editions: components['schemas']['WorkEditionDto'][];
     };
   };
   responses: never;
@@ -1296,6 +1391,369 @@ export interface operations {
         };
       };
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminEditionsController_findPage: {
+    parameters: {
+      query?: {
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminEditionPageDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminEditionsController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          title: string;
+          series:
+            | {
+                /** @enum {string} */
+                kind: 'existing';
+                id: number;
+              }
+            | {
+                /** @enum {string} */
+                kind: 'new';
+                name: string;
+                publisher:
+                  | {
+                      /** @enum {string} */
+                      kind: 'existing';
+                      id: number;
+                    }
+                  | {
+                      /** @enum {string} */
+                      kind: 'new';
+                      name: string;
+                    };
+              };
+          number?: number | null;
+          year?: number | null;
+          pageCount?: number | null;
+          authors?:
+            | {
+                name?: string | null;
+                /** @enum {string|null} */
+                role?: 'WRITER' | 'ARTIST' | 'COLORIST' | null;
+              }[]
+            | null;
+          work:
+            | {
+                /** @enum {string} */
+                kind: 'existing';
+                id: number;
+              }
+            | {
+                /** @enum {string} */
+                kind: 'new';
+                title?: string | null;
+                year?: number | null;
+                description?: string | null;
+              };
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminEditionDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  AdminEditionsController_findOne: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminEditionDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminEditionsController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          title: string;
+          series:
+            | {
+                /** @enum {string} */
+                kind: 'existing';
+                id: number;
+              }
+            | {
+                /** @enum {string} */
+                kind: 'new';
+                name: string;
+                publisher:
+                  | {
+                      /** @enum {string} */
+                      kind: 'existing';
+                      id: number;
+                    }
+                  | {
+                      /** @enum {string} */
+                      kind: 'new';
+                      name: string;
+                    };
+              };
+          number?: number | null;
+          year?: number | null;
+          pageCount?: number | null;
+          authors?:
+            | {
+                name?: string | null;
+                /** @enum {string|null} */
+                role?: 'WRITER' | 'ARTIST' | 'COLORIST' | null;
+              }[]
+            | null;
+          work:
+            | {
+                /** @enum {string} */
+                kind: 'existing';
+                id: number;
+              }
+            | {
+                /** @enum {string} */
+                kind: 'new';
+                title?: string | null;
+                year?: number | null;
+                description?: string | null;
+              }
+            | {
+                /** @enum {string} */
+                kind: 'current';
+                id: number;
+                title: string;
+                year?: number | null;
+                description?: string | null;
+              };
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminEditionDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  AdminEditionsController_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  AdminWorksController_findAll: {
+    parameters: {
+      query?: {
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminWorkDto'][];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
         headers: {
           [name: string]: unknown;
         };

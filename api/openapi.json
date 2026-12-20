@@ -1115,6 +1115,666 @@
           "Editions"
         ]
       }
+    },
+    "/admin/editions": {
+      "get": {
+        "operationId": "AdminEditionsController_findPage",
+        "parameters": [
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEditionPageDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminEditions"
+        ]
+      },
+      "post": {
+        "operationId": "AdminEditionsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "series": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "existing"
+                            ]
+                          },
+                          "id": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "new"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "publisher": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "existing"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "id"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "new"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "name"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name",
+                          "publisher"
+                        ]
+                      }
+                    ]
+                  },
+                  "number": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "year": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "pageCount": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "authors": {
+                    "nullable": true,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "role": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "WRITER",
+                            "ARTIST",
+                            "COLORIST"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "work": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "existing"
+                            ]
+                          },
+                          "id": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "new"
+                            ]
+                          },
+                          "title": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "year": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "description": {
+                            "nullable": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "title",
+                  "series",
+                  "work"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEditionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "AdminEditions"
+        ]
+      }
+    },
+    "/admin/editions/{id}": {
+      "get": {
+        "operationId": "AdminEditionsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEditionDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminEditions"
+        ]
+      },
+      "put": {
+        "operationId": "AdminEditionsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "series": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "existing"
+                            ]
+                          },
+                          "id": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "new"
+                            ]
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "publisher": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "existing"
+                                    ]
+                                  },
+                                  "id": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "id"
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "new"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "name"
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "name",
+                          "publisher"
+                        ]
+                      }
+                    ]
+                  },
+                  "number": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "year": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "pageCount": {
+                    "nullable": true,
+                    "type": "number"
+                  },
+                  "authors": {
+                    "nullable": true,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "role": {
+                          "nullable": true,
+                          "type": "string",
+                          "enum": [
+                            "WRITER",
+                            "ARTIST",
+                            "COLORIST"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "work": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "existing"
+                            ]
+                          },
+                          "id": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "new"
+                            ]
+                          },
+                          "title": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "year": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "description": {
+                            "nullable": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "current"
+                            ]
+                          },
+                          "id": {
+                            "type": "number"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "year": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "description": {
+                            "nullable": true,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "id",
+                          "title"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "title",
+                  "series",
+                  "work"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEditionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "AdminEditions"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminEditionsController_delete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "AdminEditions"
+        ]
+      }
+    },
+    "/admin/works": {
+      "get": {
+        "operationId": "AdminWorksController_findAll",
+        "parameters": [
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminWorkDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminWorks"
+        ]
+      }
     }
   },
   "info": {
@@ -1151,6 +1811,10 @@
           },
           "code": {
             "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "description": "The page address of the record that is in the way, for a link."
           }
         },
         "required": [
@@ -1608,6 +2272,192 @@
           "publisher",
           "authors",
           "otherEditions"
+        ]
+      },
+      "AdminEditionListItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "series": {
+            "$ref": "#/components/schemas/AdminSeriesListItemDto"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "number",
+          "year",
+          "series"
+        ]
+      },
+      "AdminEditionPageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminEditionListItemDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "How many editions match the search, on all pages."
+          },
+          "page": {
+            "type": "number"
+          },
+          "lastPage": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "lastPage"
+        ]
+      },
+      "EditionWorkDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "editionCount": {
+            "type": "number",
+            "description": "A change of the story shows on all of these."
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "year",
+          "description",
+          "editionCount"
+        ]
+      },
+      "AdminEditionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "series": {
+            "$ref": "#/components/schemas/AdminSeriesListItemDto"
+          },
+          "pageCount": {
+            "type": "number",
+            "nullable": true
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditionAuthorDto"
+            }
+          },
+          "work": {
+            "$ref": "#/components/schemas/EditionWorkDto"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "title",
+          "number",
+          "year",
+          "series",
+          "pageCount",
+          "authors",
+          "work"
+        ]
+      },
+      "WorkEditionDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "seriesName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "number",
+          "seriesName"
+        ]
+      },
+      "AdminWorkDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "editions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkEditionDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "year",
+          "editions"
         ]
       }
     }

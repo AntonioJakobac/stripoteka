@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PublisherForm, toSlug } from '@stripoteka/schemas';
 import { freeSlug } from '../common/free-slug.js';
+import { Prisma } from '../generated/prisma/client.js';
 import { inCatalogTransaction } from '../prisma/catalog-transaction.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
@@ -11,6 +12,21 @@ const select = {
   website: true,
   description: true,
 } as const;
+
+export async function addPublisher(
+  transaction: Prisma.TransactionClient,
+  form: PublisherForm,
+) {
+  const slug = toSlug(form.name);
+  const similar = await transaction.publisher.findMany({
+    where: { slug: { startsWith: slug } },
+    select: { slug: true },
+  });
+  return transaction.publisher.create({
+    data: { ...form, slug: freeSlug(slug, similar) },
+    select,
+  });
+}
 
 @Injectable()
 export class AdminPublishersRepository {
@@ -25,27 +41,23 @@ export class AdminPublishersRepository {
   }
 
   create(form: PublisherForm) {
-    return inCatalogTransaction(this.prisma, async (transaction) => {
-      const slug = toSlug(form.name);
-      const similar = await transaction.publisher.findMany({
-        where: { slug: { startsWith: slug } },
-        select: { slug: true },
-      });
-      return transaction.publisher.create({
-        data: { ...form, slug: freeSlug(slug, similar) },
-        select,
-      });
-    });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      addPublisher(transaction, form),
+    );
   }
 
   update(id: number, form: PublisherForm) {
-    return this.prisma.publisher.update({ where: { id }, data: form, select });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      transaction.publisher.update({ where: { id }, data: form, select }),
+    );
   }
 
   delete(id: number) {
-    return this.prisma.publisher.delete({
-      where: { id },
-      select: { id: true },
-    });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      transaction.publisher.delete({
+        where: { id },
+        select: { id: true },
+      }),
+    );
   }
 }

@@ -84,19 +84,44 @@ async function assertNamesAreFree(
     select: {
       slug: true,
       name: true,
-      series: { select: { slug: true, name: true } },
+      series: {
+        select: {
+          slug: true,
+          name: true,
+          editions: { select: { slug: true, title: true, number: true } },
+        },
+      },
     },
   });
+  const allSeries = publishers.flatMap(({ series }) => series);
   for (const publisher of catalog) {
     assertNameIsFree(publisher, publishers);
     const saved = publishers.find(({ slug }) => slug === publisher.slug);
     for (const series of publisher.series) {
       assertNameIsFree(series, saved?.series ?? []);
+      // An editor may have moved it to another publisher.
+      const savedSeries = allSeries.find(({ slug }) => slug === series.slug);
+      for (const edition of series.editions) {
+        assertNameIsFree(
+          asNamed(edition),
+          savedSeries?.editions.map(asNamed) ?? [],
+        );
+      }
     }
   }
 }
 
 type Named = { slug: string; name: string };
+
+/** In one series, an edition is known by its number, or by its title without one. */
+const asNamed = (edition: {
+  slug: string;
+  title: string;
+  number?: number | null;
+}): Named => ({
+  slug: edition.slug,
+  name: edition.number == null ? edition.title : `#${edition.number}`,
+});
 
 function assertNameIsFree({ slug, name }: Named, saved: Named[]) {
   const holder = saved.find(

@@ -1,10 +1,23 @@
 import { Module } from '@nestjs/common';
+import { AdminEditionsController } from './admin-editions.controller.js';
+import { AdminEditionsRepository } from './admin-editions.repository.js';
+import { AdminEditionsService } from './admin-editions.service.js';
+import { AdminWorksController } from './admin-works.controller.js';
 import { EditionsController } from './editions.controller.js';
 import { EditionsRepository } from './editions.repository.js';
 import { EditionsService } from './editions.service.js';
 
 @Module({
-  controllers: [EditionsController],
-  providers: [EditionsService, EditionsRepository],
+  controllers: [
+    EditionsController,
+    AdminEditionsController,
+    AdminWorksController,
+  ],
+  providers: [
+    EditionsService,
+    EditionsRepository,
+    AdminEditionsService,
+    AdminEditionsRepository,
+  ],
 })
 export class EditionsModule {}

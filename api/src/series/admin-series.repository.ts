@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { SeriesForm, toSlug } from '@stripoteka/schemas';
 import { freeSlug } from '../common/free-slug.js';
+import { Prisma } from '../generated/prisma/client.js';
 import { inCatalogTransaction } from '../prisma/catalog-transaction.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
@@ -14,6 +15,21 @@ const select = {
   finished: true,
   publisher,
 } as const;
+
+export async function addSeries(
+  transaction: Prisma.TransactionClient,
+  form: SeriesForm,
+) {
+  const slug = toSlug(form.name);
+  const similar = await transaction.series.findMany({
+    where: { slug: { startsWith: slug } },
+    select: { slug: true },
+  });
+  return transaction.series.create({
+    data: { ...form, slug: freeSlug(slug, similar) },
+    select,
+  });
+}
 
 @Injectable()
 export class AdminSeriesRepository {
@@ -30,24 +46,20 @@ export class AdminSeriesRepository {
   }
 
   create(form: SeriesForm) {
-    return inCatalogTransaction(this.prisma, async (transaction) => {
-      const slug = toSlug(form.name);
-      const similar = await transaction.series.findMany({
-        where: { slug: { startsWith: slug } },
-        select: { slug: true },
-      });
-      return transaction.series.create({
-        data: { ...form, slug: freeSlug(slug, similar) },
-        select,
-      });
-    });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      addSeries(transaction, form),
+    );
   }
 
   update(id: number, form: SeriesForm) {
-    return this.prisma.series.update({ where: { id }, data: form, select });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      transaction.series.update({ where: { id }, data: form, select }),
+    );
   }
 
   delete(id: number) {
-    return this.prisma.series.delete({ where: { id }, select: { id: true } });
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      transaction.series.delete({ where: { id }, select: { id: true } }),
+    );
   }
 }

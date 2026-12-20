@@ -18,7 +18,12 @@ export class FormPipe extends StandardSchemaValidationPipe {
         apiError(
           HttpStatus.BAD_REQUEST,
           issues.map(({ path, message }) => ({
-            field: path?.[0] as string | undefined,
+            // Like "title", or "authors.2.name" for a field inside another one.
+            field: path
+              ?.map((part) =>
+                String(typeof part === 'object' ? part.key : part),
+              )
+              .join('.'),
             code: message,
           })),
         ),
