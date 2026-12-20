@@ -20,7 +20,7 @@ Svako, i bez naloga, može da otvori stranicu izdavača, serijala i stripa, i da
 | „Zaviri unutra“ i „Ako ti je ovo leglo“ | nisu u planu prve verzije |
 | Filter „Izlaze / Završeni“ i „Najnovije“ kod izdavača | kad katalog poraste |
 
-Podaci koje dizajn prikazuje, a baza ih nema, izostavljaju se: cena, crno-belo ili kolor, vrsta poveza, sedište izdavača i godina osnivanja.
+Podaci koje dizajn prikazuje, a baza ih nema, izostavljaju se: crno-belo ili kolor, vrsta poveza, sedište izdavača i godina osnivanja.
 
 ## Pravila
 
