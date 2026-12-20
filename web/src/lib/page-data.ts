@@ -13,15 +13,18 @@ export const pageData = <Args extends unknown[], Data>(
     return load(...args);
   });
 
-/** The same, for a page that may not exist: a 404 opens the "Nema te stranice" page. */
-export const pageDataBySlug = <Data>(load: (slug: string) => Promise<Data>) =>
-  pageData(async (slug: string) => {
-    try {
-      return await load(slug);
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 404) {
-        notFound();
-      }
-      throw error;
+/** A 404 from the API opens the "Nema te stranice" page. */
+export async function orNotFound<Data>(request: Promise<Data>): Promise<Data> {
+  try {
+    return await request;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
     }
-  });
+    throw error;
+  }
+}
+
+/** The same as pageData, for a page that may not exist. */
+export const pageDataBySlug = <Data>(load: (slug: string) => Promise<Data>) =>
+  pageData((slug: string) => orNotFound(load(slug)));

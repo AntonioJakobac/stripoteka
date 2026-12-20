@@ -1,4 +1,5 @@
 import { Container } from '@/components/container';
+import { TitleWithEdit } from '@/components/title-with-edit';
 import { EDITION, pluralize, SERIES } from '@/lib/plural';
 import type { Publisher } from '@/services/http/publishers';
 
@@ -11,11 +12,18 @@ export function PublisherHeader({ publisher }: { publisher: Publisher }) {
       <Container className="flex flex-wrap items-center gap-x-10 gap-y-7 py-12">
         <div className="min-w-0 flex-[1.6_1_min(100%,420px)]">
           <p className="font-extrabold">Izdavač</p>
-          <h1 className="mt-1 font-title text-[clamp(32px,4.6vw,54px)] leading-[1.05]">
-            {name}
-          </h1>
+          <TitleWithEdit
+            path={`/admin/izdavaci/${publisher.id}`}
+            label="Izmeni izdavača"
+          >
+            <h1 className="mt-1 font-title text-[clamp(32px,4.6vw,54px)] leading-[1.05]">
+              {name}
+            </h1>
+          </TitleWithEdit>
           {description && (
-            <p className="mt-3 max-w-[60ch] text-lg">{description}</p>
+            <p className="mt-3 max-w-[60ch] text-lg whitespace-pre-line">
+              {description}
+            </p>
           )}
           {website && (
             <a

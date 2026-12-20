@@ -453,6 +453,32 @@ test.describe('admin', () => {
     });
   });
 
+  test('rule 4: a form that cannot load is an error, not a missing page', async ({
+    page,
+  }) => {
+    const expectBroken = async (path: string) => {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(500);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(BROKEN);
+    };
+    const withoutPublishers: RequestListener = (request, reply) => {
+      const listener =
+        request.url === '/admin/series/1' ? replyWith(series) : serverError;
+      listener(request, reply);
+    };
+    for (const path of PATHS.slice(1)) {
+      await expectBroken(`${path}/novi`);
+      await withFakeApi(serverError, () => expectBroken(`${path}/1`));
+      await withFakeApi(editorAnd(serverError), () =>
+        expectBroken(`${path}/1`),
+      );
+    }
+    await withFakeApi(editorAnd(withoutPublishers), async () => {
+      await expectBroken('/admin/serijali/novi');
+      await expectBroken('/admin/serijali/1');
+    });
+  });
+
   test('rule 5: no link to the panel when the server does not say who is an editor', async ({
     page,
   }) => {

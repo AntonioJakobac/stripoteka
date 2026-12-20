@@ -93,6 +93,15 @@ export async function expectNoSidewaysScroll(page: Page) {
   expect(width).toBe(page.viewportSize()?.width);
 }
 
+export async function tabTo(target: Locator) {
+  const isFocused = () =>
+    target.evaluate((element) => element === document.activeElement);
+  for (let presses = 0; presses < 40 && !(await isFocused()); presses++) {
+    await target.page().keyboard.press('Tab');
+  }
+  await expect(target).toBeFocused();
+}
+
 /** Keeps the matching requests waiting until the returned function is called. */
 export async function holdRequests(page: Page, url: string) {
   let release = () => {};

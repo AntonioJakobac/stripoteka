@@ -1,0 +1,40 @@
+'use client';
+
+import { FormField } from '@/components/form-field';
+import { useAuthorForm } from '@/hooks/forms/use-author-form';
+import { AUTHOR_RECORDS } from '@/lib/admin-records';
+import { adminAuthorsApi, type AdminAuthor } from '@/services/http/admin';
+import { DeleteRecord } from './delete-record';
+import { RecordForm } from './record-form';
+
+type Props = { author?: AdminAuthor };
+
+export function AuthorForm({ author }: Props) {
+  const { formProps, field, error, canSend } = useAuthorForm(author?.id);
+
+  return (
+    <>
+      <RecordForm
+        kind={AUTHOR_RECORDS}
+        formProps={formProps}
+        error={error}
+        canSend={canSend}
+      >
+        <FormField
+          {...field('name')}
+          label="Ime"
+          required
+          autoComplete="off"
+          defaultValue={author?.name}
+        />
+      </RecordForm>
+      {author && (
+        <DeleteRecord
+          api={adminAuthorsApi}
+          kind={AUTHOR_RECORDS}
+          record={author}
+        />
+      )}
+    </>
+  );
+}

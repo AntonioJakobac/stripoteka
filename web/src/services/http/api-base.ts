@@ -19,6 +19,9 @@ export class ApiError extends Error {
 
 const TIMEOUT_MS = 5000;
 
+/** For sending a form. */
+export const FORM = { timeoutMs: 10_000 };
+
 const client = axios.create({
   // The browser does not know the address of the API; src/proxy.ts passes /api on to it.
   baseURL: typeof window === 'undefined' ? apiUrl() : '/api',
@@ -40,6 +43,14 @@ export abstract class ApiBase {
 
   protected post<T>(path: string, data?: unknown, options?: Options) {
     return this.request<T>({ method: 'POST', url: path, data }, options);
+  }
+
+  protected put<T>(path: string, data?: unknown, options?: Options) {
+    return this.request<T>({ method: 'PUT', url: path, data }, options);
+  }
+
+  protected delete<T>(path: string, options?: Options) {
+    return this.request<T>({ method: 'DELETE', url: path }, options);
   }
 
   private async request<T>(
