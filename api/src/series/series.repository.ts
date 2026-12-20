@@ -21,6 +21,7 @@ export class SeriesRepository {
     return this.prisma.series.findUnique({
       where: { slug },
       select: {
+        id: true,
         slug: true,
         name: true,
         description: true,

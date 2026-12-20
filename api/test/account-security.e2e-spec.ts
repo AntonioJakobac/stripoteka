@@ -1,20 +1,18 @@
 import { ConsoleLogger } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { PrismaService } from '../src/prisma/prisma.service.js';
-import { accountForm, cookieOf, send, startApp } from './account-app.js';
+import {
+  allRoutes,
+  accountForm,
+  cookieOf,
+  send,
+  startApp,
+} from './account-app.js';
 
 const PREFIX = 'e2e-security-';
 const SITE = 'https://stripoteka.example';
 
-const { paths } = JSON.parse(
-  readFileSync(join(import.meta.dirname, '../openapi.json'), 'utf8'),
-) as { paths: Record<string, object> };
-/** Every route of the API, like "GET /series/{slug}". */
-const routes = Object.entries(paths).flatMap(([path, methods]) =>
-  Object.keys(methods).map((method) => `${method.toUpperCase()} ${path}`),
-);
+const routes = allRoutes();
 
 describe('Account security (e2e)', () => {
   let app: NestExpressApplication;

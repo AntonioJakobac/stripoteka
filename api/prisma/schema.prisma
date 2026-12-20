@@ -8,6 +8,10 @@ datasource db {
 }
 
 // Catalog: entered only by editors
+//
+// Prisma cannot describe an index on lower(name), so these are only in the migration
+// "unique_catalog": names of publishers, authors and series of one publisher, and
+// titles of editions without a number in one series, are unique in any letter case.
 
 model Publisher {
   id          Int      @id @default(autoincrement())
@@ -49,7 +53,7 @@ model Edition {
   authors      EditionAuthor[]
   shelfItems   ShelfItem[]
 
-  @@index([seriesId])
+  @@unique([seriesId, number])
   @@index([workId])
 }
 

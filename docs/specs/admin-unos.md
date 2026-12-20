@@ -100,7 +100,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 | Svaki tekst | pravilo 7 | `LATIN_ONLY` | Koristi latinicu. |
 | Svaki naziv (osim drugih naziva i autora) i naslov izdanja | pravilo 24 | `NO_LETTERS` | Upiši bar jedno slovo ili cifru. |
 
-Serijal ima i oznaku „završen“. Greška u redu autora kaže i koji je red.
+Serijal ima i oznaku „završen“. Ako nije da ili ne, greška je `FINISHED_INVALID`; sajt to nikad ne šalje, pa nema tekst. Greška u redu autora kaže i koji je red.
 
 ## Server
 

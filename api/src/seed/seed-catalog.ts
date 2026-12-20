@@ -11,6 +11,7 @@ export async function seedCatalog(
   prisma: PrismaService,
   catalog: SeedPublisher[],
 ) {
+  await assertNamesAreFree(prisma, catalog);
   const savedWorkIds = await findSavedWorks(prisma, catalog);
   const workIds = new Map<string, number>();
 
@@ -74,6 +75,40 @@ export async function seedCatalog(
   }
 }
 
+/** An editor may have used a name from the catalog. Stops before anything is written. */
+async function assertNamesAreFree(
+  prisma: PrismaService,
+  catalog: SeedPublisher[],
+) {
+  const publishers = await prisma.publisher.findMany({
+    select: {
+      slug: true,
+      name: true,
+      series: { select: { slug: true, name: true } },
+    },
+  });
+  for (const publisher of catalog) {
+    assertNameIsFree(publisher, publishers);
+    const saved = publishers.find(({ slug }) => slug === publisher.slug);
+    for (const series of publisher.series) {
+      assertNameIsFree(series, saved?.series ?? []);
+    }
+  }
+}
+
+type Named = { slug: string; name: string };
+
+function assertNameIsFree({ slug, name }: Named, saved: Named[]) {
+  const holder = saved.find(
+    (row) => row.slug !== slug && row.name.toLowerCase() === name.toLowerCase(),
+  );
+  if (holder) {
+    throw new Error(
+      `"${name}" is already in the database under the address "${holder.slug}". Rename or delete it, then run the seed again.`,
+    );
+  }
+}
+
 /** Without this, adding back a deleted edition would split its story in two. */
 async function findSavedWorks(prisma: PrismaService, catalog: SeedPublisher[]) {
   const workKeys = new Map(
@@ -90,6 +125,8 @@ async function findSavedWorks(prisma: PrismaService, catalog: SeedPublisher[]) {
 }
 
 async function findOrCreateAuthor(prisma: PrismaService, name: string) {
-  const existing = await prisma.author.findFirst({ where: { name } });
+  const existing = await prisma.author.findFirst({
+    where: { name: { equals: name, mode: 'insensitive' } },
+  });
   return existing ?? (await prisma.author.create({ data: { name } }));
 }

@@ -156,6 +156,7 @@ describe('Catalog (e2e)', () => {
       const { body } = await get(`/publishers/${PREFIX}publisher`).expect(200);
 
       expect(body).toEqual({
+        id: expect.any(Number),
         ...publisherLink,
         website: 'https://example.com',
         description: null,
@@ -182,6 +183,7 @@ describe('Catalog (e2e)', () => {
       const { body } = await get(`/editions/${PREFIX}2`).expect(200);
 
       expect(body).toEqual({
+        id: expect.any(Number),
         slug: `${PREFIX}2`,
         title: 'Drugi',
         number: 2,

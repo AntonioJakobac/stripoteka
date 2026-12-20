@@ -54,7 +54,7 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 
 **Zaštita**
 
-22. O prijavljenom korisniku server vraća samo ime na polici i adresu profila. Ključ sesije ide samo u kolačić, sa oznakama `HttpOnly`, `Secure` i `SameSite=Lax`, i kod nas lokalno. Lozinke, njihovog šifrovanog oblika i ključa sesije nema ni u odgovoru ni u logu, ni posle greške.
+22. O prijavljenom korisniku server vraća samo ime na polici i adresu profila, a `GET /me` i da li je urednik (`isEditor`). Ključ sesije ide samo u kolačić, sa oznakama `HttpOnly`, `Secure` i `SameSite=Lax`, i kod nas lokalno. Lozinke, njihovog šifrovanog oblika i ključa sesije nema ni u odgovoru ni u logu, ni posle greške.
 23. Server zna adresu našeg sajta iz podešavanja. Upis koji browser pošalje sa drugog sajta dobija 403 pre nego što se išta promeni, na svim adresama: i pri registraciji, prijavi i odjavi.
 24. Svaka adresa servera bez prijave vraća 401, osim onih označenih kao javne: katalog, registracija, prijava i odjava.
 
@@ -67,7 +67,7 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 | `POST /auth/sign-up` | `shelfName`, `email`, `password` | 201, korisnika i kolačić |
 | `POST /auth/sign-in` | `email`, `password` | 200, korisnika i kolačić. Nova prijava u istom browseru zamenjuje staru |
 | `POST /auth/sign-out` | kolačić | 204 i briše kolačić, i kad sesije više nema |
-| `GET /me` | kolačić | 200 i korisnika, ili 401 |
+| `GET /me` | kolačić | 200 i korisnika sa `isEditor`, ili 401 |
 
 Korisnik je `{ "shelfName": "Čika Đorđe", "slug": "cika-djordje" }`. Greška je `{ "errors": [{ "field": "email", "code": "EMAIL_TAKEN" }] }`; kad se ne odnosi na jedno polje, nema `field`. Polje koje nedostaje ili nije tekst dobija isti kod kao pogrešno popunjeno: pri registraciji `SHELF_NAME_LENGTH`, `EMAIL_INVALID` i `PASSWORD_LENGTH`, a pri prijavi `EMAIL_REQUIRED` i `PASSWORD_REQUIRED`. Kod nemaju 401 sa `GET /me`, 403 iz pravila 23 ni 400 za zahtev koji nije JSON: sajtu je tu dovoljan status.
 

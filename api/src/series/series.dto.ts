@@ -20,6 +20,7 @@ export class SeriesEditionDto {
 }
 
 export class SeriesDto {
+  id: number;
   slug: string;
   name: string;
   description: string | null;

@@ -2,6 +2,8 @@ import { LoggerService } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import request, { type Response } from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
@@ -61,7 +63,8 @@ export function send(
 ) {
   const [method, path] = route.split(' ');
   const agent = request(app.getHttpServer() as App);
-  const call = method === 'GET' ? agent.get(path) : agent.post(path);
+  const call =
+    agent[method.toLowerCase() as 'get' | 'post' | 'put' | 'delete'](path);
   return call
     .set({
       'X-Forwarded-For': address,
@@ -77,6 +80,16 @@ export const accountForm = (prefix: string, key: string) => ({
   email: `${prefix}${key}@primer.rs`,
   password: 'tajna-lozinka-1',
 });
+
+/** Every route in openapi.json, like "GET /series/{slug}". */
+export function allRoutes() {
+  const { paths } = JSON.parse(
+    readFileSync(join(import.meta.dirname, '../openapi.json'), 'utf8'),
+  ) as { paths: Record<string, object> };
+  return Object.entries(paths).flatMap(([path, methods]) =>
+    Object.keys(methods).map((method) => `${method.toUpperCase()} ${path}`),
+  );
+}
 
 /** What the browser would send back: "name=value", without the attributes. */
 export const cookieOf = (response: Response) =>

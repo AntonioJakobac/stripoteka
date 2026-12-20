@@ -9,6 +9,7 @@ export class PublishersRepository {
     return this.prisma.publisher.findUnique({
       where: { slug },
       select: {
+        id: true,
         slug: true,
         name: true,
         website: true,

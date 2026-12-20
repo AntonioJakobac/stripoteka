@@ -4,18 +4,18 @@ import {
   SessionCookieProvider,
   SessionRecord,
 } from '@nestjs/authentication';
-import { AccountDto } from './auth.dto.js';
+import { CurrentUserDto } from './auth.dto.js';
 
 declare module '@nestjs/authentication' {
   interface AuthenticationTypes {
-    user: AccountDto;
-    sessionExtra: { user: AccountDto };
+    user: CurrentUserDto;
+    sessionExtra: { user: CurrentUserDto };
   }
 }
 
 /** Tells the guard who is signed in, from the session that the cookie points to. */
 @Injectable()
-export class SessionCookie extends SessionCookieProvider<AccountDto> {
+export class SessionCookie extends SessionCookieProvider<CurrentUserDto> {
   constructor(registry: AuthenticationRegistry) {
     super();
     registry.registerProvider(this);

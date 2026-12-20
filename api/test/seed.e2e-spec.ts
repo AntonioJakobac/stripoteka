@@ -96,6 +96,48 @@ describe('seedCatalog (e2e)', () => {
     ).toEqual([[`${PREFIX}Damir`, 'ARTIST']]);
   });
 
+  it('uses an author that an editor wrote in another letter case', async () => {
+    const name = `${PREFIX}vesna`;
+    const { id } = await prisma.author.create({ data: { name } });
+
+    await seedCatalog(
+      prisma,
+      createCatalog({ authors: [[`${PREFIX}VESNA`, AuthorRole.WRITER]] }),
+    );
+
+    const authors = await prisma.editionAuthor.findMany({
+      where: { edition: { slug: first } },
+    });
+    expect(authors.map(({ authorId }) => authorId)).toEqual([id]);
+  });
+
+  it('writes nothing when an editor already used the name of a publisher', async () => {
+    const taken = `${PREFIX}taken`;
+    await prisma.publisher.create({
+      data: { slug: taken, name: 'e2e IZDAVAČ' },
+    });
+
+    await expect(seedCatalog(prisma, catalog)).rejects.toThrow(taken);
+
+    const slug = `${PREFIX}publisher`;
+    expect(await prisma.publisher.findUnique({ where: { slug } })).toBeNull();
+  });
+
+  it('writes nothing when an editor already used the name of a series', async () => {
+    const taken = `${PREFIX}taken`;
+    await prisma.publisher.create({
+      data: {
+        slug: `${PREFIX}publisher`,
+        name: 'E2E izdavač',
+        series: { create: { slug: taken, name: 'e2e SERIJAL' } },
+      },
+    });
+
+    await expect(seedCatalog(prisma, catalog)).rejects.toThrow(taken);
+
+    expect(await findEditions()).toEqual([]);
+  });
+
   it('splits a story when the editions no longer share it', async () => {
     const workDescription = 'Opis.';
     await seedCatalog(prisma, createCatalog({ workDescription }));
