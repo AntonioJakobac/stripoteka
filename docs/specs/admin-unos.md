@@ -43,10 +43,10 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 
 10. Obavezni su samo naslov i serijal. Ostala polja i granice su u tabeli „Polja“.
 11. Serijal se bira iz spiska, uz ime izdavača. Izdavač se kod postojećeg serijala samo prikazuje, jer pripada serijalu. „+ Novi serijal…“ otvara polje za naziv i izbor izdavača, a „+ Novi izdavač…“ polje za njegov naziv. Naziv koji već postoji je tu greška `NAME_TAKEN`, ispod tog polja.
-12. Autor se upisuje, uz predloge postojećih. Ako ime već postoji, bez obzira na velika i mala slova, koristi se taj autor; inače se pravi nov. Uloge su scenario, crtež i boja. Ista osoba sme da ima više uloga, ali ne istu dva puta. Red bez imena se preskače. Uloga u novom redu je prazna dok je urednik ne izabere.
-13. Delo je novo ili postojeće. Novo ima originalni naslov, godinu i opis priče. Prazan naslov znači da se pri čuvanju prepisuje naslov izdanja; posle toga su nezavisni. Postojeće se traži po naslovu dela, izdanja ili serijala i bira sa spiska.
+12. Autor se upisuje, uz predloge postojećih. Ako ime već postoji, bez obzira na velika i mala slova, koristi se taj autor; inače se pravi nov. Uloge su scenario, crtež i boja. Ista osoba sme da ima više uloga, ali ne istu dva puta. Red bez imena se preskače. Uloga u novom redu je prazna dok je urednik ne izabere, a „Izaberi ulogu.“ se pokazuje čim red dobije ime.
+13. Delo je novo ili postojeće. Novo ima originalni naslov, godinu i opis priče. Prazan naslov znači da se pri čuvanju prepisuje naslov izdanja; posle toga su nezavisni. Postojeće se traži po naslovu dela, izdanja ili serijala i bira sa spiska. Dok stiže nova pretraga, stoje prethodni rezultati.
 14. Sve iz forme se upisuje odjednom. Ako jedan deo ne uspe, ne nastaju ni novi serijal, izdavač, autor ni delo.
-15. Isti strip ne može dva puta: u istom serijalu ne postoje dva izdanja sa istim brojem, ni dva bez broja sa istim naslovom, bez obzira na velika i mala slova. Drugo izdanje istog broja i dvobroj („12–13“) se za sada unose bez broja, sa razlikom u naslovu.
+15. Isti strip ne može dva puta: u istom serijalu ne postoje dva izdanja sa istim brojem, ni dva bez broja sa istim naslovom, bez obzira na velika i mala slova. Drugo izdanje istog broja i dvobroj („12–13“) se za sada unose bez broja, sa razlikom u naslovu. Link „Otvori taj strip“ uz grešku `EDITION_EXISTS` otvara ga u istoj kartici.
 16. „Sačuvaj strip“ vodi na stranicu tog stripa. „Sačuvaj i unesi sledeći broj“ ostaje na formi: serijal, autori, godina i broj strana ostaju, broj raste za jedan, a naslov i sva polja dela se prazne i bira se „Novo delo“. Serijal i izdavač koji su upravo napravljeni postaju izabrani postojeći. Bez broja i na broju 9999 to dugme je isključeno. Posle čuvanja piše „Sačuvano. Sledeći je broj 8.“
 
 **Izmena**
@@ -69,7 +69,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 
 **Brisanje**
 
-26. Pogrešan unos može da se obriše samo ako ništa ne visi o njemu: izdavač bez serijala, serijal bez izdanja, autor bez izdanja i izdanje koje nije ni na jednoj polici. Inače forma kaže zašto ne može. Brisanje traži potvrdu na stranici, „Obrisati serijal „Stanica Sever“? Ovo ne može da se vrati.“, sa dugmadima „Da, obriši“ i „Ne briši“, i vodi na spisak.
+26. Pogrešan unos može da se obriše samo ako ništa ne visi o njemu: izdavač bez serijala, serijal bez izdanja, autor bez izdanja i izdanje koje nije ni na jednoj polici. Inače forma kaže zašto ne može. Brisanje traži potvrdu na stranici, „Obrisati serijal „Stanica Sever“? Ovo ne može da se vrati.“, sa dugmadima „Da, obriši“ i „Ne briši“, i vodi na spisak. Dugme za brisanje se ne zaključava dok se forma čuva; ako zapis više ne može da se obriše, server to odbije.
 27. Sa poslednjim izdanjem briše se i njegovo delo. Ako delo ima ocene, to izdanje ne može da se obriše.
 
 **Spiskovi**
@@ -96,7 +96,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 | Broj strana | ceo, 1–5000 | `PAGE_COUNT_RANGE` | Broj strana je od 1 do 5000. |
 | Opis | do 2000 znakova | `DESCRIPTION_LENGTH` | Opis ima najviše 2000 znakova. |
 | Sajt izdavača | pravilo 22, do 300 | `WEBSITE_INVALID` | Upiši celu adresu, npr. https://primer.rs |
-| Autori | najviše 20 redova, uloga iz pravila 12 | `AUTHORS_COUNT`, `AUTHOR_REPEATED`, `ROLE_INVALID` | Najviše 20 autora. / Ovaj autor već ima tu ulogu. / Izaberi ulogu. |
+| Autori | najviše 20 redova sa imenom, uloga iz pravila 12 | `AUTHORS_COUNT`, `AUTHOR_REPEATED`, `ROLE_INVALID` | Najviše 20 autora. / Ovaj autor već ima tu ulogu. / Izaberi ulogu. |
 | Svaki tekst | pravilo 7 | `LATIN_ONLY` | Koristi latinicu. |
 | Svaki naziv (osim drugih naziva i autora) i naslov izdanja | pravilo 24 | `NO_LETTERS` | Upiši bar jedno slovo ili cifru. |
 
