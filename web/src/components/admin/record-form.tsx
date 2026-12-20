@@ -23,7 +23,13 @@ export function RecordForm({
   children,
 }: Props) {
   return (
-    <form {...formProps} method="post" className="flex flex-col gap-6">
+    <form
+      {...formProps}
+      method="post"
+      // Otherwise the back button brings back the choices from before saving.
+      autoComplete="off"
+      className="flex flex-col gap-6"
+    >
       {children}
       <FormAlert>{error}</FormAlert>
       <div className="flex flex-wrap items-center gap-x-4.5 gap-y-4">

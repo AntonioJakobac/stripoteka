@@ -1,5 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { expect, type Page } from '@playwright/test';
+import {
+  expectNoSidewaysScroll,
+  holdRequests,
+  type NewAccount,
+} from './account';
 import { runSql } from './database';
 
 export const main = (page: Page) => page.getByRole('main');
@@ -71,3 +76,84 @@ export const addEdition = (
     work: { kind: 'new', title: null, year: null, description: null },
     ...more,
   });
+
+export const NAME_LENGTH = 'Naziv ima od 1 do 100 znakova.';
+export const AUTHOR_NAME_LENGTH = 'Ime ima od 1 do 100 znakova.';
+export const NAME_TAKEN = 'To već postoji u katalogu.';
+export const NO_LETTERS = 'Upiši bar jedno slovo ili cifru.';
+export const LATIN_ONLY = 'Koristi latinicu.';
+export const PUBLISHER_REQUIRED = 'Izaberi izdavača.';
+export const ALT_NAMES = 'Najviše 10 naziva, svaki do 100 znakova.';
+export const DESCRIPTION_LENGTH = 'Opis ima najviše 2000 znakova.';
+export const WEBSITE_INVALID = 'Upiši celu adresu, npr. https://primer.rs';
+export const CHOICE_GONE = 'To je u međuvremenu obrisano. Izaberi drugo.';
+export const SIGNED_OUT =
+  'Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.';
+export const SIGNED_OUT_DELETING =
+  'Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo.';
+export const NOT_EDITOR = 'Više nemaš pravo da menjaš katalog.';
+export const GONE = 'Ovo je u međuvremenu obrisano.';
+
+/** What is not the id of any record. */
+export const MISSING_IDS = [
+  '999999999',
+  '0',
+  '-1',
+  '1.5',
+  '01',
+  '1e3',
+  '+1',
+  '%201',
+  'nema',
+  '2147483648',
+  '9'.repeat(400),
+  '1%00',
+  '1%2F..',
+  '%D9%A1',
+  '100%',
+  "1'",
+  'novi/1',
+];
+
+export const deletion = (page: Page) =>
+  page.getByRole('region', { name: 'Brisanje' });
+export const formAlert = (page: Page) =>
+  page.locator('form').getByRole('alert');
+export const ownRow = (page: Page, name: string) =>
+  rowNames(page).filter({ hasText: name });
+
+export async function read(page: Page, { api }: { api: string }, id: number) {
+  const response = await page.request.get(`/api/admin/${api}/${id}`);
+  expect(response.status()).toBe(200);
+  return (await response.json()) as Record<string, unknown>;
+}
+
+export const setRole = ({ email }: NewAccount, isEditor: boolean) =>
+  runSql(
+    `UPDATE "User" SET "isEditor" = ${isEditor} WHERE "email" = '${email}';`,
+  );
+
+/** Remembers the method of every write, and keeps them waiting for `release`. */
+export async function holdWrites(page: Page, { api }: { api: string }) {
+  const methods: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes(`/api/admin/${api}`)) {
+      methods.push(request.method());
+    }
+  });
+  const release = await holdRequests(page, `**/api/admin/${api}**`);
+  return { methods, release };
+}
+
+/** Nothing sticks out of a narrow page, and everything is big enough for a finger. */
+export async function expectFits(page: Page) {
+  await expectNoSidewaysScroll(page);
+  const controls = main(page).locator(
+    'form a, button, select, textarea, input:not([type=checkbox], [type=radio]), label:has(input)',
+  );
+  for (const control of await controls.all()) {
+    const box = (await control.boundingBox())!;
+    expect.soft(box.height).toBeGreaterThanOrEqual(44);
+    expect.soft(box.x + box.width).toBeLessThanOrEqual(390);
+  }
+}
