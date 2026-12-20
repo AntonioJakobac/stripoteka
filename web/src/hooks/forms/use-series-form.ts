@@ -18,4 +18,6 @@ export const useSeriesForm = (id?: number) =>
     id,
     schema: seriesSchema,
     read,
+    // Two publishers may have series with the same name.
+    related: ['publisherId', 'name'],
   });

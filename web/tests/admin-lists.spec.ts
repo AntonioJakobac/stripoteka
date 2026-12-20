@@ -9,7 +9,19 @@ import {
   fillSignIn,
   form,
   header,
+  tabTo,
 } from './account';
+import {
+  addAuthor,
+  addEdition,
+  addPublisher,
+  addSeries,
+  deleteRecords,
+  expectTitle,
+  main,
+  newRecordId,
+  rowNames,
+} from './admin';
 import { runSql } from './database';
 
 const LISTS = {
@@ -20,7 +32,6 @@ const LISTS = {
 };
 const PATHS = Object.keys(LISTS);
 
-const main = (page: Page) => page.getByRole('main');
 const panelLink = (page: Page) =>
   header(page).getByRole('link', { name: 'Urednički panel' });
 const menu = (page: Page) =>
@@ -29,10 +40,6 @@ const menuLink = (page: Page, name: string) =>
   menu(page).getByRole('link', { name });
 const searchField = (page: Page) =>
   page.getByLabel('Traži po naslovu i serijalu');
-const rowNames = (page: Page) => main(page).getByRole('rowheader');
-
-const expectList = (page: Page, title: string) =>
-  expect(main(page).getByRole('heading', { level: 1 })).toHaveText(title);
 
 async function search(page: Page, text: string) {
   await searchField(page).fill(text);
@@ -47,17 +54,6 @@ async function expectNothingFound(page: Page, text: string) {
   await expect(rowNames(page)).toHaveCount(0);
 }
 
-async function tabTo(page: Page, role: 'link' | 'searchbox', name: string) {
-  const target = page.getByRole(role, { name, exact: true });
-  for (let press = 0; press < 30; press++) {
-    await page.keyboard.press('Tab');
-    if (await target.evaluate((e) => e === document.activeElement)) {
-      return;
-    }
-  }
-  throw new Error(`Tab never reaches "${name}"`);
-}
-
 for (const [path, title] of Object.entries(LISTS)) {
   test(`rule 4: a visitor signs in and returns to ${path}`, async ({
     page,
@@ -70,7 +66,7 @@ for (const [path, title] of Object.entries(LISTS)) {
     await form(page).signIn.click();
 
     await expect(page).toHaveURL(path);
-    await expectList(page, title);
+    await expectTitle(page, title);
   });
 }
 
@@ -118,7 +114,7 @@ test('rule 4: losing the role between two clicks leads home', async ({
 }) => {
   const { email, shelfName } = await createEditor(page.request);
   await page.goto('/admin');
-  await expectList(page, 'Stripovi');
+  await expectTitle(page, 'Stripovi');
   runSql(`UPDATE "User" SET "isEditor" = false WHERE "email" = '${email}';`);
   await menuLink(page, 'Serijali').click();
 
@@ -133,7 +129,7 @@ test('rule 4: a session that ends between two clicks leads to signing in and bac
 }) => {
   const editor = await createEditor(page.request);
   await page.goto('/admin');
-  await expectList(page, 'Stripovi');
+  await expectTitle(page, 'Stripovi');
   await page.request.post('/api/auth/sign-out');
   await menuLink(page, 'Izdavači').click();
 
@@ -142,7 +138,7 @@ test('rule 4: a session that ends between two clicks leads to signing in and bac
   await fillSignIn(page, editor);
   await form(page).signIn.click();
   await expect(page).toHaveURL('/admin/izdavaci');
-  await expectList(page, 'Izdavači');
+  await expectTitle(page, 'Izdavači');
 });
 
 test('rule 4: after signing out the back button does not open the lists', async ({
@@ -151,7 +147,7 @@ test('rule 4: after signing out the back button does not open the lists', async 
   await createEditor(page.request);
   await page.goto('/admin/serijali');
   await menuLink(page, 'Autori').click();
-  await expectList(page, 'Autori');
+  await expectTitle(page, 'Autori');
   await header(page).getByRole('button', { name: 'Odjavi se' }).click();
   await expectGuest(page);
   await page.goBack();
@@ -182,7 +178,7 @@ test('rule 5: an editor opens the panel from the header', async ({ page }) => {
   }
   await panelLink(page).click();
   await expect(page).toHaveURL('/admin');
-  await expectList(page, 'Stripovi');
+  await expectTitle(page, 'Stripovi');
 });
 
 test('rule 28: the menu opens every list and marks the open one', async ({
@@ -193,7 +189,7 @@ test('rule 28: the menu opens every list and marks the open one', async ({
   for (const [path, title] of Object.entries(LISTS)) {
     await menuLink(page, title).click();
     await expect(page).toHaveURL(path);
-    await expectList(page, title);
+    await expectTitle(page, title);
     await expect(menu(page).locator('[aria-current="page"]')).toHaveText(title);
   }
 });
@@ -254,72 +250,21 @@ test('rule 28: a search that is empty, repeated or broken opens the list', async
 
   const response = await page.goto('/admin?q=%E0%A4%A&strana=%FF');
   expect(response?.status()).toBe(200);
-  await expectList(page, 'Stripovi');
+  await expectTitle(page, 'Stripovi');
 });
 
 test.describe('with new records', () => {
   let id: string;
 
   test.beforeEach(async ({ page }) => {
-    id = randomUUID().slice(0, 8);
+    id = newRecordId();
     await createEditor(page.request);
   });
 
-  // Every record a test adds has the id in its name.
-  test.afterEach(() => {
-    runSql(
-      [
-        ['Edition', 'title'],
-        ['Work', 'title'],
-        ['Series', 'name'],
-        ['Publisher', 'name'],
-        ['Author', 'name'],
-      ]
-        .map(
-          ([table, column]) =>
-            `DELETE FROM "${table}" WHERE "${column}" LIKE '%${id}%';`,
-        )
-        .join('\n'),
-    );
-  });
-
-  async function add(page: Page, kind: string, data: object) {
-    const response = await page.request.post(`/api/admin/${kind}`, { data });
-    expect(response.status(), await response.text()).toBe(201);
-    return ((await response.json()) as { id: number }).id;
-  }
-
-  const addPublisher = (page: Page, name: string) =>
-    add(page, 'publishers', { name, website: null, description: null });
-
-  const addSeries = (page: Page, name: string, publisherId: number) =>
-    add(page, 'series', {
-      name,
-      altNames: [],
-      description: null,
-      finished: false,
-      publisherId,
-    });
+  test.afterEach(() => deleteRecords(id));
 
   const addOnlySeries = async (page: Page, name = `Serijal ${id}`) =>
     addSeries(page, name, await addPublisher(page, `Izdavač ${id}`));
-
-  const addEdition = (
-    page: Page,
-    seriesId: number,
-    title: string,
-    number: number | null = null,
-    year: number | null = null,
-  ) =>
-    add(page, 'editions', {
-      title,
-      number,
-      year,
-      pageCount: null,
-      series: { kind: 'existing', id: seriesId },
-      authors: [],
-      work: { kind: 'new', title: null, year: null, description: null },
-    });
 
   test('rule 28: fifty comics on a page, the newest first', async ({
     page,
@@ -327,7 +272,7 @@ test.describe('with new records', () => {
     test.slow();
     const seriesId = await addOnlySeries(page);
     for (let number = 1; number <= 51; number++) {
-      await addEdition(page, seriesId, `Priča ${number} ${id}`, number);
+      await addEdition(page, seriesId, `Priča ${number} ${id}`, { number });
     }
     const pager = page.getByRole('navigation', { name: 'Strane spiska' });
     const expectPage = async (number: number, first: string, count: number) => {
@@ -428,7 +373,7 @@ test.describe('with new records', () => {
     page,
   }) => {
     const seriesId = await addOnlySeries(page);
-    await addEdition(page, seriesId, `Nulti ${id}`, 0, 2021);
+    await addEdition(page, seriesId, `Nulti ${id}`, { number: 0, year: 2021 });
     await addEdition(page, seriesId, `Bez broja ${id}`);
     await page.goto(`/admin?q=${id}`);
 
@@ -463,7 +408,7 @@ test.describe('with new records', () => {
       await page.goBack();
       await expectFound(page, `Jutro ${id}`);
       await menuLink(page, 'Serijali').click();
-      await expectList(page, 'Serijali');
+      await expectTitle(page, 'Serijali');
       await page.goBack();
       await expectFound(page, `Jutro ${id}`);
     });
@@ -482,7 +427,7 @@ test.describe('with new records', () => {
   }) => {
     const seriesId = await addOnlySeries(page);
     for (let number = 1; number <= 51; number++) {
-      await addEdition(page, seriesId, `Priča ${number} ${id}`, number);
+      await addEdition(page, seriesId, `Priča ${number} ${id}`, { number });
     }
     await page.goto(`/admin?q=${id}`);
     await searchField(page).fill('magla');
@@ -515,7 +460,7 @@ test.describe('with new records', () => {
     const publisherId = await addPublisher(page, last);
     for (const name of names.toReversed()) {
       await addPublisher(page, name);
-      await add(page, 'authors', { name });
+      await addAuthor(page, name);
       await addSeries(page, name, publisherId);
     }
 
@@ -562,20 +507,27 @@ test.describe('on a phone', () => {
     await createEditor(page.request);
     const text = `nema ${randomUUID()}`;
     await page.goto('/admin');
-    await tabTo(page, 'searchbox', 'Traži po naslovu i serijalu');
+    await tabTo(
+      page.getByRole('searchbox', {
+        name: 'Traži po naslovu i serijalu',
+        exact: true,
+      }),
+    );
     await page.keyboard.type(text);
     await page.keyboard.press('Enter');
     await expectNothingFound(page, text);
 
-    await tabTo(page, 'link', 'Prikaži sve stripove');
+    await tabTo(
+      page.getByRole('link', { name: 'Prikaži sve stripove', exact: true }),
+    );
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/admin');
     await expect(rowNames(page).first()).toBeVisible();
 
     await page.reload();
-    await tabTo(page, 'link', 'Autori');
+    await tabTo(page.getByRole('link', { name: 'Autori', exact: true }));
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/admin/autori');
-    await expectList(page, 'Autori');
+    await expectTitle(page, 'Autori');
   });
 });

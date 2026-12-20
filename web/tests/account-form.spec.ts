@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import {
   BROKEN,
   COMIC,
@@ -12,6 +12,7 @@ import {
   form,
   holdRequests,
   newAccount,
+  tabTo,
 } from './account';
 
 const SIGN_UP = '/prijava?tab=registracija';
@@ -354,14 +355,6 @@ test('rule 21: the eye shows and hides the password', async ({ page }) => {
 });
 
 test('rule 21: the keyboard is enough to sign up', async ({ page }) => {
-  const tabTo = async (target: Locator) => {
-    const isFocused = () =>
-      target.evaluate((element) => element === document.activeElement);
-    for (let presses = 0; presses < 20 && !(await isFocused()); presses++) {
-      await page.keyboard.press('Tab');
-    }
-    await expect(target).toBeFocused();
-  };
   const account = newAccount();
   await page.goto(SIGN_UP);
 

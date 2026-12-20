@@ -5,7 +5,7 @@ import { CATALOG_STATUS_CODES } from '@/lib/form-errors';
 import type { AdminApi } from '@/services/http/admin';
 import { type FormOptions, useForm } from './use-form';
 
-type Options<Data> = Pick<FormOptions<Data>, 'schema' | 'read'> & {
+type Options<Data> = Pick<FormOptions<Data>, 'schema' | 'read' | 'related'> & {
   api: AdminApi<Data, unknown, unknown>;
   kind: RecordKind;
   /** Missing for a new record. */

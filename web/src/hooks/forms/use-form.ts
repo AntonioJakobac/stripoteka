@@ -27,6 +27,8 @@ export type FormOptions<Data> = {
   /** Fields whose error waits until the visitor leaves them. */
   lateFields?: (keyof Data & string)[];
   statusCodes?: StatusCodes;
+  /** A change of the first field may also solve what the server said about the second. */
+  related?: [changed: string, solved: string];
 };
 
 /** The same text that `onValueChange` would send. */
@@ -48,6 +50,7 @@ export function useForm<Data>({
   send,
   lateFields = [],
   statusCodes,
+  related,
 }: FormOptions<Data>) {
   type Name = keyof Data & string;
 
@@ -109,8 +112,11 @@ export function useForm<Data>({
         !isLate(name) ||
         (!!shown[name] && !!errorIn(name, values) && !!errorIn(name, next)),
     });
+    const solved = related?.[0] === name ? related[1] : name;
     setServerErrors(
-      serverErrors.filter(({ field }) => field && field !== name),
+      serverErrors.filter(
+        ({ field }) => field && field !== name && field !== solved,
+      ),
     );
   };
 

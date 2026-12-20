@@ -23,9 +23,11 @@ const textOf = (error: unknown) =>
 export function DeleteRecord({ api, kind, record }: Props) {
   const ready = useReady();
   const [asking, setAsking] = useState(false);
+  // Not from the mutation, which changes too late to stop a fast second click.
+  const [removing, setRemoving] = useState(false);
   const question = useRef<HTMLFieldSetElement>(null);
   const start = useRef<HTMLButtonElement>(null);
-  const { mutate, reset, error, isIdle } = useDeleteRecord(api, record.id);
+  const { mutate, reset, error } = useDeleteRecord(api, record.id);
 
   // The pressed button disappears, so the focus has to go to what replaced it.
   const show = (next: boolean) => {
@@ -38,11 +40,16 @@ export function DeleteRecord({ api, kind, record }: Props) {
     show(true);
   };
 
-  const remove = () =>
+  const remove = () => {
+    setRemoving(true);
     mutate(undefined, {
       onSuccess: () => window.location.assign(kind.path),
-      onError: () => show(false),
+      onError: () => {
+        setRemoving(false);
+        show(false);
+      },
     });
+  };
 
   return (
     <section
@@ -54,7 +61,7 @@ export function DeleteRecord({ api, kind, record }: Props) {
         <fieldset
           ref={question}
           tabIndex={-1}
-          disabled={!isIdle}
+          disabled={removing}
           aria-labelledby="delete-question"
           className="min-w-0 outline-none"
         >
