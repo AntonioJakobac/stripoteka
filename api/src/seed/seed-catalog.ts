@@ -93,16 +93,18 @@ async function assertNamesAreFree(
       },
     },
   });
+  const allSeries = publishers.flatMap(({ series }) => series);
   for (const publisher of catalog) {
     assertNameIsFree(publisher, publishers);
     const saved = publishers.find(({ slug }) => slug === publisher.slug);
     for (const series of publisher.series) {
       assertNameIsFree(series, saved?.series ?? []);
-      const editions = saved?.series.find(({ slug }) => slug === series.slug);
+      // An editor may have moved it to another publisher.
+      const savedSeries = allSeries.find(({ slug }) => slug === series.slug);
       for (const edition of series.editions) {
         assertNameIsFree(
           asNamed(edition),
-          editions?.editions.map(asNamed) ?? [],
+          savedSeries?.editions.map(asNamed) ?? [],
         );
       }
     }

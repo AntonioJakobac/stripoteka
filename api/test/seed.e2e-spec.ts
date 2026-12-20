@@ -162,6 +162,31 @@ describe('seedCatalog (e2e)', () => {
     },
   );
 
+  it('writes nothing when the taken number is in a series that an editor moved', async () => {
+    const edition = { number: 7 };
+    await seedCatalog(prisma, createCatalog(edition));
+    const taken = `${PREFIX}taken`;
+    await prisma.edition.update({
+      where: { slug: first },
+      data: { slug: taken },
+    });
+    const other = { slug: `${PREFIX}other`, name: `${PREFIX}other` };
+    await prisma.series.update({
+      where: { slug: `${PREFIX}series` },
+      data: { publisher: { create: other } },
+    });
+
+    await expect(seedCatalog(prisma, createCatalog(edition))).rejects.toThrow(
+      taken,
+    );
+
+    const series = await prisma.series.findUnique({
+      where: { slug: `${PREFIX}series` },
+      select: { publisher: { select: { slug: true } } },
+    });
+    expect(series?.publisher.slug).toBe(other.slug);
+  });
+
   it('splits a story when the editions no longer share it', async () => {
     const workDescription = 'Opis.';
     await seedCatalog(prisma, createCatalog({ workDescription }));

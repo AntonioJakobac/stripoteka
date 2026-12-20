@@ -54,7 +54,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 17. Forma za izmenu je ista, popunjena trenutnim podacima, bez dugmeta za sledeći broj. Za delo nudi tri izbora: trenutno delo, čiji podaci mogu da se isprave (tu je naslov obavezan), postojeće i novo. Čuvanje stripa vodi na njegovu stranicu, a serijala, izdavača i autora na njihov spisak, i pri unosu i pri izmeni. „Odustani“ vodi na spisak i ništa ne čuva.
 18. Izmena naslova dela, godine ili opisa priče važi za sva izdanja te priče. Kad ih ima više, forma to kaže i navodi koliko ih je.
 19. Kad izdanje pređe na drugo delo, staro delo bez izdanja se briše. Ako staro delo ima ocene, a ovo mu je poslednje izdanje, prelazak se odbija (`WORK_RATED`), da se ocene ne izgube.
-20. Ako dva urednika menjaju isto, važi ono što je poslednje sačuvano, i kad je forma otvorena pre tuđe izmene. Upozorenje dolazi kad bude više urednika.
+20. Ako dva urednika menjaju isto, važi ono što je poslednje sačuvano, i kad je forma otvorena pre tuđe izmene. Upozorenje dolazi kad bude više urednika. Izuzetak: kad je strip u međuvremenu prešao na drugo delo, forma koja ispravlja staro delo se odbija (`WORK_CHANGED`), da ne prepiše tuđu priču.
 
 **Serijal, izdavač, autor**
 
@@ -128,7 +128,7 @@ Forma za strip šalje izbore sa oznakom `kind`:
 ```
 
 - Nov serijal je `{ "kind": "new", "name": …, "publisher": … }`, a `publisher` je `{ "kind": "existing", "id": … }` ili `{ "kind": "new", "name": … }`.
-- Delo je `new`, `existing` (sa `id`), a kod izmene i `current`, sa istim poljima kao `new`.
+- Delo je `new`, `existing` (sa `id`), a kod izmene i `current`, sa istim poljima kao `new` i sa `id` dela koje je forma prikazala.
 - `field` u grešci je cela putanja: `series.publisher.name`, `work.id`, `authors.2.name` (red se broji od 0, zajedno sa praznim redovima).
 - Spisak stripova vraća `items`, `total`, `page` i `lastPage`. Strana posle poslednje otvara prvu. Predlozi za delo bez `q` su poslednja uneta dela.
 
@@ -137,6 +137,7 @@ Forma za strip šalje izbore sa oznakom `kind`:
 | 409 | `EDITION_EXISTS` | Taj strip već postoji u ovom serijalu. (uz grešku ide i `slug`, za link) |
 | 409 | `NAME_TAKEN` | To već postoji u katalogu. |
 | 409 | `HAS_SERIES`, `HAS_EDITIONS` | Ne može da se obriše dok ima serijale. / …dok ima stripove. |
+| 409 | `WORK_CHANGED` | Strip je u međuvremenu prebačen na drugo delo. Otvori formu ponovo. |
 | 409 | `ON_SHELF`, `WORK_RATED` | Ne može da se obriše, jer je na nečijoj polici. / Priča ima ocene, a ovo joj je jedino izdanje. |
 | 400 | `NOT_FOUND`, uz polje | To je u međuvremenu obrisano. Izaberi drugo. |
 

@@ -1618,6 +1618,9 @@
                               "current"
                             ]
                           },
+                          "id": {
+                            "type": "number"
+                          },
                           "title": {
                             "type": "string"
                           },
@@ -1632,6 +1635,7 @@
                         },
                         "required": [
                           "kind",
+                          "id",
                           "title"
                         ]
                       }

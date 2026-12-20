@@ -272,11 +272,15 @@ describe('edition', () => {
   });
 
   test('rule 17: only an existing edition has a current work, and it needs a title', () => {
-    const work = { kind: 'current', title: '' };
+    const work = { kind: 'current', id: 1, title: '' };
 
     expect(errorsWith({ work })).toEqual(['work.kind: WORK_REQUIRED']);
     expect(errorsOf(editionSchema, edition({ work }))).toEqual([
       'work.title: TITLE_LENGTH',
+    ]);
+    const unknown = { kind: 'current', title: 'Oluja' };
+    expect(errorsOf(editionSchema, edition({ work: unknown }))).toEqual([
+      'work.id: WORK_REQUIRED',
     ]);
   });
 

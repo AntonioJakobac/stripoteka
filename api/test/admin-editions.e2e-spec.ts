@@ -33,8 +33,13 @@ const newNamed = (key: string, fields: object = {}) => ({
   ...fields,
 });
 const newWork = (key: string) => ({ kind: 'new', title: PREFIX + key });
-const currentWork = (key: string, fields: object = {}) => ({
+const currentWork = (
+  { work }: { work: { id: number } },
+  key: string,
+  fields: object = {},
+) => ({
   kind: 'current',
+  id: work.id,
   title: PREFIX + key,
   ...fields,
 });
@@ -273,7 +278,9 @@ describe('Admin editions (e2e)', () => {
       const second = await add('reprint', { work: existing(first.work) });
       expect(second.work).toEqual({ ...first.work, editionCount: 2 });
 
-      await put(first, 'renamed', { work: currentWork('copied') }).expect(200);
+      await put(first, 'renamed', {
+        work: currentWork(first, 'copied'),
+      }).expect(200);
 
       expect(await get(first)).toMatchObject({
         title: `${PREFIX}renamed`,
@@ -308,13 +315,15 @@ describe('Admin editions (e2e)', () => {
 
     it('rule 17: the current story needs a title, and a new edition has none', async () => {
       const edition = await add('untitled');
-      const work = { kind: 'current', title: ' ' };
+      const work = { kind: 'current', id: edition.work.id, title: ' ' };
 
       const changed = await put(edition, 'untitled', { work }).expect(400);
       expect(changed.body).toEqual(
         errors({ field: 'work.title', code: 'TITLE_LENGTH' }),
       );
-      const body = form('untitled 2', { work: currentWork('untitled') });
+      const body = form('untitled 2', {
+        work: currentWork({ work: { id: NO_RECORD } }, 'untitled'),
+      });
       await admin('POST editions', body).expect(400);
     });
 
@@ -377,7 +386,7 @@ describe('Admin editions (e2e)', () => {
       const taken = await add('taken', { number: 90 });
       const edition = await add('kept');
       const body = { ...form('ghost'), ...ghost, number: 90 };
-      const corrected = { ...body, work: currentWork('ghost') };
+      const corrected = { ...body, work: currentWork(edition, 'ghost') };
 
       for (const call of [
         admin('POST editions', body),
@@ -433,7 +442,7 @@ describe('Admin editions (e2e)', () => {
         work: { ...newWork('before'), year: 1990, description: 'Opis.' },
       });
 
-      const work = currentWork('story');
+      const work = currentWork(edition, 'story');
       const { body } = await put(edition, 'after', { work }).expect(200);
 
       expect(body).toEqual({
@@ -459,7 +468,7 @@ describe('Admin editions (e2e)', () => {
       const second = await add('shared 2', { work: existing(first.work) });
       const fields = { year: 1975, description: 'Nov opis.' };
 
-      const work = currentWork('corrected', fields);
+      const work = currentWork(first, 'corrected', fields);
       await put(first, 'shared 1', { work }).expect(200);
 
       expect((await get(second)).work).toEqual({
@@ -526,15 +535,30 @@ describe('Admin editions (e2e)', () => {
       await put(opened, 'theirs', {
         number: 21,
         authors: [author('Theirs')],
-        work: currentWork('theirs'),
+        work: currentWork(opened, 'theirs'),
       }).expect(200);
 
       const { body } = await put(opened, 'opened', {
         ...mine,
-        work: currentWork('opened'),
+        work: currentWork(opened, 'opened'),
       }).expect(200);
 
       expect(body).toEqual(opened);
+    });
+  });
+
+  it('rule 20: an old form cannot overwrite the story the edition was moved to', async () => {
+    const opened = await add('moved');
+    const other = await add('other story');
+    await put(opened, 'moved', { work: existing(other.work) }).expect(200);
+
+    const work = currentWork(opened, 'old story');
+    const { body } = await put(opened, 'old title', { work }).expect(409);
+
+    expect(body).toEqual(errors({ code: 'WORK_CHANGED' }));
+    expect(await get(opened)).toMatchObject({
+      title: `${PREFIX}moved`,
+      work: { id: other.work.id, title: `${PREFIX}other story` },
     });
   });
 
@@ -703,6 +727,20 @@ describe('Admin editions (e2e)', () => {
       }
     });
   });
+
+  it.each(['İstanbul', 'i\u0307stanbul', 'ČUDNI grad'])(
+    'rule 29: finds "%s" when it is copied exactly',
+    async (title) => {
+      const { id } = await add(title);
+      const q = encodeURIComponent(PREFIX + title);
+
+      const { body: page } = await admin(`GET editions?q=${q}`).expect(200);
+      const { body: works } = await admin(`GET works?q=${q}`).expect(200);
+
+      expect((page as Page).items.map((item) => item.id)).toEqual([id]);
+      expect(works).toHaveLength(1);
+    },
+  );
 
   describe('two requests at the same time', () => {
     it('rule 31: of the same comics only one is saved', async () => {

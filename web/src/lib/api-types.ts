@@ -1630,6 +1630,7 @@ export interface operations {
             | {
                 /** @enum {string} */
                 kind: 'current';
+                id: number;
                 title: string;
                 year?: number | null;
                 description?: string | null;

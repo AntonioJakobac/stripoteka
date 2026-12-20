@@ -4,6 +4,10 @@ import { apiError } from './api-error.js';
 export const nameTaken = (field = 'name') =>
   apiError(HttpStatus.CONFLICT, [{ field, code: 'NAME_TAKEN' }]);
 
+/** The form corrects a story that the edition no longer belongs to. */
+export const workChanged = () =>
+  apiError(HttpStatus.CONFLICT, [{ code: 'WORK_CHANGED' }]);
+
 export const editionExists = (slug: string) =>
   apiError(HttpStatus.CONFLICT, [{ code: 'EDITION_EXISTS', slug }]);
 

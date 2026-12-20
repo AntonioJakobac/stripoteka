@@ -5,6 +5,7 @@ import {
   editionExists,
   nameTaken,
   stillHas,
+  workChanged,
 } from '../common/catalog-errors.js';
 import { sortByName } from '../common/sorting.js';
 import { orRefuse } from '../prisma/refusals.js';
@@ -139,9 +140,12 @@ export class AdminEditionsService {
     }
     const { year, description } = work;
     const data = { title: work.title ?? title, year, description };
-    if (work.kind === 'current' && currentId !== undefined) {
-      await writer.updateWork(currentId, data);
-      return currentId;
+    if (work.kind === 'current') {
+      if (work.id !== currentId) {
+        throw workChanged();
+      }
+      await writer.updateWork(work.id, data);
+      return work.id;
     }
     return (await writer.addWork(data)).id;
   }

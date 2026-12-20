@@ -142,8 +142,10 @@ const newWork = z.object({
   description,
 });
 
+/** The id says which story the form was showing, in case the edition has moved since. */
 const currentWork = z.object({
   kind: z.literal('current'),
+  id: requiredId('WORK_REQUIRED'),
   title: line(200, 'TITLE_LENGTH'),
   year,
   description,
