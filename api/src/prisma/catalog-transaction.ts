@@ -5,8 +5,9 @@ import { PrismaService } from './prisma.service.js';
 const CATALOG_LOCK = 1;
 
 /**
- * Runs the work while no other catalog entry is being added, so two new records
- * cannot pick the same page address. The lock ends with the transaction.
+ * Every catalog write goes through here, one at a time, so what it has read stays
+ * true until it is done: a free page address, or that nobody uses a record. The lock
+ * ends with the transaction. Shelves and ratings do not wait for it.
  */
 export const inCatalogTransaction = <T>(
   prisma: PrismaService,

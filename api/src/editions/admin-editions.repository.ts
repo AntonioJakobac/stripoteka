@@ -1,0 +1,104 @@
+import { Injectable } from '@nestjs/common';
+import { Prisma } from '../generated/prisma/client.js';
+import { inCatalogTransaction } from '../prisma/catalog-transaction.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { EditionWriter } from './edition-writer.js';
+
+const listItem = {
+  id: true,
+  slug: true,
+  title: true,
+  number: true,
+  year: true,
+  series: {
+    select: {
+      id: true,
+      name: true,
+      publisher: { select: { id: true, name: true } },
+    },
+  },
+} as const;
+
+/** Without the backslashes, % and _ in a search would match anything. */
+const containing = (search: string) => ({
+  contains: search.replace(/[\\%_]/g, '\\$&'),
+  mode: 'insensitive' as const,
+});
+
+const matching = (search: string): Prisma.EditionWhereInput => ({
+  OR: [{ title: containing(search) }, { series: { name: containing(search) } }],
+});
+
+@Injectable()
+export class AdminEditionsRepository {
+  constructor(private readonly prisma: PrismaService) {}
+
+  count(search: string) {
+    return this.prisma.edition.count({ where: matching(search) });
+  }
+
+  findNewest(search: string, skip: number, take: number) {
+    return this.prisma.edition.findMany({
+      where: matching(search),
+      orderBy: { id: 'desc' },
+      skip,
+      take,
+      select: listItem,
+    });
+  }
+
+  findById(id: number) {
+    return this.prisma.edition.findUnique({
+      where: { id },
+      select: {
+        ...listItem,
+        pageCount: true,
+        authors: {
+          select: { role: true, author: { select: { name: true } } },
+        },
+        work: {
+          select: {
+            id: true,
+            title: true,
+            year: true,
+            description: true,
+            _count: { select: { editions: true } },
+          },
+        },
+      },
+    });
+  }
+
+  findWorks(search: string, take: number) {
+    return this.prisma.work.findMany({
+      where: {
+        OR: [
+          { title: containing(search) },
+          { editions: { some: matching(search) } },
+        ],
+      },
+      orderBy: { id: 'desc' },
+      take,
+      select: {
+        id: true,
+        title: true,
+        year: true,
+        editions: {
+          select: {
+            title: true,
+            number: true,
+            series: { select: { name: true } },
+          },
+          orderBy: { id: 'asc' },
+        },
+      },
+    });
+  }
+
+  /** Everything the work does is saved together, or not at all when it throws. */
+  write<T>(work: (writer: EditionWriter) => Promise<T>) {
+    return inCatalogTransaction(this.prisma, (transaction) =>
+      work(new EditionWriter(transaction)),
+    );
+  }
+}

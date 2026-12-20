@@ -138,6 +138,30 @@ describe('seedCatalog (e2e)', () => {
     expect(await findEditions()).toEqual([]);
   });
 
+  it.each([
+    ['number', { number: 7 }, { number: 7, title: `${PREFIX}Treće` }],
+    ['title', {}, { title: `${PREFIX}PRVO` }],
+  ])(
+    'writes nothing when an editor already used the %s of an edition',
+    async (_, edition, taken) => {
+      await seedCatalog(prisma, createCatalog(edition));
+      await prisma.edition.delete({ where: { slug: first } });
+      const slug = `${PREFIX}taken`;
+      const series = { connect: { slug: `${PREFIX}series` } };
+      const work = { create: { title: `${PREFIX}Treće` } };
+      await prisma.edition.create({ data: { ...taken, slug, series, work } });
+
+      await expect(seedCatalog(prisma, createCatalog(edition))).rejects.toThrow(
+        slug,
+      );
+
+      expect((await findEditions()).map((row) => row.slug).sort()).toEqual([
+        second,
+        slug,
+      ]);
+    },
+  );
+
   it('splits a story when the editions no longer share it', async () => {
     const workDescription = 'Opis.';
     await seedCatalog(prisma, createCatalog({ workDescription }));

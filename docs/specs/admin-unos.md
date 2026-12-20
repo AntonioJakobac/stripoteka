@@ -116,6 +116,22 @@ Serijal ima i oznaku „završen“. Ako nije da ili ne, greška je `FINISHED_IN
 
 `<vrsta>` je `editions`, `series`, `publishers` ili `authors`. Delo nema svoju formu, menja se kroz izdanje. Nepostojeći id vraća 404. `GET /me` dobija i `isEditor`; registracija i prijava ga ne vraćaju. Javni odgovori za strip, serijal i izdavača dobijaju `id`, zbog linka „Izmeni“.
 
+Forma za strip šalje izbore sa oznakom `kind`:
+
+```json
+{
+  "title": "Oluja", "number": 12, "year": 2020, "pageCount": 96,
+  "series": { "kind": "existing", "id": 3 },
+  "authors": [{ "name": "Vesna Murat", "role": "WRITER" }],
+  "work": { "kind": "new", "title": null, "year": null, "description": null }
+}
+```
+
+- Nov serijal je `{ "kind": "new", "name": …, "publisher": … }`, a `publisher` je `{ "kind": "existing", "id": … }` ili `{ "kind": "new", "name": … }`.
+- Delo je `new`, `existing` (sa `id`), a kod izmene i `current`, sa istim poljima kao `new`.
+- `field` u grešci je cela putanja: `series.publisher.name`, `work.id`, `authors.2.name` (red se broji od 0, zajedno sa praznim redovima).
+- Spisak stripova vraća `items`, `total`, `page` i `lastPage`. Strana posle poslednje otvara prvu. Predlozi za delo bez `q` su poslednja uneta dela.
+
 | Status | Kod | Tekst na sajtu |
 | --- | --- | --- |
 | 409 | `EDITION_EXISTS` | Taj strip već postoji u ovom serijalu. (uz grešku ide i `slug`, za link) |

@@ -101,6 +101,125 @@ export const seriesSchema = z.object({
 
 export const authorSchema = z.object({ name: line(100, 'NAME_LENGTH') });
 
+export const AUTHOR_ROLES = ['WRITER', 'ARTIST', 'COLORIST'] as const;
+const MAX_AUTHORS = 20;
+
+const optionalNumber = (min: number, max: number, code: string) =>
+  z
+    .number(code)
+    .nullish()
+    .transform((value) => value ?? null)
+    .refine(
+      (value) =>
+        value === null ||
+        (Number.isInteger(value) && value >= min && value <= max),
+      code,
+    );
+
+const year = optionalNumber(1900, 2100, 'YEAR_RANGE');
+
+const existing = (code: string) =>
+  z.object({ kind: z.literal('existing'), id: requiredId(code) });
+
+const newPublisher = z.object({
+  kind: z.literal('new'),
+  name: addressLine(100, 'NAME_LENGTH'),
+});
+
+const newSeries = newPublisher.extend({
+  publisher: z.discriminatedUnion(
+    'kind',
+    [existing('PUBLISHER_REQUIRED'), newPublisher],
+    'PUBLISHER_REQUIRED',
+  ),
+});
+
+/** An empty title means that the story is called like the edition. */
+const newWork = z.object({
+  kind: z.literal('new'),
+  title: optional(tidyLine, 200, 'TITLE_LENGTH'),
+  year,
+  description,
+});
+
+const currentWork = z.object({
+  kind: z.literal('current'),
+  title: line(200, 'TITLE_LENGTH'),
+  year,
+  description,
+});
+
+const authors = z
+  .array(
+    z.object(
+      {
+        name: optional(tidyLine, 100, 'NAME_LENGTH'),
+        role: z.enum(AUTHOR_ROLES, 'ROLE_INVALID').nullish(),
+      },
+      'NAME_LENGTH',
+    ),
+    'AUTHORS_COUNT',
+  )
+  .nullish()
+  .transform((rows, context) => {
+    const named: { name: string; role: (typeof AUTHOR_ROLES)[number] }[] = [];
+    const seen = new Set<string>();
+    const refuse = (message: string, ...path: (string | number)[]) =>
+      context.addIssue({ code: 'custom', message, path });
+    for (const [index, { name, role }] of (rows ?? []).entries()) {
+      if (!name) {
+        continue;
+      }
+      const key = `${role} ${name.toLowerCase()}`;
+      if (!role) {
+        refuse('ROLE_INVALID', index, 'role');
+      } else if (seen.has(key)) {
+        refuse('AUTHOR_REPEATED', index, 'name');
+      } else {
+        seen.add(key);
+        named.push({ name, role });
+      }
+    }
+    if (named.length > MAX_AUTHORS) {
+      refuse('AUTHORS_COUNT');
+    }
+    return named;
+  });
+
+const editionFields = {
+  title: addressLine(200, 'TITLE_LENGTH'),
+  series: z.discriminatedUnion(
+    'kind',
+    [existing('SERIES_REQUIRED'), newSeries],
+    'SERIES_REQUIRED',
+  ),
+  number: optionalNumber(0, 9999, 'NUMBER_RANGE'),
+  year,
+  pageCount: optionalNumber(1, 5000, 'PAGE_COUNT_RANGE'),
+  authors,
+};
+
+export const newEditionSchema = z.object({
+  ...editionFields,
+  work: z.discriminatedUnion(
+    'kind',
+    [existing('WORK_REQUIRED'), newWork],
+    'WORK_REQUIRED',
+  ),
+});
+
+/** An edition that is already there can also keep its story and correct it. */
+export const editionSchema = z.object({
+  ...editionFields,
+  work: z.discriminatedUnion(
+    'kind',
+    [existing('WORK_REQUIRED'), newWork, currentWork],
+    'WORK_REQUIRED',
+  ),
+});
+
 export type PublisherForm = z.output<typeof publisherSchema>;
 export type SeriesForm = z.output<typeof seriesSchema>;
 export type AuthorForm = z.output<typeof authorSchema>;
+export type NewEditionForm = z.output<typeof newEditionSchema>;
+export type EditionForm = z.output<typeof editionSchema>;

@@ -5,7 +5,11 @@ import { Injectable, PipeTransform } from '@nestjs/common';
 export class SearchPipe implements PipeTransform<unknown, string> {
   transform(value: unknown) {
     return typeof value === 'string'
-      ? value.normalize().replace(/\s+/g, ' ').trim().toLowerCase()
+      ? value
+          .normalize()
+          .replace(/[\s\p{Cc}]+/gu, ' ')
+          .trim()
+          .toLowerCase()
       : '';
   }
 }
