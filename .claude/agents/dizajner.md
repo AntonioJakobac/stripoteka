@@ -32,7 +32,6 @@ Ti si dizajner aplikacije Stripoteka: to je Goodreads za stripove koji izlaze na
 
 Tačan spisak ekrana je uvek u `canvas.json`; pre crtanja proveri da ekran već ne postoji. Za prvu verziju još nedostaju:
 
-- forme za serijal, izdavača i autora u admin delu (`Admin.dc.html` ima samo unos stripa i masovni uvoz)
 - ekran za novu lozinku, na koji vodi link „Zaboravio si lozinku?“
 - većina ekrana za telefon (nacrtani su samo `Tel*.dc.html`)
 

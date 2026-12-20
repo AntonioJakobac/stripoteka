@@ -19,12 +19,12 @@ a{color:#1C1730}a:hover{color:#9F2113}
 </style>
 </helmet>
 <div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
-<dc-import name="Zaglavlje" active="serijal" hint-size="100%,76px"></dc-import>
+<dc-import name="Zaglavlje" active="serijal" urednik="{{ urednik }}" hint-size="100%,76px"></dc-import>
 <main>
 <section style="background: #0E6A73; color: #F4EEDF; border-bottom: 3px solid #1C1730">
 <div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 44px max(16px, 4%) 0">
 <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 16px 40px">
-<div style="flex: 1 1 460px; min-width: 0"><h1 style="margin: 0 0 8px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(34px, 5vw, 60px); line-height: 1.05">Kapetan Bura</h1><p style="margin: 0; max-width: 58ch; font-size: 18px">Pomorska avantura u 24 broja. Složi hrbate po redu i na polici se pojavi cela luka.</p></div>
+<div style="flex: 1 1 460px; min-width: 0"><div style="margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px"><h1 style="margin: 0; min-width: 0; max-width: {{ naslovDo }}; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(34px, 5vw, 60px); line-height: 1.05">Kapetan Bura</h1><sc-if value="{{ urednik }}" hint-placeholder-val="{{ false }}"><a href="AdminSerijalIzmena.dc.html" class="dugme" aria-label="Izmeni serijal" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; line-height: 38px; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; box-shadow: 4px 4px 0 #1C1730; font-size: 17px; font-weight: 800; text-decoration: none">Izmeni</a></sc-if></div><p style="margin: 0; max-width: 58ch; font-size: 18px">Pomorska avantura u 24 broja. Složi hrbate po redu i na polici se pojavi cela luka.</p></div>
 <p aria-live="polite" style="margin: 0; display: flex; align-items: center; gap: 14px"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 56px; line-height: 1; color: #FFC52E">{{ ima }}</span><span style="font-weight: 800; line-height: 1.25">od 24 broja<br>{{ jos }}</span></p>
 </div>
 <div style="overflow-x: auto; scrollbar-width: thin; scrollbar-color: #1C1730 transparent; margin-top: 30px">
@@ -50,7 +50,7 @@ a{color:#1C1730}a:hover{color:#9F2113}
 <dc-import name="Podnozje" hint-size="100%,150px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1355}}'>
+<script type="text/x-dc" data-dc-script data-props='{"urednik":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1355}}'>
 class Component extends DCLogic {
 state = { bez: [5, 9, 13, 14, 18, 22, 23] };
 renderVals() {
@@ -58,6 +58,10 @@ const { bez } = this.state, T = { 5: 'Pisma iz Kotora', 9: 'Sidro od soli', 12: 
 const klik = n => () => this.setState(s => ({ bez: s.bez.includes(n) ? s.bez.filter(x => x !== n) : [...s.bez, n].sort((a, b) => a - b) }));
 const m = bez.length, rec = m === 1 || m === 21 ? 'broj' : m % 10 > 1 && m % 10 < 5 && (m < 12 || m > 14) ? 'broja' : 'brojeva';
 return {
+// urednik: samo on vidi „Izmeni“ i „Urednički panel“
+urednik: this.props.urednik === true,
+// ostavlja mesto za „Izmeni“ pored dugog naslova; na telefonu dugme ide ispod, a naslov zadržava punu širinu
+naslovDo: this.props.urednik === true ? 'max(420px, calc(100% - 120px))' : 'none',
 ima: 24 - m, jos: m ? 'fali još ' + m : 'cela slika!', naslov: m ? 'Fali ti još ' + m + ' ' + rec : 'Slika je sklopljena. BUM!',
 brojevi: Array.from({ length: 24 }, (_, i) => { const n = i + 1, on = !bez.includes(n); return { n, on: on ? 'true' : 'false', opis: on ? 'imam' : 'fali', bg: on ? 'transparent' : 'rgba(244,238,223,.88)', kr: on ? '#1C1730' : '#F4EEDF', ink: on ? '#FFC52E' : '#9F2113', klik: klik(n) }; }),
 fale: bez.map(n => ({ n, t: T[n] ?? 'Broj ' + n, klik: klik(n) }))

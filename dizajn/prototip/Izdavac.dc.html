@@ -19,14 +19,14 @@ a{color:#1C1730}a:hover{color:#9F2113}
 </style>
 </helmet>
 <div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
-<dc-import name="Zaglavlje" active="izdavac" hint-size="100%,76px"></dc-import>
+<dc-import name="Zaglavlje" active="izdavac" urednik="{{ urednik }}" hint-size="100%,76px"></dc-import>
 <main>
 <section style="background-color: #CF3321; background-image: radial-gradient(circle, #BC2C1B 24%, transparent 26%); background-size: 14px 14px; color: #FFFFFF; border-bottom: 3px solid #1C1730">
 <div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 52px max(16px, 4%) 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px">
 <div style="width: 176px; height: 176px; flex: none; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 50%; background: #8CCBC8; box-shadow: 8px 8px 0 #1C1730; overflow: hidden; line-height: 0"><svg viewBox="0 0 170 170" width="100%" height="100%" role="img" aria-label="Znak izdavača Plavi vagon"><path d="M0 128 H170" stroke="#1C1730" stroke-width="4"></path><path d="M0 138 H170" stroke="#1C1730" stroke-width="3" stroke-dasharray="10 8"></path><rect x="26" y="58" width="118" height="58" rx="14" fill="#0E6A73" stroke="#1C1730" stroke-width="3"></rect><path d="M40 50 H130" stroke="#1C1730" stroke-width="4" stroke-linecap="round"></path><rect x="38" y="68" width="24" height="22" rx="5" fill="#F4EEDF" stroke="#1C1730" stroke-width="2.5"></rect><rect x="73" y="68" width="24" height="22" rx="5" fill="#F4EEDF" stroke="#1C1730" stroke-width="2.5"></rect><rect x="108" y="68" width="24" height="22" rx="5" fill="#FFC52E" stroke="#1C1730" stroke-width="2.5"></rect><path d="M26 100 H144" stroke="#FFC52E" stroke-width="5"></path><circle cx="52" cy="120" r="9" fill="#1C1730"></circle><circle cx="118" cy="120" r="9" fill="#1C1730"></circle><circle cx="52" cy="120" r="3" fill="#F4EEDF"></circle><circle cx="118" cy="120" r="3" fill="#F4EEDF"></circle></svg></div>
 <div style="flex: 1.6 1 420px; min-width: 0">
 <p style="margin: 0 0 4px; font-weight: 800">Izdavač</p>
-<h1 style="margin: 0 0 12px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05">Plavi vagon</h1>
+<div style="margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px"><h1 style="margin: 0; min-width: 0; max-width: {{ naslovDo }}; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.05">Plavi vagon</h1><sc-if value="{{ urednik }}" hint-placeholder-val="{{ false }}"><a href="AdminIzdavac.dc.html" class="dugme" aria-label="Izmeni izdavača" style="flex: none; box-sizing: border-box; min-height: 44px; padding: 0 18px; line-height: 38px; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; box-shadow: 4px 4px 0 #1C1730; font-size: 17px; font-weight: 800; text-decoration: none">Izmeni</a></sc-if></div>
 <p style="margin: 0; max-width: 60ch; font-size: 18px">Mala kuća iz Novog Sada koja od 2019. objavljuje domaće avanturističke i naučnofantastične serijale. Sveske izlaze jednom u dva meseca, a najbolje priče kasnije dobiju i tvrdi povez.</p>
 </div>
 <dl style="flex: 1 1 260px; min-width: 0; max-width: 340px; margin: 0; box-sizing: border-box; background: #F4EEDF; color: #1C1730; border: 3px solid #1C1730; border-radius: 18px; box-shadow: 8px 8px 0 #1C1730; padding: 18px 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px">
@@ -64,7 +64,7 @@ a{color:#1C1730}a:hover{color:#9F2113}
 <dc-import name="Podnozje" hint-size="100%,150px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1580}}'>
+<script type="text/x-dc" data-dc-script data-props='{"urednik":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1580}}'>
 class Component extends DCLogic {
 state = { f: 'svi' };
 renderVals() {
@@ -83,6 +83,10 @@ hrbati: Array.from({ length: n }, (_, i) => ({ v: vis[i % vis.length] + '%', bg:
 }));
 const broj = k => S.filter(s => k === 'svi' || (k === 'izlaze') === s[3]).length;
 return {
+// urednik: samo on vidi „Izmeni“ i „Urednički panel“
+urednik: this.props.urednik === true,
+// ostavlja mesto za „Izmeni“ pored dugog naslova; na telefonu dugme ide ispod, a naslov zadržava punu širinu
+naslovDo: this.props.urednik === true ? 'max(420px, calc(100% - 120px))' : 'none',
 tabovi: [['svi', 'Svi'], ['izlaze', 'Izlaze'], ['zavrseni', 'Završeni']].map(([k, n]) => ({ n: n + ' ' + broj(k), on: k === f ? 'true' : 'false', bg: k === f ? '#1C1730' : '#F4EEDF', ink: k === f ? '#FFC52E' : '#1C1730', klik: () => this.setState({ f: k }) })),
 serijali,
 nova: [['orbita', 'Orbita 9, broj 6', 'Novembar 2025.'], ['bura', 'Kapetan Bura, knjiga četvrta', 'Tvrdi povez, 2025.'], ['dvojka', 'Dvojka ne staje 5', 'Decembar 2024.'], ['bura', 'Kapetan Bura 12', 'Jun 2024.']].map(([art, t, p]) => ({ art, t, p }))

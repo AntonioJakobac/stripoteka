@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Urednik: poruke u formama</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme:disabled{opacity:.6;transform:none;box-shadow:none!important;cursor:not-allowed!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
+a{color:#1C1730}a:hover{color:#9F2113}
+.polje:focus{outline:3px solid #FFC52E;outline-offset:2px}
+.skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.izbor:focus-within{outline:3px solid #FFC52E;outline-offset:2px}
+.javi:empty{display:none}
+</style>
+</helmet>
+<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip; padding: 48px max(16px, 4%)">
+<h1 style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; overflow-wrap: anywhere; margin-bottom: 28px">Poruke u formama</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 48px">
+<section style="flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px">
+<div><h2 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Iznad dugmadi</h2><p style="margin: 0">Važi za celu formu. Upisano ostaje.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Prijava je istekla (401)</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Urednik je izgubio ulogu (403)</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Više nemaš pravo da menjaš katalog.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Zapis je obrisan (404)</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Ovo je u međuvremenu obrisano.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Server ne odgovara</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Nešto je puklo, probaj ponovo</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Strip već postoji</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Taj strip već postoji u ovom serijalu. <a href="Strip.dc.html" style="font-weight: 800; color: #9F2113">Otvori taj strip</a></p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Strip je prešao na drugo delo</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Strip je u međuvremenu prebačen na drugo delo. Otvori formu ponovo.</p></div>
+</section>
+<section style="flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px">
+<div><h2 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Brisanje ne može</h2><p style="margin: 0">Poruka stoji iznad dugmeta za brisanje.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Izdavač ima serijale</h3><dc-import name="AdminBrisanje" sta="izdavača" naziv="Plavi vagon" stanje="odbijeno" razlog="Ne može da se obriše dok ima serijale." hint-size="100%,160px"></dc-import></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Serijal ili autor ima stripove</h3><dc-import name="AdminBrisanje" sta="serijal" naziv="Orbita 9" stanje="odbijeno" razlog="Ne može da se obriše dok ima stripove." hint-size="100%,160px"></dc-import></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Strip je na polici</h3><dc-import name="AdminBrisanje" sta="strip" naziv="Brod bez senke" stanje="odbijeno" razlog="Ne može da se obriše, jer je na nečijoj polici." hint-size="100%,160px"></dc-import></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Delo ima ocene, a ovo je poslednje izdanje</h3><dc-import name="AdminBrisanje" sta="strip" naziv="Statika" stanje="odbijeno" razlog="Priča ima ocene, a ovo joj je jedino izdanje." hint-size="100%,160px"></dc-import></div>
+<div style="margin-top: 12px"><h2 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Ispod polja, kad ih javi server</h2></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Izabrani serijal, izdavač ili delo više ne postoji</h3><p style="margin: 0 0 0 22px; font-size: 15px; font-weight: 700; color: #9F2113">To je u međuvremenu obrisano. Izaberi drugo.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Delo sa ocenama ostalo bi bez izdanja (ispod izbora dela)</h3><p style="margin: 0 0 0 22px; font-size: 15px; font-weight: 700; color: #9F2113">Priča ima ocene, a ovo joj je jedino izdanje.</p></div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1316}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
