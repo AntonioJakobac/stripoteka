@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { BlankCover } from '@/components/blank-cover';
 import type { Edition } from '@/services/http/editions';
 import { EditionFacts } from './edition-facts';
+import { SignInInvitation } from './sign-in-invitation';
 
 export function EditionHeader({ edition }: { edition: Edition }) {
-  const { title, number, description, series } = edition;
+  const { slug, title, number, description, series } = edition;
 
   return (
     <section className="flex flex-wrap border-b-3 border-ink">
@@ -21,6 +22,7 @@ export function EditionHeader({ edition }: { edition: Edition }) {
           {title}
         </h1>
         {description && <p className="max-w-[60ch] text-lg">{description}</p>}
+        <SignInInvitation back={`/strip/${slug}`} />
         <EditionFacts edition={edition} />
       </div>
     </section>

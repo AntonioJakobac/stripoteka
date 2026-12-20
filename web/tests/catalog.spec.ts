@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { expectNoSidewaysScroll } from './account';
 
 const main = (page: Page) => page.getByRole('main');
 
@@ -278,10 +279,7 @@ test.describe('on a phone', () => {
       await page.goto(path);
 
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      const width = await page.evaluate(
-        () => document.documentElement.scrollWidth,
-      );
-      expect(width).toBe(390);
+      await expectNoSidewaysScroll(page);
     });
   }
 });

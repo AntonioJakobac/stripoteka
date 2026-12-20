@@ -30,7 +30,7 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 4. Imena čija je adresa `admin`, `urednik` ili `stripoteka` su uvek zauzeta, da se niko ne predstavlja kao mi.
 5. Email se svuda svodi na mala slova i bez razmaka na krajevima: pri registraciji, pri prijavi i kad se broje pokušaji. Jedan email može da ima samo jedan nalog. Prolazi „ Jelena@Primer.rs “. Ne prolaze `jelena`, `jelena@`, `jelena@primer`, `a b@primer.rs` ni duži od 254 znaka.
 6. Lozinka ima od 8 do 128 znakova, bez drugih uslova. Ne skraćuje se i razmaci se ne brišu.
-7. Oblik podataka se proverava dok korisnik kuca. Greška se pojavi ispod polja čim počne da ga popunjava, jedna po polju, i nestane čim je unos ispravan. Polje koje još nije dirao nema grešku. Jedino greška za email čeka da korisnik izađe iz polja, jer nijedan email nije ispravan dok se ne dopiše do kraja. Zauzeto ime i email javlja server tek posle slanja, oba odjednom; ta poruka nestaje kad korisnik promeni polje, a ostalo upisano ostaje. Server sva pravila proverava i sam.
+7. Oblik podataka se proverava dok korisnik kuca. Greška se pojavi ispod polja čim počne da ga popunjava, jedna po polju, i nestane čim je unos ispravan. Polje koje još nije dirao nema grešku, a ono koje je popunio browser računa se kao popunjeno. Jedino greška za email čeka da korisnik izađe iz polja, jer nijedan email nije ispravan dok se ne dopiše do kraja. Zauzeto ime i email javlja server tek posle slanja, oba odjednom; ta poruka nestaje kad korisnik promeni polje, a ostalo upisano ostaje. Server sva pravila proverava i sam.
 8. Kad dvoje u istom trenutku traže isto ime ili email, jedan dobija nalog, a drugi poruku da je zauzeto.
 
 **Prijava i odjava**

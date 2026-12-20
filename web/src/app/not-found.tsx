@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { buttonClass } from '@/components/button-class';
 import { MessagePage } from '@/components/message-page';
 
-export const metadata: Metadata = { title: 'Nema te stranice' };
+export const metadata: Metadata = {
+  // Next leaves out the title template here, because the layout has a slot.
+  title: { absolute: 'Nema te stranice | Stripoteka' },
+};
 
 export default function NotFound() {
   return (

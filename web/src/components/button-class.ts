@@ -1,2 +1,9 @@
-export const buttonClass =
-  'inline-block min-h-11 cursor-pointer rounded-full border-3 border-ink bg-ink px-5 leading-[42px] font-extrabold text-lamp no-underline shadow-[4px_4px_0_var(--color-armchair)] transition-[translate,box-shadow] duration-100 hover:-translate-0.5 hover:text-lamp active:translate-1 active:shadow-none motion-reduce:transition-none';
+const shape =
+  'inline-block min-h-11 rounded-full border-3 border-ink px-5 leading-[42px] font-extrabold no-underline transition-[translate,box-shadow] duration-100 enabled:cursor-pointer motion-reduce:transition-none';
+
+const press =
+  'not-disabled:hover:-translate-0.5 not-disabled:active:translate-1 not-disabled:active:shadow-none disabled:opacity-60 disabled:shadow-none';
+
+export const buttonClass = `${shape} ${press} bg-ink text-lamp shadow-[4px_4px_0_var(--color-armchair)] hover:text-lamp`;
+
+export const redButtonClass = `${shape} ${press} bg-armchair text-white shadow-button hover:text-white`;
