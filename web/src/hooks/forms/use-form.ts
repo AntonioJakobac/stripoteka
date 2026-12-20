@@ -97,7 +97,9 @@ export function useForm<Data extends Record<string, string>>({
     setShown({
       ...shown,
       // A late error that is already visible stays until the text is right.
-      [name]: !isLate(name) || (!!shown[name] && !!errorIn(name, next)),
+      [name]:
+        !isLate(name) ||
+        (!!shown[name] && !!errorIn(name, values) && !!errorIn(name, next)),
     });
     setServerErrors(
       serverErrors.filter(({ field }) => field && field !== name),

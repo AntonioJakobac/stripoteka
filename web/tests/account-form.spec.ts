@@ -90,6 +90,21 @@ test.describe('checks while typing', () => {
     });
   }
 
+  test('rule 7: changing a right email waits again until it is left', async ({
+    page,
+  }) => {
+    const { email } = form(page);
+    await email.fill(newAccount().email);
+    await email.blur();
+    await email.fill('j');
+    await expectNoError(email);
+
+    await email.blur();
+    await expectError(email, EMAIL_INVALID);
+    await email.fill('je');
+    await expectError(email, EMAIL_INVALID);
+  });
+
   test('rule 7: a field that was only visited has no error', async ({
     page,
   }) => {
