@@ -199,6 +199,30 @@ test.describe('before the page is ready', () => {
         await page.goto('/');
         expect(addresses.join()).not.toContain(account.password);
       });
+
+      test(`rule 19: ${path} keeps the password out of the address if the browser sends the form`, async ({
+        page,
+      }) => {
+        const addresses = watchAddresses(page);
+        const { password, signIn, signUp } = form(page);
+        const account = newAccount();
+        await page.goto(path);
+        await fillSignIn(page, account);
+        const button = signIn.or(signUp);
+        await expect(button).toHaveAttribute('autocomplete', 'off');
+
+        // After a reload Firefox can bring the button back enabled.
+        await button.evaluate((element) => element.removeAttribute('disabled'));
+        const sent = page.waitForRequest(
+          (request) => request.method() === 'POST',
+        );
+        await password.press('Enter');
+        await sent;
+        await page.waitForLoadState();
+
+        expect(page.url()).not.toContain(account.password);
+        expect(addresses.join()).not.toContain(account.password);
+      });
     }
   });
 

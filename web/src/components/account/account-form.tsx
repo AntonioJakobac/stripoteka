@@ -17,7 +17,7 @@ export function AccountForm({
   children,
 }: Props) {
   return (
-    <form {...formProps} className="flex flex-col gap-4.5">
+    <form {...formProps} method="post" className="flex flex-col gap-4.5">
       {children}
       <div role="alert" className="empty:hidden">
         {error && (
@@ -29,6 +29,9 @@ export function AccountForm({
       <button
         type="submit"
         disabled={!canSend}
+        // Keeps Firefox from bringing the button back enabled after a reload.
+        // React's types do not know this attribute on a button.
+        {...{ autoComplete: 'off' }}
         className={`${redButtonClass} min-h-14 font-title text-lg font-normal`}
       >
         {button}
