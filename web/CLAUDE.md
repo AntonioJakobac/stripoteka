@@ -13,7 +13,7 @@ Pokreću se iz foldera `web/`:
 - `npm run test:e2e`: build i Playwright testovi. Sami pokreću server i sajt; mora da radi Docker sa bazom, a u `api/` da postoji `.env`
 - `npm run api-types`: pravi `src/lib/api-types.ts` od `../api/openapi.json`. Pokreni kad se server promeni; CI odbija zastareo fajl
 
-Posle svake izmene pokreni build, lint i testove.
+Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e -- header.spec.ts`. Sve testove pokreće CI.
 
 ## Next.js 16
 

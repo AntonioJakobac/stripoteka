@@ -28,7 +28,7 @@ Ako nešto nije odlučeno, ne biraj sam: napiši predlog i razlog, i stani. Isto
 
 ## Kako radiš
 
-- Male izmene, jedna funkcija odjednom. Posle svake izmene pokreni build, lint i testove.
+- Male izmene, jedna funkcija odjednom. Posle izmene pokreni lint i testove za deo koji menjaš; sve ostalo proverava CI.
 - Korisnik tek uči programiranje: u izveštaju objasni prostim rečima šta je novo i čemu služi svaki novi fajl.
 - Ne menjaš `dizajn/` (to je posao dizajnera). Pišeš testove za svoj kod, a testove po specifikaciji piše tester.
 - Ne radiš commit, push ni merge.

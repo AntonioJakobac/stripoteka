@@ -7,9 +7,9 @@ Svaka funkcija prolazi istih sedam koraka. Korisnik odlučuje na tri mesta: šta
 | 1. Izbor | **korisnik** | jedna stavka iz plana | zna se šta se radi, a šta ne |
 | 2. Specifikacija | Claude piše, tester traži rupe, **korisnik odobrava** | `docs/specs/<ime>.md` | nema otvorenih pitanja |
 | 3. Kod | Claude | grana `feature/<ime>` i mali commitovi | build i lint prolaze |
-| 4. Testovi | tester | test za svako pravilo iz specifikacije koje se tiče ovog dela | svi testovi prolaze |
+| 4. Testovi | tester za veće funkcije, inače Claude | test za svako pravilo iz specifikacije koje se tiče ovog dela | svi testovi prolaze |
 | 5. Pull request | Claude | opis: šta je urađeno i kako se proverava | PR je otvoren |
-| 6. Pregled koda | `/code-review` | spisak primedbi | svaka je ispravljena ili objašnjena, a pregledan je i poslednji commit |
+| 6. Pregled koda | `/code-review` | spisak primedbi | svaka je ispravljena ili objašnjena |
 | 7. Merge | **korisnik** | izmena u `main` | lokalna grana je obrisana |
 
 Posle svakog koraka korisnik dobija kratko objašnjenje: šta je urađeno, zašto i šta je novo za učenje.
@@ -39,7 +39,10 @@ Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocen
 ## Pravila za pull request
 
 - Jedan pull request je jedna celina. Ako pređe oko 400 redova koda (bez `package-lock.json` i generisanih fajlova), delimo ga.
-- Testovi i pregled koda su obavezni na svakom pull requestu. Spreman je za merge tek kad je CI zelen i kad je pregledan i poslednji commit, pa se posle ispravki pregled ponavlja.
+- Pull request se otvara kao nacrt („draft“) uz prvi push, jer CI radi samo na granama koje imaju pull request. Kad je kod gotov, nacrt postaje pravi pull request.
+- Na svom računaru Claude pokreće lint i testove za deo koji menja. Build i sve testove pokreće CI. Merge čeka da CI bude zelen.
+- Pregled koda je obavezan na svakom pull requestu sa kodom, i to jednom za ceo. Posle ispravki se pregledaju samo novi commit-i, a za sitnicu (tekst, ime, mala ispravka uz test) pregled se ne ponavlja.
+- Pull request samo sa dokumentima nema pregled koda. Specifikaciju pregleda tester.
 - Primedbe iz pregleda prvo vidi korisnik. Ispravke idu na istu granu.
 - Kad se pregleda specifikacija, greška u pravilima se ispravlja odmah. Detalj koji se tiče samo koda ostavlja se za pull request sa kodom, gde ga hvataju testovi.
 - Ako testovi ne prolaze, to piše u pull requestu. Ništa se ne prećutkuje.
@@ -50,7 +53,7 @@ Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocen
 Da proces ne zavisi od pamćenja, deo pravila čuvaju alati:
 
 - **GitHub** ne dozvoljava push na `main`, ni merge dok provere nisu zelene.
-- **Hook** je komanda koju Claude Code sam pokrene kad se nešto desi. Naš posle svakog `git push` podseti Claude-a da sačeka CI i ponovi pregled.
+- **Hook** je komanda koju Claude Code sam pokrene kad se nešto desi. Naš posle svakog `git push` podseti Claude-a da sačeka CI i šta od pregleda još treba.
 - **Zabrana** za `gh pr merge`: merge radi korisnik. Zabrana hvata uobičajenu komandu, ali nije potpuna brava, pa pravilo važi i za sve druge načine.
 
 Hook i zabrana su podešeni u `.claude/settings.json`, a kod hook-a je u `.claude/hooks/`.
@@ -61,13 +64,15 @@ Agent kreće bez znanja o dosadašnjem razgovoru. Zato ga zovemo samo tamo gde j
 
 | Agent | Kada | Zašto |
 | --- | --- | --- |
-| tester | uvek, dva puta: pre koda traži rupe u specifikaciji, posle koda piše testove po njoj | većina grešaka u katalogu bila je u retkim slučajevima kojih nije bilo u specifikaciji |
+| tester | pre koda uvek: traži rupe u specifikaciji. Posle koda samo za veće funkcije: piše testove po njoj; za manje ih piše Claude | većina grešaka u katalogu bila je u retkim slučajevima kojih nije bilo u specifikaciji |
 | dizajner | samo kad ekrana nema u dizajnu | poznaje stil i kanvas |
 | developer | za sada ne | sajt čeka server, pa nema posla koji može da ide u isto vreme |
 
 Poseban agent za pregled koda nam ne treba: `/code-review` već gleda kod bez znanja kako je nastao.
 
 Kad funkcija ima i server i sajt, svaki deo je poseban pull request: prvo server, pa sajt. Koraci od 3 do 7 se tada ponavljaju, a testovi pokrivaju samo pravila za deo koji se tada pravi.
+
+Za svaku funkciju se počinje nov razgovor (`/clear`), jer se uz svaku poruku ponovo šalje ceo dotadašnji. Zato sve što je dogovoreno mora da piše u specifikaciji i dokumentima.
 
 Agenti ne rade commit, push ni merge. Njihova uputstva su u `.claude/agents/`. Kad se promeni odluka koja piše u njima, menjaju se i ona.
 
