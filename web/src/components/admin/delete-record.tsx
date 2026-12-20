@@ -7,7 +7,7 @@ import { FormAlert } from '@/components/form-alert';
 import { useDeleteRecord } from '@/hooks/queries/use-catalog';
 import { useReady } from '@/hooks/use-ready';
 import type { RecordKind } from '@/lib/admin-records';
-import { errorTexts } from '@/lib/error-texts';
+import { actionTexts } from '@/lib/error-texts';
 import { CATALOG_STATUS_CODES, formErrorsFrom } from '@/lib/form-errors';
 import { openAfterChange } from '@/lib/open-after-change';
 import type { AdminApi } from '@/services/http/admin';
@@ -18,14 +18,8 @@ type Props = {
   record: { id: number; name: string };
 };
 
-const texts: typeof errorTexts = {
-  ...errorTexts,
-  SIGNED_OUT:
-    'Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo.',
-};
-
 const textOf = (error: unknown) =>
-  texts[formErrorsFrom(error, () => false, CATALOG_STATUS_CODES)[0].code];
+  actionTexts[formErrorsFrom(error, () => false, CATALOG_STATUS_CODES)[0].code];
 
 export function DeleteRecord({ api, kind, record }: Props) {
   const ready = useReady();
@@ -50,7 +44,7 @@ export function DeleteRecord({ api, kind, record }: Props) {
   const remove = () => {
     setRemoving(true);
     mutate(undefined, {
-      onSuccess: () => openAfterChange(kind.path),
+      onSuccess: () => openAfterChange(kind.listPath),
       onError: () => {
         setRemoving(false);
         show(false);

@@ -13,6 +13,20 @@ export const errorTexts: Record<string, string> = {
   PASSWORD_REQUIRED: 'Upiši lozinku.',
   WRONG_CREDENTIALS: 'Email ili lozinka nisu tačni.',
   TOO_MANY_ATTEMPTS: 'Previše pokušaja. Probaj ponovo za 15 minuta.',
+  TITLE_LENGTH: 'Naslov ima od 1 do 200 znakova.',
+  SERIES_REQUIRED: 'Izaberi serijal.',
+  WORK_REQUIRED: 'Izaberi delo.',
+  NUMBER_RANGE: 'Broj je ceo, od 0 do 9999.',
+  YEAR_RANGE: 'Godina je od 1900 do 2100.',
+  PAGE_COUNT_RANGE: 'Broj strana je od 1 do 5000.',
+  AUTHORS_COUNT: 'Najviše 20 autora.',
+  AUTHOR_REPEATED: 'Ovaj autor već ima tu ulogu.',
+  ROLE_INVALID: 'Izaberi ulogu.',
+  EDITION_EXISTS: 'Taj strip već postoji u ovom serijalu.',
+  WORK_CHANGED:
+    'Strip je u međuvremenu prebačen na drugo delo. Otvori formu ponovo.',
+  WORK_RATED: 'Priča ima ocene, a ovo joj je jedino izdanje.',
+  ON_SHELF: 'Ne može da se obriše, jer je na nečijoj polici.',
   NAME_LENGTH: 'Naziv ima od 1 do 100 znakova.',
   NAME_TAKEN: 'To već postoji u katalogu.',
   NO_LETTERS: 'Upiši bar jedno slovo ili cifru.',
@@ -29,4 +43,17 @@ export const errorTexts: Record<string, string> = {
   NOT_EDITOR: 'Više nemaš pravo da menjaš katalog.',
   GONE: 'Ovo je u međuvremenu obrisano.',
   [BROKEN]: 'Nešto je puklo, probaj ponovo',
+};
+
+/** For the name of an author, who has a name and not a title. */
+export const authorTexts: typeof errorTexts = {
+  ...errorTexts,
+  NAME_LENGTH: 'Ime ima od 1 do 100 znakova.',
+};
+
+/** For what is not saving, like deleting and searching. */
+export const actionTexts: typeof errorTexts = {
+  ...errorTexts,
+  SIGNED_OUT:
+    'Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo.',
 };

@@ -1,9 +1,9 @@
-import { useMutation } from '@tanstack/react-query';
-import type { AdminApi } from '@/services/http/admin';
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
+import { type AdminApi, adminWorksApi } from '@/services/http/admin';
 
 /** Adds a record, or changes the one with this id. */
-export const useSaveRecord = <Form>(
-  api: AdminApi<Form, unknown, unknown>,
+export const useSaveRecord = <Form, Item>(
+  api: AdminApi<Form, Item, unknown>,
   id?: number,
 ) =>
   useMutation({
@@ -15,3 +15,12 @@ export const useDeleteRecord = (
   api: AdminApi<never, unknown, unknown>,
   id: number,
 ) => useMutation({ mutationFn: () => api.remove(id) });
+
+/** Stories to choose from. The old ones stay on the page until the new ones arrive. */
+export const useWorks = (search: string) =>
+  useQuery({
+    queryKey: ['works', search],
+    queryFn: () => adminWorksApi.find(search),
+    placeholderData: keepPreviousData,
+    retry: false,
+  });

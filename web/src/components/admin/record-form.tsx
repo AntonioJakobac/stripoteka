@@ -7,8 +7,10 @@ import type { RecordKind } from '@/lib/admin-records';
 type Props = {
   kind: RecordKind;
   formProps: ComponentProps<'form'>;
-  error?: string;
+  error?: ReactNode;
   canSend: boolean;
+  /** Stands next to the button that saves. */
+  otherButton?: ReactNode;
   children: ReactNode;
 };
 
@@ -17,17 +19,17 @@ export function RecordForm({
   formProps,
   error,
   canSend,
+  otherButton,
   children,
 }: Props) {
   return (
     <form {...formProps} method="post" className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 rounded-card border-3 border-ink bg-white p-5 md:p-6">
-        {children}
-      </div>
+      {children}
       <FormAlert>{error}</FormAlert>
       <div className="flex flex-wrap items-center gap-x-4.5 gap-y-4">
         <SubmitButton canSend={canSend}>{`Sačuvaj ${kind.one}`}</SubmitButton>
-        <Link href={kind.path} className="px-2 leading-11 font-extrabold">
+        {otherButton}
+        <Link href={kind.listPath} className="px-2 leading-11 font-extrabold">
           Odustani
         </Link>
       </div>

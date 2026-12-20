@@ -10,13 +10,14 @@ type Props = FieldProps & { rows: number };
 export function TextAreaField({
   name,
   label,
+  labelHidden,
   required,
   hint,
   error,
   onValueChange,
   ...textArea
 }: Props) {
-  const texts = { name, label, required, hint, error };
+  const texts = { name, label, labelHidden, required, hint, error };
 
   return (
     <FieldFrame {...texts}>

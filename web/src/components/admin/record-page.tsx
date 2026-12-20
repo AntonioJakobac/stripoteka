@@ -14,7 +14,7 @@ export function RecordPage({ kind, name, children }: Props) {
   return (
     <Container className="pt-9 pb-16">
       <p className="font-bold">
-        <Link href={kind.path}>{kind.list}</Link> /{' '}
+        <Link href={kind.listPath}>{kind.list}</Link> /{' '}
         {name === undefined ? 'novi unos' : 'izmena'}
       </p>
       <h1 className="mt-0.5 mb-6 font-title text-[clamp(32px,4.2vw,52px)] leading-[1.08]">

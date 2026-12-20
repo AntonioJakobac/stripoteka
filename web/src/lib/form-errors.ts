@@ -1,7 +1,7 @@
 import { ApiError } from '@/services/http/api-base';
 import { BROKEN, errorTexts } from './error-texts';
 
-export type FormError = { field?: string; code: string };
+export type FormError = { field?: string; code: string; slug?: string };
 
 /** What an answer without our own codes means, by its status. */
 export type StatusCodes = Record<number, string>;

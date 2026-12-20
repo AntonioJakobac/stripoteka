@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { redButtonClass } from '@/components/button-class';
 import { Container } from '@/components/container';
+import { PlusIcon } from '@/components/plus-icon';
 import type { RecordKind } from '@/lib/admin-records';
 
 type Props = {
@@ -20,18 +21,7 @@ export function ListPage({ title, newRecord, children }: Props) {
         </h1>
         {newRecord && (
           <Link href={`${newRecord.path}/novi`} className={redButtonClass}>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 16 16"
-              className="mr-2.5 inline-block size-4 align-[-2px]"
-            >
-              <path
-                d="M8 2v12M2 8h12"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
+            <PlusIcon />
             {newRecord.newOne}
           </Link>
         )}

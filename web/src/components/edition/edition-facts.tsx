@@ -1,16 +1,11 @@
 import Link from 'next/link';
 import { Fact } from '@/components/fact';
+import { ROLES } from '@/lib/roles';
 import type {
   AuthorRole,
   Edition,
   EditionAuthor,
 } from '@/services/http/editions';
-
-const ROLES: [AuthorRole, string][] = [
-  ['WRITER', 'Scenario'],
-  ['ARTIST', 'Crtež'],
-  ['COLORIST', 'Boja'],
-];
 
 const namesByRole = (authors: EditionAuthor[], role: AuthorRole) =>
   authors

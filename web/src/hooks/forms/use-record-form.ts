@@ -6,40 +6,45 @@ import { openAfterChange } from '@/lib/open-after-change';
 import type { AdminApi } from '@/services/http/admin';
 import { type FormOptions, useForm } from './use-form';
 
-type Options<Data> = Pick<FormOptions<Data>, 'schema' | 'read' | 'related'> & {
-  api: AdminApi<Data, unknown, unknown>;
+type Options<Data, Item, Name extends string> = Omit<
+  FormOptions<Data, Name>,
+  'send' | 'statusCodes' | 'lateFields'
+> & {
+  api: AdminApi<Data, Item, unknown>;
   kind: RecordKind;
   /** Missing for a new record. */
   id?: number;
-  texts?: typeof errorTexts;
+  textsFor?: (name: string) => typeof errorTexts;
+  /** What to do after saving, when it is not to open the list. */
+  onSaved?: (item: Item, button?: string) => void;
 };
 
-/** A form for one record in the catalog, with texts in place of error codes. After saving it opens the list. */
-export function useRecordForm<Data>({
+/** A form for one record in the catalog, with texts in place of error codes. */
+export function useRecordForm<
+  Data,
+  Item,
+  Name extends string = keyof Data & string,
+>({
   api,
   kind,
   id,
-  texts = errorTexts,
+  textsFor = () => errorTexts,
+  onSaved = () => openAfterChange(kind.listPath),
   ...options
-}: Options<Data>) {
+}: Options<Data, Item, Name>) {
   const { mutateAsync: save } = useSaveRecord(api, id);
-  const { formProps, field, formError, canSend } = useForm({
+  const { field, formError, ...form } = useForm<Data, Name>({
     ...options,
     statusCodes: CATALOG_STATUS_CODES,
-    send: async (form: Data) => {
-      await save(form);
-      openAfterChange(kind.path);
-    },
+    send: async (data, button) => onSaved(await save(data), button),
   });
-  const textOf = (code?: string) => code && texts[code];
 
   return {
-    formProps,
-    canSend,
-    error: textOf(formError),
-    field: (name: Parameters<typeof field>[0]) => {
+    ...form,
+    error: formError && errorTexts[formError],
+    field: (name: Name) => {
       const props = field(name);
-      return { ...props, error: textOf(props.error) };
+      return { ...props, error: props.error && textsFor(name)[props.error] };
     },
   };
 }

@@ -41,7 +41,7 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 
 - Javne stranice kataloga zovu servis na serveru, kroz `pageData` ili `pageDataBySlug`.
 - Podaci koje korisnik menja ili traži (police, ocene, pretraga) idu kroz React Query hookove u `src/hooks/queries/`.
-- Svaka forma ima svoj hook u `src/hooks/forms/`, napravljen od zajedničkog `use-form.ts` i zod šeme iz `@stripoteka/schemas`. Komponenta samo crta, a polja su `FormField`, `TextAreaField`, `SelectField` i `CheckboxField`. Forme u admin delu koriste `use-record-form.ts`, koji čuva zapis i otvara njegov spisak.
+- Svaka forma ima svoj hook u `src/hooks/forms/`, napravljen od zajedničkog `use-form.ts` i zod šeme iz `@stripoteka/schemas`. Komponenta samo crta, a polja su `FormField`, `TextAreaField`, `SelectField` i `CheckboxField`. Forme u admin delu koriste `use-record-form.ts`, koji čuva zapis i otvara njegov spisak. Ime polja je ista putanja koju server šalje u grešci, npr. `series.publisher.name` ili `authors.2.name`. Forma za strip ima uslovna polja i redove, pa su njen početni sadržaj i prevod u oblik za server u `src/lib/edition-values.ts`.
 - Greška je kod; tekst za nju je u `src/lib/error-texts.ts`. Novi kod sa servera mora da dobije tekst, inače forma kaže „Nešto je puklo“.
 - Posle prijave i odjave stranica se učita ponovo (`window.location`), da ništa na njoj ne ostane od prethodnog korisnika.
 - Forma proverava unos dok korisnik kuca (najmanja i najveća dužina, dozvoljeni znakovi), a greška piše ispod polja. Polje koje nije dirano nema grešku, a za email greška čeka izlazak iz polja. Dugme za slanje ili nastavak je isključeno dok unos nije ispravan i dok se forma šalje.

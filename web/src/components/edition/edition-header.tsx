@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { BlankCover } from '@/components/blank-cover';
+import { TitleWithEdit } from '@/components/title-with-edit';
 import type { Edition } from '@/services/http/editions';
 import { EditionFacts } from './edition-facts';
 import { SignInInvitation } from './sign-in-invitation';
 
 export function EditionHeader({ edition }: { edition: Edition }) {
-  const { slug, title, number, description, series } = edition;
+  const { id, slug, title, number, description, series } = edition;
 
   return (
     <section className="flex flex-wrap border-b-3 border-ink">
@@ -18,9 +19,11 @@ export function EditionHeader({ edition }: { edition: Edition }) {
         <Link href={`/serijal/${series.slug}`} className="font-extrabold">
           {number === null ? series.name : `${series.name}, broj ${number}`}
         </Link>
-        <h1 className="mt-2 mb-3 font-title text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
-          {title}
-        </h1>
+        <TitleWithEdit path={`/admin/stripovi/${id}`} label="Izmeni strip">
+          <h1 className="mt-2 mb-3 font-title text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
+            {title}
+          </h1>
+        </TitleWithEdit>
         {description && (
           <p className="max-w-[60ch] text-lg whitespace-pre-line">
             {description}

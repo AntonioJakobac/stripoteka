@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 export type FieldProps = {
   name: string;
   label: string;
+  /** For screen readers only, when the place of the field already says what it is. */
+  labelHidden?: boolean;
   required?: boolean;
   hint?: string;
   error?: ReactNode;
@@ -16,7 +18,10 @@ export type FieldProps = {
 export const fieldClass =
   'w-full border-3 border-ink bg-white outline-offset-2 outline-lamp placeholder:text-ink/70 focus:outline-3 aria-invalid:border-armchair';
 
-type Texts = Pick<FieldProps, 'name' | 'label' | 'hint' | 'error' | 'required'>;
+type Texts = Pick<
+  FieldProps,
+  'name' | 'label' | 'labelHidden' | 'hint' | 'error' | 'required'
+>;
 
 /** Attributes that connect the input with the texts in its frame. */
 export const describedBy = ({ name, hint, error, required }: Texts) => ({
@@ -34,6 +39,7 @@ export const describedBy = ({ name, hint, error, required }: Texts) => ({
 export function FieldFrame({
   name,
   label,
+  labelHidden,
   required,
   hint,
   error,
@@ -41,7 +47,10 @@ export function FieldFrame({
 }: Texts & { children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={name} className="mb-2 block font-extrabold">
+      <label
+        htmlFor={name}
+        className={labelHidden ? 'sr-only' : 'mb-2 block font-extrabold'}
+      >
         {label}
         {required && (
           <span className="text-[15px] font-normal"> (obavezno)</span>

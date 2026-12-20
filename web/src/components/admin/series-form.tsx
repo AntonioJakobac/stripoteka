@@ -12,6 +12,7 @@ import {
   type AdminSeries,
 } from '@/services/http/admin';
 import { DeleteRecord } from './delete-record';
+import { FormCard } from './form-card';
 import { RecordForm } from './record-form';
 
 type Props = { series?: AdminSeries; publishers: AdminPublisherListItem[] };
@@ -27,39 +28,41 @@ export function SeriesForm({ series, publishers }: Props) {
         error={error}
         canSend={canSend}
       >
-        <FormField
-          {...field('name')}
-          label="Naziv"
-          required
-          autoComplete="off"
-          defaultValue={series?.name}
-        />
-        <SelectField
-          {...field('publisherId')}
-          label="Izdavač"
-          required
-          placeholder="Izaberi izdavača"
-          options={publishers}
-          defaultValue={series && String(series.publisher.id)}
-        />
-        <CheckboxField
-          {...field('finished')}
-          label="Serijal je završen"
-          defaultChecked={series?.finished}
-        />
-        <TextAreaField
-          {...field('altNames')}
-          label="Drugi nazivi"
-          hint="Svaki u svom redu, najviše 10."
-          rows={4}
-          defaultValue={series?.altNames.join('\n')}
-        />
-        <TextAreaField
-          {...field('description')}
-          label="Opis"
-          rows={5}
-          defaultValue={series?.description ?? undefined}
-        />
+        <FormCard>
+          <FormField
+            {...field('name')}
+            label="Naziv"
+            required
+            autoComplete="off"
+            defaultValue={series?.name}
+          />
+          <SelectField
+            {...field('publisherId')}
+            label="Izdavač"
+            required
+            placeholder="Izaberi izdavača"
+            options={publishers}
+            defaultValue={series && String(series.publisher.id)}
+          />
+          <CheckboxField
+            {...field('finished')}
+            label="Serijal je završen"
+            defaultChecked={series?.finished}
+          />
+          <TextAreaField
+            {...field('altNames')}
+            label="Drugi nazivi"
+            hint="Svaki u svom redu, najviše 10."
+            rows={4}
+            defaultValue={series?.altNames.join('\n')}
+          />
+          <TextAreaField
+            {...field('description')}
+            label="Opis"
+            rows={5}
+            defaultValue={series?.description ?? undefined}
+          />
+        </FormCard>
       </RecordForm>
       {series && (
         <DeleteRecord
