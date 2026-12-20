@@ -158,6 +158,13 @@ test('asks the API once for a page and its title', async ({ page }) => {
 });
 
 test.describe('account', () => {
+  const SESSION = {
+    name: '__Host-sid',
+    value: 'x',
+    domain: 'localhost',
+    path: '/',
+    secure: true,
+  };
   const account = { shelfName: 'Jelena', slug: 'jelena' };
 
   /** The comic always opens; `answer` is for everything else. */
@@ -199,17 +206,7 @@ test.describe('account', () => {
   test.describe('with a cookie', () => {
     // Without JavaScript, only what is already in the HTML counts.
     test.use({ javaScriptEnabled: false });
-    test.beforeEach(({ context }) =>
-      context.addCookies([
-        {
-          name: '__Host-sid',
-          value: 'x',
-          domain: 'localhost',
-          path: '/',
-          secure: true,
-        },
-      ]),
-    );
+    test.beforeEach(({ context }) => context.addCookies([SESSION]));
 
     test('rule 17: an expired session means a visitor', async ({ page }) => {
       await withFakeApi(
@@ -267,6 +264,42 @@ test.describe('account', () => {
         });
       });
     }
+  });
+
+  test('rule 17: the next page asks again who is signed in', async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([SESSION]);
+    let asked = 0;
+    const series = { ...edition.series, finished: true, editionCount: 1 };
+    await withFakeApi(
+      (request, reply) => {
+        if (request.url === '/editions/x') {
+          replyWith(edition)(request, reply);
+        } else if (request.url === '/me') {
+          asked++;
+          reply.writeHead(asked === 1 ? 500 : 200, {
+            'Content-Type': 'application/json',
+          });
+          reply.end(JSON.stringify(account));
+        } else {
+          replyWith({
+            ...series,
+            description: null,
+            publisher: edition.publisher,
+            editions: [],
+          })(request, reply);
+        }
+      },
+      async () => {
+        await page.goto('/strip/x');
+        await expect(header(page)).toHaveText('StripotekaSerijali');
+        await page.getByRole('main').getByRole('link').first().click();
+        await expect(page).toHaveURL('/serijal/s');
+        await expectSignedIn(page, account.shelfName);
+      },
+    );
   });
 
   test('rules 10 and 20: a form survives a server that is down', async ({

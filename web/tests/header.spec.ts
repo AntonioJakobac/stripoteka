@@ -72,6 +72,36 @@ test('rule 12: signing out works when the session is already over', async ({
   await expectGuest(page);
 });
 
+test('rules 16 and 18: the header and the page agree after the session ends', async ({
+  page,
+}) => {
+  const { shelfName } = await createAccount(page.request);
+  await page.goto('/serijal/kapetan-bura');
+  await expectSignedIn(page, shelfName);
+  await page.request.post('/api/auth/sign-out');
+  await page.locator(`main a[href="${COMIC}"]`).first().click();
+
+  await expect(page.getByText(INVITATION)).toBeVisible();
+  await expectGuest(page);
+});
+
+test('rule 16: a page that does not exist has the header too', async ({
+  page,
+}) => {
+  const { shelfName } = await createAccount(page.request);
+  for (const path of [
+    '/nema-je',
+    '/nema/je',
+    '/strip/nema-ga',
+    '/strip/100%',
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+    await expect(page).toHaveTitle('Nema te stranice | Stripoteka');
+    await expectSignedIn(page, shelfName);
+  }
+});
+
 test('rules 12 and 20: a failed sign-out says so and can be repeated', async ({
   page,
 }) => {

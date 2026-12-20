@@ -23,6 +23,7 @@ Posle svake izmene pokreni build, lint i testove.
 ## Raspored
 
 - `src/app/`: stranice. Svaka stranica sama uzima svoje podatke i ima svoj naslov i opis. Veći delovi stranice su u komponentama.
+- `src/app/@header/`: zaglavlje. Nije samo u `layout.tsx` jer Next njega napravi jednom, a `@header` pri svakom prelasku na drugu stranicu, pa zaglavlje uvek zna ko je prijavljen.
 - `src/components/`: delovi koje koristi više stranica. Delovi jedne stranice su u podfolderu, npr. `components/series/`.
 - `src/services/http/`: jedino mesto koje zove server, na adresi `API_URL`. Po jedan servis za svaki deo servera, npr. `series.ts`; svi nasleđuju `ApiBase` i vraćaju `ApiError` kad poziv ne uspe. Axios se koristi samo u `api-base.ts`.
 - `src/lib/page-data.ts`: način na koji stranica zove servis. `pageDataBySlug` je za stranice koje možda ne postoje: kad server vrati 404, prikazuje se „Nema te stranice“. `pageData` je za stranice koje uvek postoje, kao početna. Sve ostale greške prikazuju „Nešto je puklo“.
