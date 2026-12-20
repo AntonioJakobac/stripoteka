@@ -19,6 +19,7 @@ export function SelectField({
   placeholder,
   options,
   defaultValue,
+  readOnly,
   onValueChange,
   onBlur,
 }: Props) {
@@ -29,6 +30,8 @@ export function SelectField({
       <select
         {...describedBy(texts)}
         defaultValue={defaultValue}
+        // A select cannot be read-only.
+        disabled={readOnly}
         onBlur={onBlur}
         onChange={(event) => onValueChange(event.target.value)}
         className={`${fieldClass} h-13 cursor-pointer appearance-none truncate rounded-full pr-12 pl-[22px]`}

@@ -37,7 +37,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 6. Razmaci na krajevima teksta se brišu, a više razmaka zaredom postaje jedan. U opisima ostaju novi redovi, i vide se na stranici stripa, serijala i izdavača. Dužina se meri posle toga. Prazno neobavezno polje, ili polje koga nema u zahtevu, znači da podatka nema; kod izmene se stari podatak briše.
 7. Slova su samo latinična, i strana (é, ö, ø); ćirilica i druga pisma su greška. Cifre, interpunkcija i znakovi su dozvoljeni.
 8. Forme prate pravila 7, 19, 20 i 21 iz [specifikacije Nalog](nalog.md): provera dok se kuca, dugme isključeno dok unos nije ispravan ili se šalje, upisano ostaje posle greške, rad samo tastaturom i na 390 px.
-9. Ako prijava istekne dok urednik kuca (401), forma kaže „Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.“ Ako je izgubio ulogu (403), kaže „Više nemaš pravo da menjaš katalog.“ Ako je zapis u međuvremenu obrisan (404), kaže „Ovo je u međuvremenu obrisano.“ Upisano u sva tri slučaja ostaje.
+9. Ako prijava istekne dok urednik kuca (401), forma kaže „Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.“, a pri brisanju „…pa probaj ponovo.“ Ako je izgubio ulogu (403), kaže „Više nemaš pravo da menjaš katalog.“ Ako je zapis u međuvremenu obrisan (404), kaže „Ovo je u međuvremenu obrisano.“ Upisano u sva tri slučaja ostaje.
 
 **Strip (izdanje)**
 

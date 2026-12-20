@@ -38,6 +38,8 @@ const WEBSITE_INVALID = 'Upiši celu adresu, npr. https://primer.rs';
 const CHOICE_GONE = 'To je u međuvremenu obrisano. Izaberi drugo.';
 const SIGNED_OUT =
   'Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.';
+const SIGNED_OUT_DELETING =
+  'Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo.';
 const NOT_EDITOR = 'Više nemaš pravo da menjaš katalog.';
 const GONE = 'Ovo je u međuvremenu obrisano.';
 
@@ -507,7 +509,7 @@ test.describe('with records', () => {
       await expect(remove).toBeFocused();
     };
     await page.request.post('/api/auth/sign-out');
-    await expectRefused(SIGNED_OUT);
+    await expectRefused(SIGNED_OUT_DELETING);
     await page.request.post('/api/auth/sign-in', {
       data: { email: editor.email, password: editor.password },
     });
@@ -524,6 +526,64 @@ test.describe('with records', () => {
     await yes.click();
     await expect(page).toHaveURL('/admin/autori');
     await expect(ownRow(page, named('Zapis'))).toHaveCount(0);
+  });
+
+  test('rule 8: nothing in a series can be changed while it is being saved', async ({
+    page,
+  }) => {
+    await addPublisher(page, named('Druga'));
+    await fillNew(page, SERIES);
+    const { name, publisher, finished, altNames, description, save } =
+      record(page);
+    await page.route(
+      '**/api/admin/series',
+      (route) => route.fulfill({ status: 500 }),
+      { times: 1 },
+    );
+    const release = await holdRequests(page, '**/api/admin/series');
+    await save.click();
+    for (const field of [name, altNames, description]) {
+      await expect(field).not.toBeEditable();
+    }
+    await expect(publisher).toBeDisabled();
+    await expect(finished).toBeDisabled();
+    release();
+
+    await expect(formAlert(page)).toHaveText(BROKEN);
+    await publisher.selectOption(named('Druga'));
+    await finished.check();
+    await save.click();
+    await expectSaved(page, SERIES, named('Zapis'));
+    await expect(
+      main(page)
+        .getByRole('row')
+        .filter({ hasText: named('Zapis') })
+        .getByRole('cell'),
+    ).toHaveText(named('Druga'));
+  });
+
+  test('rules 8 and 17: a page that the browser kept for the back button loads again', async ({
+    page,
+  }) => {
+    // Playwright turns that memory off, so the page stays open and gets the same event.
+    await fillNew(page, AUTHORS);
+    await page.route('**/admin/autori', (route) =>
+      route.fulfill({ status: 204 }),
+    );
+    const { name, save } = record(page);
+    const left = page.waitForResponse((response) => response.status() === 204);
+    await save.click();
+    await left;
+    await expect(save).toBeDisabled();
+    await page.evaluate(() =>
+      window.dispatchEvent(
+        new PageTransitionEvent('pageshow', { persisted: true }),
+      ),
+    );
+
+    await expect(name).toBeEditable();
+    await name.fill(named('Novi'));
+    await expect(save).toBeEnabled();
   });
 
   test('rules 8 and 26: a double click deletes once', async ({ page }) => {

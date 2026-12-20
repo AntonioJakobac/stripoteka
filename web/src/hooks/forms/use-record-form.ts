@@ -2,6 +2,7 @@ import { useSaveRecord } from '@/hooks/queries/use-catalog';
 import type { RecordKind } from '@/lib/admin-records';
 import { errorTexts } from '@/lib/error-texts';
 import { CATALOG_STATUS_CODES } from '@/lib/form-errors';
+import { openAfterChange } from '@/lib/open-after-change';
 import type { AdminApi } from '@/services/http/admin';
 import { type FormOptions, useForm } from './use-form';
 
@@ -27,8 +28,7 @@ export function useRecordForm<Data>({
     statusCodes: CATALOG_STATUS_CODES,
     send: async (form: Data) => {
       await save(form);
-      // A new load, so the back button does not open the form with the old data.
-      window.location.assign(kind.path);
+      openAfterChange(kind.path);
     },
   });
   const textOf = (code?: string) => code && texts[code];

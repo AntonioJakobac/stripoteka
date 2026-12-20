@@ -1,6 +1,9 @@
 import type { FieldProps } from './field-frame';
 
-type Props = Pick<FieldProps, 'name' | 'label' | 'onValueChange'> & {
+type Props = Pick<
+  FieldProps,
+  'name' | 'label' | 'readOnly' | 'onValueChange'
+> & {
   defaultChecked?: boolean;
 };
 
@@ -8,6 +11,7 @@ export function CheckboxField({
   name,
   label,
   defaultChecked,
+  readOnly,
   onValueChange,
 }: Props) {
   return (
@@ -16,6 +20,8 @@ export function CheckboxField({
         type="checkbox"
         name={name}
         defaultChecked={defaultChecked}
+        // A checkbox cannot be read-only.
+        disabled={readOnly}
         onChange={(event) => onValueChange(event.target.checked ? 'on' : '')}
         className="size-6 flex-none accent-armchair"
       />
