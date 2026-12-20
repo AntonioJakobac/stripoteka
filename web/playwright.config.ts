@@ -35,7 +35,8 @@ export default defineConfig({
     {
       // Its API does not exist, so this site shows what happens when the server is down.
       command: 'npx next start -p 3102',
-      env: { API_URL: 'http://localhost:3103' },
+      // The slash at the end is easy to leave in the settings, and must not matter.
+      env: { API_URL: 'http://localhost:3103/' },
       port: 3102,
     },
   ],

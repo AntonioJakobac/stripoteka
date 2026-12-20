@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
+import { apiUrl } from '@/lib/api-url';
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -10,10 +11,9 @@ export function proxy(request: NextRequest) {
   }
 
   if (pathname.startsWith('/api/')) {
-    // Joined as text: new URL('//x.rs', api) would send the request to x.rs.
-    const api = process.env.API_URL ?? 'http://localhost:3000';
+    // Joined as text: new URL('//x.rs', apiUrl()) would send the request to x.rs.
     return NextResponse.rewrite(
-      new URL(api + pathname.slice('/api'.length) + search),
+      new URL(apiUrl() + pathname.slice('/api'.length) + search),
     );
   }
 }

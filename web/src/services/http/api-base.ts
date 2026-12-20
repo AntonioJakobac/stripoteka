@@ -1,5 +1,6 @@
 import axios, { type AxiosRequestConfig } from 'axios';
 import type { components } from '@/lib/api-types';
+import { apiUrl } from '@/lib/api-url';
 
 export type Schemas = components['schemas'];
 
@@ -20,10 +21,7 @@ const TIMEOUT_MS = 5000;
 
 const client = axios.create({
   // The browser does not know the address of the API; src/proxy.ts passes /api on to it.
-  baseURL:
-    typeof window === 'undefined'
-      ? (process.env.API_URL ?? 'http://localhost:3000')
-      : '/api',
+  baseURL: typeof window === 'undefined' ? apiUrl() : '/api',
   // Both are needed, or axios returns a broken body as plain text.
   responseType: 'json',
   transitional: { silentJSONParsing: false },
