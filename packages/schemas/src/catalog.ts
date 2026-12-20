@@ -14,7 +14,7 @@ const tidyParagraphs = (text: string) =>
   text
     .normalize()
     .replace(/\r\n?/g, '\n')
-    .replace(/[^\S\n]+|(?!\n)\p{Cc}+/gu, ' ')
+    .replace(/[^\S\n]+|(?:(?!\n)\p{Cc})+/gu, ' ')
     .replace(/ {2,}/g, ' ')
     .trim();
 

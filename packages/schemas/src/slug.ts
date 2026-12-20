@@ -16,8 +16,9 @@ const LETTERS: Record<string, string> = {
 /** "Čika Đorđe" becomes "cika-djordje". Empty when no letter or digit is left. */
 export const toSlug = (text: string) =>
   text
-    .toLowerCase()
+    // Some signs split into capital letters, like № into No, so this goes first.
     .normalize('NFKD')
+    .toLowerCase()
     .replace(/\p{M}/gu, '')
     .replace(/[^a-z0-9]/g, (character) => LETTERS[character] ?? '-')
     .replace(/-+/g, '-')

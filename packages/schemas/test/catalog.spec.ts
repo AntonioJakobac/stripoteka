@@ -82,6 +82,14 @@ describe('optional fields', () => {
     );
   });
 
+  test('rule 6: a control character does not take the new lines after it', () => {
+    const description = 'Prvi\u0001\n\nDrugi';
+
+    expect(publisherSchema.parse(publisher({ description })).description).toBe(
+      'Prvi \n\nDrugi',
+    );
+  });
+
   test.each([
     ['2001 characters', 'a'.repeat(2001), 'DESCRIPTION_LENGTH'],
     ['not text', 1, 'DESCRIPTION_LENGTH'],

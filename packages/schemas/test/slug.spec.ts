@@ -10,6 +10,8 @@ test.each([
   ['Élan Ørsted Łódź Öl', 'elan-orsted-lodz-ol'],
   ['Straße Ægir Œuvre', 'strasse-aegir-oeuvre'],
   ['ǆep', 'dzep'],
+  ['Bura № 5', 'bura-no-5'],
+  ['𝐁𝐔𝐑𝐀', 'bura'],
   ['S\u030cuma', 'suma'],
   ['?!…', ''],
   ['', ''],
