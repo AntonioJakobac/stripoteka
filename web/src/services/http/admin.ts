@@ -1,13 +1,16 @@
 import type {
   AuthorForm,
-  NewEditionForm,
+  EditionForm,
   PublisherForm,
   SeriesForm,
 } from '@stripoteka/schemas';
 import { ApiBase, FORM, type Schemas } from './api-base';
 
-export type AdminEdition = Schemas['AdminEditionListItemDto'];
+export type AdminEdition = Schemas['AdminEditionDto'];
+export type AdminEditionListItem = Schemas['AdminEditionListItemDto'];
+export type AdminWork = Schemas['AdminWorkDto'];
 export type AdminSeries = Schemas['AdminSeriesDto'];
+export type AdminSeriesListItem = Schemas['AdminSeriesListItemDto'];
 export type AdminPublisher = Schemas['AdminPublisherDto'];
 export type AdminPublisherListItem = Schemas['AdminPublisherListItemDto'];
 export type AdminAuthor = Schemas['AdminAuthorDto'];
@@ -47,14 +50,14 @@ export class AdminApi<Form, Item, List> extends ApiBase {
 }
 
 export const adminEditionsApi = new AdminApi<
-  NewEditionForm,
-  Schemas['AdminEditionDto'],
+  EditionForm,
+  AdminEdition,
   Schemas['AdminEditionPageDto']
 >('/admin/editions');
 export const adminSeriesApi = new AdminApi<
   SeriesForm,
   AdminSeries,
-  Schemas['AdminSeriesListItemDto'][]
+  AdminSeriesListItem[]
 >('/admin/series');
 export const adminPublishersApi = new AdminApi<
   PublisherForm,
@@ -66,3 +69,11 @@ export const adminAuthorsApi = new AdminApi<
   AdminAuthor,
   AdminAuthor[]
 >('/admin/authors');
+
+class AdminWorksApi extends ApiBase {
+  find(q: string) {
+    return this.get<AdminWork[]>('/admin/works', { params: { q } });
+  }
+}
+
+export const adminWorksApi = new AdminWorksApi();

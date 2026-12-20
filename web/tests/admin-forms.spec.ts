@@ -18,30 +18,33 @@ import {
   addEdition,
   addPublisher,
   addSeries,
+  ALT_NAMES,
+  AUTHOR_NAME_LENGTH,
+  CHOICE_GONE,
   deleteRecords,
+  deletion,
+  DESCRIPTION_LENGTH,
+  expectFits,
   expectTitle,
+  formAlert,
+  GONE,
+  holdWrites,
+  LATIN_ONLY,
   main,
+  MISSING_IDS,
+  NAME_LENGTH,
+  NAME_TAKEN,
   newRecordId,
-  rowNames,
+  NO_LETTERS,
+  NOT_EDITOR,
+  ownRow,
+  PUBLISHER_REQUIRED,
+  read,
+  setRole,
+  SIGNED_OUT,
+  SIGNED_OUT_DELETING,
+  WEBSITE_INVALID,
 } from './admin';
-import { runSql } from './database';
-
-const NAME_LENGTH = 'Naziv ima od 1 do 100 znakova.';
-const AUTHOR_NAME_LENGTH = 'Ime ima od 1 do 100 znakova.';
-const NAME_TAKEN = 'To već postoji u katalogu.';
-const NO_LETTERS = 'Upiši bar jedno slovo ili cifru.';
-const LATIN_ONLY = 'Koristi latinicu.';
-const PUBLISHER_REQUIRED = 'Izaberi izdavača.';
-const ALT_NAMES = 'Najviše 10 naziva, svaki do 100 znakova.';
-const DESCRIPTION_LENGTH = 'Opis ima najviše 2000 znakova.';
-const WEBSITE_INVALID = 'Upiši celu adresu, npr. https://primer.rs';
-const CHOICE_GONE = 'To je u međuvremenu obrisano. Izaberi drugo.';
-const SIGNED_OUT =
-  'Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.';
-const SIGNED_OUT_DELETING =
-  'Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo.';
-const NOT_EDITOR = 'Više nemaš pravo da menjaš katalog.';
-const GONE = 'Ovo je u međuvremenu obrisano.';
 
 const SERIES = {
   api: 'series',
@@ -84,40 +87,12 @@ const record = (page: Page) => ({
   no: page.getByRole('button', { name: 'Ne briši' }),
 });
 
-const deletion = (page: Page) => page.getByRole('region', { name: 'Brisanje' });
-const formAlert = (page: Page) => page.locator('form').getByRole('alert');
-const ownRow = (page: Page, name: string) =>
-  rowNames(page).filter({ hasText: name });
-
 async function expectSaved(page: Page, { path, list }: Kind, name: string) {
   await expect(page).toHaveURL(path);
   await expectTitle(page, list);
   await expect(ownRow(page, name)).toHaveText([name]);
   // Rule 17: the list says nothing about saving.
   await expect(main(page).getByRole('alert')).toHaveCount(0);
-}
-
-async function read(page: Page, { api }: Kind, id: number) {
-  const response = await page.request.get(`/api/admin/${api}/${id}`);
-  expect(response.status()).toBe(200);
-  return (await response.json()) as Record<string, unknown>;
-}
-
-const setRole = ({ email }: NewAccount, isEditor: boolean) =>
-  runSql(
-    `UPDATE "User" SET "isEditor" = ${isEditor} WHERE "email" = '${email}';`,
-  );
-
-/** Remembers the method of every write, and keeps them waiting for `release`. */
-async function holdWrites(page: Page, { api }: Kind) {
-  const methods: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().includes(`/api/admin/${api}`)) {
-      methods.push(request.method());
-    }
-  });
-  const release = await holdRequests(page, `**/api/admin/${api}**`);
-  return { methods, release };
 }
 
 test('rule 4: a visitor on a form signs in and returns to it', async ({
@@ -159,25 +134,7 @@ test('rule 4: an id that is missing or broken has no page', async ({
   test.slow();
   await createEditor(page.request);
   for (const { path } of KINDS) {
-    for (const id of [
-      '999999999',
-      '0',
-      '-1',
-      '1.5',
-      '01',
-      '1e3',
-      '+1',
-      '%201',
-      'nema',
-      '2147483648',
-      '9'.repeat(400),
-      '1%00',
-      '1%2F..',
-      '%D9%A1',
-      '100%',
-      "1'",
-      'novi/1',
-    ]) {
+    for (const id of MISSING_IDS) {
       await test.step(`${path}/${id.slice(0, 20)}`, async () => {
         const response = await page.goto(`${path}/${id}`);
         expect(response?.status()).toBe(404);
@@ -1028,18 +985,6 @@ test.describe('with records', () => {
 
   test.describe('on a phone', () => {
     test.use({ viewport: { width: 390, height: 844 } });
-
-    async function expectFits(page: Page) {
-      await expectNoSidewaysScroll(page);
-      const controls = main(page).locator(
-        'form a, button, select, textarea, input:not([type=checkbox]), label:has(input)',
-      );
-      for (const control of await controls.all()) {
-        const box = (await control.boundingBox())!;
-        expect.soft(box.height).toBeGreaterThanOrEqual(44);
-        expect.soft(box.x + box.width).toBeLessThanOrEqual(390);
-      }
-    }
 
     test('rule 8: one long word does not widen the forms, the lists or the public pages', async ({
       page,

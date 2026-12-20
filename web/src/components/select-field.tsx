@@ -7,12 +7,13 @@ import {
 
 type Props = FieldProps & {
   placeholder: string;
-  options: { id: number; name: string }[];
+  options: { id: number | string; name: string }[];
 };
 
 export function SelectField({
   name,
   label,
+  labelHidden,
   required,
   hint,
   error,
@@ -23,7 +24,7 @@ export function SelectField({
   onValueChange,
   onBlur,
 }: Props) {
-  const texts = { name, label, required, hint, error };
+  const texts = { name, label, labelHidden, required, hint, error };
 
   return (
     <FieldFrame {...texts}>

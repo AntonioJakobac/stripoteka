@@ -10,7 +10,10 @@ type Props = FieldProps & {
   type?: 'text' | 'email' | 'password' | 'url';
   autoComplete: string;
   autoCapitalize?: 'none';
+  inputMode?: 'numeric';
   placeholder?: string;
+  /** The id of a <datalist> with suggestions. */
+  list?: string;
   /** Stands inside the field, at its right end. */
   button?: ReactNode;
 };
@@ -18,6 +21,7 @@ type Props = FieldProps & {
 export function FormField({
   name,
   label,
+  labelHidden,
   required,
   hint,
   error,
@@ -25,7 +29,7 @@ export function FormField({
   onValueChange,
   ...input
 }: Props) {
-  const texts = { name, label, required, hint, error };
+  const texts = { name, label, labelHidden, required, hint, error };
 
   return (
     <FieldFrame {...texts}>

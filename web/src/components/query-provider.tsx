@@ -7,8 +7,11 @@ export function QueryProvider({ children }: { children: ReactNode }) {
   const [client] = useState(
     () =>
       new QueryClient({
-        // Without this, a form sent while offline waits in silence instead of failing.
-        defaultOptions: { mutations: { networkMode: 'always' } },
+        // Without this, a request sent while offline waits in silence instead of failing.
+        defaultOptions: {
+          queries: { networkMode: 'always' },
+          mutations: { networkMode: 'always' },
+        },
       }),
   );
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;

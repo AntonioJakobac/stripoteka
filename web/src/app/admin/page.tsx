@@ -4,6 +4,7 @@ import { EditionsTable } from '@/components/admin/editions-table';
 import { EmptyList } from '@/components/admin/empty-list';
 import { ListPage } from '@/components/admin/list-page';
 import { Pager } from '@/components/admin/pager';
+import { EDITION_RECORDS } from '@/lib/admin-records';
 import { requireEditor } from '@/lib/require-editor';
 import { adminEditionsApi } from '@/services/http/admin';
 
@@ -36,7 +37,7 @@ export default async function AdminEditionsPage({
   );
 
   return (
-    <ListPage title="Stripovi">
+    <ListPage title={EDITION_RECORDS.list} newRecord={EDITION_RECORDS}>
       {(search || total > 0) && (
         <EditionsSearch search={search} total={total} />
       )}
@@ -48,7 +49,10 @@ export default async function AdminEditionsPage({
           text="Probaj drugi naslov ili serijal. Kvačice se razlikuju: č nije isto što i c."
         />
       ) : (
-        <EmptyList title="Još nema nijednog stripa." />
+        <EmptyList
+          title="Još nema nijednog stripa."
+          text="Prvi unesi dugmetom „Novi strip“."
+        />
       )}
       <Pager
         page={page}
