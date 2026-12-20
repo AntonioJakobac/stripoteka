@@ -33,13 +33,15 @@ body{margin:0}
 </nav>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["pocetna","serijal","police"],"default":"pocetna"},"gost":{"editor":"boolean","default":false},"trazi":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":76}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["pocetna","serijal","police","urednik"],"default":"pocetna"},"gost":{"editor":"boolean","default":false},"urednik":{"editor":"boolean","default":false},"trazi":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":76}}'>
 class Component extends DCLogic {
 renderVals() {
 const a = this.props.active ?? 'pocetna';
 // gost: posetilac bez naloga nema svoje police, umesto njih vidi „Prijavi se“
 const gost = this.props.gost === true || this.props.gost === 'true';
 const L = [['pocetna', 'Početna', 'Main'], ['serijal', 'Serijali', 'Serijal'], ['police', 'Moje police', 'Police']].filter(l => !gost || l[0] !== 'police');
+// samo urednik vidi link ka uredničkom panelu
+if (a === 'urednik' || this.props.urednik === true) L.push(['urednik', 'Urednički panel', 'AdminSpisak']);
 // trazi: polje za pretragu kataloga; stranica Pretraga ga gasi jer ima svoje veliko polje
 const trazi = !(this.props.trazi === false || this.props.trazi === 'false');
 return { gost, trazi, stop: e => e.preventDefault(), links: L.map(([k, name, f]) => ({ name, href: f + '.dc.html', bg: k === a ? '#1C1730' : 'transparent', ink: k === a ? '#FFC52E' : '#1C1730' })) };

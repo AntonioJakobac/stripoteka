@@ -2,7 +2,7 @@
 
 - **Status:** odobreno
 - **Grane:** `feature/admin-api`, pa `feature/admin-web`
-- **Ekrani:** `Admin` u `dizajn/prototip/`; spiskove i forme za serijal, izdavača i autora tek treba nacrtati
+- **Ekrani:** `Admin*` i `TelAdmin*` u `dizajn/prototip/`; sve poruke su na ekranu `AdminPoruke`
 
 ## Šta i za koga
 
@@ -30,7 +30,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 2. Uloga se čita iz baze pri svakom zahtevu, pa promena važi odmah, bez nove prijave.
 3. Sve adrese servera pod `/admin` traže urednika: bez prijave vraćaju 401, a običnom korisniku 403, i kad su polja neispravna ili zapis ne postoji. Pre toga se proverava samo da zahtev nije sa tuđeg sajta (403) i da je ispravan JSON (400).
 4. Na sajtu posetilac sa `/admin...` ide na prijavu i posle nje se vraća, a običan korisnik ide na početnu. Kad se ne zna ko gleda, jer server ne odgovara, piše „Nešto je puklo“. Uredniku nepostojeći ili neispravan id prikazuje „Nema te stranice“.
-5. Samo urednik u zaglavlju vidi link „Urednički panel“, a na stranici stripa, serijala i izdavača link „Izmeni“.
+5. Samo urednik u zaglavlju vidi link „Urednički panel“, a na stranici stripa, serijala i izdavača link „Izmeni“, pored naslova.
 
 **Sva polja**
 
@@ -43,16 +43,16 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 
 10. Obavezni su samo naslov i serijal. Ostala polja i granice su u tabeli „Polja“.
 11. Serijal se bira iz spiska, uz ime izdavača. Izdavač se kod postojećeg serijala samo prikazuje, jer pripada serijalu. „+ Novi serijal…“ otvara polje za naziv i izbor izdavača, a „+ Novi izdavač…“ polje za njegov naziv. Naziv koji već postoji je tu greška `NAME_TAKEN`, ispod tog polja.
-12. Autor se upisuje, uz predloge postojećih. Ako ime već postoji, bez obzira na velika i mala slova, koristi se taj autor; inače se pravi nov. Uloge su scenario, crtež i boja. Ista osoba sme da ima više uloga, ali ne istu dva puta. Red bez imena se preskače.
+12. Autor se upisuje, uz predloge postojećih. Ako ime već postoji, bez obzira na velika i mala slova, koristi se taj autor; inače se pravi nov. Uloge su scenario, crtež i boja. Ista osoba sme da ima više uloga, ali ne istu dva puta. Red bez imena se preskače. Uloga u novom redu je prazna dok je urednik ne izabere.
 13. Delo je novo ili postojeće. Novo ima originalni naslov, godinu i opis priče. Prazan naslov znači da se pri čuvanju prepisuje naslov izdanja; posle toga su nezavisni. Postojeće se traži po naslovu dela, izdanja ili serijala i bira sa spiska.
 14. Sve iz forme se upisuje odjednom. Ako jedan deo ne uspe, ne nastaju ni novi serijal, izdavač, autor ni delo.
 15. Isti strip ne može dva puta: u istom serijalu ne postoje dva izdanja sa istim brojem, ni dva bez broja sa istim naslovom, bez obzira na velika i mala slova. Drugo izdanje istog broja i dvobroj („12–13“) se za sada unose bez broja, sa razlikom u naslovu.
-16. „Sačuvaj strip“ vodi na stranicu tog stripa. „Sačuvaj i unesi sledeći broj“ ostaje na formi: serijal, autori, godina i broj strana ostaju, broj raste za jedan, a naslov i sva polja dela se prazne i bira se „Novo delo“. Serijal i izdavač koji su upravo napravljeni postaju izabrani postojeći. Bez broja i na broju 9999 to dugme je isključeno.
+16. „Sačuvaj strip“ vodi na stranicu tog stripa. „Sačuvaj i unesi sledeći broj“ ostaje na formi: serijal, autori, godina i broj strana ostaju, broj raste za jedan, a naslov i sva polja dela se prazne i bira se „Novo delo“. Serijal i izdavač koji su upravo napravljeni postaju izabrani postojeći. Bez broja i na broju 9999 to dugme je isključeno. Posle čuvanja piše „Sačuvano. Sledeći je broj 8.“
 
 **Izmena**
 
-17. Forma za izmenu je ista, popunjena trenutnim podacima, bez dugmeta za sledeći broj. Za delo nudi tri izbora: trenutno delo, čiji podaci mogu da se isprave (tu je naslov obavezan), postojeće i novo. Čuvanje stripa vodi na njegovu stranicu, a serijala, izdavača i autora na njihov spisak, i pri unosu i pri izmeni. „Odustani“ vodi na spisak i ništa ne čuva.
-18. Izmena naslova dela, godine ili opisa priče važi za sva izdanja te priče. Kad ih ima više, forma to kaže i navodi koliko ih je.
+17. Forma za izmenu je ista, popunjena trenutnim podacima, bez dugmeta za sledeći broj. Za delo nudi tri izbora: trenutno delo, čiji podaci mogu da se isprave (tu je naslov obavezan), postojeće i novo. Čuvanje stripa vodi na njegovu stranicu, a serijala, izdavača i autora na njihov spisak, i pri unosu i pri izmeni. „Odustani“ vodi na spisak i ništa ne čuva. Kad čuvanje ili brisanje vodi na spisak, posebne poruke nema.
+18. Izmena naslova dela, godine ili opisa priče važi za sva izdanja te priče. Kad ih ima više, forma kaže „Broj izdanja ove priče: 2. Izmena naslova dela, godine ili opisa važi za sva.“
 19. Kad izdanje pređe na drugo delo, staro delo bez izdanja se briše. Ako staro delo ima ocene, a ovo mu je poslednje izdanje, prelazak se odbija (`WORK_RATED`), da se ocene ne izgube.
 20. Ako dva urednika menjaju isto, važi ono što je poslednje sačuvano, i kad je forma otvorena pre tuđe izmene. Upozorenje dolazi kad bude više urednika. Izuzetak: kad je strip u međuvremenu prešao na drugo delo, forma koja ispravlja staro delo se odbija (`WORK_CHANGED`), da ne prepiše tuđu priču.
 
@@ -69,12 +69,12 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 
 **Brisanje**
 
-26. Pogrešan unos može da se obriše samo ako ništa ne visi o njemu: izdavač bez serijala, serijal bez izdanja, autor bez izdanja i izdanje koje nije ni na jednoj polici. Inače forma kaže zašto ne može. Brisanje traži potvrdu na stranici i vodi na spisak.
+26. Pogrešan unos može da se obriše samo ako ništa ne visi o njemu: izdavač bez serijala, serijal bez izdanja, autor bez izdanja i izdanje koje nije ni na jednoj polici. Inače forma kaže zašto ne može. Brisanje traži potvrdu na stranici, „Obrisati serijal „Stanica Sever“? Ovo ne može da se vrati.“, sa dugmadima „Da, obriši“ i „Ne briši“, i vodi na spisak.
 27. Sa poslednjim izdanjem briše se i njegovo delo. Ako delo ima ocene, to izdanje ne može da se obriše.
 
 **Spiskovi**
 
-28. `/admin` otvara stripove, poslednje unete prve, po 50 na strani, sa poljem koje traži po naslovu i serijalu i ukupnim brojem. Neispravan broj strane otvara prvu. Ostali spiskovi su po azbučnom redu iz pravila 9 [kataloga](prikaz-kataloga.md). Prazan spisak i pretraga bez rezultata imaju kratku poruku.
+28. `/admin` otvara stripove, poslednje unete prve, po 50 na strani, sa poljem koje traži po naslovu i serijalu i ukupnim brojem. Neispravan broj strane otvara prvu. Ostali spiskovi su po azbučnom redu iz pravila 9 [kataloga](prikaz-kataloga.md). Prazan spisak kaže „Još nema nijednog stripa.“ (serijala, izdavača, autora), a pretraga bez rezultata „Nema stripa za „…“.“, uz napomenu da se kvačice razlikuju.
 29. Pretraga u admin delu ne razlikuje velika i mala slova. Kvačice razlikuje dok ne napravimo funkciju Pretraga.
 30. Admin stranice Google ne prikazuje (`noindex`).
 
@@ -87,7 +87,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 | Polje | Pravilo | Kod greške | Tekst na sajtu |
 | --- | --- | --- | --- |
 | Naslov izdanja (obavezan), naslov dela | 1–200 znakova | `TITLE_LENGTH` | Naslov ima od 1 do 200 znakova. |
-| Naziv serijala, izdavača i autora (obavezan) | 1–100 | `NAME_LENGTH` | Naziv ima od 1 do 100 znakova. |
+| Naziv serijala, izdavača i autora (obavezan) | 1–100 | `NAME_LENGTH` | Naziv ima od 1 do 100 znakova. / Za autora: Ime ima od 1 do 100 znakova. |
 | Serijal stripa, izdavač serijala | obavezan izbor | `SERIES_REQUIRED`, `PUBLISHER_REQUIRED` | Izaberi serijal. / Izaberi izdavača. |
 | Postojeće delo | izabrano | `WORK_REQUIRED` | Izaberi delo. |
 | Drugi nazivi serijala, svaki u svom redu | najviše 10, svaki do 100 | `ALT_NAMES` | Najviše 10 naziva, svaki do 100 znakova. |
@@ -134,7 +134,7 @@ Forma za strip šalje izbore sa oznakom `kind`:
 
 | Status | Kod | Tekst na sajtu |
 | --- | --- | --- |
-| 409 | `EDITION_EXISTS` | Taj strip već postoji u ovom serijalu. (uz grešku ide i `slug`, za link) |
+| 409 | `EDITION_EXISTS` | Taj strip već postoji u ovom serijalu. (uz grešku ide i `slug`, za link „Otvori taj strip“) |
 | 409 | `NAME_TAKEN` | To već postoji u katalogu. |
 | 409 | `HAS_SERIES`, `HAS_EDITIONS` | Ne može da se obriše dok ima serijale. / …dok ima stripove. |
 | 409 | `WORK_CHANGED` | Strip je u međuvremenu prebačen na drugo delo. Otvori formu ponovo. |
@@ -150,13 +150,6 @@ Forma za strip šalje izbore sa oznakom `kind`:
 | Spiskovi | `/admin` (stripovi), `/admin/serijali`, `/admin/izdavaci`, `/admin/autori` |
 | Nov unos | `/admin/stripovi/novi`, `/admin/serijali/novi`… |
 | Izmena | `/admin/stripovi/<id>`, `/admin/serijali/<id>`… |
-
-## Razlike u odnosu na dizajn
-
-- Nema cene, jer je ne vodimo.
-- Uloge autora su tri, kao u tehničkom dokumentu, a ne sedam.
-- Novo delo ima i godinu i opis priče.
-- Broj može da bude i 0.
 
 ## Izmene drugih dokumenata
 

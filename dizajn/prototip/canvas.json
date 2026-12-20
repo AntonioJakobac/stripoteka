@@ -179,8 +179,8 @@
    "x": 4080,
    "y": 5725,
    "w": 1280,
-   "h": 1770,
-   "title": "Urednik: unos stripa",
+   "h": 1884,
+   "title": "Urednik: nov strip",
    "expand": "fill",
    "is_interactive": true
   },
@@ -199,6 +199,217 @@
    "w": 1280,
    "h": 1530,
    "title": "Stranica stripa bez naloga",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminMeni.dc.html": {
+   "x": 4626,
+   "y": 4625,
+   "w": 1280,
+   "h": 71,
+   "title": "Urednički meni",
+   "is_interactive": true
+  },
+  "AdminBrisanje.dc.html": {
+   "x": 4626,
+   "y": 4800,
+   "w": 860,
+   "h": 134,
+   "title": "Brisanje sa potvrdom",
+   "is_interactive": true
+  },
+  "AdminSpisak.dc.html": {
+   "x": 0,
+   "y": 8515,
+   "w": 1280,
+   "h": 3399,
+   "title": "Urednik: stripovi",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminSerijali.dc.html": {
+   "x": 1360,
+   "y": 8515,
+   "w": 1280,
+   "h": 960,
+   "title": "Urednik: serijali",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminIzdavaci.dc.html": {
+   "x": 2720,
+   "y": 8515,
+   "w": 1280,
+   "h": 637,
+   "title": "Urednik: izdavači",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminAutori.dc.html": {
+   "x": 4080,
+   "y": 8515,
+   "w": 1280,
+   "h": 960,
+   "title": "Urednik: autori",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminSpisakPrazan.dc.html": {
+   "x": 5440,
+   "y": 8515,
+   "w": 1280,
+   "h": 569,
+   "title": "Urednik: prazan spisak",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminSpisakNema.dc.html": {
+   "x": 6800,
+   "y": 8515,
+   "w": 1280,
+   "h": 727,
+   "title": "Urednik: pretraga bez rezultata",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "TelAdminSpisak.dc.html": {
+   "x": 8160,
+   "y": 8515,
+   "w": 390,
+   "h": 2102,
+   "title": "Na telefonu: stripovi, strana 2",
+   "is_interactive": true
+  },
+  "AdminForma.dc.html": {
+   "x": 0,
+   "y": 12335,
+   "w": 1280,
+   "h": 1249,
+   "title": "Urednik: nov serijal",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminSerijalGreske.dc.html": {
+   "x": 1360,
+   "y": 12335,
+   "w": 1280,
+   "h": 1334,
+   "title": "Urednik: serijal, greške",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminSerijalIzmena.dc.html": {
+   "x": 2720,
+   "y": 12335,
+   "w": 1280,
+   "h": 1422,
+   "title": "Urednik: izmena serijala i potvrda brisanja",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminIzdavacNovi.dc.html": {
+   "x": 4080,
+   "y": 12335,
+   "w": 1280,
+   "h": 979,
+   "title": "Urednik: nov izdavač",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminIzdavac.dc.html": {
+   "x": 5440,
+   "y": 12335,
+   "w": 1280,
+   "h": 1213,
+   "title": "Urednik: izmena izdavača, brisanje ne može",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminAutor.dc.html": {
+   "x": 6800,
+   "y": 12335,
+   "w": 1280,
+   "h": 699,
+   "title": "Urednik: nov autor, ime zauzeto",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminAutorIzmena.dc.html": {
+   "x": 8160,
+   "y": 12335,
+   "w": 1280,
+   "h": 804,
+   "title": "Urednik: izmena autora",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminStripGreske.dc.html": {
+   "x": 0,
+   "y": 13900,
+   "w": 1280,
+   "h": 2271,
+   "title": "Urednik: strip sa novim serijalom, greške",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminStripIzmena.dc.html": {
+   "x": 1360,
+   "y": 13900,
+   "w": 1280,
+   "h": 1993,
+   "title": "Urednik: izmena stripa",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminPoruke.dc.html": {
+   "x": 2720,
+   "y": 13900,
+   "w": 1280,
+   "h": 1316,
+   "title": "Urednik: sve poruke",
+   "expand": "fill"
+  },
+  "TelAdminForma.dc.html": {
+   "x": 4080,
+   "y": 13900,
+   "w": 390,
+   "h": 2862,
+   "title": "Na telefonu: nov strip",
+   "is_interactive": true
+  },
+  "AdminKasnije.dc.html": {
+   "x": 0,
+   "y": 17260,
+   "w": 1280,
+   "h": 774,
+   "title": "Korice i masovni uvoz",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "StripUrednik.dc.html": {
+   "x": 4550,
+   "y": 13900,
+   "w": 1280,
+   "h": 1602,
+   "title": "Stranica stripa za urednika",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SerijalUrednik.dc.html": {
+   "x": 5910,
+   "y": 13900,
+   "w": 1280,
+   "h": 1361,
+   "title": "Serijal za urednika",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IzdavacUrednik.dc.html": {
+   "x": 7270,
+   "y": 13900,
+   "w": 1280,
+   "h": 1543,
+   "title": "Izdavač za urednika",
    "expand": "fill",
    "is_interactive": true
   }
@@ -227,7 +438,31 @@
   "Prijava.dc.html",
   "Admin.dc.html",
   "Profil.dc.html",
-  "StripGost.dc.html"
+  "StripGost.dc.html",
+  "AdminMeni.dc.html",
+  "AdminBrisanje.dc.html",
+  "AdminSpisak.dc.html",
+  "AdminSerijali.dc.html",
+  "AdminIzdavaci.dc.html",
+  "AdminAutori.dc.html",
+  "AdminSpisakPrazan.dc.html",
+  "AdminSpisakNema.dc.html",
+  "TelAdminSpisak.dc.html",
+  "AdminForma.dc.html",
+  "AdminSerijalGreske.dc.html",
+  "AdminSerijalIzmena.dc.html",
+  "AdminIzdavacNovi.dc.html",
+  "AdminIzdavac.dc.html",
+  "AdminAutor.dc.html",
+  "AdminAutorIzmena.dc.html",
+  "AdminStripGreske.dc.html",
+  "AdminStripIzmena.dc.html",
+  "AdminPoruke.dc.html",
+  "TelAdminForma.dc.html",
+  "AdminKasnije.dc.html",
+  "StripUrednik.dc.html",
+  "SerijalUrednik.dc.html",
+  "IzdavacUrednik.dc.html"
  ],
  "notes": {
   "web": {
@@ -262,6 +497,27 @@
    "x": 0,
    "y": 5425,
    "text": "Web sajt: pretraga, izdavač, nalog i urednik",
+   "kind": "title1",
+   "maxW": 1840
+  },
+  "spiskovi": {
+   "x": 0,
+   "y": 8215,
+   "text": "Urednik: spiskovi",
+   "kind": "title1",
+   "maxW": 1840
+  },
+  "forme": {
+   "x": 0,
+   "y": 12035,
+   "text": "Urednik: forme",
+   "kind": "title1",
+   "maxW": 1840
+  },
+  "kasnije": {
+   "x": 0,
+   "y": 16960,
+   "text": "Kasnije: korice i masovni uvoz",
    "kind": "title1",
    "maxW": 1840
   }
