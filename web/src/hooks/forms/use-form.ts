@@ -1,9 +1,13 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { useReady } from '@/hooks/use-ready';
-import { BROKEN, errorTexts } from '@/lib/error-texts';
-import { ApiError } from '@/services/http/api-base';
+import {
+  type FormError,
+  formErrorsFrom,
+  type StatusCodes,
+} from '@/lib/form-errors';
 
-type FormError = { field?: string; code: string };
+/** What is written in each field. An empty field may be missing. */
+export type FormValues = Record<string, string | undefined>;
 
 type Schema<Data> = {
   safeParse(values: unknown):
@@ -14,55 +18,56 @@ type Schema<Data> = {
       };
 };
 
-type Options<Data> = {
+export type FormOptions<Data> = {
   schema: Schema<Data>;
+  /** Turns the texts into what the schema checks, when they are not the same. */
+  read?: (values: FormValues) => unknown;
   /** Sends the form and opens the next page. The form stays locked after it succeeds. */
   send: (data: Data) => Promise<void>;
   /** Fields whose error waits until the visitor leaves them. */
   lateFields?: (keyof Data & string)[];
+  statusCodes?: StatusCodes;
 };
 
-function serverErrorsFrom(
-  error: unknown,
-  form: HTMLFormElement | null,
-): FormError[] {
-  const errors = error instanceof ApiError ? error.errors : undefined;
-  const understood =
-    Array.isArray(errors) &&
-    errors.length > 0 &&
-    errors.every(
-      (item: Partial<FormError> | null) =>
-        typeof item?.code === 'string' &&
-        Object.hasOwn(errorTexts, item.code) &&
-        (!item.field || !!form?.elements.namedItem(item.field)),
-    );
-  return understood ? (errors as FormError[]) : [{ code: BROKEN }];
+/** The same text that `onValueChange` would send. */
+function textIn(element: Element) {
+  if (element instanceof HTMLInputElement && element.type === 'checkbox') {
+    return element.checked ? element.value : '';
+  }
+  return element instanceof HTMLInputElement ||
+    element instanceof HTMLSelectElement ||
+    element instanceof HTMLTextAreaElement
+    ? element.value
+    : '';
 }
 
 /** Checks, errors and sending, the same for every form. Inputs keep their own text. */
-export function useForm<Data extends Record<string, string>>({
+export function useForm<Data>({
   schema,
+  read = (values) => values,
   send,
   lateFields = [],
-}: Options<Data>) {
+  statusCodes,
+}: FormOptions<Data>) {
   type Name = keyof Data & string;
 
   const formRef = useRef<HTMLFormElement>(null);
   const ready = useReady();
-  const [values, setValues] = useState<Record<string, string>>({});
+  const [values, setValues] = useState<FormValues>({});
   const [shown, setShown] = useState<Record<string, boolean>>({});
   const [serverErrors, setServerErrors] = useState<FormError[]>([]);
   const [sending, setSending] = useState(false);
 
-  const check = schema.safeParse(values);
+  const checkText = (text: FormValues) => schema.safeParse(read(text));
+  const check = checkText(values);
   const canSend =
     ready &&
     check.success &&
     !sending &&
     !serverErrors.some(({ field }) => field);
 
-  const errorIn = (name: string, text: Record<string, string>) => {
-    const result = schema.safeParse(text);
+  const errorIn = (name: string, text: FormValues) => {
+    const result = checkText(text);
     return result.success
       ? undefined
       : result.error.issues.find(({ path }) => path[0] === name)?.message;
@@ -72,18 +77,21 @@ export function useForm<Data extends Record<string, string>>({
 
   // The browser may fill the fields before the page is ready to notice it.
   useEffect(() => {
-    const filled = [...(formRef.current?.elements ?? [])].filter(
-      (element): element is HTMLInputElement =>
-        element instanceof HTMLInputElement && element.value !== '',
-    );
+    const filled = [...(formRef.current?.elements ?? [])]
+      .map((element) => ({
+        element,
+        name: element.getAttribute('name') ?? '',
+        value: textIn(element),
+      }))
+      .filter(({ name, value }) => name && value);
     setValues(
       Object.fromEntries(filled.map(({ name, value }) => [name, value])),
     );
     setShown(
       Object.fromEntries(
-        filled.map((input) => [
-          input.name,
-          !isLate(input.name) || input !== document.activeElement,
+        filled.map(({ element, name }) => [
+          name,
+          !isLate(name) || element !== document.activeElement,
         ]),
       ),
     );
@@ -122,7 +130,9 @@ export function useForm<Data extends Record<string, string>>({
     try {
       await send(check.data);
     } catch (error) {
-      setServerErrors(serverErrorsFrom(error, formRef.current));
+      const hasField = (name: string) =>
+        !!formRef.current?.elements.namedItem(name);
+      setServerErrors(formErrorsFrom(error, hasField, statusCodes));
       setSending(false);
     }
   };

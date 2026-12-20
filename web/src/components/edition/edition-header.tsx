@@ -21,7 +21,11 @@ export function EditionHeader({ edition }: { edition: Edition }) {
         <h1 className="mt-2 mb-3 font-title text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
           {title}
         </h1>
-        {description && <p className="max-w-[60ch] text-lg">{description}</p>}
+        {description && (
+          <p className="max-w-[60ch] text-lg whitespace-pre-line">
+            {description}
+          </p>
+        )}
         <SignInInvitation back={`/strip/${slug}`} />
         <EditionFacts edition={edition} />
       </div>

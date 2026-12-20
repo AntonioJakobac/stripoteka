@@ -1,10 +1,8 @@
 import type { SignIn, SignUp } from '@stripoteka/schemas';
-import { ApiBase, type Schemas } from './api-base';
+import { ApiBase, FORM, type Schemas } from './api-base';
 
 export type Account = Schemas['AccountDto'];
 export type CurrentUser = Schemas['CurrentUserDto'];
-
-const FORM = { timeoutMs: 10_000 };
 
 class AccountApi extends ApiBase {
   signUp(form: SignUp) {

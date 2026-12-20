@@ -1,0 +1,70 @@
+import type { ReactNode } from 'react';
+
+/** What every kind of field gets from `useForm` and from its form. */
+export type FieldProps = {
+  name: string;
+  label: string;
+  required?: boolean;
+  hint?: string;
+  error?: ReactNode;
+  defaultValue?: string;
+  readOnly: boolean;
+  onValueChange: (value: string) => void;
+  onBlur: () => void;
+};
+
+export const fieldClass =
+  'w-full border-3 border-ink bg-white outline-offset-2 outline-lamp placeholder:text-ink/70 focus:outline-3 aria-invalid:border-armchair';
+
+type Texts = Pick<FieldProps, 'name' | 'label' | 'hint' | 'error' | 'required'>;
+
+/** Attributes that connect the input with the texts in its frame. */
+export const describedBy = ({ name, hint, error, required }: Texts) => ({
+  id: name,
+  name,
+  'aria-required': required,
+  'aria-invalid': !!error,
+  'aria-describedby':
+    [error && `${name}-error`, hint && `${name}-hint`]
+      .filter(Boolean)
+      .join(' ') || undefined,
+});
+
+/** The label above an input, and its error and hint below. */
+export function FieldFrame({
+  name,
+  label,
+  required,
+  hint,
+  error,
+  children,
+}: Texts & { children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={name} className="mb-2 block font-extrabold">
+        {label}
+        {required && (
+          <span className="text-[15px] font-normal"> (obavezno)</span>
+        )}
+      </label>
+      <div className="relative">{children}</div>
+      <div className="ml-[22px] text-[15px]">
+        <div aria-live="polite">
+          {error && (
+            <p
+              id={`${name}-error`}
+              className="mt-1.5 font-bold text-armchair-dark"
+            >
+              {error}
+            </p>
+          )}
+        </div>
+        {hint && (
+          <p id={`${name}-hint`} className="mt-1.5">
+            {hint}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}

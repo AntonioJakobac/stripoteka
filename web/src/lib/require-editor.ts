@@ -1,4 +1,7 @@
 import { redirect } from 'next/navigation';
+import { cache } from 'react';
+import type { RecordKind } from './admin-records';
+import { orNotFound } from './page-data';
 import { signInPath } from './sign-in-path';
 import { getSessionCookie, getVisitor } from './visitor';
 
@@ -20,3 +23,13 @@ export async function requireEditor(path: string): Promise<string> {
   }
   return cookie;
 }
+
+/** Loads what the page for changing one record needs. The page and its metadata share one request. */
+export const recordForEditor = <Data>(
+  { path }: RecordKind,
+  load: (cookie: string, id: string) => Promise<Data>,
+) =>
+  cache(async (id: string) => {
+    const cookie = await requireEditor(`${path}/${id}`);
+    return orNotFound(load(cookie, id));
+  });
