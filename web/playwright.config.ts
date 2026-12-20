@@ -14,6 +14,15 @@ export default defineConfig({
     baseURL: SITE_URL,
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'site', testIgnore: 'admin-*.spec.ts' },
+    {
+      // These add records to the shared catalog, which other tests expect to stay the same.
+      name: 'admin',
+      testMatch: 'admin-*.spec.ts',
+      dependencies: ['site'],
+    },
+  ],
   webServer: [
     {
       command: 'npm run seed && node dist/main.js',

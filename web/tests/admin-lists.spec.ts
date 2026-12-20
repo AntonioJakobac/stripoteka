@@ -477,6 +477,27 @@ test.describe('with new records', () => {
     });
   });
 
+  test('rule 28: text that was typed but not searched does not stay in the field', async ({
+    page,
+  }) => {
+    const seriesId = await addOnlySeries(page);
+    for (let number = 1; number <= 51; number++) {
+      await addEdition(page, seriesId, `Priča ${number} ${id}`, number);
+    }
+    await page.goto(`/admin?q=${id}`);
+    await searchField(page).fill('magla');
+    await page.getByRole('link', { name: 'Sledeća' }).click();
+    await expect(main(page)).toContainText('Strana 2 od 2');
+    await expect(searchField(page)).toHaveValue(id);
+
+    await menuLink(page, 'Stripovi').click();
+    await expect(page).toHaveURL('/admin');
+    await expect(searchField(page)).toHaveValue('');
+    await searchField(page).fill('magla');
+    await menuLink(page, 'Stripovi').click();
+    await expect(searchField(page)).toHaveValue('');
+  });
+
   test('rule 28: the other lists are in the order of our alphabet', async ({
     page,
   }) => {

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import Form from 'next/form';
 import Link from 'next/link';
 import { buttonClass } from '@/components/button-class';
@@ -18,8 +19,8 @@ export function EditionsSearch({ search, total }: Props) {
               Traži po naslovu i serijalu
             </label>
             <input
-              // A new search needs a new input, because it keeps its own text.
-              key={search}
+              // A new input each time the page is made, or it would keep text that was typed but not searched.
+              key={randomUUID()}
               id="q"
               name="q"
               type="search"
