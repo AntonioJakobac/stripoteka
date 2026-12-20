@@ -73,7 +73,7 @@ describe('Account (e2e)', () => {
       };
       expect(response.body).toEqual(user);
       const { body } = await me(cookieOf(response)).expect(200);
-      expect(body).toEqual(user);
+      expect(body).toEqual({ ...user, isEditor: false });
     });
 
     it('rule 1: nobody becomes an editor by asking for it', async () => {

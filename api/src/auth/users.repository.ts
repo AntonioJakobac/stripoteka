@@ -44,6 +44,16 @@ export class UsersRepository {
     }
   }
 
+  /** Returns null when nobody has an account with this email. */
+  async setEditor(email: string, isEditor: boolean) {
+    const [user] = await this.prisma.user.updateManyAndReturn({
+      where: { email },
+      data: { isEditor },
+      select: { shelfName: true },
+    });
+    return user ?? null;
+  }
+
   async delete(id: number) {
     await this.prisma.user.delete({ where: { id } });
   }

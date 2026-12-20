@@ -84,6 +84,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/admin/publishers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminPublishersController_findAll'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/series': {
     parameters: {
       query?: never;
@@ -148,6 +164,11 @@ export interface components {
     ApiErrorsDto: {
       errors: components['schemas']['ApiErrorDto'][];
     };
+    CurrentUserDto: {
+      shelfName: string;
+      slug: string;
+      isEditor: boolean;
+    };
     SeriesSummaryDto: {
       slug: string;
       name: string;
@@ -160,6 +181,10 @@ export interface components {
       website: string | null;
       description: string | null;
       series: components['schemas']['SeriesSummaryDto'][];
+    };
+    AdminPublisherListItemDto: {
+      id: number;
+      name: string;
     };
     LinkDto: {
       slug: string;
@@ -354,7 +379,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['AccountDto'];
+          'application/json': components['schemas']['CurrentUserDto'];
         };
       };
       401: {
@@ -385,6 +410,37 @@ export interface operations {
         };
       };
       404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminPublishersController_findAll: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPublisherListItemDto'][];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
         headers: {
           [name: string]: unknown;
         };

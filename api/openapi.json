@@ -175,7 +175,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AccountDto"
+                  "$ref": "#/components/schemas/CurrentUserDto"
                 }
               }
             }
@@ -219,6 +219,36 @@
         },
         "tags": [
           "Publishers"
+        ]
+      }
+    },
+    "/admin/publishers": {
+      "get": {
+        "operationId": "AdminPublishersController_findAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminPublisherListItemDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminPublishers"
         ]
       }
     },
@@ -367,6 +397,25 @@
           "errors"
         ]
       },
+      "CurrentUserDto": {
+        "type": "object",
+        "properties": {
+          "shelfName": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "isEditor": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "shelfName",
+          "slug",
+          "isEditor"
+        ]
+      },
       "SeriesSummaryDto": {
         "type": "object",
         "properties": {
@@ -420,6 +469,21 @@
           "website",
           "description",
           "series"
+        ]
+      },
+      "AdminPublisherListItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
         ]
       },
       "LinkDto": {

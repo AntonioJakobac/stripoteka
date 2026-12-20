@@ -20,6 +20,7 @@
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "seed": "nest build && node dist/seed/seed.js",
+    "editor": "nest build && node dist/editor/editor.js",
     "openapi": "nest build && node dist/openapi.js"
   },
   "dependencies": {

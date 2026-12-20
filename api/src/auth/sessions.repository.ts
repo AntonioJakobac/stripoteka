@@ -19,7 +19,9 @@ export class SessionsRepository implements SessionStore {
   async getSession(id: string): Promise<SessionRecord | undefined> {
     const session = await this.prisma.session.findUnique({
       where: { id },
-      include: { user: { select: { shelfName: true, slug: true } } },
+      include: {
+        user: { select: { shelfName: true, slug: true, isEditor: true } },
+      },
     });
     if (!session) {
       return undefined;

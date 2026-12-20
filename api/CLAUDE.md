@@ -12,6 +12,7 @@ Pokreću se iz foldera `api/`:
 - `npm test`: unit testovi (Vitest)
 - `npm run test:e2e`: e2e testovi, sa pravom bazom (mora da radi Docker)
 - `npm run openapi`: upisuje opis svih adresa u `openapi.json`. Pokreni posle svake izmene kontrolera ili DTO-a; CI odbija zastareo fajl
+- `npm run editor -- add <email>`: nalogu dodeljuje ulogu urednika; `remove` je oduzima
 - `npm run format`: formatiranje (Prettier)
 
 Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e -- catalog`. Build i sve testove pokreće CI.
@@ -26,7 +27,7 @@ PostgreSQL 18 radi u Docker-u (`docker-compose.yml`). Podešavanja su u `.env`, 
 
 ## Prisma
 
-Šema je u `prisma/schema.prisma`, a migracije u `prisma/migrations/`. Bazu preko `PrismaService` (`src/prisma/`) koriste samo `*.repository.ts` klase, probni podaci (`src/seed/`) i testovi. Generisani kod je u `src/generated/prisma/`; ne menja se ručno i nije u git-u.
+Šema je u `prisma/schema.prisma`, a migracije u `prisma/migrations/`. Bazu preko `PrismaService` (`src/prisma/`) koriste samo `*.repository.ts` klase, probni podaci (`src/seed/`), komanda za urednika (`src/editor/`) i testovi. Generisani kod je u `src/generated/prisma/`; ne menja se ručno i nije u git-u.
 
 - `npx prisma migrate dev --name <ime>`: posle izmene šeme pravi novu migraciju i menja bazu
 - `npx prisma generate`: ponovo generiše kod. Pokreni ga posle svake migracije i posle `git pull`; `migrate dev` to ne radi sam
@@ -63,6 +64,7 @@ Pravila:
 Za dodavanje adrese koristi skill `add-endpoint`.
 
 - Svaka adresa traži prijavu, osim kad ima `@Public()`. Javna može da bude samo ako to piše u specifikaciji.
+- Adrese pod `/admin` prave se sa `@AdminController('...')` umesto `@Controller()`: ono traži urednika na svakoj adresi.
 - Ko je prijavljen daje `@CurrentUser()`. Korisnika nikad ne uzimaj iz tela ili adrese zahteva.
 - Podatke iz forme proverava zod šema iz `@stripoteka/schemas`: `@Body({ schema })`.
 - Greška koju sajt prikazuje je kod, ne tekst: `apiError(status, [{ field, code }])`.

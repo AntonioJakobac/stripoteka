@@ -5,6 +5,10 @@ import { PrismaService } from '../prisma/prisma.service.js';
 export class PublishersRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  findAll() {
+    return this.prisma.publisher.findMany({ select: { id: true, name: true } });
+  }
+
   findBySlug(slug: string) {
     return this.prisma.publisher.findUnique({
       where: { slug },

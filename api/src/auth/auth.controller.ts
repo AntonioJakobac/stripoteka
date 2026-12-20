@@ -25,7 +25,7 @@ import {
 import type { Response } from 'express';
 import { ApiErrorsDto } from '../common/api-error.dto.js';
 import { AttemptsGuard } from './attempts.guard.js';
-import { AccountDto } from './auth.dto.js';
+import { AccountDto, CurrentUserDto } from './auth.dto.js';
 import { AuthService } from './auth.service.js';
 
 @Controller()
@@ -74,7 +74,7 @@ export class AuthController {
 
   @Get('me')
   @ApiUnauthorizedResponse()
-  me(@CurrentUser() user: AccountDto): AccountDto {
+  me(@CurrentUser() user: CurrentUserDto): CurrentUserDto {
     return user;
   }
 }
