@@ -29,5 +29,7 @@ export function signInPath(back: string, tab: SignInTab = 'prijava') {
   if (back !== '/') {
     query.set('nazad', back);
   }
-  return query.size > 0 ? `/prijava?${query}` : '/prijava';
+  // Older Safari has no query.size.
+  const text = query.toString();
+  return text ? `/prijava?${text}` : '/prijava';
 }

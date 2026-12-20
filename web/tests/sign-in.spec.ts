@@ -132,6 +132,19 @@ test('rule 14: returns to the page the visitor came from', async ({
   await expectSignedIn(page, account.shelfName);
 });
 
+test('rule 14: an older browser remembers the page too', async ({ page }) => {
+  // Safari before 17 does not have it.
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(URLSearchParams.prototype, 'size');
+  });
+  await page.goto('/serijal/kapetan-bura');
+  await page.locator(`main a[href="${COMIC}"]`).first().click();
+  await expect(page).toHaveURL(COMIC);
+  await header(page).getByRole('link', { name: 'Prijavi se' }).click();
+
+  await expect(page).toHaveURL(`/prijava?nazad=${encodeURIComponent(COMIC)}`);
+});
+
 test('rule 14: changing the tab does not forget the page', async ({ page }) => {
   const tab = (name: string) =>
     page
