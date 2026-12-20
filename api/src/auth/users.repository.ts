@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '../generated/prisma/client.js';
+import { refusalOf } from '../prisma/refusals.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
@@ -34,10 +35,7 @@ export class UsersRepository {
     try {
       return await this.prisma.user.create({ data, select: { id: true } });
     } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
-      ) {
+      if (refusalOf(error) === 'duplicate') {
         return null;
       }
       throw error;

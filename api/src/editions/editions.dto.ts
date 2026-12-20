@@ -17,6 +17,7 @@ export class OtherEditionDto {
 }
 
 export class EditionDto {
+  id: number;
   slug: string;
   title: string;
   number: number | null;

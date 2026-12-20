@@ -1,10 +1,10 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { PasswordHasher, SignInService } from '@nestjs/authentication';
-import { SignIn, SignUp } from '@stripoteka/schemas';
+import { SignIn, SignUp, toSlug } from '@stripoteka/schemas';
 import { ApiErrorDto } from '../common/api-error.dto.js';
 import { apiError } from '../common/api-error.js';
 import { AccountDto } from './auth.dto.js';
-import { isReserved, toProfileSlug } from './profile-slug.js';
+import { isReserved } from './profile-slug.js';
 import { UsersRepository } from './users.repository.js';
 
 @Injectable()
@@ -16,7 +16,7 @@ export class AuthService {
   ) {}
 
   async signUp({ shelfName, email, password }: SignUp): Promise<AccountDto> {
-    const slug = toProfileSlug(shelfName);
+    const slug = toSlug(shelfName);
     await this.assertFree(slug, email);
 
     const passwordHash = await this.passwords.hash(password);

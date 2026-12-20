@@ -11,6 +11,7 @@ export class EditionsRepository {
     return this.prisma.edition.findUnique({
       where: { slug },
       select: {
+        id: true,
         slug: true,
         title: true,
         number: true,
