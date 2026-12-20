@@ -14,7 +14,7 @@ Pokreću se iz foldera `api/`:
 - `npm run openapi`: upisuje opis svih adresa u `openapi.json`. Pokreni posle svake izmene kontrolera ili DTO-a; CI odbija zastareo fajl
 - `npm run format`: formatiranje (Prettier)
 
-Posle svake izmene pokreni build, lint i testove.
+Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e -- catalog`. Build i sve testove pokreće CI.
 
 ## Baza
 
