@@ -111,14 +111,17 @@ export class EditionWriter {
   }
 
   private async authorRows(authors: Authors) {
-    const rows = [];
+    const rows: { authorId: number; role: Authors[number]['role'] }[] = [];
     for (const { name, role } of authors) {
       // Prisma would compare with ILIKE, where % and _ in a name match anything.
       const [saved] = await this.transaction.$queryRaw<{ id: number }[]>`
         SELECT "id" FROM "Author" WHERE lower("name") = lower(${name})`;
       const { id } =
         saved ?? (await this.transaction.author.create({ data: { name } }));
-      rows.push({ authorId: id, role });
+      // The database sees a few letters as the same when JavaScript does not, like İ and I.
+      if (!rows.some((row) => row.authorId === id && row.role === role)) {
+        rows.push({ authorId: id, role });
+      }
     }
     return rows;
   }
