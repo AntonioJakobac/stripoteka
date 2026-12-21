@@ -52,7 +52,7 @@ Podaci koje dizajn prikazuje, a baza ih nema, izostavljaju se: crno-belo ili kol
 12. Adresa koja ne postoji prikazuje „Nema te stranice“ sa linkom na početnu i vraća 404.
 13. Kad server ne radi, sajt prikazuje „Nešto je puklo, probaj ponovo“ sa dugmetom, bez tehničkih detalja.
 14. Serijal bez izdanja i izdavač bez serijala prikazuju kratku poruku, ne praznu stranicu.
-15. Korica je uvek prazna korica sa naslovom, dok ne postoji slika sa dozvolom.
+15. Korica je prazna korica sa naslovom, dok strip ne dobije sliku sa dozvolom ([Admin: korice](admin-korice.md)).
 16. Svaka stranica ima svoj naslov i opis za Google, npr. „Svetionik koji ne spava, Kapetan Bura 12 | Stripoteka“.
 17. Stranice rade na telefonu širine 390 px, bez pomeranja levo-desno.
 

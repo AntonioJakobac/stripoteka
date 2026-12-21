@@ -276,6 +276,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/covers/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CoversController_findOne'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/admin/editions/{id}/cover': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** The medium image, also when visitors may not see it. */
+    get: operations['AdminCoversController_findOne'];
+    put: operations['AdminCoversController_save'];
+    post?: never;
+    delete: operations['AdminCoversController_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -344,7 +377,6 @@ export interface components {
       title: string;
       number: number | null;
       year: number | null;
-      coverPath: string | null;
     };
     SeriesDto: {
       id: number;
@@ -373,6 +405,15 @@ export interface components {
       description: string | null;
       finished: boolean;
     };
+    CoverDto: {
+      small: string;
+      medium: string;
+      large: string;
+      source: string;
+      /** @description The size of the large image; the others have the same shape. */
+      width: number;
+      height: number;
+    };
     /** @enum {string} */
     AuthorRole: 'WRITER' | 'ARTIST' | 'COLORIST';
     EditionAuthorDto: {
@@ -383,6 +424,7 @@ export interface components {
       slug: string;
       title: string;
       year: number | null;
+      cover: components['schemas']['CoverDto'] | null;
       publisher: components['schemas']['LinkDto'];
     };
     EditionDto: {
@@ -392,7 +434,7 @@ export interface components {
       number: number | null;
       year: number | null;
       pageCount: number | null;
-      coverPath: string | null;
+      cover: components['schemas']['CoverDto'] | null;
       /** @description The story, shared by every edition of the same work. */
       description: string | null;
       series: components['schemas']['LinkDto'];
@@ -415,6 +457,12 @@ export interface components {
       page: number;
       lastPage: number;
     };
+    AdminCoverDto: {
+      /** @description The form sends it back when only the source or the permission changes. */
+      name: string;
+      source: string;
+      allowed: boolean;
+    };
     EditionWorkDto: {
       id: number;
       title: string;
@@ -432,6 +480,7 @@ export interface components {
       series: components['schemas']['AdminSeriesListItemDto'];
       pageCount: number | null;
       authors: components['schemas']['EditionAuthorDto'][];
+      cover: components['schemas']['AdminCoverDto'] | null;
       work: components['schemas']['EditionWorkDto'];
     };
     WorkEditionDto: {
@@ -1754,6 +1803,173 @@ export interface operations {
         content?: never;
       };
       403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  CoversController_findOne: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/webp': string;
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminCoversController_findOne: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/webp': string;
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminCoversController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          source: string;
+          /** @enum {string} */
+          allowed?: 'true' | 'false';
+          name?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminCoverDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  AdminCoversController_remove: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
         headers: {
           [name: string]: unknown;
         };

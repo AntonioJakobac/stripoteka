@@ -43,9 +43,13 @@ model Edition {
   number       Int?
   year         Int?
   pageCount    Int?
-  coverPath    String?
+  /// The name shared by the three files of the cover, without the size.
+  coverName    String?         @unique
   coverSource  String?
   coverAllowed Boolean         @default(false)
+  /// The size of the largest of the three images.
+  coverWidth   Int?
+  coverHeight  Int?
   seriesId     Int
   series       Series          @relation(fields: [seriesId], references: [id])
   workId       Int

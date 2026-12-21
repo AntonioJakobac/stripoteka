@@ -1,3 +1,4 @@
+import { AdminCoverDto } from '../covers/covers.dto.js';
 import { AdminSeriesListItemDto } from '../series/admin-series.dto.js';
 import { EditionAuthorDto } from './editions.dto.js';
 
@@ -30,6 +31,7 @@ export class EditionWorkDto {
 export class AdminEditionDto extends AdminEditionListItemDto {
   pageCount: number | null;
   authors: EditionAuthorDto[];
+  cover: AdminCoverDto | null;
   work: EditionWorkDto;
 }
 

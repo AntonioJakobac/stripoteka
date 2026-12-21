@@ -84,7 +84,7 @@ export class EditionWriter {
   deleteEdition(id: number) {
     return this.transaction.edition.delete({
       where: { id },
-      select: { workId: true },
+      select: { workId: true, coverName: true },
     });
   }
 

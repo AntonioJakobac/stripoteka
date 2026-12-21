@@ -8,6 +8,8 @@ import {
   workChanged,
 } from '../common/catalog-errors.js';
 import { sortByName } from '../common/sorting.js';
+import { adminCover } from '../covers/cover-fields.js';
+import { CoverFiles } from '../covers/cover-files.js';
 import { orRefuse } from '../prisma/refusals.js';
 import {
   AdminEditionDto,
@@ -23,7 +25,10 @@ const MAX_SUGGESTIONS = 20;
 
 @Injectable()
 export class AdminEditionsService {
-  constructor(private readonly repository: AdminEditionsRepository) {}
+  constructor(
+    private readonly repository: AdminEditionsRepository,
+    private readonly covers: CoverFiles,
+  ) {}
 
   async findPage(
     search: string,
@@ -53,13 +58,15 @@ export class AdminEditionsService {
     if (!edition) {
       throw new NotFoundException();
     }
-    const { work, authors, ...rest } = edition;
+    const { work, authors, coverName, coverSource, coverAllowed, ...rest } =
+      edition;
     const { _count, ...workFields } = work;
     return {
       ...rest,
       authors: sortByName(
         authors.map(({ author, role }) => ({ name: author.name, role })),
       ),
+      cover: adminCover({ coverName, coverSource, coverAllowed }),
       work: { ...workFields, editionCount: _count.editions },
     };
   }
@@ -93,13 +100,16 @@ export class AdminEditionsService {
   }
 
   async delete(id: number) {
-    await this.repository.write(async (writer) => {
-      const { workId } = await orRefuse(writer.deleteEdition(id), {
+    const coverName = await this.repository.write(async (writer) => {
+      const edition = await orRefuse(writer.deleteEdition(id), {
         linked: stillHas('ON_SHELF'),
         missing: new NotFoundException(),
       });
-      await this.dropEmptyWork(writer, workId);
+      await this.dropEmptyWork(writer, edition.workId);
+      return edition.coverName;
     });
+    // Only now is it certain that the edition is gone.
+    await this.covers.remove(coverName);
   }
 
   private async chooseSeries(

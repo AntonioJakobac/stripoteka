@@ -33,8 +33,6 @@ export class SeriesRepository {
             title: true,
             number: true,
             year: true,
-            coverPath: true,
-            coverAllowed: true,
           },
         },
       },

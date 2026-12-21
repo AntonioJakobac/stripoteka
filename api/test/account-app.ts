@@ -3,6 +3,7 @@ import { PasswordHasher } from '@nestjs/authentication';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import { readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import request, { type Response } from 'supertest';
 import { App } from 'supertest/types.js';
@@ -10,12 +11,14 @@ import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
 
 // An empty value means the default, so a developer's own .env does not change the tests.
+// Covers have a folder of their own, so the tests never touch the real ones.
 const DEFAULTS = {
   SITE_ORIGIN: '',
   SITE_ADDRESS: '',
   SIGN_INS_PER_EMAIL: '',
   SIGN_INS_PER_ADDRESS: '',
   SIGN_UPS_PER_ADDRESS: '',
+  COVERS_DIR: join(tmpdir(), 'stripoteka-covers'),
 };
 
 /** Starts the API as main.ts does, with cheap password hashing. */

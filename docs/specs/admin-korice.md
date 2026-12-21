@@ -1,6 +1,6 @@
 # Admin: korice
 
-- **Status:** nacrt
+- **Status:** odobreno
 - **Grane:** `feature/covers-api`, pa `feature/covers-web`
 - **Ekrani:** deo „Naslovna strana“ na ekranu `AdminKasnije`, i `Strip`, `StripGost`, `TelStrip` u `dizajn/prototip/`
 
@@ -93,7 +93,6 @@ Uz prvi pull request sa kodom: u tehničkom dokumentu deo „Slike korica“ (me
 | Paket | Zašto |
 | --- | --- |
 | `sharp` u `api/` | smanjuje slike i pravi WebP; Next.js ga već koristi, pa je proveren izbor (nov ADR) |
-| `@types/multer` u `api/`, samo za razvoj | tipovi za `multer`, koji prima fajlove i već dolazi uz NestJS |
 
 ## Koraci
 

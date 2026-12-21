@@ -1775,6 +1775,196 @@
           "AdminWorks"
         ]
       }
+    },
+    "/covers/{name}": {
+      "get": {
+        "operationId": "CoversController_findOne",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Covers"
+        ]
+      }
+    },
+    "/admin/editions/{id}/cover": {
+      "get": {
+        "operationId": "AdminCoversController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "summary": "The medium image, also when visitors may not see it.",
+        "tags": [
+          "AdminCovers"
+        ]
+      },
+      "put": {
+        "operationId": "AdminCoversController_save",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "type": "string"
+                  },
+                  "allowed": {
+                    "type": "string",
+                    "enum": [
+                      "true",
+                      "false"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCoverDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "AdminCovers"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminCoversController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "AdminCovers"
+        ]
+      }
     }
   },
   "info": {
@@ -2030,18 +2220,13 @@
           "year": {
             "type": "number",
             "nullable": true
-          },
-          "coverPath": {
-            "type": "string",
-            "nullable": true
           }
         },
         "required": [
           "slug",
           "title",
           "number",
-          "year",
-          "coverPath"
+          "year"
         ]
       },
       "SeriesDto": {
@@ -2156,6 +2341,38 @@
           "finished"
         ]
       },
+      "CoverDto": {
+        "type": "object",
+        "properties": {
+          "small": {
+            "type": "string"
+          },
+          "medium": {
+            "type": "string"
+          },
+          "large": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "width": {
+            "type": "number",
+            "description": "The size of the large image; the others have the same shape."
+          },
+          "height": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "small",
+          "medium",
+          "large",
+          "source",
+          "width",
+          "height"
+        ]
+      },
       "AuthorRole": {
         "type": "string",
         "enum": [
@@ -2196,6 +2413,15 @@
             "type": "number",
             "nullable": true
           },
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoverDto"
+              }
+            ]
+          },
           "publisher": {
             "$ref": "#/components/schemas/LinkDto"
           }
@@ -2204,6 +2430,7 @@
           "slug",
           "title",
           "year",
+          "cover",
           "publisher"
         ]
       },
@@ -2231,9 +2458,14 @@
             "type": "number",
             "nullable": true
           },
-          "coverPath": {
-            "type": "string",
-            "nullable": true
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoverDto"
+              }
+            ]
           },
           "description": {
             "type": "string",
@@ -2266,7 +2498,7 @@
           "number",
           "year",
           "pageCount",
-          "coverPath",
+          "cover",
           "description",
           "series",
           "publisher",
@@ -2334,6 +2566,26 @@
           "lastPage"
         ]
       },
+      "AdminCoverDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The form sends it back when only the source or the permission changes."
+          },
+          "source": {
+            "type": "string"
+          },
+          "allowed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "source",
+          "allowed"
+        ]
+      },
       "EditionWorkDto": {
         "type": "object",
         "properties": {
@@ -2397,6 +2649,15 @@
               "$ref": "#/components/schemas/EditionAuthorDto"
             }
           },
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AdminCoverDto"
+              }
+            ]
+          },
           "work": {
             "$ref": "#/components/schemas/EditionWorkDto"
           }
@@ -2410,6 +2671,7 @@
           "series",
           "pageCount",
           "authors",
+          "cover",
           "work"
         ]
       },

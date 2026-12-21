@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { CoversModule } from '../covers/covers.module.js';
 import { AdminEditionsController } from './admin-editions.controller.js';
 import { AdminEditionsRepository } from './admin-editions.repository.js';
 import { AdminEditionsService } from './admin-editions.service.js';
@@ -8,6 +9,7 @@ import { EditionsRepository } from './editions.repository.js';
 import { EditionsService } from './editions.service.js';
 
 @Module({
+  imports: [CoversModule],
   controllers: [
     EditionsController,
     AdminEditionsController,

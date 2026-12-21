@@ -10,6 +10,7 @@ function positiveInteger(name: string, fallback: number) {
 export const readSettings = () => ({
   siteOrigin: process.env.SITE_ORIGIN || 'http://localhost:3001',
   siteAddress: process.env.SITE_ADDRESS || 'loopback',
+  coversDir: process.env.COVERS_DIR || 'covers',
   signInsPerEmail: positiveInteger('SIGN_INS_PER_EMAIL', 5),
   signInsPerAddress: positiveInteger('SIGN_INS_PER_ADDRESS', 30),
   signUpsPerAddress: positiveInteger('SIGN_UPS_PER_ADDRESS', 30),

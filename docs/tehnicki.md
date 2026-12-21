@@ -107,9 +107,10 @@ Urednik otpremi jednu sliku korice, a server od nje napravi tri veličine u form
 | Srednja | 480 px | Stranica stripa |
 | Velika | 1200 px | Uvećan prikaz korice |
 
-- **Gde se čuvaju:** dok razvijamo, u folderu na disku; za betu i javni sajt u S3 skladištu (npr. Cloudflare R2). U bazi se čuva samo putanja do slike.
-- **Ograničenja:** JPG, PNG ili WebP, najviše 10 MB.
-- **Dozvola:** uz svaku koricu čuvamo izvor (izdavač ili ko je dao sliku) i da li imamo dozvolu. Korica bez dozvole se ne prikazuje; umesto nje ide prazna korica sa naslovom.
+- **Gde se čuvaju:** dok razvijamo, u folderu na disku; za betu i javni sajt u S3 skladištu (npr. Cloudflare R2). U bazi se čuva samo ime slike.
+- **Ograničenja:** JPG, PNG ili WebP, najviše 10 MB, visoka bar 1000 px, sa stranama do 8000 px, i jedna strana najviše tri puta duža od druge.
+- **Original se ne čuva**, samo tri napravljene slike. Manja slika se ne uvećava.
+- **Dozvola:** uz svaku koricu čuvamo izvor (izdavač ili ko je dao sliku) i da li imamo dozvolu. Korica bez dozvole se ne prikazuje; umesto nje ide prazna korica sa naslovom, a server ni njenu adresu ne otvara nikom osim uredniku.
 
 ## Unos kataloga
 

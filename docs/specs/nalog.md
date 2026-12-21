@@ -56,7 +56,7 @@ Posetilac može da napravi nalog i da se prijavi emailom i lozinkom. Nalog će m
 
 22. O prijavljenom korisniku server vraća samo ime na polici i adresu profila, a `GET /me` i da li je urednik (`isEditor`). Ključ sesije ide samo u kolačić, sa oznakama `HttpOnly`, `Secure` i `SameSite=Lax`, i kod nas lokalno. Lozinke, njihovog šifrovanog oblika i ključa sesije nema ni u odgovoru ni u logu, ni posle greške.
 23. Server zna adresu našeg sajta iz podešavanja. Upis koji browser pošalje sa drugog sajta dobija 403 pre nego što se išta promeni, na svim adresama: i pri registraciji, prijavi i odjavi.
-24. Svaka adresa servera bez prijave vraća 401, osim onih označenih kao javne: katalog, registracija, prijava i odjava.
+24. Svaka adresa servera bez prijave vraća 401, osim onih označenih kao javne: katalog, slike korica sa dozvolom, registracija, prijava i odjava.
 
 **Svesna odluka:** registracija otkriva da email već ima nalog. Da to sakrijemo, morali bismo da šaljemo mejlove.
 
