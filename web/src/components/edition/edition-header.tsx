@@ -12,19 +12,14 @@ export function EditionHeader({ edition }: { edition: Edition }) {
     <section className="flex flex-wrap border-b-3 border-ink">
       <div className="dots-sky grid flex-[1_1_340px] place-items-center px-8 pt-8 pb-10 md:pt-14 md:pb-16">
         <div className="w-full max-w-52 md:max-w-90">
-          <div className="shadow-panel">
-            <Cover
-              cover={cover}
-              title={title}
-              alt={`Korica stripa ${title}`}
-              sizes="(min-width: 768px) 360px, 208px"
-            />
-          </div>
-          {cover && (
-            <p className="mt-6 w-fit bg-paper px-2.5 py-0.5 text-[15px] wrap-anywhere">
-              Izvor: {cover.source}
-            </p>
-          )}
+          <Cover
+            cover={cover}
+            title={title}
+            alt={`Korica stripa ${title}`}
+            sizes="(min-width: 768px) 360px, 208px"
+            frameClass="shadow-panel"
+            withSource
+          />
         </div>
       </div>
       <div className="min-w-0 flex-[1.4_1_min(100%,480px)] px-[max(16px,4%)] py-6 md:py-12">

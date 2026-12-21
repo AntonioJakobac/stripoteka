@@ -10,9 +10,10 @@ type Props = {
   kind: RecordKind;
   record: { id: number; name: string };
   locked?: boolean;
+  onRemoving?: (removing: boolean) => void;
 };
 
-export function DeleteRecord({ api, kind, record, locked }: Props) {
+export function DeleteRecord({ api, kind, record, locked, onRemoving }: Props) {
   return (
     <section
       aria-label="Brisanje"
@@ -26,6 +27,7 @@ export function DeleteRecord({ api, kind, record, locked }: Props) {
         yes="Da, obriši"
         no="Ne briši"
         locked={locked}
+        onRemoving={onRemoving}
         onRemoved={() => openAfterChange(kind.listPath)}
       />
     </section>

@@ -36,6 +36,7 @@ type Props = {
   focusOnTitle?: boolean;
   /** While something else on the page is being sent. */
   locked?: boolean;
+  onSending?: (sending: boolean) => void;
   /** What has to be finished before saving. Shown in place of sending. */
   obstacle?: string;
 };
@@ -48,13 +49,26 @@ export function EditionForm({
   onEdit,
   focusOnTitle = false,
   locked = false,
+  onSending,
   obstacle,
 }: Props) {
   const form = useEditionForm({ edition, initial, onSavedForNext });
-  const { field, formProps, error, existingSlug, canSend, canSaveForNext } =
-    form;
+  const {
+    field,
+    formProps,
+    error,
+    existingSlug,
+    canSend,
+    canSaveForNext,
+    sending,
+  } = form;
   const [stopped, setStopped] = useState(false);
+  if (stopped && !obstacle) {
+    setStopped(false);
+  }
   const number = { autoComplete: 'off', inputMode: 'numeric' } as const;
+
+  useEffect(() => onSending?.(sending), [onSending, sending]);
 
   // Without a scroll, because the message about saving is next to the buttons.
   useEffect(() => {

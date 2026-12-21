@@ -1,10 +1,11 @@
+import { useEffect, useState } from 'react';
 import { whiteButtonClass } from '@/components/button-class';
 import { CheckboxField } from '@/components/checkbox-field';
 import { CoverImage } from '@/components/cover-image';
 import { FormAlert } from '@/components/form-alert';
 import { FormField } from '@/components/form-field';
 import { SubmitButton } from '@/components/submit-button';
-import { type CoverStatus, useCoverForm } from '@/hooks/forms/use-cover-form';
+import { useCoverForm } from '@/hooks/forms/use-cover-form';
 import { useReady } from '@/hooks/use-ready';
 import {
   type AdminCover,
@@ -14,26 +15,38 @@ import {
 import { ConfirmedRemoval } from './confirmed-removal';
 import { ImagePicker } from './image-picker';
 
+/** What the rest of the page has to know. `unsaved` is anything changed, but not sent. */
+export type CoverStatus = 'saved' | 'unsaved' | 'sending';
+
 type Props = {
   edition: AdminEdition;
   /** The saved one, which may be newer than the one in `edition`. */
   cover: AdminCover | null;
-  status: CoverStatus;
+  /** While the comic itself is being saved or deleted. */
+  locked: boolean;
   onStatus: (status: CoverStatus) => void;
   onSaved: (cover: AdminCover | null) => void;
+  onCancel: () => void;
 };
 
 export function CoverForm({
   edition: { id, title },
   cover,
-  status,
+  locked,
   onStatus,
   onSaved,
+  onCancel,
 }: Props) {
   const ready = useReady();
-  const form = useCoverForm({ editionId: id, cover, onStatus, onSaved });
-  const { image, sending } = form;
-  const isBusy = status === 'sending';
+  const form = useCoverForm({ editionId: id, cover, onSaved });
+  const { image, isChanged, sending } = form;
+  const [removing, setRemoving] = useState(false);
+  const isBusy = locked || sending || removing;
+  const unsent = isChanged ? 'unsaved' : 'saved';
+  const status = sending || removing ? 'sending' : unsent;
+
+  useEffect(() => onStatus(status), [onStatus, status]);
+
   const chosen = image?.checked && !image.problem ? image : undefined;
   const src =
     chosen?.url ?? (!image && cover && adminCoversApi.imagePath(id, cover));
@@ -60,25 +73,7 @@ export function CoverForm({
         )}
       </ImagePicker>
       <div className="flex min-w-0 flex-col gap-4">
-        {image && (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <b className="min-w-0 wrap-anywhere">{image.file.name}</b>
-            <button
-              type="button"
-              onClick={({ currentTarget }) => {
-                // This button disappears, so the focus has to go somewhere.
-                currentTarget.form
-                  ?.querySelector<HTMLInputElement>('[name=image]')
-                  ?.focus();
-                form.cancelImage();
-              }}
-              disabled={isBusy}
-              className={whiteButtonClass}
-            >
-              Poništi izbor
-            </button>
-          </div>
-        )}
+        {image && <b className="min-w-0 wrap-anywhere">{image.file.name}</b>}
         {!image && cover && !cover.allowed && (
           <p className="font-bold">
             Posetioci ne vide ovu koricu, jer nema dozvole.
@@ -86,6 +81,7 @@ export function CoverForm({
         )}
         <FormField
           {...form.sourceField}
+          readOnly={isBusy}
           label="Izvor"
           required
           autoComplete="off"
@@ -94,6 +90,7 @@ export function CoverForm({
         <CheckboxField
           key={form.permissionField.name}
           {...form.permissionField}
+          readOnly={isBusy}
           label="Izdavač je dao dozvolu da koristimo sliku"
         />
         <FormAlert>{form.error}</FormAlert>
@@ -101,6 +98,16 @@ export function CoverForm({
           <SubmitButton canSend={form.canSend && !isBusy}>
             Sačuvaj koricu
           </SubmitButton>
+          {isChanged && (
+            <button
+              type="button"
+              onClick={onCancel}
+              disabled={isBusy}
+              className={whiteButtonClass}
+            >
+              Poništi izmene
+            </button>
+          )}
           <output className="font-bold">
             {sending && image && 'Šaljem sliku…'}
           </output>
@@ -113,8 +120,8 @@ export function CoverForm({
             question="Ukloniti koricu?"
             yes="Da, ukloni"
             no="Ne uklanjaj"
-            locked={sending}
-            onRemoving={(removing) => onStatus(removing ? 'sending' : 'saved')}
+            locked={locked || sending}
+            onRemoving={setRemoving}
             onRemoved={() => onSaved(null)}
           />
         )}

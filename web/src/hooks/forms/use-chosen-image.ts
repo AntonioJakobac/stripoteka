@@ -42,5 +42,5 @@ export function useChosenImage() {
     );
   };
 
-  return { image, choose, cancel: () => setImage(undefined) };
+  return { image, choose };
 }

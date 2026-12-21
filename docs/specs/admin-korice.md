@@ -24,7 +24,7 @@ Urednik stripu dodaje sliku korice. Svi posetioci je vide na stranici stripa, ak
 **Otpremanje**
 
 1. Koricu dodaje, menja i uklanja samo urednik. Za ostale važi pravilo 3 iz [unosa kataloga](admin-unos.md): 401 bez prijave i 403 bez uloge, i to pre nego što server pročita sliku.
-2. Korica se dodaje na stranici za izmenu stripa, u posebnom delu „Naslovna strana“ sa svojim dugmetom „Sačuvaj koricu“. Čuva se odvojeno od ostatka forme: ne čuva druga polja i ne briše ono što je u njima upisano. Dok se korica šalje, „Sačuvaj strip“ i „Obriši strip“ su isključeni. Ako je slika izabrana, a nije sačuvana, „Sačuvaj strip“ ništa ne šalje, nego piše „Korica nije sačuvana. Sačuvaj je ili poništi izbor.“
+2. Korica se dodaje na stranici za izmenu stripa, u posebnom delu „Naslovna strana“ sa svojim dugmetom „Sačuvaj koricu“. Čuva se odvojeno od ostatka forme: ne čuva druga polja i ne briše ono što je u njima upisano. Dok se korica šalje, „Sačuvaj strip“ i „Obriši strip“ su isključeni, a dok se strip čuva ili briše, isključen je deo „Naslovna strana“. Ako su izabrana slika, izvor ili dozvola promenjeni, a nisu sačuvani, „Sačuvaj strip“ ništa ne šalje, nego piše „Korica nije sačuvana. Sačuvaj je ili poništi izmene.“ Dugme „Poništi izmene“ vraća sve što je sačuvano.
 3. Slika je JPG, PNG ili WebP, do 10 MB (10 × 1024 × 1024 bajtova), visoka najmanje 1000 px, sa dužom stranom do 8000 px. Može da bude i položena, ali nijedna strana nije više od tri puta duža od druge. Mere važe posle okretanja iz pravila 9 i proveravaju se pre obrade cele slike. Vrsta se prepoznaje po sadržaju, ne po imenu fajla. Oštećena slika je greška kao i pogrešna vrsta.
 4. Uz sliku ide izvor, od 1 do 200 znakova: izdavač ili ko je dao sliku. Za njega važe pravila 6 i 7 iz unosa kataloga.
 5. „Izdavač je dao dozvolu da koristimo sliku“ na početku nije označeno. Korica može da se sačuva i bez dozvole. Server kao dozvolu prihvata samo `true`; `false` ili izostavljeno polje znači da je nema, a sve drugo je greška.
@@ -42,7 +42,7 @@ Urednik stripu dodaje sliku korice. Svi posetioci je vide na stranici stripa, ak
 **Prikaz**
 
 13. Korica sa dozvolom vidi se na stranici stripa i u spisku „Ista priča, druga izdanja“. Na stranici stripa je cela, u svom odnosu strana, a u spisku ispunjava okvir 5:7, pa višak može da bude odsečen.
-14. Bez slike ili bez dozvole ostaje prazna korica sa naslovom. Isto se vidi i ako slika ne može da se učita.
+14. Bez slike ili bez dozvole ostaje prazna korica sa naslovom. Isto se vidi i ako slika ne može da se učita, i tada ispod nje ne piše izvor.
 15. Ispod korice na stranici stripa piše „Izvor: Plavi vagon“.
 16. Sliku bez dozvole vidi samo urednik, na stranici za izmenu, uz tekst „Posetioci ne vide ovu koricu, jer nema dozvole.“ Za sve ostale server na njenu adresu odmah vraća 404, i kad je znaju od ranije. Zato browser pre svakog prikaza pita server (`Cache-Control: no-cache`), a sajt ne koristi `next/image`, koji pamti kopije. Sliku koju je neko već preuzeo ne možemo da povučemo. Javni odgovori servera ne sadrže ni njenu putanju ni izvor.
 17. Kad se dozvola oduzme ili korica zameni, važi odmah za svakog ko ponovo otvori stranicu.
@@ -52,7 +52,7 @@ Urednik stripu dodaje sliku korice. Svi posetioci je vide na stranici stripa, ak
 
 19. Izabrana slika se odmah vidi, pre čuvanja. Vrsta i veličina fajla proveravaju se odmah, a mere kad se slika učita. Prevlačenje slike radi isto što i dugme „Izaberi sliku“. Kad se prevuče više fajlova, uzima se prvi. Fajl pušten pored okvira ne otvara se umesto stranice.
 20. Važe pravila 8 i 9 iz unosa kataloga, osim što se na odgovor čeka do 60 sekundi, jer je slika velika. Dok se šalje, piše „Šaljem sliku…“.
-21. Posle čuvanja urednik ostaje na stranici, a piše „Korica je sačuvana.“, odnosno „Korica je uklonjena.“
+21. Posle čuvanja urednik ostaje na stranici, a piše „Korica je sačuvana.“, odnosno „Korica je uklonjena.“ Poruka nestaje na sledeću izmenu ili slanje. Kad ode sa stranice i vrati se dugmetom „Nazad“, vidi poslednje sačuvano.
 
 ## Polja
 

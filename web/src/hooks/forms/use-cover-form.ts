@@ -6,23 +6,19 @@ import type { AdminCover } from '@/services/http/admin';
 import { useChosenImage } from './use-chosen-image';
 import { useForm } from './use-form';
 
-/** What the rest of the page has to know. `unsaved` is an image that is chosen, but not sent. */
-export type CoverStatus = 'saved' | 'unsaved' | 'sending';
-
 type Options = {
   editionId: number;
   /** The saved one. */
   cover: AdminCover | null;
-  onStatus: (status: CoverStatus) => void;
   onSaved: (cover: AdminCover) => void;
 };
 
 /** Has no text, because it only keeps the button waiting while the file is checked. */
 const CHECKING = 'CHECKING';
 
-export function useCoverForm({ editionId, cover, onStatus, onSaved }: Options) {
+export function useCoverForm({ editionId, cover, onSaved }: Options) {
   const { mutateAsync: save } = useSaveCover(editionId);
-  const { image, choose, cancel } = useChosenImage();
+  const { image, choose } = useChosenImage();
   // A permission is for one image, so every image has a checkbox of its own.
   const permission = image ? `allowed.${image.id}` : 'allowed';
 
@@ -62,13 +58,7 @@ export function useCoverForm({ editionId, cover, onStatus, onSaved }: Options) {
       if (!chosen) {
         return;
       }
-      onStatus('sending');
-      try {
-        onSaved(await save({ data, image: chosen }));
-      } catch (error) {
-        onStatus(image ? 'unsaved' : 'saved');
-        throw error;
-      }
+      onSaved(await save({ data, image: chosen }));
     },
   });
 
@@ -81,16 +71,14 @@ export function useCoverForm({ editionId, cover, onStatus, onSaved }: Options) {
   return {
     ...form,
     image,
+    isChanged:
+      !!image ||
+      (values.source ?? '').trim() !== (cover?.source ?? '') ||
+      !!values[permission] !== !!cover?.allowed,
     imageError: imageField.error,
     chooseImage: (file: File) => {
       imageField.onValueChange(file.name);
-      onStatus('unsaved');
       void choose(file);
-    },
-    cancelImage: () => {
-      imageField.onValueChange('');
-      onStatus('saved');
-      cancel();
     },
     sourceField: { ...withText('source'), defaultValue: cover?.source },
     permissionField: {

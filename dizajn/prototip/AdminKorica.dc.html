@@ -34,11 +34,11 @@ a{color:#1C1730}a:hover{color:#9F2113}
 <p style="margin: 0; font-size: 15px">JPG, PNG ili WebP do 10 MB, najmanje 1000 px po visini.</p>
 </div>
 <div style="flex: 1 1 300px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start">
-<sc-if value="{{ nova }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px"><b style="min-width: 0; overflow-wrap: anywhere">{{ ime }}</b><button type="button" class="dugme" onClick="{{ ponisti }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #1C1730">Poništi izbor</button></div></sc-if>
+<sc-if value="{{ nova }}" hint-placeholder-val="{{ false }}"><b style="min-width: 0; overflow-wrap: anywhere">{{ ime }}</b></sc-if>
 <sc-if value="{{ neVide }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-weight: 700">Posetioci ne vide ovu koricu, jer nema dozvole.</p></sc-if>
 <div><label for="korica-izvor" style="display: block; margin-bottom: 6px; font-weight: 800">Izvor <span style="font-size: 15px; font-weight: 400">(obavezno)</span></label><input id="korica-izvor" class="polje" type="text" value="{{ izvor }}" onChange="{{ pisi }}" autocomplete="off" aria-describedby="korica-izvor-opis" style="width: 100%; height: 52px; box-sizing: border-box; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; padding: 0 22px; font: inherit"><p id="korica-izvor-opis" style="margin: 6px 0 0 22px; font-size: 15px">Izdavač, ili ko je dao sliku. Piše ispod korice.</p></div>
 <label style="display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; font-weight: 800"><input type="checkbox" checked="{{ dozvola }}" onChange="{{ dozvolaKlik }}" style="flex: none; width: 24px; height: 24px; margin: 0; accent-color: #CF3321">Izdavač je dao dozvolu da koristimo sliku</label>
-<div><button type="button" class="dugme" onClick="{{ sacuvaj }}" disabled="{{ ne }}" style="min-height: 56px; padding: 0 28px; border: 3px solid #1C1730; border-radius: 999px; background: #CF3321; color: #fff; box-shadow: 4px 4px 0 #1C1730; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 18px; cursor: pointer">Sačuvaj koricu</button></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px"><button type="button" class="dugme" onClick="{{ sacuvaj }}" disabled="{{ ne }}" style="min-height: 56px; padding: 0 28px; border: 3px solid #1C1730; border-radius: 999px; background: #CF3321; color: #fff; box-shadow: 4px 4px 0 #1C1730; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 18px; cursor: pointer">Sačuvaj koricu</button><sc-if value="{{ promenjeno }}" hint-placeholder-val="{{ false }}"><button type="button" class="dugme" onClick="{{ ponisti }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #1C1730">Poništi izmene</button></sc-if></div>
 <sc-if value="{{ mozeUkloni }}" hint-placeholder-val="{{ false }}"><div><button type="button" class="dugme" onClick="{{ pitaj }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #9F2113">Ukloni koricu</button></div></sc-if>
 <sc-if value="{{ potvrda }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Potvrda uklanjanja"><p style="margin: 0 0 14px"><b>Ukloniti koricu?</b> Ovo ne može da se vrati.</p><div style="display: flex; flex-wrap: wrap; gap: 14px 16px"><button type="button" class="dugme" onClick="{{ ukloni }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #CF3321; color: #fff">Da, ukloni</button><button type="button" class="dugme" onClick="{{ odustani }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #1C1730">Ne uklanjaj</button></div></div></sc-if>
 </div></div>
@@ -46,25 +46,25 @@ a{color:#1C1730}a:hover{color:#9F2113}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"stanje":{"editor":"enum","options":["prazno","sacuvano"],"default":"prazno"},"$preview":{"width":860,"height":557}}'>
 class Component extends DCLogic {
-state = { sacuvana: null, ime: '', izvor: null, dozvola: false, pita: false, poruka: '' };
+state = { sacuvana: null, bilo: null, ime: '', izvor: null, dozvola: false, pita: false, poruka: '' };
 renderVals() {
 // dozvola važi za jednu sliku, pa je nova slika skida, a izvor ostaje
-const st = this.state, sacuvana = st.sacuvana ?? this.props.stanje === 'sacuvano', nova = !!st.ime;
-const izvor = st.izvor ?? (sacuvana ? 'Plavi vagon' : '');
+const st = this.state, sacuvana = st.sacuvana ?? this.props.stanje === 'sacuvano', nova = !!st.ime, bilo = st.bilo ?? { izvor: sacuvana ? 'Plavi vagon' : '', dozvola: false };
+const izvor = st.izvor ?? bilo.izvor;
 return {
-poruka: st.poruka, nova, ime: st.ime, izvor, dozvola: st.dozvola,
+poruka: st.poruka, nova, promenjeno: nova || izvor.trim() !== bilo.izvor || st.dozvola !== bilo.dozvola, ime: st.ime, izvor, dozvola: st.dozvola,
 imaSliku: nova || sacuvana, prazno: !nova && !sacuvana,
 izaberi: nova || sacuvana ? 'Izaberi drugu sliku' : 'Izaberi sliku',
-neVide: sacuvana && !nova && !st.dozvola,
+neVide: sacuvana && !nova && !bilo.dozvola,
 mozeUkloni: sacuvana && !nova && !st.pita, potvrda: sacuvana && !nova && st.pita,
 ne: !(nova || sacuvana) || !izvor.trim(),
 izabrana: e => { const x = e.target.files && e.target.files[0]; this.setState({ ime: x ? x.name : 'korica.jpg', dozvola: false, pita: false, poruka: '' }); },
-ponisti: () => this.setState({ ime: '' }),
-pisi: e => this.setState({ izvor: e.target.value }),
-dozvolaKlik: () => this.setState(x => ({ dozvola: !x.dozvola })),
-sacuvaj: () => this.setState({ sacuvana: true, ime: '', izvor, poruka: 'Korica je sačuvana.' }),
+ponisti: () => this.setState({ ime: '', izvor: bilo.izvor, dozvola: bilo.dozvola }),
+pisi: e => this.setState({ izvor: e.target.value, poruka: '' }),
+dozvolaKlik: () => this.setState(x => ({ dozvola: !x.dozvola, poruka: '' })),
+sacuvaj: () => this.setState({ sacuvana: true, ime: '', izvor: izvor.trim(), bilo: { izvor: izvor.trim(), dozvola: st.dozvola }, poruka: 'Korica je sačuvana.' }),
 pitaj: () => this.setState({ pita: true }), odustani: () => this.setState({ pita: false }),
-ukloni: () => this.setState({ sacuvana: false, izvor: '', dozvola: false, pita: false, poruka: 'Korica je uklonjena.' })
+ukloni: () => this.setState({ sacuvana: false, bilo: { izvor: '', dozvola: false }, izvor: '', dozvola: false, pita: false, poruka: 'Korica je uklonjena.' })
 };
 }
 }

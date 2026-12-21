@@ -27,7 +27,6 @@ import {
   SIGNED_OUT,
 } from './admin';
 
-const IMAGE_REQUIRED = 'Izaberi sliku.';
 const IMAGE_INVALID = 'Slika mora da bude ispravan JPG, PNG ili WebP.';
 const IMAGE_TOO_BIG = 'Slika sme da ima najviše 10 MB.';
 const IMAGE_SIZE =
@@ -35,7 +34,7 @@ const IMAGE_SIZE =
 const SOURCE_LENGTH = 'Izvor ima od 1 do 200 znakova.';
 const COVER_CHANGED =
   'Korica je u međuvremenu promenjena. Otvori formu ponovo.';
-const NOT_SAVED = 'Korica nije sačuvana. Sačuvaj je ili poništi izbor.';
+const NOT_SAVED = 'Korica nije sačuvana. Sačuvaj je ili poništi izmene.';
 const NOT_SHOWN = 'Posetioci ne vide ovu koricu, jer nema dozvole.';
 const SAVED = 'Korica je sačuvana.';
 const REMOVED = 'Korica je uklonjena.';
@@ -72,7 +71,7 @@ const cover = (page: Page) => {
       name: 'Izdavač je dao dozvolu da koristimo sliku',
     }),
     save: part.getByRole('button', { name: 'Sačuvaj koricu' }),
-    cancel: part.getByRole('button', { name: 'Poništi izbor' }),
+    cancel: part.getByRole('button', { name: 'Poništi izmene' }),
     remove: part.getByRole('button', { name: 'Ukloni koricu' }),
     alert: part.getByRole('alert'),
   };
@@ -272,42 +271,116 @@ test.describe('the edit page', () => {
     await expect(page).toHaveURL(/\/strip\//);
   });
 
-  test('rule 3: says what is wrong with an image before it is sent', async ({
+  test('rule 2: the comic is not saved while the source or permission is not', async ({
     page,
   }) => {
+    await addCover(page, { allowed: false });
     await open(page);
-    const { image, source, save, picture } = cover(page);
-    await source.fill('Plavi vagon');
-    const right = await drawn(page);
-    const wrong = {
-      [IMAGE_INVALID]: [
-        { ...right, buffer: Buffer.from('nije slika') },
-        { ...right, buffer: Buffer.from('') },
-        { ...right, buffer: right.buffer.subarray(0, 100) },
-        {
-          ...right,
-          buffer: Buffer.from(
-            '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000"/>',
-          ),
-        },
-      ],
-      [IMAGE_TOO_BIG]: [
-        {
-          ...right,
-          buffer: Buffer.concat([right.buffer], 10 * 1024 * 1024 + 1),
-        },
-      ],
-      [IMAGE_SIZE]: [
-        await drawn(page, { height: 999 }),
-        await drawn(page, { height: 8001, width: 3000 }),
-        await drawn(page, { height: 1000, width: 333 }),
-        await drawn(page, { height: 1000, width: 3001 }),
-      ],
+    const { source, permission, cancel, save, part } = cover(page);
+    await expect(cancel).toHaveCount(0);
+    for (const change of [
+      () => permission.check(),
+      () => source.fill('Vesna Murat'),
+    ]) {
+      await change();
+      await expect(formAlert(page)).toHaveCount(0);
+      await saveComic(page).click();
+      await expect(formAlert(page)).toHaveText(NOT_SAVED);
+      await cancel.click();
+      await expect(cancel).toHaveCount(0);
+      await expect(source).toHaveValue('Plavi vagon');
+      await expect(permission).not.toBeChecked();
+    }
+    await permission.check();
+    await save.click();
+    await expect(part.getByText(SAVED)).toBeVisible();
+    await saveComic(page).click();
+    await expect(page).toHaveURL(/\/strip\//);
+  });
+
+  test('rule 2: a cover waits while the comic is saved or deleted', async ({
+    page,
+  }) => {
+    await addCover(page);
+    await open(page);
+    const { image, source, permission, save, remove } = cover(page);
+    const url = `**/api/admin/editions/${edition}`;
+    const expectLocked = async () => {
+      for (const control of [image, permission, save, remove]) {
+        await expect(control).toBeDisabled();
+      }
+      await expect(source).not.toBeEditable();
     };
-    for (const [text, files] of Object.entries(wrong)) {
+    // Both fail in the end, so that the page stays open.
+    await page.route(url, (route) => route.abort());
+    let release = await holdRequests(page, url);
+    await saveComic(page).click();
+    await expectLocked();
+    release();
+    await expect(image).toBeEnabled();
+
+    release = await holdRequests(page, url);
+    await deleteComic(page).click();
+    await page.getByRole('button', { name: 'Da, obriši' }).click();
+    await expectLocked();
+    release();
+    await expect(image).toBeEnabled();
+    await expect(save).toBeEnabled();
+  });
+
+  const damaged = (text: string) => () => ({
+    name: 'korica.jpg',
+    mimeType: 'image/jpeg',
+    buffer: Buffer.from(text),
+  });
+  for (const [name, error, files] of [
+    [
+      'a file that is not an image',
+      IMAGE_INVALID,
+      [
+        damaged('nije slika'),
+        damaged(''),
+        damaged(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="1000"/>',
+        ),
+        async (page: Page) => {
+          const right = await drawn(page);
+          return { ...right, buffer: right.buffer.subarray(0, 100) };
+        },
+      ],
+    ],
+    [
+      'a file over 10 MB',
+      IMAGE_TOO_BIG,
+      [
+        async (page: Page) => {
+          const right = await drawn(page);
+          return {
+            ...right,
+            buffer: Buffer.concat([right.buffer], 10 * 1024 * 1024 + 1),
+          };
+        },
+      ],
+    ],
+    [
+      'wrong dimensions',
+      IMAGE_SIZE,
+      [
+        (page: Page) => drawn(page, { height: 999 }),
+        (page: Page) => drawn(page, { height: 8001, width: 3000 }),
+        (page: Page) => drawn(page, { height: 1000, width: 333 }),
+        (page: Page) => drawn(page, { height: 1000, width: 3001 }),
+      ],
+    ],
+  ] as const) {
+    test(`rule 3: notices ${name} before it is sent`, async ({ page }) => {
+      await open(page);
+      const { image, source, save, picture } = cover(page);
+      await source.fill('Plavi vagon');
+      const right = await drawn(page);
       for (const file of files) {
-        await image.setInputFiles(file);
-        await expectError(image, text);
+        await image.setInputFiles(await file(page));
+        await expectError(image, error);
         await expect(save).toBeDisabled();
         await expect(picture).toHaveCount(0);
         // A right one between them, so that every wrong one has to be noticed.
@@ -315,8 +388,8 @@ test.describe('the edit page', () => {
         await expectNoError(image);
         await expect(save).toBeEnabled();
       }
-    }
-  });
+    });
+  }
 
   for (const type of ['image/png', 'image/webp']) {
     test(`rule 3: takes ${type}, also with a wrong name`, async ({ page }) => {
@@ -456,6 +529,60 @@ test.describe('the edit page', () => {
     expect(await savedCover(page)).toBeNull();
   });
 
+  test('rule 21: the message about saving does not stay next to an error', async ({
+    page,
+  }) => {
+    await open(page);
+    const { image, source, permission, save, part, alert, remove } =
+      cover(page);
+    await image.setInputFiles(await drawn(page));
+    await source.fill('Plavi vagon');
+    await save.click();
+    await expect(part.getByText(SAVED)).toBeVisible();
+    await page.route(COVER_API, (route) => route.abort());
+    await permission.check();
+    await save.click();
+    await expect(alert.filter({ hasText: BROKEN })).toBeVisible();
+    await expect(part.getByText(SAVED)).toHaveCount(0);
+
+    await page.unroute(COVER_API);
+    await save.click();
+    await expect(part.getByText(SAVED)).toBeVisible();
+    await page.route(COVER_API, (route) => route.abort());
+    await remove.click();
+    await part.getByRole('button', { name: 'Da, ukloni' }).click();
+    await expect(alert.filter({ hasText: BROKEN })).toBeVisible();
+    await expect(part.getByText(SAVED)).toHaveCount(0);
+  });
+
+  test('rule 21: the back button shows what was saved last', async ({
+    page,
+  }) => {
+    await addCover(page, { allowed: false });
+    await open(page);
+    const { image, source, save, part, permission } = cover(page);
+    await image.setInputFiles(await drawn(page, { color: 'blue' }));
+    await source.fill('Vesna Murat');
+    await page.getByLabel('Broj strana').fill('48');
+    const refreshed = page.waitForResponse(
+      (response) =>
+        response.url().includes(`/admin/stripovi/${edition}?_rsc`) &&
+        response.ok(),
+    );
+    await save.click();
+    await expect(part.getByText(SAVED)).toBeVisible();
+    await (await refreshed).finished();
+    await expect(page.getByLabel('Broj strana')).toHaveValue('48');
+
+    await page.getByRole('link', { name: 'Odustani' }).click();
+    await expect(page).toHaveURL(/\/admin$/);
+    await page.goBack();
+    await expect(source).toHaveValue('Vesna Murat');
+    await permission.check();
+    await save.click();
+    await expect(part.getByText(SAVED)).toBeVisible();
+  });
+
   test('rule 19: takes the first of the dropped files', async ({ page }) => {
     await open(page);
     const { part, picture } = cover(page);
@@ -555,7 +682,7 @@ test.describe('the edit page', () => {
     await image.setInputFiles(await drawn(page, { height: 10 }));
     await expectError(image, IMAGE_SIZE);
     await cancel.click();
-    await expectError(image, IMAGE_REQUIRED);
+    await expectNoError(image);
     await expect(save).toBeDisabled();
   });
 
@@ -631,5 +758,6 @@ test.describe('what visitors see', () => {
     await page.goto(await publicPath(page));
     await expect(page.getByTestId('cover')).toHaveText(title);
     await expect(main(page).locator('img')).toHaveCount(0);
+    await expect(main(page)).not.toContainText('Izvor');
   });
 });

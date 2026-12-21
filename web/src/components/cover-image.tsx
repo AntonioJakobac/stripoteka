@@ -8,9 +8,21 @@ type Props = Omit<ComponentProps<'img'>, 'ref' | 'onError'> & {
   alt: string;
   /** Written on the blank cover, which stands in when the image does not open. */
   title: string;
+  /** For the image and for the blank cover. */
+  frameClass?: string;
+  /** Written under the image, and never under the blank cover. */
+  source?: string;
 };
 
-export function CoverImage({ title, src, alt, className, ...image }: Props) {
+export function CoverImage({
+  title,
+  src,
+  alt,
+  className,
+  frameClass = '',
+  source,
+  ...image
+}: Props) {
   const [broken, setBroken] = useState<string>();
   const ref = useRef<HTMLImageElement>(null);
 
@@ -22,19 +34,26 @@ export function CoverImage({ title, src, alt, className, ...image }: Props) {
   }, [src]);
 
   if (broken === src) {
-    return <BlankCover title={title} />;
+    return <BlankCover title={title} className={frameClass} />;
   }
   return (
-    // `next/image` keeps copies, so a cover would stay after we lose the permission.
-    // oxlint-disable-next-line next/no-img-element
-    <img
-      {...image}
-      ref={ref}
-      src={src}
-      alt={alt}
-      data-testid="cover"
-      onError={() => setBroken(src)}
-      className={`block w-full border-2 border-ink bg-paper ${className}`}
-    />
+    <>
+      {/* `next/image` keeps copies, so a cover would stay after we lose the permission. */}
+      {/* oxlint-disable-next-line next/no-img-element */}
+      <img
+        {...image}
+        ref={ref}
+        src={src}
+        alt={alt}
+        data-testid="cover"
+        onError={() => setBroken(src)}
+        className={`block w-full border-2 border-ink bg-paper ${frameClass} ${className}`}
+      />
+      {source && (
+        <p className="mt-6 w-fit bg-paper px-2.5 py-0.5 text-[15px] wrap-anywhere">
+          Izvor: {source}
+        </p>
+      )}
+    </>
   );
 }
