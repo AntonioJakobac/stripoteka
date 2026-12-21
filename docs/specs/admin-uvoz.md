@@ -1,6 +1,6 @@
 # Admin: masovni uvoz
 
-- **Status:** predlog, čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/import-api`, pa `feature/import-web`
 - **Ekrani:** `AdminKasnije` u `dizajn/prototip/`; ekrani za pregled i greške tek treba da se nacrtaju
 
