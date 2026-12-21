@@ -221,6 +221,7 @@ describe('Account security (e2e)', () => {
 
       expect(routes).toContain('GET /me');
       expect(open.toSorted()).toEqual([
+        'GET /covers/{name}',
         'GET /editions/{slug}',
         'GET /publishers/{slug}',
         'GET /series',

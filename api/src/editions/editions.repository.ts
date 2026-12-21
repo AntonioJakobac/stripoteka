@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { coverFields } from '../covers/cover-fields.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 const link = { select: { slug: true, name: true } } as const;
@@ -17,8 +18,7 @@ export class EditionsRepository {
         number: true,
         year: true,
         pageCount: true,
-        coverPath: true,
-        coverAllowed: true,
+        ...coverFields,
         series: { select: { slug: true, name: true, publisher: link } },
         authors: {
           select: { role: true, author: { select: { name: true } } },
@@ -32,6 +32,7 @@ export class EditionsRepository {
                 slug: true,
                 title: true,
                 year: true,
+                ...coverFields,
                 series: { select: { publisher: link } },
               },
             },

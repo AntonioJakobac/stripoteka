@@ -53,6 +53,9 @@ export class AdminEditionsRepository {
       select: {
         ...listItem,
         pageCount: true,
+        coverName: true,
+        coverSource: true,
+        coverAllowed: true,
         authors: {
           select: { role: true, author: { select: { name: true } } },
         },

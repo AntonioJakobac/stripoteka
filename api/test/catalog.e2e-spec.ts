@@ -62,8 +62,11 @@ describe('Catalog (e2e)', () => {
           year: 2020,
           pageCount: 96,
           workId: shared.id,
-          coverPath: 'secret.webp',
+          coverName: `${PREFIX}secret`,
+          coverSource: 'Tajni izvor',
           coverAllowed: false,
+          coverWidth: 700,
+          coverHeight: 1000,
         },
         {
           ...base,
@@ -72,8 +75,11 @@ describe('Catalog (e2e)', () => {
           number: 11,
           year: 2024,
           workId: shared.id,
-          coverPath: 'allowed.webp',
+          coverName: `${PREFIX}allowed`,
+          coverSource: 'Plavi vagon',
           coverAllowed: true,
+          coverWidth: 700,
+          coverHeight: 1000,
         },
       ],
     });
@@ -179,6 +185,15 @@ describe('Catalog (e2e)', () => {
   });
 
   describe('GET /editions/:slug', () => {
+    const cover = {
+      small: `/covers/${PREFIX}allowed-160.webp`,
+      medium: `/covers/${PREFIX}allowed-480.webp`,
+      large: `/covers/${PREFIX}allowed-1200.webp`,
+      source: 'Plavi vagon',
+      width: 700,
+      height: 1000,
+    };
+
     it('returns everything the comic page shows', async () => {
       const { body } = await get(`/editions/${PREFIX}2`).expect(200);
 
@@ -189,7 +204,7 @@ describe('Catalog (e2e)', () => {
         number: 2,
         year: 2020,
         pageCount: 96,
-        coverPath: null,
+        cover: null,
         description: 'Opis priče.',
         series: { slug: `${PREFIX}series`, name: 'Žuti mornar' },
         publisher: publisherLink,
@@ -202,6 +217,7 @@ describe('Catalog (e2e)', () => {
             slug: `${PREFIX}reprint`,
             title: 'Drugi, tvrdi povez',
             year: 2024,
+            cover,
             publisher: publisherLink,
           },
         ],
@@ -220,7 +236,8 @@ describe('Catalog (e2e)', () => {
     it('returns the cover when we have permission', async () => {
       const { body } = await get(`/editions/${PREFIX}reprint`).expect(200);
 
-      expect(body).toMatchObject({ coverPath: 'allowed.webp' });
+      expect(body).toMatchObject({ cover, otherEditions: [{ cover: null }] });
+      expect(JSON.stringify(body)).not.toMatch(/secret|Tajni/);
     });
   });
 

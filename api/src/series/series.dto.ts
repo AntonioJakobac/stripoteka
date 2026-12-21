@@ -16,7 +16,6 @@ export class SeriesEditionDto {
   title: string;
   number: number | null;
   year: number | null;
-  coverPath: string | null;
 }
 
 export class SeriesDto {

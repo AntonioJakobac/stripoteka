@@ -220,6 +220,22 @@ export const editionSchema = z.object({
   ),
 });
 
+/**
+ * The text fields sent with a cover; the image is a file, so it is checked apart.
+ * Each error message is the code from the table in docs/specs/admin-korice.md.
+ */
+export const coverSchema = z.object({
+  source: line(200, 'SOURCE_LENGTH'),
+  // A form with a file sends only text, and any text would count as true.
+  allowed: z
+    .enum(['true', 'false'], 'ALLOWED_INVALID')
+    .optional()
+    .transform((allowed) => allowed === 'true'),
+  /** The image that the form was showing, when no new one is sent. */
+  name: z.string('IMAGE_REQUIRED').optional(),
+});
+
+export type CoverForm = z.output<typeof coverSchema>;
 export type PublisherForm = z.output<typeof publisherSchema>;
 export type SeriesForm = z.output<typeof seriesSchema>;
 export type AuthorForm = z.output<typeof authorSchema>;

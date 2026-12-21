@@ -17,3 +17,6 @@ coverage/
 Thumbs.db
 *.tsbuildinfo
 api/src/generated/
+
+# Otpremljene korice
+api/covers/

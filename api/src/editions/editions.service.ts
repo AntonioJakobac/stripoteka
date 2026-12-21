@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { compareNumbers, compareText, sortByName } from '../common/sorting.js';
-import { visibleCover } from '../common/visible-cover.js';
+import { withVisibleCover } from '../covers/cover-fields.js';
 import { EditionDto } from './editions.dto.js';
 import { EditionsRepository } from './editions.repository.js';
 
@@ -14,11 +14,10 @@ export class EditionsService {
       throw new NotFoundException();
     }
 
-    const { work, series, authors, coverAllowed, coverPath, ...rest } = edition;
+    const { work, series, authors, ...rest } = withVisibleCover(edition);
     const { publisher, ...seriesLink } = series;
     return {
       ...rest,
-      coverPath: visibleCover({ coverPath, coverAllowed }),
       description: work.description,
       series: seriesLink,
       publisher,
@@ -31,7 +30,7 @@ export class EditionsService {
             compareNumbers(a.year, b.year) || compareText(a.title, b.title),
         )
         .map(({ series: other, ...item }) => ({
-          ...item,
+          ...withVisibleCover(item),
           publisher: other.publisher,
         })),
     };

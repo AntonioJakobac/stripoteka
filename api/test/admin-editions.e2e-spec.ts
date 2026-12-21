@@ -181,6 +181,7 @@ describe('Admin editions (e2e)', () => {
         pageCount: null,
         series: home,
         authors: [],
+        cover: null,
         work: {
           id: expect.any(Number),
           title: `${PREFIX}least`,
