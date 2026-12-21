@@ -1,3 +1,5 @@
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 const API_URL = 'http://localhost:3100';
@@ -33,6 +35,7 @@ export default defineConfig({
         // All tests share one address, so only the limit per email stays as it is.
         SIGN_INS_PER_ADDRESS: '10000',
         SIGN_UPS_PER_ADDRESS: '10000',
+        COVERS_DIR: join(tmpdir(), 'stripoteka-test-covers'),
       },
       url: `${API_URL}/series`,
     },

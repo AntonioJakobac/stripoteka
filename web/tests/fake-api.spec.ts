@@ -59,6 +59,7 @@ const edition = {
   publisher: { slug: 'i', name: 'Izdavač' },
   authors: [],
   otherEditions: [],
+  cover: null,
 };
 
 test('rule 13: says something broke, and recovers on retry', async ({
@@ -357,6 +358,14 @@ test.describe('on a phone', () => {
       publisher: link,
       authors: [{ name: word, role: 'WRITER' }],
       otherEditions: [{ ...edition, slug: 'y', publisher: link }],
+      cover: {
+        small: '/covers/x-160.webp',
+        medium: '/covers/x-480.webp',
+        large: '/covers/x-1200.webp',
+        source: word,
+        width: 700,
+        height: 1000,
+      },
     },
   };
 

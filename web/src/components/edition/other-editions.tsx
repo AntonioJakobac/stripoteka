@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { BlankCover } from '@/components/blank-cover';
 import { Container } from '@/components/container';
+import { Cover } from '@/components/cover';
 import type { Edition } from '@/services/http/editions';
 
 type Props = { editions: Edition['otherEditions'] };
@@ -18,7 +18,13 @@ export function OtherEditions({ editions }: Props) {
             className="flex items-center gap-4 border-t-3 border-ink py-4"
           >
             <div className="w-18 flex-none">
-              <BlankCover title={other.title} />
+              <Cover
+                cover={other.cover}
+                title={other.title}
+                alt=""
+                sizes="72px"
+                cropped
+              />
             </div>
             <div className="min-w-0">
               <Link href={`/strip/${other.slug}`} className="font-extrabold">

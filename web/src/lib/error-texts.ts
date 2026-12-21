@@ -1,6 +1,6 @@
 export const BROKEN = 'BROKEN';
 
-/** What the site says for each error code; the tables are in docs/specs/nalog.md and admin-unos.md. */
+/** What the site says for each error code; the tables are in docs/specs. */
 export const errorTexts: Record<string, string> = {
   SHELF_NAME_LENGTH: 'Ime ima od 3 do 30 znakova.',
   SHELF_NAME_CHARACTERS:
@@ -35,6 +35,13 @@ export const errorTexts: Record<string, string> = {
   ALT_NAMES: 'Najviše 10 naziva, svaki do 100 znakova.',
   DESCRIPTION_LENGTH: 'Opis ima najviše 2000 znakova.',
   WEBSITE_INVALID: 'Upiši celu adresu, npr. https://primer.rs',
+  IMAGE_REQUIRED: 'Izaberi sliku.',
+  IMAGE_INVALID: 'Slika mora da bude ispravan JPG, PNG ili WebP.',
+  IMAGE_TOO_BIG: 'Slika sme da ima najviše 10 MB.',
+  IMAGE_SIZE:
+    'Slika mora da bude visoka bar 1000 px, sa stranama do 8000 px, a jedna strana najviše tri puta duža od druge.',
+  SOURCE_LENGTH: 'Izvor ima od 1 do 200 znakova.',
+  COVER_CHANGED: 'Korica je u međuvremenu promenjena. Otvori formu ponovo.',
   NOT_FOUND: 'To je u međuvremenu obrisano. Izaberi drugo.',
   HAS_SERIES: 'Ne može da se obriše dok ima serijale.',
   HAS_EDITIONS: 'Ne može da se obriše dok ima stripove.',

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { whiteButtonClass } from '@/components/button-class';
 import { FormField } from '@/components/form-field';
 import type { FormValues } from '@/hooks/forms/use-form';
@@ -34,6 +34,10 @@ type Props = {
   onSavedForNext?: (edition: AdminEdition) => void;
   onEdit?: () => void;
   focusOnTitle?: boolean;
+  /** While something else on the page is being sent. */
+  locked?: boolean;
+  /** What has to be finished before saving. Shown in place of sending. */
+  obstacle?: string;
 };
 
 export function EditionForm({
@@ -43,10 +47,13 @@ export function EditionForm({
   onSavedForNext,
   onEdit,
   focusOnTitle = false,
+  locked = false,
+  obstacle,
 }: Props) {
   const form = useEditionForm({ edition, initial, onSavedForNext });
   const { field, formProps, error, existingSlug, canSend, canSaveForNext } =
     form;
+  const [stopped, setStopped] = useState(false);
   const number = { autoComplete: 'off', inputMode: 'numeric' } as const;
 
   // Without a scroll, because the message about saving is next to the buttons.
@@ -59,10 +66,22 @@ export function EditionForm({
   return (
     <RecordForm
       kind={EDITION_RECORDS}
-      formProps={{ ...formProps, onChange: onEdit }}
-      canSend={canSend}
+      formProps={{
+        ...formProps,
+        onChange: onEdit,
+        onSubmit: (event) => {
+          setStopped(!!obstacle);
+          if (obstacle) {
+            event.preventDefault();
+          } else {
+            void formProps.onSubmit(event);
+          }
+        },
+      }}
+      canSend={canSend && !locked}
       error={
-        error && (
+        (stopped && obstacle) ||
+        (error && (
           <>
             {error}
             {existingSlug && (
@@ -72,7 +91,7 @@ export function EditionForm({
               </>
             )}
           </>
-        )
+        ))
       }
       otherButton={
         onSavedForNext && (
