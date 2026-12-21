@@ -560,18 +560,12 @@ test.describe('the edit page', () => {
   }) => {
     await addCover(page, { allowed: false });
     await open(page);
-    const { image, source, save, part, permission } = cover(page);
+    const { image, source, save, part, permission, remove } = cover(page);
     await image.setInputFiles(await drawn(page, { color: 'blue' }));
     await source.fill('Vesna Murat');
     await page.getByLabel('Broj strana').fill('48');
-    const refreshed = page.waitForResponse(
-      (response) =>
-        response.url().includes(`/admin/stripovi/${edition}?_rsc`) &&
-        response.ok(),
-    );
     await save.click();
     await expect(part.getByText(SAVED)).toBeVisible();
-    await (await refreshed).finished();
     await expect(page.getByLabel('Broj strana')).toHaveValue('48');
 
     await page.getByRole('link', { name: 'Odustani' }).click();
@@ -581,6 +575,18 @@ test.describe('the edit page', () => {
     await permission.check();
     await save.click();
     await expect(part.getByText(SAVED)).toBeVisible();
+
+    await remove.click();
+    await part.getByRole('button', { name: 'Da, ukloni' }).click();
+    await expect(part.getByText(REMOVED)).toBeVisible();
+    await page.getByRole('link', { name: 'Odustani' }).click();
+    await expect(page).toHaveURL(/\/admin$/);
+    // What someone else saves in the meantime shows when the page is loaded again.
+    await page.goBack();
+    await expect(part).toContainText('Prevuci sliku ovde');
+    await addCover(page, { source: 'Damir Lukin' });
+    await page.reload();
+    await expect(source).toHaveValue('Damir Lukin');
   });
 
   test('rule 19: takes the first of the dropped files', async ({ page }) => {
