@@ -13,11 +13,16 @@ export class CoverFiles {
 
   async save(name: string, files: CoverImages['files']) {
     await mkdir(this.folder, { recursive: true });
-    await Promise.all(
+    // Waits for all three, so that after a failure nothing is still being written.
+    const writes = await Promise.allSettled(
       COVER_SIZES.map((size) =>
         writeFile(join(this.folder, coverFile(name, size)), files[size]),
       ),
     );
+    const failed = writes.find(({ status }) => status === 'rejected');
+    if (failed) {
+      throw (failed as PromiseRejectedResult).reason;
+    }
   }
 
   /** Never fails: nobody can open these files any more, so they are only a waste of space. */

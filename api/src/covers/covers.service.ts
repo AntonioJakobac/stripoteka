@@ -108,9 +108,22 @@ export class CoversService {
       }
       await this.files.remove(before.coverName);
     } catch (error) {
-      await this.files.remove(name);
+      if (await this.isUnused(id, name)) {
+        await this.files.remove(name);
+      }
       throw error;
     }
     return name;
+  }
+
+  /** A lost connection can hide that the database has saved the new cover after all. */
+  private async isUnused(id: number, name: string) {
+    try {
+      const edition = await this.repository.findByEdition(id);
+      return edition?.coverName !== name;
+    } catch {
+      // An extra file is harmless, a cover without its files is not.
+      return false;
+    }
   }
 }

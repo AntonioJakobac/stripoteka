@@ -1,11 +1,12 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
-import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { CoverFiles } from '../src/covers/cover-files.js';
+import { CoversRepository } from '../src/covers/covers.repository.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import {
   accountForm,
@@ -71,6 +72,10 @@ describe('Covers (e2e)', () => {
     });
     seriesId = series.id;
     image = await jpeg();
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
   afterAll(async () => {
@@ -174,7 +179,7 @@ describe('Covers (e2e)', () => {
     expect((await sharp(body as Buffer).metadata()).width).toBe(480);
   });
 
-  it.each([{}, { allowed: 'false' }])(
+  it.each<Fields>([{}, { allowed: 'false' }])(
     'rule 5: there is no permission unless the form says so: %j',
     async (fields) => {
       const edition = await addEdition(`rule-5-${JSON.stringify(fields)}`);
@@ -331,6 +336,56 @@ describe('Covers (e2e)', () => {
     expect(await formCover(edition)).toEqual(cover);
     expect((await readdir(folder)).toSorted()).toEqual(before.toSorted());
   });
+
+  it('rule 10: when one file fails, nothing is written after the cleaning starts', async () => {
+    const files = app.get(CoverFiles);
+    const name = 'half-written';
+    // A folder in the place of the small file: writeFile() refuses it at once.
+    const small = join(folder, `${name}-160.webp`);
+    await mkdir(small);
+    const large = Buffer.alloc(MAX_BYTES);
+
+    await expect(
+      files.save(name, { small: image, medium: large, large }),
+    ).rejects.toMatchObject({ code: 'EISDIR' });
+
+    for (const width of [480, 1200]) {
+      const { size } = await stat(join(folder, `${name}-${width}.webp`));
+      expect(size).toBe(MAX_BYTES);
+    }
+    await rm(small, { recursive: true });
+    await files.remove(name);
+    expect(await filesOf(name)).toBe(0);
+  });
+
+  it.each([
+    ['answers', 1],
+    ['is still gone', 2],
+  ])(
+    'rule 10: a cover saved just before the connection was lost keeps its files, when the database %s',
+    async (_, failures) => {
+      const edition = await addEdition(`lost-${failures}`);
+      const repository = app.get(CoversRepository);
+      const real = repository.replace.bind(repository);
+      const lost = new Error('Connection lost');
+      const replacing = vi
+        .spyOn(repository, 'replace')
+        .mockImplementation(async (id, data) => {
+          await real(id, data);
+          if (failures === 2) {
+            vi.spyOn(repository, 'findByEdition').mockRejectedValueOnce(lost);
+          }
+          throw lost;
+        });
+
+      await put(edition, allow).expect(500);
+      replacing.mockRestore();
+
+      const cover = await formCover(edition);
+      expect(await filesOf(cover!.name)).toBe(3);
+      await admin(`GET ${edition.id}/cover`).expect(200);
+    },
+  );
 
   it('rule 12: of two images at once, one whole cover stays', async () => {
     const edition = await addEdition('together');
