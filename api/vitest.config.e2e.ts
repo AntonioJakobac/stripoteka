@@ -6,8 +6,24 @@ export default defineConfig({
   test: {
     globals: true,
     root: './',
-    include: ['**/*.e2e-spec.ts'],
-    // A test may wait for the import of 1000 comics in another file to free the catalog.
-    testTimeout: 20_000,
+    // The import holds the catalog for seconds, which other files would wait for.
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'e2e',
+          include: ['**/*.e2e-spec.ts'],
+          exclude: ['**/node_modules/**', '**/import.e2e-spec.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'import',
+          include: ['**/import.e2e-spec.ts'],
+          sequence: { groupOrder: 1 },
+        },
+      },
+    ],
   },
 });

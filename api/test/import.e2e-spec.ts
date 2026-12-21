@@ -591,6 +591,33 @@ describe('Import (e2e)', () => {
     });
   });
 
+  describe('other editors', () => {
+    it('server: a form saved during a long import fails and saves nothing', async () => {
+      const old = await addComic('Svetionik', 12);
+      vi.spyOn(EditionWriter.prototype, 'updateEdition').mockImplementation(
+        () =>
+          new Promise((_, reject) =>
+            setTimeout(() => reject(new Error('slow')), 7000),
+          ),
+      );
+      const file = csv(
+        line({ naslov: 'Svetionik', broj: String(old.number), godina: '2024' }),
+      );
+      const { fingerprint } = await preview(file);
+      const imported = post('/admin/import', file, { fingerprint }).then(
+        ({ status }) => status,
+      );
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      const name = `${PREFIX}Za vreme uvoza`;
+      await send(app, 'POST /admin/authors', { cookie, body: { name } }).expect(
+        500,
+      );
+
+      expect(await imported).toBe(500);
+      expect(await prisma.author.count({ where: { name } })).toBe(0);
+    }, 20_000);
+  });
+
   describe('speed', () => {
     it('server: imports 1000 new comics in less than 30 seconds', async () => {
       const lines = Array.from({ length: 1000 }, (_, index) =>
@@ -603,16 +630,8 @@ describe('Import (e2e)', () => {
       );
       const file = csv(...lines);
       const started = Date.now();
-      const imported = importFile(file);
-      // A form saved meanwhile waits for its turn instead of failing.
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      const meanwhile = send(app, 'POST /admin/authors', {
-        cookie,
-        body: { name: `${PREFIX}Za vreme uvoza` },
-      }).then(({ status }) => status);
-      expect(await imported).toEqual({ added: 1000, changed: 0 });
+      expect(await importFile(file)).toEqual({ added: 1000, changed: 0 });
       expect(Date.now() - started).toBeLessThan(30_000);
-      expect(await meanwhile).toBe(201);
       expect(
         await prisma.edition.count({ where: { series: { name: SERIES } } }),
       ).toBe(1000);

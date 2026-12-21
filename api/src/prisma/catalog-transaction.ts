@@ -13,10 +13,10 @@ export const inCatalogTransaction = <T>(
   prisma: PrismaService,
   work: (transaction: Prisma.TransactionClient) => Promise<T>,
   /**
-   * Together with waiting for its turn, which takes long during an import. Shorter
-   * than the site waits for the API, so nothing is saved after the site gave up.
+   * Together with waiting for its turn. Prisma stops after 5 seconds without it, before
+   * the site stops waiting for a form, so nothing is saved after the site gave up.
    */
-  timeout = 60_000,
+  timeout?: number,
 ) =>
   prisma.$transaction(
     async (transaction) => {
