@@ -118,7 +118,7 @@ export const MISSING_IDS = [
 export const deletion = (page: Page) =>
   page.getByRole('region', { name: 'Brisanje' });
 export const formAlert = (page: Page) =>
-  page.locator('form').getByRole('alert');
+  page.locator('form').first().getByRole('alert');
 export const ownRow = (page: Page, name: string) =>
   rowNames(page).filter({ hasText: name });
 
@@ -149,7 +149,7 @@ export async function holdWrites(page: Page, { api }: { api: string }) {
 export async function expectFits(page: Page) {
   await expectNoSidewaysScroll(page);
   const controls = main(page).locator(
-    'form a, button, select, textarea, input:not([type=checkbox], [type=radio]), label:has(input)',
+    'form a, button, select, textarea, input:not([type=checkbox], [type=radio], [type=file]), label:has(input)',
   );
   for (const control of await controls.all()) {
     const box = (await control.boundingBox())!;

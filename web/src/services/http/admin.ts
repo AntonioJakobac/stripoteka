@@ -1,5 +1,6 @@
 import type {
   AuthorForm,
+  CoverForm,
   EditionForm,
   PublisherForm,
   SeriesForm,
@@ -8,6 +9,7 @@ import { ApiBase, FORM, type Schemas } from './api-base';
 
 export type AdminEdition = Schemas['AdminEditionDto'];
 export type AdminEditionListItem = Schemas['AdminEditionListItemDto'];
+export type AdminCover = Schemas['AdminCoverDto'];
 export type AdminWork = Schemas['AdminWorkDto'];
 export type AdminSeries = Schemas['AdminSeriesDto'];
 export type AdminSeriesListItem = Schemas['AdminSeriesListItemDto'];
@@ -77,3 +79,33 @@ class AdminWorksApi extends ApiBase {
 }
 
 export const adminWorksApi = new AdminWorksApi();
+
+const COVER_TIMEOUT_MS = 60_000;
+
+class AdminCoversApi extends ApiBase {
+  /** For an `<img>`. The name is there only so that the browser notices a new image. */
+  imagePath(id: number, { name }: AdminCover) {
+    return `/api/admin/editions/${id}/cover?name=${name}`;
+  }
+
+  /** `image` is a new file, or the name of the one that stays. */
+  save(id: number, { source, allowed }: CoverForm, image: File | string) {
+    const form = new FormData();
+    form.append('source', source);
+    form.append('allowed', String(allowed));
+    if (typeof image === 'string') {
+      form.append('name', image);
+    } else {
+      form.append('image', image);
+    }
+    return this.put<AdminCover>(`/admin/editions/${id}/cover`, form, {
+      timeoutMs: COVER_TIMEOUT_MS,
+    });
+  }
+
+  remove(id: number) {
+    return this.delete<void>(`/admin/editions/${id}/cover`, FORM);
+  }
+}
+
+export const adminCoversApi = new AdminCoversApi();

@@ -197,7 +197,7 @@
    "x": 6800,
    "y": 5725,
    "w": 1280,
-   "h": 1530,
+   "h": 1603,
    "title": "Stranica stripa bez naloga",
    "expand": "fill",
    "is_interactive": true
@@ -216,6 +216,14 @@
    "w": 860,
    "h": 134,
    "title": "Brisanje sa potvrdom",
+   "is_interactive": true
+  },
+  "AdminKorica.dc.html": {
+   "x": 4626,
+   "y": 5030,
+   "w": 860,
+   "h": 557,
+   "title": "Naslovna strana",
    "is_interactive": true
   },
   "AdminSpisak.dc.html": {
@@ -356,7 +364,7 @@
    "x": 1360,
    "y": 13900,
    "w": 1280,
-   "h": 1993,
+   "h": 2590,
    "title": "Urednik: izmena stripa",
    "expand": "fill",
    "is_interactive": true
@@ -381,8 +389,8 @@
    "x": 0,
    "y": 17260,
    "w": 1280,
-   "h": 774,
-   "title": "Korice i masovni uvoz",
+   "h": 500,
+   "title": "Masovni uvoz",
    "expand": "fill",
    "is_interactive": true
   },
@@ -441,6 +449,7 @@
   "StripGost.dc.html",
   "AdminMeni.dc.html",
   "AdminBrisanje.dc.html",
+  "AdminKorica.dc.html",
   "AdminSpisak.dc.html",
   "AdminSerijali.dc.html",
   "AdminIzdavaci.dc.html",
@@ -517,7 +526,7 @@
   "kasnije": {
    "x": 0,
    "y": 16960,
-   "text": "Kasnije: korice i masovni uvoz",
+   "text": "Kasnije: masovni uvoz",
    "kind": "title1",
    "maxW": 1840
   }

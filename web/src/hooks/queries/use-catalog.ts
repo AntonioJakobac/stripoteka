@@ -1,5 +1,10 @@
+import type { CoverForm } from '@stripoteka/schemas';
 import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
-import { type AdminApi, adminWorksApi } from '@/services/http/admin';
+import {
+  type AdminApi,
+  adminCoversApi,
+  adminWorksApi,
+} from '@/services/http/admin';
 
 /** Adds a record, or changes the one with this id. */
 export const useSaveRecord = <Form, Item>(
@@ -11,8 +16,14 @@ export const useSaveRecord = <Form, Item>(
       id === undefined ? api.create(form) : api.update(id, form),
   });
 
+export const useSaveCover = (editionId: number) =>
+  useMutation({
+    mutationFn: ({ data, image }: { data: CoverForm; image: File | string }) =>
+      adminCoversApi.save(editionId, data, image),
+  });
+
 export const useDeleteRecord = (
-  api: AdminApi<never, unknown, unknown>,
+  api: Pick<AdminApi<never, unknown, unknown>, 'remove'>,
   id: number,
 ) => useMutation({ mutationFn: () => api.remove(id) });
 
