@@ -1965,6 +1965,91 @@
           "AdminCovers"
         ]
       }
+    },
+    "/admin/import/preview": {
+      "post": {
+        "operationId": "ImportController_preview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportPreviewDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          }
+        },
+        "summary": "Saves nothing, only shows what the file would change.",
+        "tags": [
+          "Import"
+        ]
+      }
+    },
+    "/admin/import": {
+      "post": {
+        "operationId": "ImportController_save",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Import"
+        ]
+      }
     }
   },
   "info": {
@@ -2720,6 +2805,334 @@
           "title",
           "year",
           "editions"
+        ]
+      },
+      "ImportNameDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "similarTo": {
+            "type": "string",
+            "nullable": true,
+            "description": "A name in the catalog that differs only in signs or accents."
+          }
+        },
+        "required": [
+          "name",
+          "similarTo"
+        ]
+      },
+      "ImportSeriesDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "similarTo": {
+            "type": "string",
+            "nullable": true,
+            "description": "A name in the catalog that differs only in signs or accents."
+          },
+          "publisherName": {
+            "type": "string"
+          },
+          "similarPublisherName": {
+            "type": "string",
+            "nullable": true,
+            "description": "The publisher of the series in `similarTo`."
+          }
+        },
+        "required": [
+          "name",
+          "similarTo",
+          "publisherName",
+          "similarPublisherName"
+        ]
+      },
+      "ImportChangeDto": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "enum": [
+              "title",
+              "year",
+              "pageCount",
+              "authors"
+            ],
+            "type": "string"
+          },
+          "old": {
+            "type": "string",
+            "nullable": true,
+            "description": "Authors are written as in the file."
+          },
+          "new": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "field",
+          "old",
+          "new"
+        ]
+      },
+      "ImportWorkEditionDto": {
+        "type": "object",
+        "properties": {
+          "seriesName": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "seriesName",
+          "number",
+          "title"
+        ]
+      },
+      "ImportWorkDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "description": "KEPT means that the comic stays with its story, although the file names another.",
+            "enum": [
+              "SAME_AS_EDITION",
+              "SAME_AS_ROW",
+              "NEW",
+              "KEPT"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "row": {
+            "type": "number",
+            "nullable": true,
+            "description": "Only for SAME_AS_ROW."
+          },
+          "edition": {
+            "nullable": true,
+            "description": "Only for SAME_AS_EDITION.",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImportWorkEditionDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "row",
+          "edition"
+        ]
+      },
+      "ImportRowDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "NEW",
+              "CHANGED",
+              "UNCHANGED"
+            ],
+            "type": "string"
+          },
+          "row": {
+            "type": "number"
+          },
+          "publisherName": {
+            "type": "string"
+          },
+          "seriesName": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "pageCount": {
+            "type": "number",
+            "nullable": true
+          },
+          "authors": {
+            "type": "string",
+            "description": "Written as in the file."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportChangeDto"
+            }
+          },
+          "work": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ImportWorkDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "row",
+          "publisherName",
+          "seriesName",
+          "title",
+          "number",
+          "year",
+          "pageCount",
+          "authors",
+          "changes",
+          "work"
+        ]
+      },
+      "ImportPreviewDto": {
+        "type": "object",
+        "properties": {
+          "fingerprint": {
+            "type": "string",
+            "description": "Sent back with the file, to save exactly what was shown."
+          },
+          "added": {
+            "type": "number"
+          },
+          "changed": {
+            "type": "number"
+          },
+          "unchanged": {
+            "type": "number"
+          },
+          "publishers": {
+            "description": "Only the ones that are not in the catalog yet.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportNameDto"
+            }
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportSeriesDto"
+            }
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportNameDto"
+            }
+          },
+          "rows": {
+            "description": "Unchanged comics are here only when there is something to say about their story.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportRowDto"
+            }
+          }
+        },
+        "required": [
+          "fingerprint",
+          "added",
+          "changed",
+          "unchanged",
+          "publishers",
+          "series",
+          "authors",
+          "rows"
+        ]
+      },
+      "ImportOtherDto": {
+        "type": "object",
+        "properties": {
+          "row": {
+            "type": "number",
+            "description": "Missing when that comic is in the catalog and not in the file."
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": [
+          "title",
+          "number"
+        ]
+      },
+      "ImportErrorDto": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "description": "Missing when the error is not about one field."
+          },
+          "code": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "description": "The page address of the record that is in the way, for a link."
+          },
+          "row": {
+            "type": "number",
+            "description": "As Excel counts them, or the place in a JSON list. Missing for the whole file."
+          },
+          "other": {
+            "$ref": "#/components/schemas/ImportOtherDto"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "ImportErrorsDto": {
+        "type": "object",
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImportErrorDto"
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "ImportResultDto": {
+        "type": "object",
+        "properties": {
+          "added": {
+            "type": "number"
+          },
+          "changed": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "added",
+          "changed"
         ]
       }
     }

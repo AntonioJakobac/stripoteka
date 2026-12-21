@@ -309,6 +309,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/admin/import/preview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Saves nothing, only shows what the file would change. */
+    post: operations['ImportController_preview'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/admin/import': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['ImportController_save'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -493,6 +526,94 @@ export interface components {
       title: string;
       year: number | null;
       editions: components['schemas']['WorkEditionDto'][];
+    };
+    ImportNameDto: {
+      name: string;
+      /** @description A name in the catalog that differs only in signs or accents. */
+      similarTo: string | null;
+    };
+    ImportSeriesDto: {
+      name: string;
+      /** @description A name in the catalog that differs only in signs or accents. */
+      similarTo: string | null;
+      publisherName: string;
+      /** @description The publisher of the series in `similarTo`. */
+      similarPublisherName: string | null;
+    };
+    ImportChangeDto: {
+      /** @enum {string} */
+      field: 'title' | 'year' | 'pageCount' | 'authors';
+      /** @description Authors are written as in the file. */
+      old: string | null;
+      new: string;
+    };
+    ImportWorkEditionDto: {
+      seriesName: string;
+      number: number | null;
+      title: string;
+    };
+    ImportWorkDto: {
+      /**
+       * @description KEPT means that the comic stays with its story, although the file names another.
+       * @enum {string}
+       */
+      kind: 'SAME_AS_EDITION' | 'SAME_AS_ROW' | 'NEW' | 'KEPT';
+      title: string;
+      /** @description Only for SAME_AS_ROW. */
+      row: number | null;
+      /** @description Only for SAME_AS_EDITION. */
+      edition: components['schemas']['ImportWorkEditionDto'] | null;
+    };
+    ImportRowDto: {
+      /** @enum {string} */
+      kind: 'NEW' | 'CHANGED' | 'UNCHANGED';
+      row: number;
+      publisherName: string;
+      seriesName: string;
+      title: string;
+      number: number | null;
+      year: number | null;
+      pageCount: number | null;
+      /** @description Written as in the file. */
+      authors: string;
+      changes: components['schemas']['ImportChangeDto'][];
+      work: components['schemas']['ImportWorkDto'] | null;
+    };
+    ImportPreviewDto: {
+      /** @description Sent back with the file, to save exactly what was shown. */
+      fingerprint: string;
+      added: number;
+      changed: number;
+      unchanged: number;
+      /** @description Only the ones that are not in the catalog yet. */
+      publishers: components['schemas']['ImportNameDto'][];
+      series: components['schemas']['ImportSeriesDto'][];
+      authors: components['schemas']['ImportNameDto'][];
+      /** @description Unchanged comics are here only when there is something to say about their story. */
+      rows: components['schemas']['ImportRowDto'][];
+    };
+    ImportOtherDto: {
+      /** @description Missing when that comic is in the catalog and not in the file. */
+      row?: number;
+      title: string;
+      number: number | null;
+    };
+    ImportErrorDto: {
+      /** @description Missing when the error is not about one field. */
+      field?: string;
+      code: string;
+      /** @description The page address of the record that is in the way, for a link. */
+      slug?: string;
+      /** @description As Excel counts them, or the place in a JSON list. Missing for the whole file. */
+      row?: number;
+      other?: components['schemas']['ImportOtherDto'];
+    };
+    ImportErrorsDto: {
+      errors: components['schemas']['ImportErrorDto'][];
+    };
+    ImportResultDto: {
+      added: number;
+      changed: number;
     };
   };
   responses: never;
@@ -1974,6 +2095,92 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  ImportController_preview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportPreviewDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ImportController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportResultDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ImportErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
       };
     };
   };

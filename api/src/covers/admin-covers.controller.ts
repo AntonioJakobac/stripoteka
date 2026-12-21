@@ -24,10 +24,10 @@ import { type CoverForm, coverSchema } from '@stripoteka/schemas';
 import type { Response } from 'express';
 import { AdminController } from '../auth/editor.guard.js';
 import { ApiErrorsDto } from '../common/api-error.dto.js';
+import { fileTooBigFilter } from '../common/file-too-big.filter.js';
 import { IdPipe } from '../common/id.pipe.js';
 import { AdminCoverDto } from './covers.dto.js';
 import { CoversService } from './covers.service.js';
-import { ImageTooBigFilter } from './image-too-big.filter.js';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
@@ -48,7 +48,7 @@ export class AdminCoversController {
   @UseInterceptors(
     FileInterceptor('image', { limits: { fileSize: MAX_BYTES, files: 1 } }),
   )
-  @UseFilters(ImageTooBigFilter)
+  @UseFilters(fileTooBigFilter({ field: 'image', code: 'IMAGE_TOO_BIG' }))
   @ApiConsumes('multipart/form-data')
   @ApiBadRequestResponse({ type: ApiErrorsDto })
   @ApiNotFoundResponse()

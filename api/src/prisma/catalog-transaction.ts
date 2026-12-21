@@ -12,8 +12,16 @@ const CATALOG_LOCK = 1;
 export const inCatalogTransaction = <T>(
   prisma: PrismaService,
   work: (transaction: Prisma.TransactionClient) => Promise<T>,
+  /**
+   * Together with waiting for its turn. Prisma stops after 5 seconds without it, before
+   * the site stops waiting for a form, so nothing is saved after the site gave up.
+   */
+  timeout?: number,
 ) =>
-  prisma.$transaction(async (transaction) => {
-    await transaction.$executeRaw`SELECT pg_advisory_xact_lock(${CATALOG_LOCK}::bigint)`;
-    return work(transaction);
-  });
+  prisma.$transaction(
+    async (transaction) => {
+      await transaction.$executeRaw`SELECT pg_advisory_xact_lock(${CATALOG_LOCK}::bigint)`;
+      return work(transaction);
+    },
+    { timeout },
+  );
