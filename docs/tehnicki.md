@@ -125,9 +125,11 @@ Urednik unosi izdanja na dva načina: jedno po jedno kroz formu, ili mnogo odjed
 
 1. **Provera:** urednik otpremi fajl, a server ga samo pročita i pokaže pregled: koliko je novih izdanja, koliko izmena i koje greške su u kom redu. U bazu se još ništa ne upisuje.
 2. **Potvrda:** posle potvrde server upisuje sve odjednom. Ako nešto pukne, ne upisuje se ništa, pa nema polovičnog uvoza.
-3. **Ponovni uvoz** istog fajla menja postojeća izdanja (prepoznaje ih po izdavaču, serijalu i broju), ne pravi duplikate.
+3. **Ponovni uvoz** istog fajla menja postojeća izdanja (prepoznaje ih po izdavaču, serijalu i broju, a izdanje bez broja po naslovu), ne pravi duplikate.
 
-Jedan red je jedno izdanje. Više autora se odvaja znakom `|`, a uloga ide posle dvotačke. Korice se dodaju posle uvoza, kroz formu.
+Jedan red je jedno izdanje. Više autora se odvaja znakom `|`, a uloga (scenario, crtež, boja) ide posle dvotačke. Prazna ćelija ne briše ništa: postojeća vrednost ostaje. Kolona `delo` se popunjava samo za ponovna izdanja iste priče; prazna znači novo delo. Korice se dodaju posle uvoza, kroz formu.
+
+Fajl je CSV (kolone odvojene zarezom ili tačkom-zarezom, kako Excel sačuva) ili JSON, u UTF-8, najviše 2 MB i 1000 stripova. Sva pravila su u `docs/specs/admin-uvoz.md`.
 
 ```csv
 izdavac,serijal,broj,naslov,godina,strana,autori,delo

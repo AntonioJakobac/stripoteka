@@ -12,8 +12,16 @@ const CATALOG_LOCK = 1;
 export const inCatalogTransaction = <T>(
   prisma: PrismaService,
   work: (transaction: Prisma.TransactionClient) => Promise<T>,
+  /**
+   * Together with waiting for its turn, which takes long during an import. Shorter
+   * than the site waits for the API, so nothing is saved after the site gave up.
+   */
+  timeout = 60_000,
 ) =>
-  prisma.$transaction(async (transaction) => {
-    await transaction.$executeRaw`SELECT pg_advisory_xact_lock(${CATALOG_LOCK}::bigint)`;
-    return work(transaction);
-  });
+  prisma.$transaction(
+    async (transaction) => {
+      await transaction.$executeRaw`SELECT pg_advisory_xact_lock(${CATALOG_LOCK}::bigint)`;
+      return work(transaction);
+    },
+    { timeout },
+  );
