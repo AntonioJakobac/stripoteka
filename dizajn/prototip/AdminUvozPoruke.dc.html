@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<title>Urednik: poruke pri uvozu</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0}
+.dugme{transition:transform .12s,box-shadow .12s}
+.dugme:hover{transform:translate(-2px,-2px)}
+.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme:disabled{opacity:.6;transform:none;box-shadow:none!important;cursor:not-allowed!important}
+@media(prefers-reduced-motion:reduce){.dugme{transition:none}}
+a{color:#1C1730}a:hover{color:#9F2113}
+.vrti{animation:vrti 1s linear infinite}
+@keyframes vrti{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vrti{animation:none}}
+</style>
+</helmet>
+<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip; padding: 48px max(16px, 4%)">
+<h1 style="margin: 0 0 28px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; overflow-wrap: anywhere">Poruke pri uvozu</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 48px">
+
+<section style="flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px">
+<div><h2 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Dok čeka</h2><p style="margin: 0">Do 60 sekundi. Izbor fajla i „Uvezi“ tada ne rade.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Provera fajla</h3><p style="margin: 0; display: flex; align-items: center; gap: 12px; border: 3px solid #1C1730; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 800"><svg aria-hidden="true" class="vrti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="3.5"><circle cx="12" cy="12" r="9" stroke="#F4EEDF"></circle><path d="M12 3a9 9 0 0 1 9 9" stroke="#1C1730" stroke-linecap="round"></path></svg>Proveravam fajl…</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Uvoz, u žutom okviru pregleda</h3><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; background: #FFC52E; border: 3px solid #1C1730; border-radius: 18px; padding: 20px 24px"><button type="button" class="dugme" disabled="{{ true }}" style="min-height: 56px; padding: 0 32px; border: 3px solid #1C1730; border-radius: 999px; background: #CF3321; color: #fff; box-shadow: 4px 4px 0 #1C1730; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 18px; cursor: pointer">Uvezi</button><p style="margin: 0; font-weight: 800">Uvozim stripove…</p></div></div>
+
+<div style="margin-top: 12px"><h2 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Posle „Uvezi“</h2><p style="margin: 0">Stoje ispod izbora fajla.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Uspeh</h3><section style="background: #fff; border: 3px solid #1C1730; border-radius: 18px; box-shadow: 8px 8px 0 #0E6A73; padding: 24px"><h4 style="margin: 0 0 6px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2; color: #0E6A73">Uvoz je gotov.</h4><p style="margin: 0 0 16px">Novi stripovi: <b>14</b>. Izmenjeni: <b>3</b>.</p><a href="AdminSpisak.dc.html" class="dugme" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; background: #1C1730; color: #FFC52E; box-shadow: 4px 4px 0 #CF3321; font-weight: 800; text-decoration: none">Spisak stripova</a></section></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Nema odgovora ili greška servera (500)</h3><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px"><p style="margin: 0; flex: 1 1 280px; font-weight: 700; color: #9F2113">Ne znamo da li je uvoz uspeo. Proveri fajl ponovo.</p><button type="button" class="dugme" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer">Proveri ponovo</button></div></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Katalog je promenjen posle provere (409)</h3><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px"><p style="margin: 0; flex: 1 1 280px; font-weight: 700; color: #9F2113">Katalog je u međuvremenu promenjen. Proveri fajl ponovo.</p><button type="button" class="dugme" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer">Proveri ponovo</button></div></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Prijava je istekla (401), pregled ostaje</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Urednik je izgubio ulogu (403), pregled ostaje</h3><p style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113">Više nemaš pravo da menjaš katalog.</p></div>
+</section>
+
+<section style="flex: 1 1 400px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px">
+<div><h2 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Provera fajla</h2><p style="margin: 0">Umesto pregleda. Ništa ne može da se uveze.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Pre slanja, ispod okvira za fajl</h3><p style="margin: 0 0 0 22px; font-size: 15px; font-weight: 700; color: #9F2113">Fajl mora da bude CSV ili JSON.</p><p style="margin: 6px 0 0 22px; font-size: 15px; font-weight: 700; color: #9F2113">Fajl sme da ima najviše 2 MB.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Greška celog fajla: kolone, sve zajedno</h3><div style="border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; color: #9F2113"><ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-weight: 700"><li>Fali kolona „naslov“.</li><li>Nepoznata kolona „naziv“.</li><li>Kolona „broj“ postoji dva puta.</li></ul><p style="margin: 8px 0 0; color: #1C1730">Ispravi fajl i izaberi ga ponovo.</p></div></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Greška celog fajla: ostale, jedna, uz red kad se zna</h3><div style="border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; color: #9F2113"><ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-weight: 700"><li>Red 37: Fajl ne može da se pročita.</li></ul><p style="margin: 8px 0 0; color: #1C1730">Ispravi fajl i izaberi ga ponovo.</p></div><p style="margin: 8px 0 0; font-size: 15px">Isto i za: U fajlu nema nijednog stripa. / Fajl sme da ima najviše 1000 stripova. / Fajl nije u UTF-8 zapisu. U Excelu izaberi „CSV UTF-8“.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Provera nije uspela</h3><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px"><p style="margin: 0; flex: 1 1 280px; font-weight: 700; color: #9F2113">Nešto je puklo, probaj ponovo</p><button type="button" class="dugme" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer">Proveri ponovo</button></div></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Fajl ništa ne menja: bez dugmeta „Uvezi“</h3><section style="background: #fff; border: 3px solid #1C1730; border-radius: 18px; box-shadow: 8px 8px 0 #1C1730; padding: 24px"><h4 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Sve iz ovog fajla je već u katalogu.</h4><p style="margin: 0">Fajl: <b>plavi-vagon-decembar.csv</b></p></section><p style="margin: 8px 0 0; font-size: 15px">Ispod ostaje spisak „Delo“, ako u njemu ima napomena da strip ostaje kod svog dela.</p></div>
+
+<div style="margin-top: 12px"><h2 style="margin: 0 0 4px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Dugi spiskovi</h2></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Preko 100 grešaka</h3><p style="margin: 0"><b>Grešaka: 137. Ovde je prvih 100.</b> Dok fajl ima greške, ništa iz njega ne može da se uveze. Ispravi ih i izaberi fajl ponovo.</p></div>
+<div><h3 style="margin: 0 0 8px; font-size: 17px; font-weight: 800; line-height: 1.35">Preko 100 izmenjenih ili novih stripova, kraj spiska</h3><ul style="list-style: none; margin: 0; padding: 0; background: #fff; border: 3px solid #1C1730; border-radius: 18px; overflow: clip"><li style="padding: 10px 20px"><p style="margin: 0"><span style="display: inline-block; margin-right: 8px; padding: 0 10px; border: 2px solid #1C1730; border-radius: 999px; background: #8CCBC8; font-size: 15px; font-weight: 800; line-height: 24px; white-space: nowrap">Red 101</span><b>Orbita 9 92, Tiha luka</b></p><p style="margin: 0; font-size: 15px">Plavi vagon · 2026 · 96 strana · Lena Kovač:scenario|Damir Lukin:crtež</p></li></ul><button type="button" class="dugme" style="margin-top: 16px; min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; background: #fff; color: #1C1730; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer">Prikaži još</button></div>
+</section>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1440}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
