@@ -128,6 +128,18 @@ describe('readRecords', () => {
       expect(records.map(({ row }) => row)).toEqual([2, 5]);
     });
 
+    it('rules 6 and 9: counts blank lines before a row that cannot be read', () => {
+      expect(refusal(`\n${HEADER}\n\n\nA,"B"x,C,1`)).toEqual(
+        refused({ row: 5, code: 'FILE_BROKEN' }),
+      );
+    });
+
+    it('rule 6: 2 MB of blank lines are read quickly', () => {
+      const blank = '\n'.repeat(2 * 1024 * 1024 - 100);
+      const [record] = read(`${HEADER}${blank}A,B,C`);
+      expect(record.row).toBe(blank.length + 1);
+    });
+
     it('rule 6: skips a column without a name that is empty in every row', () => {
       const [record] = read(`izdavac,,serijal,naslov,\nA,,B,C, `);
       expect(record.cells).toEqual({ izdavac: 'A', serijal: 'B', naslov: 'C' });

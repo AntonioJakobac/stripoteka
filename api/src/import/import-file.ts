@@ -1,5 +1,5 @@
 import { HttpStatus } from '@nestjs/common';
-import { CsvError, parse } from 'csv-parse/sync';
+import { CsvError, type Info, parse } from 'csv-parse/sync';
 import { apiError } from '../common/api-error.js';
 import { ImportErrorDto } from './import.dto.js';
 
@@ -60,18 +60,18 @@ function decode(content: Buffer) {
 
 function readCsv(text: string): ImportRecord[] {
   const lines = parseCsv(text);
-  const start = lines.findIndex((cells) => !cells.every(isBlank));
+  const start = lines.findIndex(({ record }) => !record.every(isBlank));
   if (start === -1) {
     return [];
   }
-  const columns = readHeader(lines[start]);
-  return lines.flatMap((line, index) => {
-    const row = index + 1;
-    if (index <= start || line.every(isBlank)) {
+  const columns = readHeader(lines[start].record);
+  return lines.slice(start + 1).flatMap(({ record, info }) => {
+    if (record.every(isBlank)) {
       return [];
     }
+    const row = rowOf(info);
     const cells: Cells = {};
-    for (const [place, cell] of line.entries()) {
+    for (const [place, cell] of record.entries()) {
       const column = columns[place];
       if (column) {
         cells[column] = cell;
@@ -83,18 +83,27 @@ function readCsv(text: string): ImportRecord[] {
   });
 }
 
-function parseCsv(text: string): string[][] {
+type CsvLine = { record: string[]; info: Info };
+
+/** Blank lines are skipped, but Excel counts them. */
+const rowOf = ({ records, empty_lines }: Info) => records + empty_lines;
+
+function parseCsv(text: string): CsvLine[] {
   // Column names have neither of the two signs, so the first line shows which one is used.
   const header = /[^\s,;"].*/.exec(text)?.[0] ?? '';
   try {
-    return parse(text, {
+    const lines: unknown = parse(text, {
       delimiter: header.includes(';') ? ';' : ',',
       record_delimiter: ['\r\n', '\n', '\r'],
       relax_column_count: true,
+      // Left in, a file of blank lines would keep the server busy for minutes.
+      skip_empty_lines: true,
+      info: true,
     });
+    return lines as CsvLine[];
   } catch (error) {
     if (error instanceof CsvError) {
-      throw broken(Number(error.records) + 1);
+      throw broken(Number(error.records) + Number(error.empty_lines) + 1);
     }
     throw error;
   }
