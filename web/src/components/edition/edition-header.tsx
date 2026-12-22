@@ -9,15 +9,15 @@ export function EditionHeader({ edition }: { edition: Edition }) {
   const { id, slug, title, number, description, series, cover } = edition;
 
   return (
-    <section className="flex flex-wrap border-b-3 border-ink">
-      <div className="dots-sky grid flex-[1_1_340px] place-items-center px-8 pt-8 pb-10 md:pt-14 md:pb-16">
+    <section className="flex flex-wrap border-b border-line">
+      <div className="bg-sand grid flex-[1_1_340px] place-items-center px-8 pt-8 pb-10 md:pt-14 md:pb-16">
         <div className="w-full max-w-52 md:max-w-90">
           <Cover
             cover={cover}
             title={title}
             alt={`Korica stripa ${title}`}
             sizes="(min-width: 768px) 360px, 208px"
-            frameClass="shadow-panel"
+            frameClass="shadow-cover"
             withSource
           />
         </div>
@@ -27,7 +27,7 @@ export function EditionHeader({ edition }: { edition: Edition }) {
           {number === null ? series.name : `${series.name}, broj ${number}`}
         </Link>
         <TitleWithEdit path={`/admin/stripovi/${id}`} label="Izmeni strip">
-          <h1 className="mt-2 mb-3 font-title text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
+          <h1 className="mt-2 mb-3 font-extrabold text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
             {title}
           </h1>
         </TitleWithEdit>

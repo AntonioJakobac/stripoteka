@@ -8,14 +8,14 @@ type Props = { editions: Edition['otherEditions'] };
 export function OtherEditions({ editions }: Props) {
   return (
     <Container className="py-12">
-      <h2 className="mb-5 font-title text-2xl leading-tight">
+      <h2 className="mb-5 font-extrabold text-2xl leading-tight">
         Ista priča, druga izdanja
       </h2>
       <ul className="max-w-2xl">
         {editions.map((other) => (
           <li
             key={other.slug}
-            className="flex items-center gap-4 border-t-3 border-ink py-4"
+            className="flex items-center gap-4 border-t border-line py-4"
           >
             <div className="w-18 flex-none">
               <Cover

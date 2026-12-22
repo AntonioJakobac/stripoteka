@@ -4,17 +4,18 @@ import { SignInLink } from './account/sign-in-link';
 import { SignOutButton } from './account/sign-out-button';
 import { Container } from './container';
 
-const menuLinkClass = 'rounded-full px-4 leading-11 font-bold no-underline';
+const menuLinkClass =
+  'rounded-control px-4 leading-11 font-bold no-underline hover:bg-white/15';
 
 export async function SiteHeader() {
   const visitor = await getVisitor();
 
   return (
-    <header className="border-b-3 border-ink bg-lamp py-3">
+    <header className="bg-petrol-dark py-3 text-white">
       <Container className="flex flex-wrap items-center justify-between gap-x-7 gap-y-2">
         <Link
           href="/"
-          className="font-title text-[25px] leading-12 no-underline"
+          className="font-logo text-[25px] leading-12 no-underline"
         >
           Stripoteka
         </Link>

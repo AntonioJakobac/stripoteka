@@ -31,7 +31,7 @@ export default async function PublisherPage({
     <>
       <PublisherHeader publisher={publisher} />
       <Container className="py-12">
-        <h2 className="mb-6 font-title text-[clamp(26px,3vw,38px)] leading-tight">
+        <h2 className="mb-6 font-extrabold text-[clamp(26px,3vw,38px)] leading-tight">
           Serijali
         </h2>
         {publisher.series.length > 0 ? (

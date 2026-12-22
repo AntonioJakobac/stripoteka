@@ -15,7 +15,7 @@ export function CheckboxField({
   onValueChange,
 }: Props) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-full font-extrabold outline-offset-2 outline-lamp focus-within:outline-3">
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-control font-extrabold outline-offset-2 outline-petrol focus-within:outline-3">
       <input
         type="checkbox"
         name={name}
@@ -23,7 +23,7 @@ export function CheckboxField({
         // A checkbox cannot be read-only.
         disabled={readOnly}
         onChange={(event) => onValueChange(event.target.checked ? 'on' : '')}
-        className="size-6 flex-none accent-armchair"
+        className="size-6 flex-none accent-petrol"
       />
       {label}
     </label>

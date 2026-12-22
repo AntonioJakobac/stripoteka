@@ -7,8 +7,7 @@ type Props = {
   children: ReactNode;
 };
 
-const cardClass =
-  'min-w-0 rounded-card border-3 border-ink bg-white p-5 md:p-6';
+const cardClass = 'min-w-0 rounded-card border border-line bg-white p-5 md:p-6';
 
 export function FormCard({ title, text, children }: Props) {
   const fields = <div className="flex flex-col gap-4">{children}</div>;
@@ -19,7 +18,7 @@ export function FormCard({ title, text, children }: Props) {
   return (
     <fieldset className={cardClass}>
       {/* Floated, because a legend would otherwise stand on the border. */}
-      <legend className="float-left mb-1 w-full font-title text-[22px] leading-tight">
+      <legend className="float-left mb-1 w-full font-extrabold text-[22px] leading-tight">
         {title}
       </legend>
       <div className="clear-both pt-2">

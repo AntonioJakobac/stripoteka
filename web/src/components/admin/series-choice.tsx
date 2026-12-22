@@ -48,7 +48,7 @@ export function SeriesChoice({
         {children}
       </div>
       {values['series.id'] === NEW && (
-        <fieldset className="flex min-w-0 flex-col gap-4 rounded-row border-3 border-ink bg-paper p-5">
+        <fieldset className="flex min-w-0 flex-col gap-4 rounded-row border border-line bg-paper p-5">
           <legend className="sr-only">Novi serijal</legend>
           <FormField
             {...field('series.name')}

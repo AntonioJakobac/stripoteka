@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname, useSearchParams } from 'next/navigation';
-import { redButtonClass } from '@/components/button-class';
+import { headerButtonClass } from '@/components/button-class';
 import { safeBackPath, signInPath } from '@/lib/sign-in-path';
 
 export function SignInLink() {
@@ -14,7 +14,7 @@ export function SignInLink() {
 
   // Not a Link: someone who signed in in another tab has to get a new header too.
   return (
-    <a href={signInPath(back)} className={redButtonClass}>
+    <a href={signInPath(back)} className={headerButtonClass}>
       Prijavi se
     </a>
   );

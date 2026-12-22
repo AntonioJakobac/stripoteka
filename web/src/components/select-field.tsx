@@ -35,7 +35,7 @@ export function SelectField({
         disabled={readOnly}
         onBlur={onBlur}
         onChange={(event) => onValueChange(event.target.value)}
-        className={`${fieldClass} h-13 cursor-pointer appearance-none truncate rounded-full pr-12 pl-[22px]`}
+        className={`${fieldClass} h-13 cursor-pointer appearance-none truncate rounded-control pr-12 pl-[22px]`}
       >
         <option value="">{placeholder}</option>
         {options.map((option) => (

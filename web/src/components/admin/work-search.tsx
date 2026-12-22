@@ -55,7 +55,7 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
               event.preventDefault();
             }
           }}
-          className={`${fieldClass} h-13 rounded-full px-[22px]`}
+          className={`${fieldClass} h-13 rounded-control px-[22px]`}
         />
       </FieldFrame>
       <fieldset className="flex min-w-0 flex-col gap-2.5">
@@ -63,7 +63,7 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
         {works.map((work) => (
           <label
             key={work.id}
-            className="flex cursor-pointer items-center gap-3.5 rounded-row border-3 border-ink bg-paper px-4 py-2.5 leading-snug outline-offset-2 outline-lamp focus-within:outline-3 has-checked:bg-ink has-checked:text-lamp"
+            className="flex cursor-pointer items-center gap-3.5 rounded-row border border-line bg-paper px-4 py-2.5 leading-snug outline-offset-2 outline-petrol focus-within:outline-3 has-checked:border-petrol has-checked:bg-petrol has-checked:text-white"
           >
             <input
               type="radio"
@@ -75,7 +75,7 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
                 onValueChange(String(work.id));
                 onChoose(work);
               }}
-              className="size-5 flex-none accent-lamp"
+              className="size-5 flex-none accent-white"
             />
             <span className="min-w-0 font-extrabold">
               {titleOf(work)}
@@ -89,7 +89,7 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
           <p>Nema takvog dela. Ako ga još nismo uneli, izaberi „Novo delo“.</p>
         )}
         {(failure || error || notChosen) && (
-          <p className="text-[15px] font-bold text-armchair-dark">
+          <p className="text-[15px] font-bold text-red">
             {failure
               ? actionTexts[
                   formErrorsFrom(failure, () => false, CATALOG_STATUS_CODES)[0]

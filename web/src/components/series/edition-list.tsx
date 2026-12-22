@@ -10,10 +10,10 @@ export function EditionList({ editions }: Props) {
         <li key={slug}>
           <Link
             href={`/strip/${slug}`}
-            className="flex h-full min-h-18 items-center gap-3.5 rounded-row border-3 border-ink bg-white px-4 py-3 no-underline"
+            className="flex h-full min-h-18 items-center gap-3.5 rounded-row border border-line bg-white px-4 py-3 no-underline"
           >
             {number !== null && (
-              <span className="min-w-12 flex-none text-center font-title text-[26px] text-armchair">
+              <span className="min-w-12 flex-none text-center font-extrabold text-[26px] text-petrol">
                 {number}
               </span>
             )}

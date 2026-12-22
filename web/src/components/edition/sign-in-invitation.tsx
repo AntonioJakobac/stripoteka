@@ -1,9 +1,9 @@
-import { redButtonClass } from '@/components/button-class';
+import { buttonClass } from '@/components/button-class';
 import { signInPath } from '@/lib/sign-in-path';
 import { getVisitor } from '@/lib/visitor';
 
 const stampClass =
-  'border-3 border-dashed border-ink bg-paper px-2.5 py-2 font-title text-[15px] leading-none';
+  'border border-dashed border-field bg-paper px-2.5 py-2 text-[15px] leading-none font-extrabold';
 
 export async function SignInInvitation({ back }: { back: string }) {
   if ((await getVisitor()) !== 'guest') {
@@ -11,7 +11,7 @@ export async function SignInInvitation({ back }: { back: string }) {
   }
 
   return (
-    <div className="mt-5.5 flex max-w-[620px] flex-wrap items-center gap-x-6 gap-y-4 rounded-card border-3 border-ink bg-lamp px-6 py-5.5 shadow-panel">
+    <div className="mt-5.5 flex max-w-[620px] flex-wrap items-center gap-x-6 gap-y-4 rounded-card border border-line bg-sand px-6 py-5.5 shadow-cover">
       <div
         aria-hidden="true"
         className="grid flex-none justify-items-start gap-1.5"
@@ -24,7 +24,7 @@ export async function SignInInvitation({ back }: { back: string }) {
       </p>
       {/* Not Links: someone who signed in in another tab has to get a new header too. */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-        <a href={signInPath(back)} className={redButtonClass}>
+        <a href={signInPath(back)} className={buttonClass}>
           Prijavi se
         </a>
         <a

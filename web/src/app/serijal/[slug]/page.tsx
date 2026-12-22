@@ -35,7 +35,7 @@ export default async function SeriesPage({
       <SeriesHeader series={series} />
       <Container className="flex flex-wrap items-start gap-x-14 gap-y-10 pt-8 pb-14">
         <section className="min-w-0 flex-[999_1_min(100%,560px)]">
-          <h2 className="mb-5 font-title text-[clamp(26px,3vw,36px)] leading-tight">
+          <h2 className="mb-5 font-extrabold text-[clamp(26px,3vw,36px)] leading-tight">
             Izdanja
           </h2>
           {editions.length > 0 ? (
@@ -44,7 +44,7 @@ export default async function SeriesPage({
             <p>U katalogu još nema izdanja ovog serijala.</p>
           )}
         </section>
-        <dl className="grid flex-[1_1_290px] gap-3 rounded-card border-3 border-ink bg-powder p-6">
+        <dl className="grid flex-[1_1_290px] gap-3 rounded-card border border-line bg-sand p-6">
           <Fact label="Izdavač">
             <Link href={`/izdavac/${publisher.slug}`}>{publisher.name}</Link>
           </Fact>

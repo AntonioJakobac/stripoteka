@@ -53,7 +53,8 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 
 - Stilovi se pišu kroz Tailwind klase. Boje, fontovi, uglovi i senke su u `src/app/globals.css`, prema `../dizajn/stilovi.json`.
 - Podrazumevane Tailwind boje su isključene. Boja koje nema u dizajnu se ne dodaje bez pitanja.
-- Korice i kadrovi stripa imaju oštre uglove, dugmad i polja su zaobljena do kraja (`rounded-full`).
+- Korice i kadrovi stripa imaju oštre uglove, a dugmad i polja `rounded-control`. Linije su 1 px (`border-line`, a za polja `border-field`).
+- Klase za dugmad su u `src/components/button-class.ts`. Žuta (`lamp`) je samo za ocene, a crvena (`red`) samo za greške i brisanje.
 - Korica se crta samo kroz `Cover`, koji sam stavi praznu koricu kad slike nema ili ne može da se učita. `next/image` se za korice ne koristi, jer pamti kopije i kad izgubimo dozvolu.
 - Najmanja visina dugmeta je 44 px.
 - Izgled ekrana je u `../dizajn/prototip/`.

@@ -4,28 +4,30 @@
 /* Values come from dizajn/stilovi.json. The default Tailwind palette is off, so only these colors exist. */
 @theme {
   --color-*: initial;
-  --color-ink: #1c1730;
-  --color-lamp: #ffc52e;
-  --color-armchair: #cf3321;
-  --color-armchair-dark: #9f2113;
-  --color-petrol: #0e6a73;
-  --color-powder: #f6a8a0;
+  --color-ink: #20272a;
+  --color-petrol: #0b5e67;
+  --color-petrol-dark: #0b4f57;
+  --color-paper: #fbf9f4;
+  --color-sand: #eee9dd;
+  --color-white: #ffffff;
+  --color-lamp: #e0a21b;
+  --color-red: #a3271b;
   --color-walnut: #b8622b;
   --color-walnut-dark: #6b3218;
-  --color-sky: #8ccbc8;
-  --color-paper: #f4eedf;
-  --color-white: #ffffff;
+  --color-line: #e0dace;
+  --color-field: #8a8678;
 
-  --font-title: 'Dela Gothic One', sans-serif;
+  --font-logo: 'Dela Gothic One', sans-serif;
   --font-sans: 'Sofia Sans', sans-serif;
   --font-spine: 'Sofia Sans Condensed', sans-serif;
 
-  --radius-card: 18px;
-  --radius-row: 16px;
-  --radius-bubble: 26px;
+  --radius-control: 10px;
+  --radius-row: 12px;
+  --radius-card: 14px;
+  --radius-bubble: 18px;
 
-  --shadow-panel: 8px 8px 0 #1c1730;
-  --shadow-button: 4px 4px 0 #1c1730;
+  --shadow-cover: 0 1px 2px #20272a40, 0 10px 22px -8px #20272a66;
+  --shadow-card: 0 2px 10px -4px #20272a33;
 }
 
 @layer base {
@@ -33,16 +35,6 @@
     text-decoration: underline;
   }
   main a:hover {
-    color: var(--color-armchair-dark);
+    color: var(--color-petrol);
   }
-}
-
-@utility dots-sky {
-  background: radial-gradient(circle, #6fb5b2 30%, transparent 32%) 0 0 / 16px
-    16px var(--color-sky);
-}
-
-@utility dots-armchair {
-  background: radial-gradient(circle, #bc2c1b 24%, transparent 26%) 0 0 / 14px
-    14px var(--color-armchair);
 }

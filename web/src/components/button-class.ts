@@ -1,11 +1,12 @@
 const shape =
-  'inline-block min-h-11 rounded-full border-3 border-ink px-5 leading-[42px] font-extrabold no-underline transition-[translate,box-shadow] duration-100 enabled:cursor-pointer motion-reduce:transition-none';
+  'inline-block min-h-11 rounded-control border px-5 leading-[46px] font-extrabold no-underline transition-[filter] duration-150 enabled:cursor-pointer not-disabled:hover:brightness-108 not-disabled:active:brightness-94 disabled:opacity-60 motion-reduce:transition-none';
 
-const press =
-  'not-disabled:hover:-translate-0.5 not-disabled:active:translate-1 not-disabled:active:shadow-none disabled:opacity-60 disabled:shadow-none';
+export const buttonClass = `${shape} border-petrol bg-petrol text-white hover:text-white`;
 
-export const buttonClass = `${shape} ${press} bg-ink text-lamp shadow-[4px_4px_0_var(--color-armchair)] hover:text-lamp`;
+export const whiteButtonClass = `${shape} border-field bg-white text-ink hover:text-ink`;
 
-export const whiteButtonClass = `${shape} ${press} bg-white text-ink shadow-button hover:text-ink`;
+/** Only for the button that really deletes something. */
+export const redButtonClass = `${shape} border-red bg-red text-white hover:text-white`;
 
-export const redButtonClass = `${shape} ${press} bg-armchair text-white shadow-button hover:text-white`;
+/** On the dark header. */
+export const headerButtonClass = `${shape} border-white bg-white text-petrol-dark hover:text-petrol-dark`;
