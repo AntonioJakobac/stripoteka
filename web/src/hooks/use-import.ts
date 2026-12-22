@@ -1,3 +1,4 @@
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { CATALOG_STATUS_CODES, formErrorsFrom } from '@/lib/form-errors';
 import { type ImportProblem, importProblemsFrom } from '@/lib/import-problems';
@@ -33,6 +34,7 @@ export function useImport() {
   const [step, setStep] = useState<ImportStep>({ kind: 'empty' });
   const { mutateAsync: preview } = usePreviewImport();
   const { mutateAsync: save } = useSaveImport();
+  const router = useRouter();
 
   const check = async (file: File) => {
     setStep({ kind: 'checking', file });
@@ -71,6 +73,8 @@ export function useImport() {
     try {
       const { fingerprint } = shown;
       setStep({ kind: 'done', result: await save({ file, fingerprint }) });
+      // Otherwise the back button shows the list without the new comics.
+      router.refresh();
     } catch (error) {
       const problems = importProblemsFrom(error, placeWordsFor(file.name));
       const code = codeOf(error);

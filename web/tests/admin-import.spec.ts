@@ -184,6 +184,23 @@ test.describe('a good file', () => {
     expect(await found(page)).toBe(2);
   });
 
+  test('rule 25: going back shows the list with the imported comics', async ({
+    page,
+  }) => {
+    await page.goto('/admin');
+    await expect(ownRow(page, id)).toHaveCount(0);
+    await main(page).getByRole('link', { name: 'Masovni uvoz' }).click();
+    await expectTitle(page, 'Masovni uvoz');
+    const { input, confirm, done } = parts(page);
+    await input.setInputFiles(csv(comics(1)));
+    await confirm.click();
+    await expect(done).toBeVisible();
+
+    await page.goBack();
+    await expect(page).toHaveURL('/admin');
+    await expect(ownRow(page, id)).toHaveCount(1);
+  });
+
   test('rules 18, 19 and 20: shows changes, stories and similar names', async ({
     page,
   }) => {
