@@ -284,7 +284,7 @@
    "x": 8160,
    "y": 8515,
    "w": 390,
-   "h": 2102,
+   "h": 2152,
    "title": "Na telefonu: stripovi, strana 2",
    "is_interactive": true
   },
@@ -389,8 +389,8 @@
    "x": 0,
    "y": 17260,
    "w": 1280,
-   "h": 500,
-   "title": "Masovni uvoz",
+   "h": 1004,
+   "title": "Urednik: masovni uvoz",
    "expand": "fill",
    "is_interactive": true
   },
@@ -419,6 +419,48 @@
    "h": 1543,
    "title": "Izdavač za urednika",
    "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminUvozPregled.dc.html": {
+   "x": 1360,
+   "y": 17260,
+   "w": 1280,
+   "h": 3420,
+   "title": "Urednik: uvoz, pregled pre uvoza",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminUvozGreske.dc.html": {
+   "x": 2720,
+   "y": 17260,
+   "w": 1280,
+   "h": 1404,
+   "title": "Urednik: uvoz, greške po redovima",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AdminUvozPoruke.dc.html": {
+   "x": 4080,
+   "y": 17260,
+   "w": 1280,
+   "h": 1416,
+   "title": "Urednik: poruke pri uvozu",
+   "expand": "fill"
+  },
+  "TelAdminUvozPregled.dc.html": {
+   "x": 5440,
+   "y": 17260,
+   "w": 390,
+   "h": 5124,
+   "title": "Na telefonu: pregled pre uvoza",
+   "is_interactive": true
+  },
+  "TelAdminUvozGreske.dc.html": {
+   "x": 5910,
+   "y": 17260,
+   "w": 390,
+   "h": 2150,
+   "title": "Na telefonu: uvoz, greške",
    "is_interactive": true
   }
  },
@@ -469,6 +511,11 @@
   "AdminPoruke.dc.html",
   "TelAdminForma.dc.html",
   "AdminKasnije.dc.html",
+  "AdminUvozPregled.dc.html",
+  "AdminUvozGreske.dc.html",
+  "AdminUvozPoruke.dc.html",
+  "TelAdminUvozPregled.dc.html",
+  "TelAdminUvozGreske.dc.html",
   "StripUrednik.dc.html",
   "SerijalUrednik.dc.html",
   "IzdavacUrednik.dc.html"
@@ -526,7 +573,7 @@
   "kasnije": {
    "x": 0,
    "y": 16960,
-   "text": "Kasnije: masovni uvoz",
+   "text": "Urednik: masovni uvoz",
    "kind": "title1",
    "maxW": 1840
   }

@@ -11,35 +11,35 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
-.dugme{transition:transform .12s,box-shadow .12s}
-.dugme:hover{transform:translate(-2px,-2px)}
-.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme{transition:background-color .15s,filter .15s}
+.dugme:hover{filter:brightness(1.08)}
+.dugme:active{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){.dugme{transition:none}}
-a{color:#1C1730}a:hover{color:#9F2113}
+a{color:#20272A}a:hover{color:#0B5E67}
 @media(prefers-reduced-motion:no-preference){.hr{transition:transform .18s}}
 .hr:hover{transform:translateY(-8px)!important}
 </style>
 </helmet>
-<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
+<div style="background: #FBF9F4; color: #20272A; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
 <dc-import name="Zaglavlje" active="police" hint-size="100%,76px"></dc-import>
 <main>
-<div style="background: #F6A8A0; border-bottom: 3px solid #1C1730">
+<div style="background: #EEE9DD; border-bottom: 1px solid #E0DACE; color: #20272A">
 <section style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 44px max(16px, 4%) 24px; display: flex; flex-wrap: wrap; align-items: end; gap: 22px 40px">
-<div style="flex: 1 1 340px; min-width: 0"><h1 style="margin: 0 0 6px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08">Moje police</h1><p aria-live="polite" style="margin: 0; font-size: 18px">{{ opis }}</p></div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ tabovi }}" as="t" hint-placeholder-count="3"><button type="button" class="dugme" onClick="{{ t.klik }}" aria-pressed="{{ t.on }}" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 17px; min-height: 52px; padding: 0 18px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; background: {{ t.bg }}; color: {{ t.ink }}; cursor: pointer">{{ t.n }}</button></sc-for></div>
+<div style="flex: 1 1 340px; min-width: 0"><h1 style="margin: 0 0 6px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 54px); line-height: 1.08">Moje police</h1><p aria-live="polite" style="margin: 0; font-size: 18px">{{ opis }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><sc-for list="{{ tabovi }}" as="t" hint-placeholder-count="3"><button type="button" class="dugme" onClick="{{ t.klik }}" aria-pressed="{{ t.on }}" style="font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; min-height: 52px; padding: 0 18px; border: 1px solid #8A8678; border-radius: 10px; background: {{ t.bg }}; color: {{ t.ink }}; cursor: pointer; font-weight: 800">{{ t.n }}</button></sc-for></div>
 </section>
 <sc-if value="{{ hrbati }}" hint-placeholder-val="{{ true }}"><section style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 0 max(16px, 4%) 48px">
-<sc-for list="{{ police }}" as="p" hint-placeholder-count="4"><div style="overflow-x: auto; scrollbar-width: thin; scrollbar-color: #1C1730 transparent; margin-top: 26px"><div style="min-width: max-content">
+<sc-for list="{{ police }}" as="p" hint-placeholder-count="4"><div style="overflow-x: auto; scrollbar-width: thin; scrollbar-color: #20272A transparent; margin-top: 26px"><div style="min-width: max-content">
 <div style="display: flex; align-items: flex-end; gap: 26px; padding: 0 18px; height: 236px"><sc-for list="{{ p.s }}" as="s" hint-placeholder-count="2"><div role="group" aria-label="{{ s.ime }}" style="display: flex; align-items: flex-end"><sc-for list="{{ s.b }}" as="b" hint-placeholder-count="12"><a class="hr" href="{{ b.href }}" aria-label="{{ b.t }} {{ b.n }}, {{ b.st }}" style="flex: none; width: {{ b.w }}; height: {{ b.h }}; box-sizing: border-box; border: 2px {{ b.line }} {{ b.rub }}; margin-left: -2px; background: {{ b.bg }}; color: {{ b.ink }}; transform: {{ b.tr }}; opacity: {{ b.op }}; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 16px 0 6px; overflow: hidden"><span style="flex: 1; min-height: 0; writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 19px; line-height: 1; white-space: nowrap">{{ b.ime }}</span><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="flex: none; margin-bottom: 8px; opacity: {{ b.vidi }}"><path fill="currentColor" fill-rule="evenodd" d="{{ b.d }}"></path></svg><span style="font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 18px; line-height: 1">{{ b.n }}</span></a></sc-for></div></sc-for><sc-if value="{{ p.o }}" hint-placeholder-val="{{ true }}"><span style="width: {{ p.w }}; flex: none; margin-left: auto"><dc-import name="Sitnica" sta="{{ p.o }}" hint-size="110px,90px"></dc-import></span></sc-if></div>
-<div aria-hidden="true" style="height: 20px; background: #B8622B; border: 3px solid #1C1730; box-shadow: 0 9px 0 #1C1730; margin-bottom: 9px"></div>
+<div aria-hidden="true" style="height: 20px; background: #B8622B; border: 1px solid #E0DACE; margin-bottom: 9px"></div>
 </div></div></sc-for>
 <p style="margin: 26px 0 0; font-weight: 700">Isprekidan hrbat je rupa na polici: broj koji {{ rupa }}.</p>
 </section></sc-if>
-<sc-if value="{{ zelje }}" hint-placeholder-val="{{ false }}"><section style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 16px max(16px, 4%) 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 24px"><sc-for list="{{ lista }}" as="z" hint-placeholder-count="6"><a href="Strip.dc.html" style="text-decoration: none"><span style="display: block; box-shadow: 6px 6px 0 #1C1730"><dc-import name="Korica" art="{{ z.art }}" hint-size="100%,220px"></dc-import></span><b style="display: block; margin-top: 16px; line-height: 1.25">{{ z.t }}</b></a></sc-for></section></sc-if>
+<sc-if value="{{ zelje }}" hint-placeholder-val="{{ false }}"><section style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 16px max(16px, 4%) 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 24px"><sc-for list="{{ lista }}" as="z" hint-placeholder-count="6"><a href="Strip.dc.html" style="text-decoration: none"><span style="display: block; box-shadow: 0 1px 2px #20272A40, 0 10px 22px -8px #20272A66"><dc-import name="Korica" art="{{ z.art }}" hint-size="100%,220px"></dc-import></span><b style="display: block; margin-top: 16px; line-height: 1.25">{{ z.t }}</b></a></sc-for></section></sc-if>
 </div>
-<section style="background: #FFC52E; border-bottom: 3px solid #1C1730"><div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 40px max(16px, 4%) 48px">
-<h2 style="margin: 0 0 20px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15">Najbliže celoj slici</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 48px"><sc-for list="{{ blizu }}" as="b" hint-placeholder-count="3"><div><div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 800"><span>{{ b.t }}</span><span>{{ b.x }}</span></div><div style="height: 26px; box-sizing: border-box; border: 3px solid #1C1730; background: #F4EEDF; margin-top: 6px"><div style="height: 100%; width: {{ b.w }}; background: #0E6A73"></div></div></div></sc-for></div>
+<section style="background: #EEE9DD; border-bottom: 1px solid #E0DACE; color: #20272A"><div style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 40px max(16px, 4%) 48px">
+<h2 style="margin: 0 0 20px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15">Najbliže celoj slici</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 48px"><sc-for list="{{ blizu }}" as="b" hint-placeholder-count="3"><div><div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 800"><span>{{ b.t }}</span><span>{{ b.x }}</span></div><div style="height: 26px; box-sizing: border-box; border: 1px solid #E0DACE; background: #FBF9F4; margin-top: 6px; color: #20272A"><div style="height: 100%; width: {{ b.w }}; background: #0B5E67"></div></div></div></sc-for></div>
 </div></section>
 </main>
 <dc-import name="Podnozje" hint-size="100%,150px"></dc-import>
@@ -65,7 +65,7 @@ const hrbat = (s, n, on, linija, strana, k) => ({ n, t: s[0], ime: on ? s[0] : '
 const lista = [['bura', 'Kapetan Bura 5'], ['bura', 'Kapetan Bura 9'], ['magla', 'Inspektor Magla 4'], ['orbita', 'Orbita 9, broj 6'], ['potok', 'Crni Potok 8'], ['ponoc', 'Ponoćna smena 6'], ['tranzistor', 'Tranzistor 1'], ['dvojka', 'Dvojka ne staje 2']].map(([art, t]) => ({ art, t }));
 const red = s => ({ ime: s[0], b: Array.from({ length: s[1] }, (_, i) => { const n = i + 1; return hrbat(s, n, !s[2].includes(n) && (tab === 'imam' || !s[3].includes(n)), '#1C1730', 'Strip', 1); }) });
 return {
-tabovi: [['imam', 'Imam ' + ima], ['procitano', 'Pročitano ' + cit], ['zelim', 'Želim ' + lista.length]].map(([k, n]) => ({ n, on: k === tab ? 'true' : 'false', bg: k === tab ? '#1C1730' : '#F4EEDF', ink: k === tab ? '#FFC52E' : '#1C1730', klik: () => this.setState({ tab: k }) })),
+tabovi: [['imam', 'Imam ' + ima], ['procitano', 'Pročitano ' + cit], ['zelim', 'Želim ' + lista.length]].map(([k, n]) => ({ n, on: k === tab ? 'true' : 'false', bg: k === tab ? '#0B5E67' : '#F4EEDF', ink: k === tab ? '#FFFFFF' : '#1C1730', klik: () => this.setState({ tab: k }) })),
 opis: { imam: ima + ' stripova iz ' + S.length + ' serijala.', procitano: 'Na čitanje čeka još ' + (ima - cit) + '.', zelim: 'Spisak za sajam, striparnicu i buvljak.' }[tab],
 hrbati: tab !== 'zelim', zelje: tab === 'zelim', lista, rupa: tab === 'imam' ? 'ti fali' : 'nemaš ili još nije pročitan',
 police: [[[0], '', ''], [[1, 2], 'kaktus', '62px'], [[3, 4], 'brod', '128px'], [[5, 6, 7], 'kafa', '118px']].map(([r, o, w]) => ({ s: r.map(i => red(S[i])), o, w })),

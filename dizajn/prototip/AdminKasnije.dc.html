@@ -2,7 +2,7 @@
 <html lang="sr-Latn">
 <head>
 <meta charset="utf-8">
-<title>Kasnije: masovni uvoz</title>
+<title>Urednik: masovni uvoz</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -11,43 +11,154 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
-.dugme{transition:transform .12s,box-shadow .12s}
-.dugme:hover{transform:translate(-2px,-2px)}
-.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme{transition:background-color .15s,filter .15s}
+.dugme:hover{filter:brightness(1.08)}
+.dugme:active{filter:brightness(.94)}
 .dugme:disabled{opacity:.6;transform:none;box-shadow:none!important;cursor:not-allowed!important}
 @media(prefers-reduced-motion:reduce){.dugme{transition:none}}
-a{color:#1C1730}a:hover{color:#9F2113}
-.polje:focus{outline:3px solid #FFC52E;outline-offset:2px}
+a{color:#20272A}a:hover{color:#0B5E67}
+.polje:focus{outline:3px solid #0B5E67;outline-offset:2px}
 .skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.izbor:focus-within{outline:3px solid #FFC52E;outline-offset:2px}
+.izbor:focus-within{outline:3px solid #0B5E67;outline-offset:2px}
 .javi:empty{display:none}
+.zona:focus-within{outline:3px solid #20272A;outline-offset:3px;border-style:solid!important}
+.fokus:focus-visible{outline:3px solid #20272A;outline-offset:3px}
+.spisak>li:last-child{border-bottom:0!important}
+.vrti{animation:vrti 1s linear infinite}
+@keyframes vrti{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vrti{animation:none}}
 </style>
 </helmet>
-<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip; padding: 48px max(16px, 4%)">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><h1 style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; overflow-wrap: anywhere">Masovni uvoz</h1><span style="display: inline-block; font-weight: 800; line-height: 30px; padding: 0 14px; border: 3px solid #1C1730; border-radius: 999px; background: #FFC52E; transform: rotate(-3deg)">kasnije</span></div>
-<p style="margin: 10px 0 32px; max-width: 70ch">Ovo se još ne prikazuje. Dolazi sa funkcijom „Admin: masovni uvoz“.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px">
-<section aria-labelledby="uvoz-naslov" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; background: #FFC52E; border: 3px solid #1C1730; border-radius: 18px; box-shadow: 8px 8px 0 #1C1730; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px 32px">
-<div style="flex: 1 1 340px; min-width: 0">
-<h2 id="uvoz-naslov" style="margin: 0 0 6px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 24px; line-height: 1.2">Učitaj fajl</h2>
-<p style="margin: 0 0 14px">Učitaj više stripova odjednom iz CSV ili JSON fajla. Pre upisa vidiš pregled i greške po redovima, ništa se ne čuva bez tvoje potvrde.</p>
-<p style="margin: 0 0 8px; font-weight: 800">Kolone koje fajl mora da ima</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ kolone }}" as="k" hint-placeholder-count="8"><code style="font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 16px; line-height: 30px; padding: 0 12px; border: 2px solid #1C1730; border-radius: 999px; background: #F4EEDF">{{ k }}</code></sc-for></div>
-<p style="margin: 14px 0 0; font-size: 15px">Više autora u jednoj ćeliji: <b>Vesna Murat (scenario); Damir Lukin (crtež)</b>. Preuzmi primer: <a href="#" style="font-weight: 800">CSV</a> ili <a href="#" style="font-weight: 800">JSON</a>.</p>
+<div onDragOver="{{ stop }}" onDrop="{{ stop }}" style="background: #FBF9F4; color: #20272A; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
+<dc-import name="Zaglavlje" active="urednik" hint-size="100%,76px"></dc-import>
+<dc-import name="AdminMeni" active="stripovi" hint-size="100%,71px"></dc-import>
+<main style="max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 36px max(16px, 4%) 64px">
+<p style="margin: 0 0 2px; font-weight: 700"><a href="AdminSpisak.dc.html">Stripovi</a> / masovni uvoz</p>
+<h1 style="margin: 0; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; overflow-wrap: anywhere">Masovni uvoz</h1>
+<p style="margin: 12px 0 24px; max-width: 70ch">Iz jednog CSV ili JSON fajla unesi ili izmeni mnogo stripova odjednom. Pre upisa vidiš šta će se desiti.</p>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px">
+<label class="zona" onDragOver="{{ stop }}" onDrop="{{ pusten }}" style="min-height: 200px; box-sizing: border-box; border: 1px dashed #8A8678; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; cursor: {{ kursor }}; opacity: {{ providno }}; color: #20272A"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#20272A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg><span style="font-weight: 800; overflow-wrap: anywhere">{{ zonaTekst }}</span><span class="dugme" style="display: inline-block; background: #0B5E67; color: #FFFFFF; font-weight: 800; padding: 0 20px; line-height: 44px; border-radius: 10px">{{ izaberi }}</span><input type="file" accept=".csv,.json,text/csv,application/json" disabled="{{ zauzeto }}" onChange="{{ izabran }}" class="skriveno"></label>
+<p role="alert" class="javi" style="margin: 0 0 0 22px; font-size: 15px; font-weight: 700; color: #A3271B">{{ klijent }}</p>
 </div>
-<label style="flex: 1 1 300px; min-width: 0; min-height: 200px; box-sizing: border-box; border: 3px dashed #1C1730; border-radius: 18px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; cursor: pointer"><svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1C1730" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 13h8M8 17h5"></path></svg><span style="font-weight: 800">{{ uvozFajl }}</span><span class="dugme" style="display: inline-block; background: #1C1730; color: #FFC52E; font-weight: 800; padding: 0 20px; line-height: 42px; border-radius: 999px; box-shadow: 4px 4px 0 #CF3321">Izaberi fajl</span><input type="file" accept=".csv,.json,text/csv,application/json" onChange="{{ uvozIzabran }}" class="skriveno"></label>
-</section>
-</div></div>
+<details open="{{ pomoc }}" style="flex: 999 1 420px; min-width: 0; box-sizing: border-box; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; padding: 0 24px; color: #20272A">
+<summary class="fokus" style="min-height: 52px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6" fill="none" stroke="#20272A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>Kako izgleda fajl</summary>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 4px 0 24px">
+<p style="margin: 0">CSV ili JSON, do 2 MB i 1000 stripova, u zapisu UTF-8. Jedan red je jedan strip.</p>
+<div><p style="margin: 0 0 8px; font-weight: 800">Kolone, ovim redom</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ kolone }}" as="k" hint-placeholder-count="8"><code style="font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 16px; line-height: 28px; padding: 0 12px; border: 1px solid #8A8678; border-radius: 10px; background: {{ k.bg }}">{{ k.n }}</code></sc-for></div><p style="margin: 8px 0 0; font-size: 15px">Obavezne su izdavac, serijal i naslov. Ostale smeju da fale.</p></div>
+<div><p style="margin: 0 0 8px; font-weight: 800">Autori, svi u jednoj ćeliji</p><code style="display: block; box-sizing: border-box; background: #FBF9F4; border: 1px solid #E0DACE; border-radius: 12px; padding: 10px 16px; font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 17px; overflow-wrap: anywhere; color: #20272A">Vesna Murat:scenario|Damir Lukin:crtež</code><p style="margin: 8px 0 0; font-size: 15px">Uloge su scenario, crtež i boja. Osoba sa dve uloge piše se dva puta.</p></div>
+<p style="margin: 0">Kolonu <b>delo</b> popuni samo kad povezuješ više izdanja iste priče.</p>
+<p style="margin: 0">Postojeći strip se prepoznaje po izdavaču, serijalu i broju. Prazna ćelija kod njega ne menja ništa.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 16px"><a href="stripoteka-primer.csv" download="stripoteka-primer.csv" class="dugme" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 0 20px; border: 1px solid #8A8678; border-radius: 10px; background: #EEE9DD; color: #20272A; font-weight: 800; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20272A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"></path></svg>Primer CSV</a><a href="stripoteka-primer.json" download="stripoteka-primer.json" class="dugme" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 0 20px; border: 1px solid #8A8678; border-radius: 10px; background: #EEE9DD; color: #20272A; font-weight: 800; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#20272A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v9M4 7l4 4 4-4M2 14h12"></path></svg>Primer JSON</a></div>
+</div>
+</details>
+</div>
+
+<div aria-live="polite"><sc-if value="{{ proverava }}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0 0; display: flex; align-items: center; gap: 12px; border: 1px solid #E0DACE; border-radius: 12px; background: #fff; padding: 12px 20px; font-weight: 800; color: #20272A"><svg aria-hidden="true" class="vrti" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="3.5"><circle cx="12" cy="12" r="9" stroke="#FBF9F4"></circle><path d="M12 3a9 9 0 0 1 9 9" stroke="#20272A" stroke-linecap="round"></path></svg>Proveravam fajl…</p></sc-if><sc-if value="{{ gotovo }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="gotovo-naslov" style="margin-top: 24px; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; box-shadow: 0 1px 2px #20272A40, 0 10px 22px -8px #20272A66; padding: 24px; color: #20272A"><h2 id="gotovo-naslov" style="margin: 0 0 6px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2; color: #0B5E67">Uvoz je gotov.</h2><p style="margin: 0 0 16px">Novi stripovi: <b>{{ uvezeno.novi }}</b>. Izmenjeni: <b>{{ uvezeno.izmenjeni }}</b>.</p><a href="AdminSpisak.dc.html" class="dugme" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 20px; border: 1px solid #0B5E67; border-radius: 10px; background: #0B5E67; color: #FFFFFF; font-weight: 800; text-decoration: none">Spisak stripova</a></section></sc-if></div>
+
+<div role="alert" class="javi"><sc-if value="{{ greskaPotvrde }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border: 2px solid #A3271B; border-radius: 12px; background: #fff; padding: 12px 20px; color: #20272A"><p style="margin: 0; flex: 1 1 280px; font-weight: 700; color: #A3271B">{{ greskaTekst }}</p><button type="button" class="dugme" onClick="{{ ponovo }}" style="min-height: 48px; padding: 0 20px; border: 1px solid #8A8678; border-radius: 10px; background: #fff; color: #20272A; font: inherit; font-weight: 800; cursor: pointer">Proveri ponovo</button></div></sc-if><sc-if value="{{ ulogaGreska }}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0 0; border: 2px solid #A3271B; border-radius: 12px; background: #fff; padding: 12px 20px; font-weight: 700; color: #A3271B">{{ ulogaTekst }}</p></sc-if><sc-if value="{{ fajlGreska }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 24px; border: 2px solid #A3271B; border-radius: 12px; background: #fff; padding: 12px 20px; color: #A3271B"><ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-weight: 700"><sc-for list="{{ fajlGreske }}" as="g" hint-placeholder-count="3"><li style="overflow-wrap: anywhere">{{ g }}</li></sc-for></ul><p style="margin: 8px 0 0; color: #20272A">Ispravi fajl i izaberi ga ponovo.</p></div></sc-if></div>
+
+<sc-if value="{{ pregled }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="pregled-naslov" style="margin-top: 32px; background: #EEE9DD; border: 1px solid #E0DACE; border-radius: 14px; box-shadow: 0 1px 2px #20272A40, 0 10px 22px -8px #20272A66; padding: 24px; color: #20272A">
+<h2 id="pregled-naslov" style="margin: 0; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2">Pregled pre uvoza</h2>
+<p style="margin: 4px 0 16px; overflow-wrap: anywhere">Fajl: <b>{{ fajl }}</b></p>
+<dl style="margin: 0 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px"><sc-for list="{{ brojevi }}" as="b" hint-placeholder-count="3"><div style="background: #fff; border: 1px solid #E0DACE; border-radius: 12px; padding: 12px 18px; color: #20272A"><dt style="font-weight: 800">{{ b.n }}</dt><dd style="margin: 0; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 36px; line-height: 1.1; font-variant-numeric: tabular-nums; font-weight: 800">{{ b.v }}</dd></div></sc-for></dl>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><button type="button" class="dugme" onClick="{{ uvezi }}" disabled="{{ uvozi }}" style="min-height: 56px; padding: 0 32px; border: 1px solid #0B5E67; border-radius: 10px; background: #0B5E67; color: #FFFFFF; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 18px; cursor: pointer">Uvezi</button><p aria-live="polite" style="margin: 0; flex: 1 1 260px; font-weight: {{ tezina }}">{{ uvoziTekst }}</p></div>
+</section></sc-if>
+
+<sc-if value="{{ nista }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="nista-naslov" style="margin-top: 32px; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; box-shadow: 0 1px 2px #20272A40, 0 10px 22px -8px #20272A66; padding: 24px; color: #20272A"><h2 id="nista-naslov" style="margin: 0 0 4px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2">Sve iz ovog fajla je već u katalogu.</h2><p style="margin: 0; overflow-wrap: anywhere">Fajl: <b>{{ fajl }}</b></p></section></sc-if>
+
+<sc-if value="{{ imaNovo }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="novo-naslov" style="margin-top: 32px">
+<h2 id="novo-naslov" style="margin: 0 0 6px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2">Novo u katalogu</h2>
+<p style="margin: 0 0 16px">Proveri da nema greške u kucanju.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: start"><sc-for list="{{ novo }}" as="g" hint-placeholder-count="3"><div style="min-width: 0; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; padding: 20px 24px; color: #20272A"><h3 style="margin: 0 0 10px; font-size: 19px; font-weight: 800; line-height: 1.3">{{ g.n }}</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px"><sc-for list="{{ g.stavke }}" as="x" hint-placeholder-count="2"><li style="overflow-wrap: anywhere"><b>{{ x.n }}</b><sc-if value="{{ x.imaPod }}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 15px">{{ x.pod }}</span></sc-if><sc-if value="{{ x.lici }}" hint-placeholder-val="{{ false }}"><span style="display: block; width: fit-content; margin-top: 4px; background: #EEE9DD; border: 1px solid #8A8678; border-radius: 10px; padding: 0 12px; font-size: 15px; font-weight: 800; color: #20272A">Liči na: {{ x.na }}</span></sc-if></li></sc-for></ul></div></sc-for></div>
+</section></sc-if>
+
+<sc-if value="{{ imaDela }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="delo-naslov" style="margin-top: 32px">
+<h2 id="delo-naslov" style="margin: 0 0 12px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2">Delo</h2>
+<ul class="spisak" style="list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; overflow: clip; color: #20272A"><sc-for list="{{ dela }}" as="d" hint-placeholder-count="5"><li style="padding: 12px 20px; border-bottom: 1px solid #FFFFFF59; overflow-wrap: anywhere"><p style="margin: 0"><span style="display: inline-block; margin-right: 8px; padding: 0 10px; border: 1px solid #8A8678; border-radius: 10px; background: #EEE9DD; font-size: 15px; font-weight: 800; line-height: 24px; white-space: nowrap; color: #20272A">{{ d.rb }}</span><b>{{ d.strip }}</b></p><p style="margin: 2px 0 0">{{ d.poruka }}</p></li></sc-for></ul>
+</section></sc-if>
+
+<sc-if value="{{ imaIzmenjene }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="izmenjeni-naslov" style="margin-top: 32px">
+<h2 id="izmenjeni-naslov" style="margin: 0 0 12px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2">Izmenjeni stripovi</h2>
+<ul class="spisak" style="list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; overflow: clip; color: #20272A"><sc-for list="{{ izmenjeni }}" as="r" hint-placeholder-count="3"><li style="padding: 14px 20px; border-bottom: 1px solid #FFFFFF59; overflow-wrap: anywhere"><p style="margin: 0"><span style="display: inline-block; margin-right: 8px; padding: 0 10px; border: 1px solid #8A8678; border-radius: 10px; background: #EEE9DD; font-size: 15px; font-weight: 800; line-height: 24px; white-space: nowrap; color: #20272A">{{ r.rb }}</span><b>{{ r.strip }}</b></p><p style="margin: 0; font-size: 15px">{{ r.izdavac }}</p>
+<dl style="margin: 10px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px"><sc-for list="{{ r.izmene }}" as="z" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px"><dt style="flex: 0 0 120px; font-weight: 800">{{ z.polje }}</dt><dd style="margin: 0; flex: 1 1 260px; min-width: 0"><del style="text-decoration-thickness: 2px; font-style: {{ z.stil }}"><span class="skriveno">staro: </span>{{ z.staro }}</del> <span aria-hidden="true" style="font-weight: 800; padding: 0 4px">→</span> <ins style="text-decoration: none; font-weight: 800; background: #EEE9DD; border-radius: 6px; padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; color: #20272A"><span class="skriveno">novo: </span>{{ z.novo }}</ins></dd></div></sc-for></dl></li></sc-for></ul>
+<sc-if value="{{ viseIzmenjenih }}" hint-placeholder-val="{{ false }}"><button type="button" class="dugme" onClick="{{ josIzmenjenih }}" style="margin-top: 16px; min-height: 48px; padding: 0 20px; border: 1px solid #8A8678; border-radius: 10px; background: #fff; color: #20272A; font: inherit; font-weight: 800; cursor: pointer">Prikaži još</button></sc-if>
+</section></sc-if>
+
+<sc-if value="{{ imaNove }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="novi-naslov" style="margin-top: 32px">
+<h2 id="novi-naslov" style="margin: 0 0 12px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2">Novi stripovi</h2>
+<ul class="spisak" style="list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; overflow: clip; color: #20272A"><sc-for list="{{ novi }}" as="r" hint-placeholder-count="10"><li style="padding: 10px 20px; border-bottom: 1px solid #FFFFFF59; overflow-wrap: anywhere"><p style="margin: 0"><span style="display: inline-block; margin-right: 8px; padding: 0 10px; border: 1px solid #8A8678; border-radius: 10px; background: #EEE9DD; font-size: 15px; font-weight: 800; line-height: 24px; white-space: nowrap; color: #20272A">{{ r.rb }}</span><b>{{ r.strip }}</b></p><p style="margin: 0; font-size: 15px">{{ r.podaci }}</p></li></sc-for></ul>
+<sc-if value="{{ viseNovih }}" hint-placeholder-val="{{ false }}"><button type="button" class="dugme" onClick="{{ josNovih }}" style="margin-top: 16px; min-height: 48px; padding: 0 20px; border: 1px solid #8A8678; border-radius: 10px; background: #fff; color: #20272A; font: inherit; font-weight: 800; cursor: pointer">Prikaži još</button></sc-if>
+</section></sc-if>
+
+<sc-if value="{{ greske }}" hint-placeholder-val="{{ false }}"><section aria-labelledby="greske-naslov" style="margin-top: 32px">
+<h2 id="greske-naslov" style="margin: 0 0 6px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.2; color: #A3271B">Greške u fajlu</h2>
+<p style="margin: 0 0 16px; max-width: 70ch"><b>{{ greskeBroj }}</b> Dok fajl ima greške, ništa iz njega ne može da se uveze. Ispravi ih i izaberi fajl ponovo.</p>
+<ul class="spisak" style="list-style: none; margin: 0; padding: 0; background: #fff; border: 2px solid #A3271B; border-radius: 14px; overflow: clip; color: #20272A"><sc-for list="{{ redGreske }}" as="g" hint-placeholder-count="10"><li style="padding: 12px 20px; border-bottom: 1px solid #FFFFFF59; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="flex: 0 0 auto; display: inline-flex; flex-wrap: wrap; gap: 8px; min-width: 190px"><span style="display: inline-block; padding: 0 10px; border: 1px solid #8A8678; border-radius: 10px; background: #EEE9DD; font-size: 15px; font-weight: 800; line-height: 24px; white-space: nowrap; color: #20272A">{{ g.rb }}</span><sc-if value="{{ g.imaKolonu }}" hint-placeholder-val="{{ true }}"><code style="font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 16px; line-height: 24px; padding: 0 10px; border: 1px solid #8A8678; border-radius: 10px; background: #FBF9F4; color: #20272A"><span class="skriveno">kolona </span>{{ g.kolona }}</code></sc-if></span><span style="flex: 1 1 300px; min-width: 0; font-weight: 700; color: #A3271B; overflow-wrap: anywhere">{{ g.tekst }}</span></li></sc-for></ul>
+</section></sc-if>
+</main>
+<dc-import name="Podnozje" hint-size="100%,150px"></dc-import>
+</div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":500}}'>
+<script type="text/x-dc" data-dc-script data-props='{"stanje":{"editor":"enum","options":["prazno","proveravam","pregled","uvozim","gotovo","nista","greske","kolone","neZnamo","promenjen","puklo","istekla","bezPrava"],"default":"prazno"},"$preview":{"width":1280,"height":1040}}'>
 class Component extends DCLogic {
-state = { fajl: '' };
+state = { s: null, fajl: null, klijent: '', viseN: 1, viseI: 1 };
+componentWillUnmount() { clearTimeout(this.t); }
 renderVals() {
-const st = this.state;
+const st = this.state, s = st.s ?? this.props.stanje ?? 'prazno';
+const fajl = st.fajl ?? (s === 'prazno' || s === 'gotovo' ? '' : s === 'kolone' ? 'senka-i-so.csv' : 'plavi-vagon-decembar.csv');
+const zauzeto = s === 'proveravam' || s === 'uvozim';
+const pregled = ['pregled', 'uvozim', 'istekla', 'bezPrava'].includes(s);
+// u prototipu server „odgovara“ posle kratke pauze
+const kasnije = (x, ms) => { clearTimeout(this.t); this.t = setTimeout(() => this.setState(x), ms); };
+const proveri = ime => { this.setState({ s: 'proveravam', fajl: ime, klijent: '', viseN: 1, viseI: 1 }); kasnije({ s: 'pregled' }, 1200); };
+// vrsta i veličina se proveravaju pre slanja; izbor drugog fajla briše stari pregled
+const uzmi = f => {
+if (!f || zauzeto) return;
+if (!/\.(csv|json)$/i.test(f.name)) return this.setState({ s: 'prazno', fajl: '', klijent: 'Fajl mora da bude CSV ili JSON.' });
+if (f.size > 2 * 1024 * 1024) return this.setState({ s: 'prazno', fajl: '', klijent: 'Fajl sme da ima najviše 2 MB.' });
+proveri(f.name);
+};
+const PV = 'Plavi vagon', SS = 'Senka i so', KB = 'Kapetan Bura', LB = 'Luka bez mora', O9 = 'Orbita 9', KBX = 'Kapetan Bura!';
+const A1 = 'Vesna Murat:scenario|Damir Lukin:crtež', A2 = 'Marta Kolar:scenario|Sara Lindic:crtež', A3 = 'Vesna Murrat:scenario|Damir Lukin:crtež', A4 = 'Lena Kovač:scenario|Damir Lukin:crtež|Damir Lukin:boja';
+const ime = (serijal, broj, naslov) => serijal + (broj === null ? '' : ' ' + broj) + ', ' + naslov;
+const NOVI = [[2, PV, KB, 25, 'Sidro u magli', 2025, 96, A1], [3, PV, KB, 26, 'Ribar i oluja', 2025, 96, A1], [4, PV, KB, 27, 'Tri fenjera', 2025, 96, A1], [5, SS, LB, 1, 'Svetionik koji ne spava', 2025, 64, A2], [6, SS, LB, 2, 'Brod bez senke', 2025, 64, A2], [7, SS, LB, 3, 'Morski pas od papira', 2025, 64, A2], [8, SS, LB, 4, 'Plima u podne', 2025, 64, A2], [12, PV, KBX, 28, 'Stari mornar', 2025, 96, A3], [13, PV, KBX, 29, 'Morski pas od papira', 2025, 96, A3], [14, PV, KBX, 30, 'Kraj plime', 2025, 96, A3], [15, PV, O9, 7, 'Prsten od leda', 2025, 96, A4], [16, PV, O9, 8, 'Zvezdana pošta', 2025, 96, A4], [17, PV, O9, 9, 'Kometa na tavanu', 2025, null, A4], [18, PV, O9, 10, 'Poslednji signal', null, null, '']];
+const IZMENJENI = [[9, PV, KB, 14, 'Trinaesti putnik', [['Broj strana', null, '96'], ['Autori', 'Vesna Murat:scenario', A1]]], [10, PV, O9, 5, 'Kiseonik za troje', [['Naslov', 'Kiseonik za dvoje', 'Kiseonik za troje']]], [11, PV, 'Dvojka ne staje', 3, 'Ćorsokak', [['Godina', '2024', '2023']]]];
+const ZADRZAN = [9, ime(KB, 14, 'Trinaesti putnik'), 'Ostaje kod svog dela: Trinaesti putnik. Vezu menja samo forma.'];
+const DELA = [[5, ime(LB, 1, 'Svetionik koji ne spava'), 'Ista priča kao: Kapetan Bura 12, Svetionik koji ne spava'], [6, ime(LB, 2, 'Brod bez senke'), 'Ista priča kao: Kapetan Bura 13, Brod bez senke'], [7, ime(LB, 3, 'Morski pas od papira'), 'Novo delo: Morski pas od papira'], ZADRZAN, [13, ime(KBX, 29, 'Morski pas od papira'), 'Ista priča kao red 7']];
+const NOVO = [['Izdavači', [[SS]]], ['Serijali', [[LB, SS], [KBX, PV, 'Kapetan Bura, Plavi vagon']]], ['Autori', [['Marta Kolar'], ['Sara Lindic', '', 'Sara Lindić'], ['Vesna Murrat']]]];
+const GRESKE = [[4, 'godina', 'Godina je od 1900 do 2100.'], [4, 'strana', 'Broj strana je od 1 do 5000.'], [6, 'autori', 'Autor se piše kao „Vesna Murat:scenario“, a uloge su scenario, crtež i boja.'], [9, 'broj', 'Broj je ceo, od 0 do 9999.'], [11, '', 'Ovaj strip je već u redu 3.'], [14, 'broj', 'U serijalu već postoji „Sidro u magli“ sa brojem 25. Proveri broj ili unesi strip kroz formu.'], [17, 'delo', 'Više dela ima taj naslov. Ovaj strip unesi kroz formu.'], [20, 'naslov', 'Naslov ima od 1 do 200 znakova.'], [21, 'izdavac', 'Naziv ima od 1 do 100 znakova.'], [23, 'serijal', 'Koristi latinicu.']];
+const KOLONE = ['Fali kolona „naslov“.', 'Nepoznata kolona „naziv“.', 'Kolona „broj“ postoji dva puta.'];
+const POTVRDA = { neZnamo: 'Ne znamo da li je uvoz uspeo. Proveri fajl ponovo.', promenjen: 'Katalog je u međuvremenu promenjen. Proveri fajl ponovo.', puklo: 'Nešto je puklo, probaj ponovo' };
+const ULOGA = { istekla: 'Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo.', bezPrava: 'Više nemaš pravo da menjaš katalog.' };
+const dela = pregled ? DELA : s === 'nista' ? [ZADRZAN] : [];
+const n = GRESKE.length, rec = fajl.endsWith('.json') ? 'Stavka' : 'Red';
 return {
-uvozFajl: st.fajl ? st.fajl + ' je spreman za pregled' : 'Prevuci CSV ili JSON fajl ovde',
-uvozIzabran: e => { const x = e.target.files && e.target.files[0]; this.setState({ fajl: x ? x.name : 'stripovi.csv' }); },
-kolone: ['naslov', 'serijal', 'broj', 'izdavac', 'godina', 'strane', 'autori', 'delo']
+stop: e => e.preventDefault(),
+pusten: e => { e.preventDefault(); uzmi(e.dataTransfer.files[0]); },
+izabran: e => { const x = e.target.files && e.target.files[0]; e.target.value = ''; uzmi(x || { name: 'plavi-vagon-decembar.csv', size: 48000 }); },
+zauzeto, kursor: zauzeto ? 'not-allowed' : 'pointer', providno: zauzeto ? 0.6 : 1,
+zonaTekst: fajl || 'Prevuci CSV ili JSON fajl ovde', izaberi: fajl ? 'Izaberi drugi fajl' : 'Izaberi fajl', klijent: st.klijent,
+pomoc: s === 'prazno',
+kolone: ['izdavac', 'serijal', 'naslov', 'broj', 'godina', 'strana', 'autori', 'delo'].map((k, i) => ({ n: k, bg: i < 3 ? '#EEE9DD' : '#FFFFFF' })),
+proverava: s === 'proveravam', gotovo: s === 'gotovo', uvezeno: { novi: NOVI.length, izmenjeni: IZMENJENI.length },
+greskaPotvrde: !!POTVRDA[s], greskaTekst: POTVRDA[s] || '', ponovo: () => proveri(fajl || 'plavi-vagon-decembar.csv'),
+ulogaGreska: !!ULOGA[s], ulogaTekst: ULOGA[s] || '',
+fajlGreska: s === 'kolone', fajlGreske: KOLONE,
+pregled, fajl, uvozi: s === 'uvozim',
+uvoziTekst: s === 'uvozim' ? 'Uvozim stripove…' : 'Ništa se ne upisuje dok ne klikneš „Uvezi“.', tezina: s === 'uvozim' ? 800 : 400,
+uvezi: () => { this.setState({ s: 'uvozim' }); kasnije({ s: 'gotovo', fajl: '' }, 1500); },
+brojevi: [['Novi stripovi', NOVI.length], ['Izmenjeni', IZMENJENI.length], ['Bez izmena', 118]].map(([n, v]) => ({ n, v })),
+nista: s === 'nista',
+imaNovo: pregled, novo: NOVO.map(([n, L]) => ({ n, stavke: L.map(([x, pod, na]) => ({ n: x, pod: pod || '', imaPod: !!pod, na: na || '', lici: !!na })) })),
+imaDela: dela.length > 0, dela: dela.map(([red, strip, poruka]) => ({ rb: rec + ' ' + red, strip, poruka })),
+imaIzmenjene: pregled, viseIzmenjenih: IZMENJENI.length > st.viseI * 100, josIzmenjenih: () => this.setState(x => ({ viseI: x.viseI + 1 })),
+izmenjeni: IZMENJENI.slice(0, st.viseI * 100).map(([red, izd, ser, br, nas, Z]) => ({ rb: rec + ' ' + red, strip: ime(ser, br, nas), izdavac: izd, izmene: Z.map(([polje, staro, novo]) => ({ polje, staro: staro ?? 'prazno', stil: staro === null ? 'italic' : 'normal', novo })) })),
+imaNove: pregled, viseNovih: NOVI.length > st.viseN * 100, josNovih: () => this.setState(x => ({ viseN: x.viseN + 1 })),
+novi: NOVI.slice(0, st.viseN * 100).map(([red, izd, ser, br, nas, god, str, aut]) => ({ rb: rec + ' ' + red, strip: ime(ser, br, nas), podaci: [izd, god, str && str + ' strana', aut].filter(Boolean).join(' · ') })),
+greske: s === 'greske', greskeBroj: 'Grešaka: ' + n + '.' + (n > 100 ? ' Ovde je prvih 100.' : ''),
+redGreske: GRESKE.slice(0, 100).map(([red, kolona, tekst]) => ({ rb: rec + ' ' + red, kolona, tekst, imaKolonu: !!kolona }))
 };
 }
 }

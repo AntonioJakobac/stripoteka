@@ -11,23 +11,23 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
-.dugme{transition:transform .12s,box-shadow .12s}
-.dugme:hover{transform:translate(-2px,-2px)}
-.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme{transition:background-color .15s,filter .15s}
+.dugme:hover{filter:brightness(1.08)}
+.dugme:active{filter:brightness(.94)}
 .dugme:disabled{opacity:.6;transform:none;box-shadow:none!important;cursor:not-allowed!important}
 @media(prefers-reduced-motion:reduce){.dugme{transition:none}}
-a{color:#1C1730}a:hover{color:#9F2113}
-.polje:focus{outline:3px solid #FFC52E;outline-offset:2px}
+a{color:#20272A}a:hover{color:#0B5E67}
+.polje:focus{outline:3px solid #0B5E67;outline-offset:2px}
 .skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.izbor:focus-within{outline:3px solid #FFC52E;outline-offset:2px}
+.izbor:focus-within{outline:3px solid #0B5E67;outline-offset:2px}
 .javi:empty{display:none}
 </style>
 </helmet>
-<section aria-label="Brisanje" style="box-sizing: border-box; border: 3px dashed #1C1730; border-radius: 18px; padding: 20px 24px; background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
-<sc-if value="{{ odbijeno }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; border: 3px solid #CF3321; border-radius: 16px; background: #fff; padding: 12px 20px; font-weight: 700; color: #9F2113; margin-bottom: 16px">{{ razlog }}</p></sc-if>
-<sc-if value="{{ mirno }}" hint-placeholder-val="{{ false }}"><button type="button" class="dugme" onClick="{{ pitaj }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #9F2113">Obriši {{ sta }}</button></sc-if>
+<section aria-label="Brisanje" style="box-sizing: border-box; border: 1px dashed #8A8678; border-radius: 14px; padding: 20px 24px; background: #FBF9F4; color: #20272A; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<sc-if value="{{ odbijeno }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; border: 2px solid #A3271B; border-radius: 12px; background: #fff; padding: 12px 20px; font-weight: 700; color: #A3271B; margin-bottom: 16px">{{ razlog }}</p></sc-if>
+<sc-if value="{{ mirno }}" hint-placeholder-val="{{ false }}"><button type="button" class="dugme" onClick="{{ pitaj }}" style="min-height: 48px; padding: 0 20px; border: 1px solid #8A8678; border-radius: 10px; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #A3271B">Obriši {{ sta }}</button></sc-if>
 <sc-if value="{{ potvrda }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Potvrda brisanja"><p style="margin: 0 0 14px; overflow-wrap: anywhere"><b>Obrisati {{ sta }} „{{ naziv }}“?</b> Ovo ne može da se vrati.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px 16px"><button type="button" class="dugme" onClick="{{ obrisi }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #CF3321; color: #fff">Da, obriši</button><button type="button" class="dugme" onClick="{{ odustani }}" style="min-height: 48px; padding: 0 20px; border: 3px solid #1C1730; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #1C1730">Ne briši</button></div></div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 16px"><button type="button" class="dugme" onClick="{{ obrisi }}" style="min-height: 48px; padding: 0 20px; border: 1px solid #0B5E67; border-radius: 10px; font: inherit; font-weight: 800; cursor: pointer; background: #0B5E67; color: #FFFFFF">Da, obriši</button><button type="button" class="dugme" onClick="{{ odustani }}" style="min-height: 48px; padding: 0 20px; border: 1px solid #8A8678; border-radius: 10px; font: inherit; font-weight: 800; cursor: pointer; background: #fff; color: #20272A">Ne briši</button></div></div></sc-if>
 </section>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"stanje":{"editor":"enum","options":["mirno","potvrda","odbijeno"],"default":"potvrda"},"$preview":{"width":860,"height":134}}'>

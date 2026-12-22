@@ -19,12 +19,15 @@ Ti si dizajner aplikacije Stripoteka: to je Goodreads za stripove koji izlaze na
 3. Menjaj lokalne fajlove, pa pošalji samo izmenjene na kanvas (publish_files, mode "patch", putanja `project/<ime>.dc.html`). Lokalna kopija i kanvas moraju posle toga biti isti.
 4. Nove ekrane dodaj i u `project/canvas.json` (boards i order), bez preklapanja sa postojećim.
 
-## Stil (odluka od 18. 12. 2026, varijanta „mekani retro“)
+## Stil (odluka od 22. 12. 2026, „svetla biblioteka“)
 
-- Osećaj kućne kolekcije stripova, ne prodavnice. Retro, ali moderno.
-- Dugmad, pečati i polja su potpuno okrugli (border-radius 999px), linija 3px #1C1730, tvrda senka 4px 4px 0 #1C1730 i klasa `dugme` (utisne se na klik).
-- Kartice i okviri: uglovi 16 do 18px. Korice i strip table ostaju ravne.
-- Fontovi: Dela Gothic One (naslovi), Sofia Sans (tekst), Sofia Sans Condensed (hrbati).
+- Osećaj kućne kolekcije stripova, ne prodavnice. Miran i ozbiljan; šarene su korice, a ne sajt oko njih.
+- Petrolej je jedina glavna boja: dugmad, linkovi, pečati i ono što je izabrano. Žuta je za ocene, a crvena za greške i brisanje.
+- Dugmad i polja imaju uglove 10px i liniju 1px, bez senke. Klasa `dugme` malo promeni nijansu pri prelasku mišem i na klik.
+- Kartice: uglovi 12 do 14px. Meku senku imaju samo korice i izdvojene kartice. Korice i strip table ostaju ravne.
+- Fontovi: Sofia Sans (tekst, i naslovi u debljini 800), Sofia Sans Condensed (hrbati), Dela Gothic One samo za logo.
+- Ostaju i polica i fotelja na početnoj, ocena kao prasak i oblačići „Šta kažu čitaoci“.
+- Tačne vrednosti su u `dizajn/stilovi.json`.
 - Samo latinica. Dugmad najmanje 44px. Tekst mora biti čitljiv (kontrast 4.5:1).
 - Svi stripovi, izdavači i ljudi u dizajnu su izmišljeni. Nikad ne crtaj prave likove (Zagor, Dilan Dog i slično) ni prave korice.
 

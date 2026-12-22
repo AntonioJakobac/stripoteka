@@ -1,25 +1,43 @@
 {
+  "ime": "Svetla biblioteka",
   "boje": {
-    "tus": "#1C1730",
-    "lampa": "#FFC52E",
-    "fotelja": "#CF3321",
-    "petrolej": "#0E6A73",
-    "puder": "#F6A8A0",
+    "petrolejTamni": "#0B4F57",
+    "petrolej": "#0B5E67",
+    "tus": "#20272A",
+    "papir": "#FBF9F4",
+    "pesak": "#EEE9DD",
+    "bela": "#FFFFFF",
+    "lampa": "#E0A21B",
+    "crvena": "#A3271B",
     "orah": "#B8622B",
     "orahTamni": "#6B3218",
-    "nebo": "#8CCBC8",
-    "papir": "#F4EEDF",
-    "bela": "#FFFFFF"
+    "ivica": "#E0DACE",
+    "ivicaPolja": "#8A8678"
+  },
+  "upotrebaBoja": {
+    "petrolejTamni": "zaglavlje i podnožje, uvek sa belim tekstom",
+    "petrolej": "dugmad, linkovi, pečati i ono što je izabrano",
+    "tus": "tekst",
+    "papir": "podloga stranice",
+    "pesak": "izdvojeni delovi, zaglavlje tabele i oznake",
+    "bela": "kartice i polja",
+    "lampa": "ocene",
+    "crvena": "greške i brisanje",
+    "orah": "police",
+    "ivica": "ivice kartica i linije između delova",
+    "ivicaPolja": "ivice polja i sporednih dugmadi"
   },
   "fontovi": {
-    "naslov": "Dela Gothic One",
+    "logo": "Dela Gothic One",
+    "naslov": "Sofia Sans",
     "tekst": "Sofia Sans",
     "hrbat": "Sofia Sans Condensed"
   },
+  "debljinaNaslova": 800,
   "velicine": {
     "web": {
       "naslov1": 52,
-      "naslov2": 36,
+      "naslov2": 32,
       "naslov3": 24,
       "tekst": 17
     },
@@ -30,48 +48,29 @@
       "tekst": 16
     }
   },
-  "razmaci": [
-    4,
-    8,
-    12,
-    20,
-    32,
-    52
-  ],
-  "linija": 3,
+  "razmaci": [4, 8, 12, 20, 32, 52],
+  "linija": 1,
+  "linijaGreske": 2,
   "uglovi": {
     "kadar": 0,
     "korica": 0,
-    "kartica": 18,
-    "red": 16,
-    "dugme": 999,
-    "polje": 999,
-    "oblacic": 26
+    "kartica": 14,
+    "red": 12,
+    "dugme": 10,
+    "polje": 10,
+    "oblacic": 18
   },
-  "senka": {
-    "x": 8,
-    "y": 8,
-    "zamucenje": 0,
-    "boja": "#1C1730"
+  "senke": {
+    "korica": "0 1px 2px #20272A40, 0 10px 22px -8px #20272A66",
+    "kartica": "0 2px 10px -4px #20272A33",
+    "dugme": "nema"
   },
   "najmanjeDugme": 44,
-  "pecati": {
-    "imam": "#CF3321",
-    "procitano": "#0E6A73",
-    "zelim": "#1C1730"
-  },
   "zvukoviOcena": {
     "1": "Jao!",
     "2": "Hm…",
     "3": "Može!",
     "4": "Tras!",
     "5": "BUM!"
-  },
-  "senkaDugmeta": {
-    "x": 4,
-    "y": 4,
-    "zamucenje": 0,
-    "boja": "#1C1730",
-    "naKlik": "dugme se pomeri 4 px dole desno i senka nestane"
   }
 }
