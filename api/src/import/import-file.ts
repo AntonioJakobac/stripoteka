@@ -1,5 +1,5 @@
 import { HttpStatus } from '@nestjs/common';
-import { CsvError, type Info, parse } from 'csv-parse/sync';
+import { CsvError, parse } from 'csv-parse/sync';
 import { apiError } from '../common/api-error.js';
 import { ImportErrorDto } from './import.dto.js';
 
@@ -25,6 +25,7 @@ export const refuseFile = (errors: ImportErrorDto[]) =>
   apiError(HttpStatus.BAD_REQUEST, errors);
 
 const broken = (row?: number) => refuseFile([{ row, code: 'FILE_BROKEN' }]);
+const tooManyRows = () => refuseFile([{ code: 'TOO_MANY_ROWS' }]);
 const isBlank = (cell: string) => cell.trim() === '';
 
 const columnOf = (name: string) => {
@@ -45,7 +46,7 @@ export function readRecords(name: string, content: Buffer): ImportRecord[] {
     throw refuseFile([{ code: 'FILE_EMPTY' }]);
   }
   if (records.length > MAX_ROWS) {
-    throw refuseFile([{ code: 'TOO_MANY_ROWS' }]);
+    throw tooManyRows();
   }
   return records;
 }
@@ -59,19 +60,15 @@ function decode(content: Buffer) {
 }
 
 function readCsv(text: string): ImportRecord[] {
-  const lines = parseCsv(text);
-  const start = lines.findIndex(({ record }) => !record.every(isBlank));
-  if (start === -1) {
-    return [];
-  }
-  const columns = readHeader(lines[start].record);
-  return lines.slice(start + 1).flatMap(({ record, info }) => {
-    if (record.every(isBlank)) {
-      return [];
+  const records: ImportRecord[] = [];
+  let columns: (Column | undefined)[] | undefined;
+  readLines(text, (line, row) => {
+    if (!columns) {
+      columns = readHeader(line);
+      return;
     }
-    const row = rowOf(info);
     const cells: Cells = {};
-    for (const [place, cell] of record.entries()) {
+    for (const [place, cell] of line.entries()) {
       const column = columns[place];
       if (column) {
         cells[column] = cell;
@@ -79,28 +76,36 @@ function readCsv(text: string): ImportRecord[] {
         throw broken(row);
       }
     }
-    return [{ row, cells }];
+    records.push({ row, cells });
+    // Checked here too, since reading a long file to its end can take a minute.
+    if (records.length > MAX_ROWS) {
+      throw tooManyRows();
+    }
   });
+  return records;
 }
 
-type CsvLine = { record: string[]; info: Info };
-
-/** Blank lines are skipped, but Excel counts them. */
-const rowOf = ({ records, empty_lines }: Info) => records + empty_lines;
-
-function parseCsv(text: string): CsvLine[] {
+/** Calls `onLine` for every line with some text. Blank ones still count in `row`, as in Excel. */
+function readLines(
+  text: string,
+  onLine: (line: string[], row: number) => void,
+) {
   // Column names have neither of the two signs, so the first line shows which one is used.
   const header = /[^\s,;"].*/.exec(text)?.[0] ?? '';
   try {
-    const lines: unknown = parse(text, {
+    parse(text, {
       delimiter: header.includes(';') ? ';' : ',',
       record_delimiter: ['\r\n', '\n', '\r'],
       relax_column_count: true,
       // Left in, a file of blank lines would keep the server busy for minutes.
       skip_empty_lines: true,
-      info: true,
+      on_record: (line: string[], { records, empty_lines }) => {
+        if (!line.every(isBlank)) {
+          onLine(line, records + empty_lines);
+        }
+        return null;
+      },
     });
-    return lines as CsvLine[];
   } catch (error) {
     if (error instanceof CsvError) {
       throw broken(Number(error.records) + Number(error.empty_lines) + 1);
