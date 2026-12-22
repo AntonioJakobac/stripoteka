@@ -157,3 +157,36 @@ export async function expectFits(page: Page) {
     expect.soft(box.x + box.width).toBeLessThanOrEqual(390);
   }
 }
+
+export type TestFile = { name: string; mimeType: string; buffer: Buffer };
+
+/** Drops files the way the browser does, on what `target` finds. */
+export async function drop(page: Page, target: string, files: TestFile[]) {
+  const transfer = await page.evaluateHandle(
+    (items) => {
+      const data = new DataTransfer();
+      for (const { name, mimeType, base64 } of items) {
+        const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+        data.items.add(new File([bytes], name, { type: mimeType }));
+      }
+      return data;
+    },
+    files.map(({ buffer, ...file }) => ({
+      ...file,
+      base64: buffer.toString('base64'),
+    })),
+  );
+  const isStopped = (type: string) =>
+    page.locator(target).evaluate(
+      (element, { name, dataTransfer }) =>
+        !element.dispatchEvent(
+          new DragEvent(name, {
+            bubbles: true,
+            cancelable: true,
+            dataTransfer,
+          }),
+        ),
+      { name: type, dataTransfer: transfer },
+    );
+  return [await isStopped('dragover'), await isStopped('drop')];
+}

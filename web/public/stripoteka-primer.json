@@ -1,0 +1,29 @@
+[
+  {
+    "izdavac": "Senka i so",
+    "serijal": "Luka bez mora",
+    "broj": 1,
+    "naslov": "Papirni brod",
+    "godina": 2025,
+    "strana": 64,
+    "autori": "Marta Kolar:scenario|Sara Lindić:crtež"
+  },
+  {
+    "izdavac": "Senka i so",
+    "serijal": "Luka bez mora",
+    "broj": 2,
+    "naslov": "Plima u podne",
+    "godina": 2025,
+    "strana": 64,
+    "autori": "Marta Kolar:scenario|Marta Kolar:crtež"
+  },
+  {
+    "izdavac": "Senka i so",
+    "serijal": "Luka bez mora",
+    "naslov": "Papirni brod, tvrdi povez",
+    "godina": 2026,
+    "strana": 72,
+    "autori": "Marta Kolar:scenario|Sara Lindić:crtež",
+    "delo": "Papirni brod"
+  }
+]

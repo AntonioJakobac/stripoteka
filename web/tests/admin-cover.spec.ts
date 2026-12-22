@@ -14,6 +14,7 @@ import {
   addSeries,
   deleteRecords,
   deletion,
+  drop,
   expectFits,
   expectTitle,
   formAlert,
@@ -141,41 +142,6 @@ const savedCover = async (page: Page) =>
 
 const publicPath = async (page: Page) =>
   `/strip/${String((await read(page, EDITIONS, edition)).slug)}`;
-
-/** Drops files the way the browser does, on what `target` finds. */
-async function drop(
-  page: Page,
-  target: string,
-  files: Awaited<ReturnType<typeof drawn>>[],
-) {
-  const transfer = await page.evaluateHandle(
-    (items) => {
-      const data = new DataTransfer();
-      for (const { name, mimeType, base64 } of items) {
-        const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-        data.items.add(new File([bytes], name, { type: mimeType }));
-      }
-      return data;
-    },
-    files.map(({ buffer, ...file }) => ({
-      ...file,
-      base64: buffer.toString('base64'),
-    })),
-  );
-  const isStopped = (type: string) =>
-    page.locator(target).evaluate(
-      (element, { name, dataTransfer }) =>
-        !element.dispatchEvent(
-          new DragEvent(name, {
-            bubbles: true,
-            cancelable: true,
-            dataTransfer,
-          }),
-        ),
-      { name: type, dataTransfer: transfer },
-    );
-  return [await isStopped('dragover'), await isStopped('drop')];
-}
 
 test.describe('the edit page', () => {
   test('rules 2, 5, 16, 19 and 21: adds a cover, and touches nothing else', async ({

@@ -45,6 +45,18 @@ export const errorTexts: Record<string, string> = {
   NOT_FOUND: 'To je u međuvremenu obrisano. Izaberi drugo.',
   HAS_SERIES: 'Ne može da se obriše dok ima serijale.',
   HAS_EDITIONS: 'Ne može da se obriše dok ima stripove.',
+  FILE_REQUIRED: 'Izaberi fajl.',
+  FILE_TYPE: 'Fajl mora da bude CSV ili JSON.',
+  FILE_TOO_BIG: 'Fajl sme da ima najviše 2 MB.',
+  FILE_ENCODING: 'Fajl nije u UTF-8 zapisu. U Excelu izaberi „CSV UTF-8“.',
+  FILE_BROKEN: 'Fajl ne može da se pročita.',
+  FILE_EMPTY: 'U fajlu nema nijednog stripa.',
+  TOO_MANY_ROWS: 'Fajl sme da ima najviše 1000 stripova.',
+  AUTHOR_FORMAT:
+    'Autor se piše kao „Vesna Murat:scenario“, a uloge su scenario, crtež i boja.',
+  WORK_AMBIGUOUS: 'Više dela ima taj naslov. Ovaj strip unesi kroz formu.',
+  IMPORT_CHANGED: 'Katalog je u međuvremenu promenjen. Proveri fajl ponovo.',
+  IMPORT_UNKNOWN: 'Ne znamo da li je uvoz uspeo. Proveri fajl ponovo.',
   SIGNED_OUT:
     'Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.',
   NOT_EDITOR: 'Više nemaš pravo da menjaš katalog.',
