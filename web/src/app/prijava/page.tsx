@@ -40,10 +40,10 @@ export default async function SignInPage({
 
   return (
     <div className="mx-auto flex w-full max-w-[1100px] flex-wrap gap-x-10 gap-y-8 px-[max(16px,4%)] pt-8 pb-18 md:pt-14">
-      <div className="min-w-0 flex-[1_1_400px] rounded-card border-3 border-ink bg-white p-5 shadow-panel md:p-8">
+      <div className="min-w-0 flex-[1_1_400px] rounded-card border border-line bg-white p-5 shadow-cover md:p-8">
         <nav
           aria-label="Prijava ili registracija"
-          className="flex gap-1 rounded-full border-3 border-ink bg-paper p-1 text-center font-title text-base"
+          className="flex gap-1 rounded-control border border-field bg-paper p-1 text-center text-base font-extrabold"
         >
           {TABS.map(({ tab, name }) => (
             <Link
@@ -52,13 +52,13 @@ export default async function SignInPage({
               replace
               scroll={false}
               aria-current={tab === current ? 'page' : undefined}
-              className="flex-1 rounded-full leading-11 no-underline aria-[current]:bg-ink aria-[current]:text-lamp"
+              className="flex-1 rounded-control leading-11 no-underline aria-[current]:bg-petrol aria-[current]:text-white"
             >
               {name}
             </Link>
           ))}
         </nav>
-        <h1 className="mt-6 mb-1 font-title text-[28px] leading-[1.15]">
+        <h1 className="mt-6 mb-1 font-extrabold text-[28px] leading-[1.15]">
           {signUp ? 'Napravi nalog' : 'Dobro došao nazad'}
         </h1>
         <p className="mb-4.5">

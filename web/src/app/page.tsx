@@ -10,7 +10,7 @@ export default async function HomePage() {
 
   return (
     <Container className="pt-12 pb-14">
-      <h1 className="font-title text-[clamp(32px,4.2vw,52px)] leading-[1.08]">
+      <h1 className="font-extrabold text-[clamp(32px,4.2vw,52px)] leading-[1.08]">
         Serijali
       </h1>
       <p className="mt-3 mb-8 text-lg">Svi serijali u katalogu, po abecedi.</p>

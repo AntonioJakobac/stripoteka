@@ -38,7 +38,7 @@ export function FormField({
         {...describedBy(texts)}
         spellCheck={false}
         onChange={(event) => onValueChange(event.target.value)}
-        className={`${fieldClass} h-13 rounded-full pl-[22px] ${button ? 'pr-16' : 'pr-[22px]'}`}
+        className={`${fieldClass} h-13 rounded-control pl-[22px] ${button ? 'pr-16' : 'pr-[22px]'}`}
       />
       {button}
     </FieldFrame>

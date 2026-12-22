@@ -81,7 +81,7 @@ export function AuthorRows({ form, suggestions }: Props) {
                 onClick={() => remove(index)}
                 disabled={sending}
                 aria-label={`Ukloni autora ${index + 1}`}
-                className="mt-0.5 grid size-12 cursor-pointer place-items-center rounded-full border-3 border-ink bg-white text-armchair-dark"
+                className="mt-0.5 grid size-12 cursor-pointer place-items-center rounded-full border border-field bg-white text-red"
               >
                 <svg aria-hidden="true" viewBox="0 0 14 14" className="size-4">
                   <path
@@ -98,7 +98,7 @@ export function AuthorRows({ form, suggestions }: Props) {
       </ol>
       <div
         role="alert"
-        className="ml-[22px] text-[15px] font-bold text-armchair-dark empty:hidden"
+        className="ml-[22px] text-[15px] font-bold text-red empty:hidden"
       >
         {tooMany}
       </div>
@@ -107,7 +107,7 @@ export function AuthorRows({ form, suggestions }: Props) {
         type="button"
         onClick={add}
         disabled={sending}
-        className={`${whiteButtonClass} self-start bg-sky!`}
+        className={`${whiteButtonClass} self-start bg-sand!`}
       >
         <PlusIcon />
         Dodaj autora

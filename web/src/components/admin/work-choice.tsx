@@ -32,7 +32,7 @@ export function WorkChoice({ form, current }: Props) {
           (item) => (
             <label
               key={item.kind}
-              className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border-3 border-ink bg-white pr-5 pl-3.5 font-extrabold outline-offset-2 outline-lamp focus-within:outline-3 has-checked:bg-ink has-checked:text-lamp"
+              className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-control border border-field bg-white pr-5 pl-3.5 font-extrabold outline-offset-2 outline-petrol focus-within:outline-3 has-checked:border-petrol has-checked:bg-petrol has-checked:text-white"
             >
               <input
                 type="radio"
@@ -41,7 +41,7 @@ export function WorkChoice({ form, current }: Props) {
                 defaultChecked={item.kind === kind}
                 disabled={readOnly}
                 onChange={() => onValueChange(item.kind)}
-                className="size-5 flex-none accent-lamp"
+                className="size-5 flex-none accent-white"
               />
               {item.name}
             </label>
@@ -50,12 +50,12 @@ export function WorkChoice({ form, current }: Props) {
       </div>
       <div
         role="alert"
-        className="ml-[22px] text-[15px] font-bold text-armchair-dark empty:hidden"
+        className="ml-[22px] text-[15px] font-bold text-red empty:hidden"
       >
         {error}
       </div>
       {isCurrent && current && current.editionCount > 1 && (
-        <p className="rounded-row border-3 border-ink bg-lamp px-5 py-3">
+        <p className="rounded-row border border-line bg-sand px-5 py-3">
           Broj izdanja ove priče: <b>{current.editionCount}</b>. Izmena naslova
           dela, godine ili opisa važi za sva.
         </p>

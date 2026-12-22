@@ -17,7 +17,7 @@ export function DeleteRecord({ api, kind, record, locked, onRemoving }: Props) {
   return (
     <section
       aria-label="Brisanje"
-      className="mt-10 flex flex-col gap-4 rounded-card border-3 border-dashed border-ink px-5 py-5 md:px-6"
+      className="mt-10 flex flex-col gap-4 rounded-card border border-dashed border-field px-5 py-5 md:px-6"
     >
       <ConfirmedRemoval
         api={api}

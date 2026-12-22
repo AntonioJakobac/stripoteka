@@ -1,6 +1,6 @@
 'use client';
 
-import { buttonClass } from '@/components/button-class';
+import { headerButtonClass } from '@/components/button-class';
 import { useSignOut } from '@/hooks/queries/use-account';
 import { useReady } from '@/hooks/use-ready';
 import { BROKEN, errorTexts } from '@/lib/error-texts';
@@ -15,7 +15,7 @@ export function SignOutButton() {
         type="button"
         onClick={() => signOut()}
         disabled={!ready || !(isIdle || isError)}
-        className={buttonClass}
+        className={headerButtonClass}
       >
         Odjavi se
       </button>

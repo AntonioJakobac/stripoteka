@@ -6,11 +6,12 @@ export function BlankCover({ title, className = '' }: Props) {
     <div
       aria-hidden
       data-testid="cover"
-      className={`@container aspect-[5/7] w-full overflow-hidden border-2 border-ink bg-paper ${className}`}
+      className={`@container relative aspect-[5/7] w-full overflow-hidden border border-line bg-sand ${className}`}
     >
-      <div className="h-[8cqw] border-b-2 border-ink bg-lamp" />
-      <div className="line-clamp-6 px-[8cqw] pt-[8cqw] font-title text-[11cqw] leading-[1.15]">
-        {title}
+      <div className="absolute inset-[6cqw] grid place-items-center border border-field p-[5cqw] text-center">
+        <div className="line-clamp-6 text-[12cqw] leading-[1.15] font-extrabold">
+          {title}
+        </div>
       </div>
     </div>
   );

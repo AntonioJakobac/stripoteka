@@ -10,22 +10,17 @@ const points = RADII.flatMap((radius, index) => {
 
 export function Burst({ value }: { value: string }) {
   return (
-    <svg viewBox="0 0 100 100" className="w-full font-title">
+    <svg viewBox="0 0 100 100" className="w-full font-extrabold">
       <polygon
         points={points}
-        transform="translate(4 4)"
-        className="fill-ink"
-      />
-      <polygon
-        points={points}
-        strokeWidth="3"
+        strokeWidth="2.5"
         strokeLinejoin="round"
-        className="fill-lamp stroke-ink"
+        className="fill-lamp stroke-lamp"
       />
       <text
         x="48"
         y="58"
-        fontSize="28"
+        fontSize="30"
         textAnchor="middle"
         className="fill-ink"
       >

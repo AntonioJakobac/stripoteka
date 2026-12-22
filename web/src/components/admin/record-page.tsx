@@ -17,7 +17,7 @@ export function RecordPage({ kind, name, children }: Props) {
         <Link href={kind.listPath}>{kind.list}</Link> /{' '}
         {name === undefined ? 'novi unos' : 'izmena'}
       </p>
-      <h1 className="mt-0.5 mb-6 font-title text-[clamp(32px,4.2vw,52px)] leading-[1.08]">
+      <h1 className="mt-0.5 mb-6 font-extrabold text-[clamp(32px,4.2vw,52px)] leading-[1.08]">
         {name ?? kind.newOne}
       </h1>
       <div className="max-w-[860px]">{children}</div>

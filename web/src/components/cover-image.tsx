@@ -47,7 +47,7 @@ export function CoverImage({
         alt={alt}
         data-testid="cover"
         onError={() => setBroken(src)}
-        className={`block w-full border-2 border-ink bg-paper ${frameClass} ${className}`}
+        className={`block w-full border border-line bg-paper ${frameClass} ${className}`}
       />
       {source && (
         <p className="mt-6 w-fit bg-paper px-2.5 py-0.5 text-[15px] wrap-anywhere">

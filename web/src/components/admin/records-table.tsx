@@ -16,21 +16,21 @@ export function RecordsTable<Item extends { id: number }>({
   const [first, ...others] = columns;
 
   return (
-    <table className="w-full border-separate border-spacing-0 overflow-clip rounded-card border-3 border-ink bg-white">
+    <table className="w-full border-separate border-spacing-0 overflow-clip rounded-card border border-line bg-white">
       <thead>
-        <tr className="bg-sky text-left">
+        <tr className="bg-sand text-left">
           {columns.map(({ name, className = '' }) => (
             <th
               key={name}
               scope="col"
-              className={`border-b-3 border-ink px-[18px] py-2.5 font-extrabold ${className}`}
+              className={`border-b border-line px-[18px] py-2.5 font-extrabold ${className}`}
             >
               {name}
             </th>
           ))}
         </tr>
       </thead>
-      <tbody className="[&>tr:not(:last-child)>*]:border-b-2 [&>tr>*]:border-paper">
+      <tbody className="[&>tr:not(:last-child)>*]:border-b [&>tr>*]:border-line">
         {items.map((item) => (
           <tr key={item.id}>
             <th

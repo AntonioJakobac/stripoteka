@@ -7,14 +7,14 @@ export function SeriesHeader({ series }: { series: Series }) {
   const { name, description, editions } = series;
 
   return (
-    <section className="border-b-3 border-ink bg-petrol text-paper">
+    <section className="border-b border-line bg-sand">
       <Container className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 py-11">
         <div className="min-w-0 flex-[1_1_min(100%,460px)]">
           <TitleWithEdit
             path={`/admin/serijali/${series.id}`}
             label="Izmeni serijal"
           >
-            <h1 className="font-title text-[clamp(32px,5vw,60px)] leading-[1.05]">
+            <h1 className="font-extrabold text-[clamp(32px,5vw,60px)] leading-[1.05]">
               {name}
             </h1>
           </TitleWithEdit>
@@ -25,13 +25,12 @@ export function SeriesHeader({ series }: { series: Series }) {
           )}
         </div>
         <p className="flex items-center gap-3.5 font-extrabold">
-          <span className="font-title text-[56px] leading-none font-normal text-lamp">
+          <span className="text-[56px] leading-none text-petrol">
             {editions.length}
           </span>{' '}
           {pluralize(editions.length, ISSUE)} u katalogu
         </p>
       </Container>
-      <div className="h-5 border-t-3 border-ink bg-lamp" />
     </section>
   );
 }

@@ -102,7 +102,7 @@ export function ConfirmedRemoval({
           type="button"
           onClick={ask}
           disabled={!ready || locked}
-          className={`${whiteButtonClass} self-start text-armchair-dark!`}
+          className={`${whiteButtonClass} self-start text-red!`}
         >
           {label}
         </button>

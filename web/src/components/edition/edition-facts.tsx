@@ -17,7 +17,7 @@ export function EditionFacts({ edition }: { edition: Edition }) {
   const { authors, publisher, year, pageCount } = edition;
 
   return (
-    <dl className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(40%,170px),1fr))] gap-6 border-t-3 border-ink pt-3">
+    <dl className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(40%,170px),1fr))] gap-6 border-t border-line pt-3">
       {ROLES.map(([role, label]) => {
         const names = namesByRole(authors, role);
         return (

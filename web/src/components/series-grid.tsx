@@ -12,14 +12,14 @@ export function SeriesGrid({ series }: Props) {
       {series.map(({ slug, name, finished, editionCount, publisher }) => (
         <li
           key={slug}
-          className="group relative flex flex-col justify-between gap-5 rounded-card border-3 border-ink bg-white p-5"
+          className="group relative flex flex-col justify-between gap-5 rounded-card border border-line bg-white p-5 shadow-card"
         >
           <div className="flex items-start gap-5">
-            <div className="w-28 flex-none shadow-[5px_5px_0_var(--color-ink)]">
+            <div className="w-28 flex-none shadow-cover">
               <BlankCover title={name} />
             </div>
             <div className="min-w-0 flex-1">
-              <h3 className="mb-2 font-title text-[22px] leading-tight">
+              <h3 className="mb-2 font-extrabold text-[22px] leading-tight">
                 {/* The link covers the whole card, so a tap anywhere opens it. */}
                 <Link
                   href={`/serijal/${slug}`}
@@ -29,7 +29,7 @@ export function SeriesGrid({ series }: Props) {
                 </Link>
               </h3>
               <span
-                className={`inline-block rounded-full border-2 border-ink px-3 text-[15px] leading-7 font-extrabold ${finished ? 'bg-petrol text-white' : 'bg-lamp'}`}
+                className={`inline-block rounded-control px-3 text-[15px] leading-7 font-extrabold ${finished ? 'bg-petrol text-white' : 'bg-sand'}`}
               >
                 {finished ? 'Završen' : 'Izlazi'}
               </span>
@@ -40,7 +40,7 @@ export function SeriesGrid({ series }: Props) {
             <span className="font-bold">{countOf(editionCount, ISSUE)}</span>
             <span
               aria-hidden
-              className={`${buttonClass} pointer-events-none group-hover:-translate-0.5`}
+              className={`${buttonClass} pointer-events-none group-hover:brightness-108`}
             >
               Otvori serijal
             </span>

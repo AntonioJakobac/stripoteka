@@ -25,7 +25,7 @@ export function EditionsSearch({ search, total }: Props) {
               name="q"
               type="search"
               defaultValue={search}
-              className="h-13 w-full rounded-full border-3 border-ink bg-white px-[22px] outline-offset-2 outline-lamp focus:outline-3"
+              className="h-13 w-full rounded-control border border-field bg-white px-[22px] outline-offset-2 outline-petrol focus:outline-3"
             />
           </div>
           <button type="submit" className={`${buttonClass} min-h-13`}>

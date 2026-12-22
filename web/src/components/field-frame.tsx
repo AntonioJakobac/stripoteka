@@ -16,7 +16,7 @@ export type FieldProps = {
 };
 
 export const fieldClass =
-  'w-full border-3 border-ink bg-white outline-offset-2 outline-lamp placeholder:text-ink/70 focus:outline-3 aria-invalid:border-armchair';
+  'w-full border border-field bg-white outline-offset-2 outline-petrol placeholder:text-ink/70 focus:outline-3 aria-invalid:border-red';
 
 type Texts = Pick<
   FieldProps,
@@ -60,10 +60,7 @@ export function FieldFrame({
       <div className="ml-[22px] text-[15px]">
         <div aria-live="polite">
           {error && (
-            <p
-              id={`${name}-error`}
-              className="mt-1.5 font-bold text-armchair-dark"
-            >
+            <p id={`${name}-error`} className="mt-1.5 font-bold text-red">
               {error}
             </p>
           )}

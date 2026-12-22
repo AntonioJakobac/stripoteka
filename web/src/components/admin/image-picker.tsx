@@ -16,12 +16,14 @@ export function ImagePicker({ children, error, locked, onChoose }: Props) {
   return (
     <div {...dropProps} className="flex w-full max-w-60 min-w-0 flex-col gap-4">
       {children ? (
-        <div className={over ? 'outline-3 outline-offset-2 outline-lamp' : ''}>
+        <div
+          className={over ? 'outline-3 outline-offset-2 outline-petrol' : ''}
+        >
           {children}
         </div>
       ) : (
         <div
-          className={`grid aspect-[5/7] place-content-center justify-items-center gap-3 rounded-row border-3 border-dashed border-ink p-5 text-center font-extrabold ${over ? 'bg-lamp' : 'bg-paper'}`}
+          className={`grid aspect-[5/7] place-content-center justify-items-center gap-3 rounded-row border border-dashed border-field p-5 text-center font-extrabold ${over ? 'bg-sand' : 'bg-paper'}`}
         >
           <svg
             aria-hidden
@@ -38,7 +40,7 @@ export function ImagePicker({ children, error, locked, onChoose }: Props) {
         </div>
       )}
       <label
-        className={`${whiteButtonClass} cursor-pointer text-center outline-offset-2 outline-lamp focus-within:outline-3 has-disabled:cursor-default has-disabled:opacity-60 has-disabled:shadow-none`}
+        className={`${whiteButtonClass} cursor-pointer text-center outline-offset-2 outline-petrol focus-within:outline-3 has-disabled:cursor-default has-disabled:opacity-60`}
       >
         {children ? 'Izaberi drugu sliku' : 'Izaberi sliku'}
         <input
@@ -62,7 +64,7 @@ export function ImagePicker({ children, error, locked, onChoose }: Props) {
       <div className="text-[15px]">
         <div aria-live="polite">
           {error && (
-            <p id="image-error" className="mb-1.5 font-bold text-armchair-dark">
+            <p id="image-error" className="mb-1.5 font-bold text-red">
               {error}
             </p>
           )}
