@@ -56,9 +56,17 @@ jobs:
       - run: npx prisma migrate deploy
       - run: npm run test:e2e
 
-  web:
+  web-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each group has its own database, so the admin tests need not wait for the others.
+        group:
+          - --project=site
+          - --project=admin --no-deps --shard=1/2
+          - --project=admin --no-deps --shard=2/2
     defaults:
       run:
         working-directory: web
@@ -95,4 +103,14 @@ jobs:
       - run: npx prisma generate && npx prisma migrate deploy
         working-directory: api
       - run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- ${{ matrix.group }}
+
+  # The rules for `main` require a check with this name.
+  web:
+    needs: web-tests
+    # Without this, a failed group would skip the job, and GitHub counts skipped as passed.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.web-tests.result }}" = success
