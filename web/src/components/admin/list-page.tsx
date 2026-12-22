@@ -9,22 +9,27 @@ type Props = {
   title: string;
   /** What the button next to the title adds. */
   newRecord?: RecordKind;
+  /** Stands before the button for a new record. */
+  otherButton?: ReactNode;
   children: ReactNode;
 };
 
-export function ListPage({ title, newRecord, children }: Props) {
+export function ListPage({ title, newRecord, otherButton, children }: Props) {
   return (
     <Container className="pt-9 pb-16">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <h1 className="font-extrabold text-[clamp(32px,4.2vw,52px)] leading-[1.08]">
           {title}
         </h1>
-        {newRecord && (
-          <Link href={`${newRecord.path}/novi`} className={buttonClass}>
-            <PlusIcon />
-            {newRecord.newOne}
-          </Link>
-        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 empty:hidden">
+          {otherButton}
+          {newRecord && (
+            <Link href={`${newRecord.path}/novi`} className={buttonClass}>
+              <PlusIcon />
+              {newRecord.newOne}
+            </Link>
+          )}
+        </div>
       </div>
       {children}
     </Container>

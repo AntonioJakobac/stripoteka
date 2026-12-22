@@ -3,6 +3,7 @@ import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
 import {
   type AdminApi,
   adminCoversApi,
+  adminImportApi,
   adminWorksApi,
 } from '@/services/http/admin';
 
@@ -26,6 +27,15 @@ export const useDeleteRecord = (
   api: Pick<AdminApi<never, unknown, unknown>, 'remove'>,
   id: number,
 ) => useMutation({ mutationFn: () => api.remove(id) });
+
+export const usePreviewImport = () =>
+  useMutation({ mutationFn: (file: File) => adminImportApi.preview(file) });
+
+export const useSaveImport = () =>
+  useMutation({
+    mutationFn: ({ file, fingerprint }: { file: File; fingerprint: string }) =>
+      adminImportApi.save(file, fingerprint),
+  });
 
 /** Stories to choose from. The old ones stay on the page until the new ones arrive. */
 export const useWorks = (search: string) =>

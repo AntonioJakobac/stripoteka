@@ -84,7 +84,7 @@ Agenti ne rade commit, push ni merge. Njihova uputstva su u `.claude/agents/`. K
 | 2. **Nalog:** registracija i prijava | gotovo |
 | 3. **Admin deo:** unos kataloga | gotovo |
 | Admin deo: korice | gotovo |
-| Admin deo: masovni uvoz | server gotov, sajt u izradi |
+| Admin deo: masovni uvoz | gotovo |
 | 4. **Pretraga** | nije počelo |
 | 5. **Police** | nije počelo |
 | 6. **Ocene i utisci** | nije počelo |

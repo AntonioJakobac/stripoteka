@@ -16,6 +16,9 @@ export type AdminSeriesListItem = Schemas['AdminSeriesListItemDto'];
 export type AdminPublisher = Schemas['AdminPublisherDto'];
 export type AdminPublisherListItem = Schemas['AdminPublisherListItemDto'];
 export type AdminAuthor = Schemas['AdminAuthorDto'];
+export type ImportPreview = Schemas['ImportPreviewDto'];
+export type ImportRow = Schemas['ImportRowDto'];
+export type ImportResult = Schemas['ImportResultDto'];
 
 type Search = { q?: string; page?: string };
 
@@ -80,7 +83,7 @@ class AdminWorksApi extends ApiBase {
 
 export const adminWorksApi = new AdminWorksApi();
 
-const COVER_TIMEOUT_MS = 60_000;
+const FILE_TIMEOUT_MS = 60_000;
 
 class AdminCoversApi extends ApiBase {
   /** For an `<img>`. The name is there only so that the browser notices a new image. */
@@ -99,7 +102,7 @@ class AdminCoversApi extends ApiBase {
       form.append('image', image);
     }
     return this.put<AdminCover>(`/admin/editions/${id}/cover`, form, {
-      timeoutMs: COVER_TIMEOUT_MS,
+      timeoutMs: FILE_TIMEOUT_MS,
     });
   }
 
@@ -109,3 +112,25 @@ class AdminCoversApi extends ApiBase {
 }
 
 export const adminCoversApi = new AdminCoversApi();
+
+class AdminImportApi extends ApiBase {
+  /** Saves nothing, only says what the file would change. */
+  preview(file: File) {
+    const form = new FormData();
+    form.append('file', file);
+    return this.post<ImportPreview>('/admin/import/preview', form, {
+      timeoutMs: FILE_TIMEOUT_MS,
+    });
+  }
+
+  save(file: File, fingerprint: string) {
+    const form = new FormData();
+    form.append('fingerprint', fingerprint);
+    form.append('file', file);
+    return this.post<ImportResult>('/admin/import', form, {
+      timeoutMs: FILE_TIMEOUT_MS,
+    });
+  }
+}
+
+export const adminImportApi = new AdminImportApi();

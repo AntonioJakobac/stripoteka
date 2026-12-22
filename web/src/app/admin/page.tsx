@@ -1,4 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowIcon } from '@/components/arrow-icon';
+import { whiteButtonClass } from '@/components/button-class';
 import { EditionsSearch } from '@/components/admin/editions-search';
 import { EditionsTable } from '@/components/admin/editions-table';
 import { EmptyList } from '@/components/admin/empty-list';
@@ -37,7 +40,16 @@ export default async function AdminEditionsPage({
   );
 
   return (
-    <ListPage title={EDITION_RECORDS.list} newRecord={EDITION_RECORDS}>
+    <ListPage
+      title={EDITION_RECORDS.list}
+      newRecord={EDITION_RECORDS}
+      otherButton={
+        <Link href="/admin/uvoz" className={whiteButtonClass}>
+          <ArrowIcon direction="up" />
+          Masovni uvoz
+        </Link>
+      }
+    >
       {(search || total > 0) && (
         <EditionsSearch search={search} total={total} />
       )}
