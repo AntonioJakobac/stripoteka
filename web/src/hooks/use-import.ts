@@ -1,5 +1,5 @@
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CATALOG_STATUS_CODES, formErrorsFrom } from '@/lib/form-errors';
 import { type ImportProblem, importProblemsFrom } from '@/lib/import-problems';
 import { placeWordsFor } from '@/lib/import-texts';
@@ -36,13 +36,19 @@ export function useImport() {
   const { mutateAsync: save } = useSaveImport();
   const router = useRouter();
   const [isSent, setIsSent] = useState(false);
+  const hasLeft = useRef(false);
 
   // Otherwise the back button shows the list without the new comics. Done on leaving,
   // since a failed refresh would replace the result of the import with an error page.
-  useEffect(
-    () => (isSent ? () => router.refresh() : undefined),
-    [isSent, router],
-  );
+  useEffect(() => {
+    if (!isSent) {
+      return;
+    }
+    return () => {
+      hasLeft.current = true;
+      router.refresh();
+    };
+  }, [isSent, router]);
 
   const check = async (file: File) => {
     setStep({ kind: 'checking', file });
@@ -98,6 +104,9 @@ export function useImport() {
           code: isChanged ? code : 'IMPORT_UNKNOWN',
         });
       }
+    }
+    if (hasLeft.current) {
+      router.refresh();
     }
   };
 

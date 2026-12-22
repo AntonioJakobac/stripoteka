@@ -210,6 +210,29 @@ test.describe('a good file', () => {
       await expect(ownRow(page, id)).toHaveCount(1);
     });
 
+  test('rule 25: the list shows the new comics when the editor leaves too early', async ({
+    page,
+  }) => {
+    await page.goto('/admin');
+    await main(page).getByRole('link', { name: 'Masovni uvoz' }).click();
+    await expectTitle(page, 'Masovni uvoz');
+    const { input, confirm } = parts(page);
+    const release = await holdRequests(page, SAVE_API);
+    await input.setInputFiles(csv(comics(1)));
+    await confirm.click();
+    await expect(page.getByText('Uvozim stripove…')).toBeVisible();
+
+    const refreshed = page.waitForResponse(
+      (response) => new URL(response.url()).pathname === '/admin',
+    );
+    await page.goBack();
+    await expectTitle(page, 'Stripovi');
+    await (await refreshed).finished();
+    await expect(ownRow(page, id)).toHaveCount(0);
+    release();
+    await expect(ownRow(page, id)).toHaveCount(1);
+  });
+
   test('rules 18, 19 and 20: shows changes, stories and similar names', async ({
     page,
   }) => {
