@@ -149,7 +149,7 @@ Sve je u jednom repozitorijumu, `stripoteka`: server, sajt, dokumenti i dizajn, 
 | `web/` | Next.js sajt, testovi sajta |
 | `packages/schemas/` | Pravila za forme (zod šeme), koriste ih i server i sajt |
 | `docs/`, `dizajn/` | Plan, tehnički dokument, specifikacije feature-a, odluke (`docs/adr/`), lekcije, dizajn |
-| `.claude/` | Agenti dizajner, developer i tester |
+| `.claude/` | Agenti dizajner i tester |
 
 Glavni `CLAUDE.md` u korenu se učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md` samo kad se radi u tim folderima. Funkcija koja ima i server i sajt ide u dva pull requesta: prvo server, pa sajt.
 

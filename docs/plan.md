@@ -48,8 +48,8 @@ Posetilac bez naloga ne vidi dugmad za policu i ocenu. Umesto njih piše „Prij
 
 Prva verzija je web sajt sa osam funkcija. Cilj: da korisnik može da nađe strip, doda ga na svoju policu i oceni ga. Sve ostalo čeka.
 
-- [ ] **Nalog:** registracija i prijava emailom (kasnije i Google nalogom); pri registraciji korisnik bira javno ime na polici. Potreban samo za police, ocene i utiske; sve ostalo radi i bez naloga
-- [ ] **Katalog:** stripovi, serijali i izdavači koje unosi urednik
+- [x] **Nalog:** registracija i prijava emailom (kasnije i Google nalogom); pri registraciji korisnik bira javno ime na polici. Potreban samo za police, ocene i utiske; sve ostalo radi i bez naloga
+- [x] **Katalog:** stripovi, serijali i izdavači koje unosi urednik
 - [ ] **Pretraga:** po naslovu, serijalu, autoru i izdavaču, iz polja u zaglavlju svake stranice
 - [ ] **Stranica stripa:** naslovna slika, izdavač, godina, broj, autori, ocene i utisci
 - [ ] **Moje police:** „Imam“, „Pročitao sam“, „Želim“. Police su javne: svako može da ih vidi
