@@ -11,38 +11,38 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
-.dugme{transition:transform .12s,box-shadow .12s}
-.dugme:hover{transform:translate(-2px,-2px)}
-.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme{transition:background-color .15s,filter .15s}
+.dugme:hover{filter:brightness(1.08)}
+.dugme:active{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){.dugme{transition:none}}
-a{color:#1C1730}a:hover{color:#9F2113}
+a{color:#20272A}a:hover{color:#0B5E67}
 </style>
 </helmet>
-<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
-<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-bottom: 3px solid #1C1730"><sc-for list="{{ boje }}" as="b" hint-placeholder-count="7"><div style="background: {{ b.h }}; color: {{ b.i }}; padding: 110px 16px 16px; line-height: 1.35"><b style="display: block; font-size: 19px">{{ b.n }}</b>{{ b.h }}<br>{{ b.u }}</div></sc-for></section>
+<div style="background: #FBF9F4; color: #20272A; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5">
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-bottom: 1px solid #E0DACE"><sc-for list="{{ boje }}" as="b" hint-placeholder-count="7"><div style="background: {{ b.h }}; color: {{ b.i }}; padding: 110px 16px 16px; line-height: 1.35"><b style="display: block; font-size: 19px">{{ b.n }}</b>{{ b.h }}<br>{{ b.u }}</div></sc-for></section>
 <section style="padding: 44px 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 44px 56px">
-<div><h1 style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 52px; line-height: 1.08">Čudo na polici</h1><p style="margin: 10px 0 0">Dela Gothic One: naslovi, pečati, ocene. Web 52 / 36 / 24, telefon 32 / 28 / 21.</p>
+<div><h1 style="margin: 0; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 52px; line-height: 1.08">Čudo na polici</h1><p style="margin: 10px 0 0">Sofia Sans 800: naslovi. Web 52 / 32 / 24, telefon 32 / 28 / 21. Dela Gothic One je samo za logo.</p>
 <p style="margin: 26px 0 0; font-size: 22px"><b>Šuma, đak, ćuk, žaba, džep.</b> Ljubav, njuška, čežnja.</p><p style="margin: 6px 0 0">Sofia Sans: tekst i dugmad, 16 do 18.</p>
 <p style="margin: 22px 0 0; font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 26px; line-height: 1.2">Kapetan Bura 17, Crni Potok 8</p><p style="margin: 4px 0 0">Sofia Sans Condensed: hrbati i brojevi.</p></div>
 <div style="display: grid; gap: 28px; align-content: start">
-<div><h2 style="margin: 0 0 12px; font-size: 18px">Pečati: prazan i udaren</h2><div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-for list="{{ pecati }}" as="p" hint-placeholder-count="6"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 17px; line-height: 46px; padding: 0 18px; border: 3px solid {{ p.c }}; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; background: {{ p.bg }}; color: {{ p.ink }}">{{ p.n }}</span></sc-for></div></div>
-<div><h2 style="margin: 0 0 8px; font-size: 18px">Ocena je prasak, sa zvukom</h2><div style="display: flex; flex-wrap: wrap; gap: 14px"><sc-for list="{{ zvuci }}" as="z" hint-placeholder-count="5"><div style="width: 76px; text-align: center; font-weight: 800"><dc-import name="Prasak" value="{{ z.o }}" hint-size="76px,76px"></dc-import>{{ z.t }}</div></sc-for></div></div>
-<div><h2 style="margin: 0 0 12px; font-size: 18px">Dugmad, 44 px i više</h2><div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" style="border: 3px solid #1C1730; background: #CF3321; color: #fff; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730" class="dugme">Glavno dugme</button><button type="button" style="border: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730" class="dugme">Sporedno</button><button type="button" style="border: 3px solid #1C1730; background: #1C1730; color: #FFC52E; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730" class="dugme">Link dugme</button></div></div>
+<div><h2 style="margin: 0 0 12px; font-size: 18px">Pečati: prazan i udaren, uvek petrolej</h2><div style="display: flex; flex-wrap: wrap; gap: 12px"><sc-for list="{{ pecati }}" as="p" hint-placeholder-count="6"><span style="font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 46px; padding: 0 18px; border: 1px solid {{ p.c }}; border-radius: 10px; background: {{ p.bg }}; color: {{ p.ink }}; font-weight: 800">{{ p.n }}</span></sc-for></div></div>
+<div><h2 style="margin: 0 0 8px; font-size: 18px">Ocena je prasak, jedino mesto za žutu</h2><div style="display: flex; flex-wrap: wrap; gap: 14px"><sc-for list="{{ zvuci }}" as="z" hint-placeholder-count="5"><div style="width: 76px; text-align: center; font-weight: 800"><dc-import name="Prasak" value="{{ z.o }}" hint-size="76px,76px"></dc-import>{{ z.t }}</div></sc-for></div></div>
+<div><h2 style="margin: 0 0 12px; font-size: 18px">Dugmad, 44 px i više</h2><div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" style="border: 1px solid #0B5E67; background: #0B5E67; color: #FFFFFF; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 10px" class="dugme">Glavno dugme</button><button type="button" style="border: 1px solid #8A8678; background: #FFFFFF; color: #20272A; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 10px" class="dugme">Sporedno</button><button type="button" style="border: 1px solid #0B5E67; background: #FFFFFF; color: #0B5E67; font: inherit; font-weight: 800; padding: 0 22px; min-height: 52px; border-radius: 10px" class="dugme">Link dugme</button></div></div>
 </div></section>
-<section style="background: #8CCBC8; border-top: 3px solid #1C1730; padding: 32px 48px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 40px">
-<div><div style="height: 76px; background: #fff; border: 3px solid #1C1730; border-radius: 18px"></div><p style="margin: 14px 0 0"><b>Oblici.</b> Linija 3 px. Dugmad i polja potpuno okrugli, kartice 18 px, korice i table ravne.</p></div>
-<div><div style="height: 76px; background: #FFC52E; border: 3px solid #1C1730; box-sizing: border-box; width: calc(100% - 8px); box-shadow: 8px 8px 0 #1C1730"></div><p style="margin: 20px 0 0"><b>Senka.</b> Puna boja, bez zamućenja, dole desno. Dugmad 4 px i utisnu se na klik.</p></div>
-<div><div style="height: 76px; box-sizing: border-box; background-color: #CF3321; background-image: radial-gradient(circle, #9F2113 30%, transparent 32%); background-size: 14px 14px; border: 3px solid #1C1730"></div><p style="margin: 14px 0 0"><b>Raster.</b> Tačkice kao u staroj štampi, samo u pozadini.</p></div>
-<div><div style="height: 76px; display: flex; align-items: flex-end; gap: 8px"><sc-for list="{{ razmak }}" as="r" hint-placeholder-count="6"><span style="width: {{ r }}; height: {{ r }}; background: #1C1730"></span></sc-for></div><p style="margin: 14px 0 0"><b>Razmaci.</b> 4, 8, 12, 20, 32 i 52 px.</p></div>
+<section style="background: #EEE9DD; border-top: 1px solid #E0DACE; padding: 32px 48px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px 40px; color: #20272A">
+<div><div style="height: 76px; background: #fff; border: 1px solid #E0DACE; border-radius: 14px; color: #20272A"></div><p style="margin: 14px 0 0"><b>Oblici.</b> Linija 1 px. Dugmad i polja imaju ugao 10 px, kartice 14 px, korice i table su ravne.</p></div>
+<div><div style="height: 76px; background: #EEE9DD; border: 1px solid #E0DACE; box-sizing: border-box; width: calc(100% - 8px); box-shadow: 0 1px 2px #20272A40, 0 10px 22px -8px #20272A66; color: #20272A"></div><p style="margin: 20px 0 0"><b>Senka.</b> Meka, samo ispod korica i izdvojenih kartica. Dugmad nemaju senku.</p></div>
+<div><div style="height: 76px; box-sizing: border-box; background-color: #0B4F57; border: 1px solid #0B5E67; color: #FFFFFF"></div><p style="margin: 14px 0 0"><b>Zaglavlje i podnožje.</b> Tamni petrolej, uvek sa belim tekstom.</p></div>
+<div><div style="height: 76px; display: flex; align-items: flex-end; gap: 8px"><sc-for list="{{ razmak }}" as="r" hint-placeholder-count="6"><span style="width: {{ r }}; height: {{ r }}; background: #0B4F57; color: #FFFFFF"></span></sc-for></div><p style="margin: 14px 0 0"><b>Razmaci.</b> 4, 8, 12, 20, 32 i 52 px.</p></div>
 </section>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":950}}'>
 class Component extends DCLogic {
 renderVals() {
-const P = [['Imam', '#CF3321'], ['Pročitano', '#0E6A73'], ['Želim', '#1C1730']];
+const P = [['Imam', '#0B5E67'], ['Pročitano', '#0B5E67'], ['Želim', '#0B5E67']];
 return {
-boje: [['Tuš', '#1C1730', '#F4EEDF', 'Linije i tekst'], ['Lampa', '#FFC52E', '#1C1730', 'Zaglavlje, ocene'], ['Fotelja', '#CF3321', '#FFFFFF', 'Glavna dugmad'], ['Petrolej', '#0E6A73', '#FFFFFF', 'Zid sobe'], ['Puder', '#F6A8A0', '#1C1730', 'Zid iza polica'], ['Orah', '#B8622B', '#1C1730', 'Police, ramovi'], ['Nebo', '#8CCBC8', '#1C1730', 'Iza korica'], ['Papir', '#F4EEDF', '#1C1730', 'Podloga']].map(([n, h, i, u]) => ({ n, h, i, u })),
+boje: [['Tamni petrolej', '#0B4F57', '#FFFFFF', 'Zaglavlje, podnožje'], ['Petrolej', '#0B5E67', '#FFFFFF', 'Dugmad, linkovi'], ['Tuš', '#20272A', '#FFFFFF', 'Tekst'], ['Papir', '#FBF9F4', '#20272A', 'Podloga'], ['Pesak', '#EEE9DD', '#20272A', 'Izdvojeni delovi'], ['Lampa', '#E0A21B', '#20272A', 'Samo ocene'], ['Crvena', '#A3271B', '#FFFFFF', 'Samo greške'], ['Orah', '#B8622B', '#20272A', 'Police']].map(([n, h, i, u]) => ({ n, h, i, u })),
 pecati: P.flatMap(([n, c]) => [{ n, c, bg: '#fff', ink: c }, { n, c, bg: c, ink: '#fff' }]),
 zvuci: [['1', 'Jao!'], ['2', 'Hm…'], ['3', 'Može!'], ['4', 'Tras!'], ['5', 'BUM!']].map(([o, t]) => ({ o, t })),
 razmak: ['4px', '8px', '12px', '20px', '32px', '52px']

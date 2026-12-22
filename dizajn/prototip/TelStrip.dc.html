@@ -11,29 +11,29 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
-.dugme{transition:transform .12s,box-shadow .12s}
-.dugme:hover{transform:translate(-2px,-2px)}
-.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme{transition:background-color .15s,filter .15s}
+.dugme:hover{filter:brightness(1.08)}
+.dugme:active{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){.dugme{transition:none}}
-a{color:#1C1730}a:hover{color:#9F2113}
+a{color:#20272A}a:hover{color:#0B5E67}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #FBF9F4; color: #20272A; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
 <main style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
-<section style="position: relative; background-color: #8CCBC8; background-image: radial-gradient(circle, #6FB5B2 30%, transparent 32%); background-size: 14px 14px; border-bottom: 3px solid #1C1730; padding: 26px 0 32px; display: grid; place-items: center">
-<a href="TelPocetna.dc.html" aria-label="Nazad na početnu" style="position: absolute; left: 16px; top: 16px; width: 48px; height: 48px; box-sizing: border-box; border: 3px solid #1C1730; background: #FFC52E; border-radius: 50%; box-shadow: 3px 3px 0 #1C1730; display: grid; place-items: center; color: #1C1730"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L6 11L13 18"></path></svg></a>
-<div style="width: 208px"><div style="position: relative; box-shadow: 8px 8px 0 #1C1730"><dc-import name="Korica" art="bura" hint-size="208px,291px"></dc-import>
+<section style="position: relative; background-color: #EEE9DD; border-bottom: 1px solid #E0DACE; padding: 26px 0 32px; display: grid; place-items: center">
+<a href="TelPocetna.dc.html" aria-label="Nazad na početnu" style="position: absolute; left: 16px; top: 16px; width: 48px; height: 48px; box-sizing: border-box; border: 1px solid #E0DACE; background: #EEE9DD; border-radius: 50%; display: grid; place-items: center; color: #20272A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4L6 11L13 18"></path></svg></a>
+<div style="width: 208px"><div style="position: relative; box-shadow: 0 1px 2px #20272A40, 0 10px 22px -8px #20272A66"><dc-import name="Korica" art="bura" hint-size="208px,291px"></dc-import>
 <div style="position: absolute; left: -30px; bottom: -18px; width: 88px"><dc-import name="Prasak" value="4,6" hint-size="88px,88px"></dc-import></div>
-<div aria-live="polite" style="position: absolute; right: -32px; bottom: 22px; display: grid; gap: 10px; justify-items: end"><sc-for list="{{ otisci }}" as="o" hint-placeholder-count="1"><span style="transform: rotate({{ o.rot }}); background: #F4EEDF; border: 3px solid {{ o.c }}; outline: 2px solid {{ o.c }}; outline-offset: 2px; color: {{ o.c }}; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 17px; line-height: 1; padding: 8px 10px">{{ o.n }}</span></sc-for></div>
-</div><p style="margin: 28px 0 0; width: fit-content; background: #F4EEDF; padding: 2px 10px; font-size: 14px">Izvor: Plavi vagon</p></div></section>
+<div aria-live="polite" style="position: absolute; right: -32px; bottom: 22px; display: grid; gap: 10px; justify-items: end"><sc-for list="{{ otisci }}" as="o" hint-placeholder-count="1"><span style="transform: rotate({{ o.rot }}); background: #FBF9F4; border: 1px solid {{ o.c }}; outline: 2px solid {{ o.c }}; outline-offset: 2px; color: {{ o.c }}; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1; padding: 8px 10px; font-weight: 800">{{ o.n }}</span></sc-for></div>
+</div><p style="margin: 28px 0 0; width: fit-content; background: #FBF9F4; padding: 2px 10px; font-size: 14px; color: #20272A">Izvor: Plavi vagon</p></div></section>
 <section style="padding: 20px 20px 24px">
 <a href="TelSerijal.dc.html" style="font-weight: 800">Kapetan Bura, broj 12 od 24</a>
-<h1 style="margin: 6px 0 14px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 28px; line-height: 1.12">Svetionik koji ne spava</h1>
-<div style="display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: 8px"><sc-for list="{{ pecati }}" as="p" hint-placeholder-count="3"><button type="button" class="dugme" onClick="{{ p.klik }}" aria-pressed="{{ p.on }}" style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 15px; min-height: 52px; padding: 0 4px; cursor: pointer; border: 3px solid {{ p.c }}; background: {{ p.bg }}; color: {{ p.ink }}; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730">{{ p.n }}</button></sc-for></div>
-<h2 style="margin: 18px 0 4px; font-size: 17px">Koliko je prasnulo? <span aria-live="polite" style="color: #9F2113">{{ zvuk }}</span></h2>
+<h1 style="margin: 6px 0 14px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1.12">Svetionik koji ne spava</h1>
+<div style="display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: 8px"><sc-for list="{{ pecati }}" as="p" hint-placeholder-count="3"><button type="button" class="dugme" onClick="{{ p.klik }}" aria-pressed="{{ p.on }}" style="font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 15px; min-height: 52px; padding: 0 4px; cursor: pointer; border: 1px solid {{ p.c }}; background: {{ p.bg }}; color: {{ p.ink }}; border-radius: 10px; font-weight: 800">{{ p.n }}</button></sc-for></div>
+<h2 style="margin: 18px 0 4px; font-size: 17px">Koliko je prasnulo? <span aria-live="polite" style="color: #0B5E67">{{ zvuk }}</span></h2>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 -4px"><sc-for list="{{ ocene }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.klik }}" aria-label="Ocena {{ o.n }} od 5" aria-pressed="{{ o.on }}" style="padding: 4px; border: 0; background: transparent; cursor: pointer"><dc-import name="Prasak" value="{{ o.n }}" fill="{{ o.f }}" hint-size="62px,62px"></dc-import></button></sc-for></div>
 <p style="margin: 18px 0 0; font-size: 17px">Svetionik na ostrvu Galeb svetli i danju, a čuvara niko nije video tri nedelje.</p>
-<p style="margin: 14px 0 0; border-top: 3px solid #1C1730; padding-top: 12px"><b>Vesna Murat</b>, scenario<br><b>Damir Lukin</b>, crtež<br><b>Plavi vagon</b>, 2024, 96 crno-belih strana</p>
+<p style="margin: 14px 0 0; border-top: 1px solid #E0DACE; padding-top: 12px"><b>Vesna Murat</b>, scenario<br><b>Damir Lukin</b>, crtež<br><b>Plavi vagon</b>, 2024, 96 crno-belih strana</p>
 </section></main>
 <dc-import name="TelMeni" active="strip" hint-size="390px,84px"></dc-import>
 </div>
@@ -43,12 +43,12 @@ class Component extends DCLogic {
 state = { s: ['imam', 'procitano'], o: 5 };
 renderVals() {
 const { s, o } = this.state;
-const P = [['imam', 'Imam', '#CF3321', '-7deg'], ['procitano', 'Pročitano', '#0E6A73', '5deg'], ['zelim', 'Želim', '#1C1730', '-4deg']];
+const P = [['imam', 'Imam', '#0B5E67', '-7deg'], ['procitano', 'Pročitano', '#0B5E67', '5deg'], ['zelim', 'Želim', '#0B5E67', '-4deg']];
 const klik = k => () => this.setState(st => { const ima = st.s.includes(k); let n = ima ? st.s.filter(x => x !== k) : [...st.s, k]; if (!ima && k === 'zelim') n = n.filter(x => x !== 'imam'); if (!ima && k === 'imam') n = n.filter(x => x !== 'zelim'); return { s: n }; });
 return {
 pecati: P.map(([k, n, c]) => ({ n, c, on: s.includes(k) ? 'true' : 'false', bg: s.includes(k) ? c : '#fff', ink: s.includes(k) ? '#fff' : c, klik: klik(k) })),
 otisci: P.filter(p => s.includes(p[0])).map(([, n, c, rot]) => ({ n, c, rot })),
-ocene: [1, 2, 3, 4, 5].map(n => ({ n: String(n), on: n === o ? 'true' : 'false', f: n <= o ? '#FFC52E' : '#FFFFFF', klik: () => this.setState({ o: n === o ? 0 : n }) })),
+ocene: [1, 2, 3, 4, 5].map(n => ({ n: String(n), on: n === o ? 'true' : 'false', f: n <= o ? '#E0A21B' : '#FFFFFF', klik: () => this.setState({ o: n === o ? 0 : n }) })),
 zvuk: ['', 'Jao!', 'Hm…', 'Može!', 'Tras!', 'BUM!'][o]
 };
 }

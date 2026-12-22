@@ -13,14 +13,14 @@
 body{margin:0}
 </style>
 </helmet>
-<div style="width: 100%; aspect-ratio: 1; line-height: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif"><svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Ocena {{ value }}"><polygon points="{{ pts }}" transform="translate(4 4)" fill="#1C1730"></polygon><polygon points="{{ pts }}" fill="{{ fill }}" stroke="#1C1730" stroke-width="3" stroke-linejoin="round"></polygon><text x="48" y="58" font-size="28" text-anchor="middle" fill="{{ ink }}">{{ value }}</text></svg></div>
+<div style="width: 100%; aspect-ratio: 1; line-height: 0; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800"><svg viewBox="0 0 100 100" width="100%" height="100%" role="img" aria-label="Ocena {{ value }}"><polygon points="{{ pts }}" fill="{{ fill }}" stroke="#E0A21B" stroke-width="2.5" stroke-linejoin="round"></polygon><text x="48" y="58" font-size="30" font-weight="800" text-anchor="middle" fill="{{ ink }}">{{ value }}</text></svg></div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"value":{"editor":"text","default":"4,6"},"fill":{"editor":"color","default":"#FFC52E","options":["#FFC52E","#CF3321","#F6A8A0","#8CCBC8"]},"ink":{"editor":"color","default":"#1C1730"},"$preview":{"width":96,"height":96}}'>
+<script type="text/x-dc" data-dc-script data-props='{"value":{"editor":"text","default":"4,6"},"fill":{"editor":"color","default":"#E0A21B","options":["#E0A21B","#A3271B","#EEE9DD","#EEE9DD"]},"ink":{"editor":"color","default":"#20272A"},"$preview":{"width":96,"height":96}}'>
 class Component extends DCLogic {
 renderVals() {
 const r = [46, 41, 47, 39, 45, 42, 47, 40, 46, 41, 45, 39], p = [];
 r.forEach((R, i) => { const a = i * Math.PI / 6 - 1.4, b = a + Math.PI / 12; p.push([48 + R * Math.cos(a), 48 + R * Math.sin(a)], [48 + 32 * Math.cos(b), 48 + 32 * Math.sin(b)]); });
-return { pts: p.map(q => q.map(n => n.toFixed(1)).join(',')).join(' '), value: this.props.value ?? '4,6', fill: this.props.fill ?? '#FFC52E', ink: this.props.ink ?? '#1C1730' };
+return { pts: p.map(q => q.map(n => n.toFixed(1)).join(',')).join(' '), value: this.props.value ?? '4,6', fill: this.props.fill ?? '#E0A21B', ink: this.props.ink ?? '#20272A' };
 }
 }
 </script>

@@ -11,19 +11,19 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
-.dugme{transition:transform .12s,box-shadow .12s}
-.dugme:hover{transform:translate(-2px,-2px)}
-.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme{transition:background-color .15s,filter .15s}
+.dugme:hover{filter:brightness(1.08)}
+.dugme:active{filter:brightness(.94)}
 .dugme:disabled{opacity:.6;transform:none;box-shadow:none!important;cursor:not-allowed!important}
 @media(prefers-reduced-motion:reduce){.dugme{transition:none}}
-a{color:#1C1730}a:hover{color:#9F2113}
-.polje:focus{outline:3px solid #FFC52E;outline-offset:2px}
+a{color:#20272A}a:hover{color:#0B5E67}
+.polje:focus{outline:3px solid #0B5E67;outline-offset:2px}
 .skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.izbor:focus-within{outline:3px solid #FFC52E;outline-offset:2px}
+.izbor:focus-within{outline:3px solid #0B5E67;outline-offset:2px}
 .javi:empty{display:none}
 </style>
 </helmet>
-<div style="background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
+<div style="background: #FBF9F4; color: #20272A; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow-x: clip">
 <dc-import name="AdminSpisak" vrsta="stripovi" trazeno="zimska luka" hint-size="100%,700px"></dc-import>
 </div>
 </x-dc>

@@ -11,25 +11,25 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Sofia+Sans+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700;800&display=swap">
 <style>
 body{margin:0}
-.dugme{transition:transform .12s,box-shadow .12s}
-.dugme:hover{transform:translate(-2px,-2px)}
-.dugme:active{transform:translate(4px,4px);box-shadow:none!important}
+.dugme{transition:background-color .15s,filter .15s}
+.dugme:hover{filter:brightness(1.08)}
+.dugme:active{filter:brightness(.94)}
 @media(prefers-reduced-motion:reduce){.dugme{transition:none}}
-a{color:#1C1730}a:hover{color:#9F2113}
+a{color:#20272A}a:hover{color:#0B5E67}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #F4EEDF; color: #1C1730; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #FBF9F4; color: #20272A; font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
 <main style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none">
-<section style="background: #0E6A73; color: #F4EEDF; padding-top: 24px">
-<div style="padding: 0 20px; display: flex; align-items: center; gap: 12px"><div style="flex: 1; min-width: 0"><h1 style="margin: 0; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.08">Kapetan Bura</h1></div><p aria-live="polite" style="margin: 0; text-align: right; font-weight: 800; line-height: 1.2"><span style="display: block; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 38px; line-height: 1; color: #FFC52E">{{ ima }}</span>od 24</p></div>
-<div style="overflow-x: auto; scrollbar-width: none; margin-top: 18px; border-top: 3px solid #1C1730"><div style="width: 1104px; position: relative; height: 312px; background: #F4EEDF">
+<section style="background: #0B5E67; color: #FBF9F4; padding-top: 24px">
+<div style="padding: 0 20px; display: flex; align-items: center; gap: 12px"><div style="flex: 1; min-width: 0"><h1 style="margin: 0; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 32px; line-height: 1.08">Kapetan Bura</h1></div><p aria-live="polite" style="margin: 0; text-align: right; font-weight: 800; line-height: 1.2"><span style="display: block; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 38px; line-height: 1; color: #FFFFFF">{{ ima }}</span>od 24</p></div>
+<div style="overflow-x: auto; scrollbar-width: none; margin-top: 18px; border-top: 1px solid #E0DACE"><div style="width: 1104px; position: relative; height: 312px; background: #FBF9F4; color: #20272A">
 <dc-import name="Panorama" hint-size="1104px,312px"></dc-import>
-<div style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr))"><sc-for list="{{ brojevi }}" as="b" hint-placeholder-count="24"><button type="button" onClick="{{ b.klik }}" aria-pressed="{{ b.on }}" aria-label="Broj {{ b.n }}, {{ b.opis }}" style="border: 0; border-right: 2px solid #1C1730; padding: 0 0 10px; cursor: pointer; background: {{ b.bg }}; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 0"><span style="font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 19px; line-height: 30px; width: 30px; border-radius: 50%; background: {{ b.kr }}; color: {{ b.ink }}">{{ b.n }}</span></button></sc-for></div></div></div>
-<div aria-hidden="true" style="height: 16px; background: #FFC52E; border-top: 3px solid #1C1730; border-bottom: 3px solid #1C1730"></div>
+<div style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, minmax(0, 1fr))"><sc-for list="{{ brojevi }}" as="b" hint-placeholder-count="24"><button type="button" onClick="{{ b.klik }}" aria-pressed="{{ b.on }}" aria-label="Broj {{ b.n }}, {{ b.opis }}" style="border: 0; border-right: 1px solid #E0DACE; padding: 0 0 10px; cursor: pointer; background: {{ b.bg }}; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 0"><span style="font-family: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 19px; line-height: 30px; width: 30px; border-radius: 50%; background: {{ b.kr }}; color: {{ b.ink }}">{{ b.n }}</span></button></sc-for></div></div></div>
+<div aria-hidden="true" style="height: 16px; background: #EEE9DD; border-top: 1px solid #E0DACE; border-bottom: 1px solid #E0DACE; color: #20272A"></div>
 </section>
 <section style="padding: 18px 20px 24px">
-<h2 aria-live="polite" style="margin: 0 0 12px; font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-weight: 400; font-size: 22px; line-height: 1.2">{{ naslov }}</h2>
-<div style="display: grid; gap: 10px"><sc-for list="{{ fale }}" as="f" hint-placeholder-count="7"><div style="border: 3px solid #1C1730; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px"><span style="font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: 24px; width: 46px; text-align: center; flex: none; color: #CF3321">{{ f.n }}</span><b style="flex: 1; min-width: 0; line-height: 1.25">{{ f.t }}</b><button type="button" class="dugme" onClick="{{ f.klik }}" style="flex: none; min-height: 44px; border: 3px solid #1C1730; background: #FFC52E; color: #1C1730; font: inherit; font-weight: 800; padding: 0 16px; border-radius: 999px; box-shadow: 4px 4px 0 #1C1730; cursor: pointer">Imam ga</button></div></sc-for></div>
+<h2 aria-live="polite" style="margin: 0 0 12px; font-family: 'Sofia Sans', system-ui, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2">{{ naslov }}</h2>
+<div style="display: grid; gap: 10px"><sc-for list="{{ fale }}" as="f" hint-placeholder-count="7"><div style="border: 1px solid #E0DACE; border-radius: 12px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; color: #20272A"><span style="font-family: 'Sofia Sans', system-ui, sans-serif; font-size: 24px; width: 46px; text-align: center; flex: none; color: #0B5E67; font-weight: 800">{{ f.n }}</span><b style="flex: 1; min-width: 0; line-height: 1.25">{{ f.t }}</b><button type="button" class="dugme" onClick="{{ f.klik }}" style="flex: none; min-height: 44px; border: 1px solid #0B5E67; background: #0B5E67; color: #FFFFFF; font: inherit; font-weight: 800; padding: 0 16px; border-radius: 10px; cursor: pointer">Imam ga</button></div></sc-for></div>
 </section></main>
 <dc-import name="TelMeni" active="serijal" hint-size="390px,84px"></dc-import>
 </div>
@@ -43,7 +43,7 @@ const klik = n => () => this.setState(s => ({ bez: s.bez.includes(n) ? s.bez.fil
 const m = bez.length, rec = m === 1 || m === 21 ? 'broj' : m % 10 > 1 && m % 10 < 5 && (m < 12 || m > 14) ? 'broja' : 'brojeva';
 return {
 ima: 24 - m, naslov: m ? 'Fali ti još ' + m + ' ' + rec : 'Slika je sklopljena. BUM!',
-brojevi: Array.from({ length: 24 }, (_, i) => { const n = i + 1, on = !bez.includes(n); return { n, on: on ? 'true' : 'false', opis: on ? 'imam' : 'fali', bg: on ? 'transparent' : 'rgba(244,238,223,.88)', kr: on ? '#1C1730' : '#F4EEDF', ink: on ? '#FFC52E' : '#9F2113', klik: klik(n) }; }),
+brojevi: Array.from({ length: 24 }, (_, i) => { const n = i + 1, on = !bez.includes(n); return { n, on: on ? 'true' : 'false', opis: on ? 'imam' : 'fali', bg: on ? 'transparent' : 'rgba(244,238,223,.88)', kr: on ? '#20272A' : '#FBF9F4', ink: on ? '#FFFFFF' : '#A3271B', klik: klik(n) }; }),
 fale: bez.map(n => ({ n, t: T[n] ?? 'Broj ' + n, klik: klik(n) }))
 };
 }
