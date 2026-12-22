@@ -25,6 +25,7 @@ export const refuseFile = (errors: ImportErrorDto[]) =>
   apiError(HttpStatus.BAD_REQUEST, errors);
 
 const broken = (row?: number) => refuseFile([{ row, code: 'FILE_BROKEN' }]);
+const tooManyRows = () => refuseFile([{ code: 'TOO_MANY_ROWS' }]);
 const isBlank = (cell: string) => cell.trim() === '';
 
 const columnOf = (name: string) => {
@@ -45,7 +46,7 @@ export function readRecords(name: string, content: Buffer): ImportRecord[] {
     throw refuseFile([{ code: 'FILE_EMPTY' }]);
   }
   if (records.length > MAX_ROWS) {
-    throw refuseFile([{ code: 'TOO_MANY_ROWS' }]);
+    throw tooManyRows();
   }
   return records;
 }
@@ -59,16 +60,12 @@ function decode(content: Buffer) {
 }
 
 function readCsv(text: string): ImportRecord[] {
-  const lines = parseCsv(text);
-  const start = lines.findIndex((cells) => !cells.every(isBlank));
-  if (start === -1) {
-    return [];
-  }
-  const columns = readHeader(lines[start]);
-  return lines.flatMap((line, index) => {
-    const row = index + 1;
-    if (index <= start || line.every(isBlank)) {
-      return [];
+  const records: ImportRecord[] = [];
+  let columns: (Column | undefined)[] | undefined;
+  readLines(text, (line, row) => {
+    if (!columns) {
+      columns = readHeader(line);
+      return;
     }
     const cells: Cells = {};
     for (const [place, cell] of line.entries()) {
@@ -79,22 +76,39 @@ function readCsv(text: string): ImportRecord[] {
         throw broken(row);
       }
     }
-    return [{ row, cells }];
+    records.push({ row, cells });
+    // Checked here too, since reading a long file to its end can take a minute.
+    if (records.length > MAX_ROWS) {
+      throw tooManyRows();
+    }
   });
+  return records;
 }
 
-function parseCsv(text: string): string[][] {
+/** Calls `onLine` for every line with some text. Blank ones still count in `row`, as in Excel. */
+function readLines(
+  text: string,
+  onLine: (line: string[], row: number) => void,
+) {
   // Column names have neither of the two signs, so the first line shows which one is used.
   const header = /[^\s,;"].*/.exec(text)?.[0] ?? '';
   try {
-    return parse(text, {
+    parse(text, {
       delimiter: header.includes(';') ? ';' : ',',
       record_delimiter: ['\r\n', '\n', '\r'],
       relax_column_count: true,
+      // Left in, a file of blank lines would keep the server busy for minutes.
+      skip_empty_lines: true,
+      on_record: (line: string[], { records, empty_lines }) => {
+        if (!line.every(isBlank)) {
+          onLine(line, records + empty_lines);
+        }
+        return null;
+      },
     });
   } catch (error) {
     if (error instanceof CsvError) {
-      throw broken(Number(error.records) + 1);
+      throw broken(Number(error.records) + Number(error.empty_lines) + 1);
     }
     throw error;
   }
