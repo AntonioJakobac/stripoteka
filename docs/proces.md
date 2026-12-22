@@ -16,7 +16,7 @@ Posle svakog koraka korisnik dobija kratko objašnjenje: šta je urađeno, zašt
 
 ## Šta piše u specifikaciji
 
-Specifikacija je kratka, najviše dve strane:
+Specifikacija je duga koliko treba, ali sadrži samo ono što može da se proveri ili što neko mora da odluči:
 
 - **Šta i za koga:** jedna ili dve rečenice.
 - **Šta ne radimo sada:** da funkcija ne poraste usput.
@@ -24,7 +24,7 @@ Specifikacija je kratka, najviše dve strane:
 - **Ko šta sme:** posetilac, korisnik, urednik.
 - **Adrese i podaci:** šta server prima i vraća, i koje tabele se menjaju.
 - **Ekrani:** koji ekran iz dizajna, i šta se vidi kad nema podataka ili kad dođe do greške.
-- **Koraci:** redosled kojim se pravi.
+- **Koraci:** redosled kojim se pravi, i podela na pull requestove ako je funkcija velika.
 
 Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocenjivanje.“
 
@@ -35,10 +35,11 @@ Primer pravila: „3. Posetilac bez naloga vidi ocene, ali ne vidi dugme za ocen
 - Stranica je pogledana u browseru, na širokom ekranu i na širini telefona.
 - Zabrane proverava server, ne samo sajt.
 - Nov paket ima ADR, a izmenjena odluka je upisana i u dokumente.
+- Status je upisan u [Redosled funkcija](#redosled-funkcija), a gotova stavka je štiklirana u planu, onlajn i u `docs/plan.md`.
 
 ## Pravila za pull request
 
-- Jedan pull request je jedna celina. Ako pređe oko 400 redova koda (bez `package-lock.json` i generisanih fajlova), delimo ga.
+- Jedan pull request je jedna celina. Granica je oko 800 redova koda, bez testova, dokumenata, dizajna, `package-lock.json` i generisanih fajlova. Veća funkcija se deli već u specifikaciji.
 - Pull request se otvara kao nacrt („draft“) uz prvi push, jer CI radi samo na granama koje imaju pull request. Kad je kod gotov, nacrt postaje pravi pull request.
 - Na svom računaru Claude pokreće lint i testove za deo koji menja. Build i sve testove pokreće CI. Merge čeka da CI bude zelen.
 - Pregled koda je obavezan na svakom pull requestu sa kodom, i to jednom za ceo. Posle ispravki se pregledaju samo novi commit-i, a za sitnicu (tekst, ime, mala ispravka uz test) pregled se ne ponavlja.
@@ -54,9 +55,9 @@ Da proces ne zavisi od pamćenja, deo pravila čuvaju alati:
 
 - **GitHub** ne dozvoljava push na `main`, ni merge dok provere nisu zelene.
 - **Hook** je komanda koju Claude Code sam pokrene kad se nešto desi. Naš posle svakog `git push` podseti Claude-a da sačeka CI i šta od pregleda još treba.
-- **Zabrana** za `gh pr merge`: merge radi korisnik. Zabrana hvata uobičajenu komandu, ali nije potpuna brava, pa pravilo važi i za sve druge načine.
+- **Zabrane** za `gh pr merge` (merge radi korisnik), `git push --force` i `--no-verify`. Za `docker compose down -v`, koja briše bazu, Claude Code prvo pita korisnika. Ovo hvata uobičajene komande, ali nije potpuna brava, pa pravila važe i za sve druge načine.
 
-Hook i zabrana su podešeni u `.claude/settings.json`, a kod hook-a je u `.claude/hooks/`.
+Hook i zabrane su podešeni u `.claude/settings.json`, a kod hook-a je u `.claude/hooks/`.
 
 ## Agenti
 
@@ -66,9 +67,8 @@ Agent kreće bez znanja o dosadašnjem razgovoru. Zato ga zovemo samo tamo gde j
 | --- | --- | --- |
 | tester | pre koda uvek: traži rupe u specifikaciji. Posle koda samo za veće funkcije: piše testove po njoj; za manje ih piše Claude | većina grešaka u katalogu bila je u retkim slučajevima kojih nije bilo u specifikaciji |
 | dizajner | samo kad ekrana nema u dizajnu | poznaje stil i kanvas |
-| developer | za sada ne | sajt čeka server, pa nema posla koji može da ide u isto vreme |
 
-Poseban agent za pregled koda nam ne treba: `/code-review` već gleda kod bez znanja kako je nastao.
+Kod piše Claude u glavnom razgovoru: sajt čeka server, pa nema posla koji može da ide u isto vreme. Poseban agent za pregled koda nam ne treba: `/code-review` već gleda kod bez znanja kako je nastao.
 
 Kad funkcija ima i server i sajt, svaki deo je poseban pull request: prvo server, pa sajt. Koraci od 3 do 7 se tada ponavljaju, a testovi pokrivaju samo pravila za deo koji se tada pravi.
 
@@ -78,11 +78,17 @@ Agenti ne rade commit, push ni merge. Njihova uputstva su u `.claude/agents/`. K
 
 ## Redosled funkcija
 
-1. **Prikaz kataloga:** stranice izdavača, serijala i stripa, sa izmišljenim probnim podacima.
-2. **Nalog:** registracija i prijava.
-3. **Admin deo**, u tri funkcije: unos kataloga, korice, masovni uvoz. Traži nalog, jer samo urednik sme da menja.
-4. **Pretraga.**
-5. **Police.**
-6. **Ocene i utisci.**
+| Funkcija | Status |
+| --- | --- |
+| 1. **Prikaz kataloga:** stranice izdavača, serijala i stripa, sa izmišljenim probnim podacima | gotovo |
+| 2. **Nalog:** registracija i prijava | gotovo |
+| 3. **Admin deo:** unos kataloga | gotovo |
+| Admin deo: korice | gotovo |
+| Admin deo: masovni uvoz | server gotov, sajt u izradi |
+| 4. **Pretraga** | nije počelo |
+| 5. **Police** | nije počelo |
+| 6. **Ocene i utisci** | nije počelo |
+
+Admin deo traži nalog, jer samo urednik sme da menja katalog.
 
 Katalog je prvi jer sve ostalo zavisi od njega, a čitanje kataloga ne traži nalog.

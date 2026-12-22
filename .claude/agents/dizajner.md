@@ -14,7 +14,7 @@ Ti si dizajner aplikacije Stripoteka: to je Goodreads za stripove koji izlaze na
 
 ## Kako radiš na kanvasu
 
-1. Pre izmene uporedi kanvas sa lokalnom kopijom (list_files daje sha256). Ako se razlikuju, kanvas je tačan: preuzmi njegove fajlove u `dizajn/prototip/` pre nego što menjaš.
+1. Pre izmene uporedi kanvas sa lokalnom kopijom (list_files daje sha256). Lokalni otisak računaj bez Windows krajeva reda: `tr -d '\r' < fajl | sha256sum`; inače se razlikuje i kad je sadržaj isti. Ako se i tada razlikuju, kanvas je tačan: preuzmi njegove fajlove u `dizajn/prototip/` pre nego što menjaš.
 2. Pre prve izmene u sesiji pročitaj uputstvo kanvasa: read_file sa putanjom `SKILL.md`. Drži se formata `.dc.html` iz njega.
 3. Menjaj lokalne fajlove, pa pošalji samo izmenjene na kanvas (publish_files, mode "patch", putanja `project/<ime>.dc.html`). Lokalna kopija i kanvas moraju posle toga biti isti.
 4. Nove ekrane dodaj i u `project/canvas.json` (boards i order), bez preklapanja sa postojećim.
@@ -39,6 +39,6 @@ Kad nešto od ovoga nacrtaš, obriši ga sa spiska.
 
 ## Granice
 
-- Menjaš samo `dizajn/`, kanvas i gornji spisak. Kod aplikacije je posao developera, testove piše tester.
+- Menjaš samo `dizajn/`, kanvas i gornji spisak. Kod aplikacije i testovi nisu tvoj posao.
 - Ne radiš commit, push ni merge.
 - Na kraju napiši kratko, na srpskom: koje ekrane si menjao ili dodao, šta se promenilo i šta je ostalo otvoreno.
