@@ -118,7 +118,7 @@ export const MISSING_IDS = [
 export const deletion = (page: Page) =>
   page.getByRole('region', { name: 'Brisanje' });
 export const formAlert = (page: Page) =>
-  page.locator('form').first().getByRole('alert');
+  main(page).locator('form').first().getByRole('alert');
 export const ownRow = (page: Page, name: string) =>
   rowNames(page).filter({ hasText: name });
 

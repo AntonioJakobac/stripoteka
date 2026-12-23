@@ -220,6 +220,42 @@ test.describe('search', () => {
     );
   });
 
+  test('rules 18 and 20: going back after a failure shows the search again', async ({
+    page,
+  }) => {
+    await withFakeApi(
+      (request, reply) => {
+        if (request.url === '/search?q=broken') {
+          reply.writeHead(500).end('{}');
+          return;
+        }
+        replyWith({
+          items: found(1),
+          total: 1,
+          page: 1,
+          lastPage: 1,
+          isGuess: false,
+        })(request, reply);
+      },
+      async () => {
+        await page.goto('/pretraga?q=works');
+        const result = page.getByRole('main').getByRole('listitem');
+        await expect(result).toHaveCount(1);
+        await page.getByRole('searchbox').fill('broken');
+        await page.getByRole('searchbox').press('Enter');
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          BROKEN,
+        );
+
+        await page.goBack();
+        await expect(page).toHaveURL('/pretraga?q=works');
+        await expect(result).toHaveCount(1);
+        await expect(page.getByText(BROKEN)).toHaveCount(0);
+        await expect(page).toHaveTitle('Pretraga: works | Stripoteka');
+      },
+    );
+  });
+
   test('rule 15: says so when the catalog is empty', async ({ page }) => {
     const nothing = {
       items: [],
