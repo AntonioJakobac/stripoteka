@@ -333,7 +333,8 @@ describe('Search (e2e)', () => {
     });
     expect(await found('setqac')).toEqual([]);
 
-    await fillSearchText(prisma);
+    expect(await fillSearchText(prisma)).toBeGreaterThan(0);
     expect(await found('setqac')).toEqual(['12']);
+    expect(await fillSearchText(prisma)).toBe(0);
   });
 });

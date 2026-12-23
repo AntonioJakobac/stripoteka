@@ -58,7 +58,7 @@ export default async function AdminEditionsPage({
       ) : search ? (
         <EmptyList
           title={`Nema stripa za „${search}“.`}
-          text="Probaj drugi naslov ili serijal. Kvačice se razlikuju: č nije isto što i c."
+          text="Probaj drugi naslov ili serijal."
         />
       ) : (
         <EmptyList

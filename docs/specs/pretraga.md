@@ -93,9 +93,9 @@ Prvi pull request, server:
 
 1. Funkcija koja svodi tekst, polje `searchText`, komanda i popunjavanje pri upisu.
 2. `GET /search`, sa testovima za pravila od 1 do 10, 13, 14, 15 i 17.
-3. Admin pretraga po pravilima 23 i 24.
+3. Admin pretraga po pravilima 23 i 24, sa tekstom na `/admin` i njegovim testovima.
 
 Drugi pull request, sajt:
 
 4. Stranica `/pretraga` i polje u zaglavlju.
-5. Playwright testovi za pravila od 11 do 23, i tekst na `/admin`.
+5. Playwright testovi za pravila od 11 do 22.

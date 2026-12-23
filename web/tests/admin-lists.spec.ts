@@ -50,7 +50,7 @@ async function expectNothingFound(page: Page, text: string) {
   await expect(main(page).getByRole('heading', { level: 2 })).toHaveText(
     `Nema stripa za „${text}“.`,
   );
-  await expect(main(page)).toContainText(/kvačice se razlikuju/i);
+  await expect(main(page)).toContainText('Probaj drugi naslov ili serijal.');
   await expect(rowNames(page)).toHaveCount(0);
 }
 
@@ -333,7 +333,7 @@ test.describe('with new records', () => {
     await expect(pager).toContainText('Strana 1 od 2');
   });
 
-  test('rules 28 and 29: searches titles and series in any letter case, but with diacritics', async ({
+  test('rule 28, and search, rule 23: searches titles and series in any letter case, with or without diacritics', async ({
     page,
   }) => {
     const seriesId = await addOnlySeries(page, `Šumska Đačka Četa ${id}`);
@@ -347,6 +347,9 @@ test.describe('with new records', () => {
       [`  žUTI   ćiLIM ${id} `, '1 strip'],
       [`šumska đačka četa ${id}`, '2 stripa'],
       [`ŠUMSKA ĐAČKA ČETA ${id}`, '2 stripa'],
+      [`zuti cilim ${id}`, '1 strip'],
+      [`sumska djacka ceta ${id}`, '2 stripa'],
+      [`Жути Ћилим ${id}`, '1 strip'],
     ]) {
       await search(page, text);
       const shown = text.replace(/\s+/g, ' ').trim();
@@ -354,14 +357,8 @@ test.describe('with new records', () => {
       await expect(rowNames(page)).toHaveCount(Number.parseInt(total, 10));
     }
 
-    for (const text of [
-      `zuti cilim ${id}`,
-      `žuti čilim ${id}`,
-      `sumska dacka ceta ${id}`,
-    ]) {
-      await search(page, text);
-      await expectNothingFound(page, text);
-    }
+    await search(page, `žuti ćelim ${id}`);
+    await expectNothingFound(page, `žuti ćelim ${id}`);
 
     await page.getByRole('link', { name: 'Prikaži sve stripove' }).click();
     await expect(page).toHaveURL('/admin');
