@@ -223,9 +223,12 @@ test.describe('search', () => {
   test('rules 18 and 20: going back after a failure shows the search again', async ({
     page,
   }) => {
+    let isBroken = false;
     await withFakeApi(
       (request, reply) => {
-        if (request.url === '/search?q=broken') {
+        // From this search on nothing works, so going back must not ask again.
+        isBroken ||= request.url === '/search?q=broken';
+        if (isBroken) {
           reply.writeHead(500).end('{}');
           return;
         }

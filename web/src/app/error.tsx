@@ -5,7 +5,14 @@ import { useEffect, useRef } from 'react';
 import { buttonClass } from '@/components/button-class';
 import { MessagePage } from '@/components/message-page';
 
-export default function ErrorPage({ retry }: { retry: () => void }) {
+type Props = {
+  /** Loads the page again. */
+  retry: () => void;
+  /** Only shows the page again, with the data it already has. */
+  reset: () => void;
+};
+
+export default function ErrorPage({ retry, reset }: Props) {
   const query = useSearchParams().toString();
   const failedQuery = useRef(query);
 
@@ -13,9 +20,9 @@ export default function ErrorPage({ retry }: { retry: () => void }) {
   useEffect(() => {
     if (query !== failedQuery.current) {
       failedQuery.current = query;
-      retry();
+      reset();
     }
-  }, [query, retry]);
+  }, [query, reset]);
 
   return (
     <>
