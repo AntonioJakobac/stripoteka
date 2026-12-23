@@ -943,7 +943,13 @@ test.describe('with a series', () => {
       .locator('label')
       .filter({ hasText: named('Šuma') });
     for (const text of ['šUMA', 'Suma', 'čuvar', 'NIZ']) {
+      // Until the answer comes, the page still shows the story found before.
+      const answer = page.waitForResponse(
+        (response) =>
+          new URL(response.url()).searchParams.get('q') === named(text),
+      );
       await search.fill(named(text));
+      await answer;
       await expect(works).toHaveCount(1);
       await expect(result).toHaveText(
         `${named('Šuma')}, 1987.${named('Niz')}, broj 3`,
