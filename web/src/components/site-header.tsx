@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { profilePath } from '@/lib/profile-path';
 import { getVisitor } from '@/lib/visitor';
 import { SignInLink } from './account/sign-in-link';
 import { SignOutButton } from './account/sign-out-button';
@@ -26,6 +27,11 @@ export async function SiteHeader({ withSearch = true }) {
             <Link href="/" className={menuLinkClass}>
               Serijali
             </Link>
+            {typeof visitor === 'object' && (
+              <Link href={profilePath(visitor.slug)} className={menuLinkClass}>
+                Moje police
+              </Link>
+            )}
             {typeof visitor === 'object' && visitor.isEditor && (
               <Link href="/admin" className={menuLinkClass}>
                 Urednički panel

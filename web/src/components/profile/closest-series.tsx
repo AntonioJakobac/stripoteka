@@ -1,0 +1,36 @@
+import Link from 'next/link';
+import { Container } from '@/components/container';
+import type { Profile } from '@/services/http/profiles';
+
+export function ClosestSeries({ closest }: Pick<Profile, 'closest'>) {
+  return (
+    <Container className="pt-10 pb-12">
+      <h2 className="mb-5 font-extrabold text-[clamp(24px,2.6vw,32px)] leading-tight">
+        Najbliže celoj slici
+      </h2>
+      <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-12 gap-y-7">
+        {closest.map(({ id, slug, name, owned, total }) => (
+          <li key={id}>
+            <div className="flex justify-between gap-3 font-extrabold">
+              <Link href={`/serijal/${slug}`} className="min-w-0">
+                {name}
+              </Link>{' '}
+              <span className="flex-none">
+                {owned} od {total}
+              </span>
+            </div>
+            <div
+              aria-hidden="true"
+              className="mt-1.5 h-6.5 border border-line bg-white"
+            >
+              <div
+                className="h-full bg-petrol"
+                style={{ width: `${(100 * owned) / total}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Container>
+  );
+}

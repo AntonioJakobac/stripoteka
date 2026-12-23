@@ -5,6 +5,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import type { KnownShelves } from '@/lib/known-shelves';
 import { ApiError } from '@/services/http/api-base';
@@ -23,11 +24,8 @@ const CHANGES = ['shelf-changes'];
  */
 let newestPage = 0;
 
-/**
- * Tells on which shelves an edition is.
- * The back button shows a page as the server first made it, so a later change wins over it.
- */
-export function useShelves({ at, editions }: KnownShelves) {
+/** `at` is when the server made the page that asks. */
+function useChanges(at: number) {
   const { data: changes = {} } = useQuery<Changes>({
     queryKey: CHANGES,
     queryFn: skipToken,
@@ -38,12 +36,34 @@ export function useShelves({ at, editions }: KnownShelves) {
     newestPage = Math.max(newestPage, at);
   }, [at]);
 
+  return changes;
+}
+
+/**
+ * Tells on which shelves an edition is.
+ * The back button shows a page as the server first made it, so a later change wins over it.
+ */
+export function useShelves({ at, editions }: KnownShelves) {
+  const changes = useChanges(at);
+
   return (editionId: number): Shelves => {
     const change = changes[editionId];
     return change && change.after >= at
       ? change.shelves
       : (editions[editionId] ?? NO_SHELVES);
   };
+}
+
+/** For a page whose counts and gaps only the server knows: loads it again when it is older than a change. */
+export function useRefreshAfterChange(at: number) {
+  const router = useRouter();
+  const isOld = Object.values(useChanges(at)).some(({ after }) => after >= at);
+
+  useEffect(() => {
+    if (isOld) {
+      router.refresh();
+    }
+  }, [isOld, at, router]);
 }
 
 type Change = { shelf: Shelf; on: boolean };

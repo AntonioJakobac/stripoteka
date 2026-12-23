@@ -97,7 +97,7 @@ test.describe('series page', () => {
       'Kapetan Bura',
     );
     await expect(main(page)).toContainText('Pomorska avantura');
-    await expect(main(page)).toContainText('4 broja u katalogu');
+    await expect(main(page)).toContainText('4 izdanja u katalogu');
     expect(await facts(page)).toEqual([
       'Izdavač: Plavi vagon',
       'Izlaženje: Serijal je završen',
@@ -242,7 +242,7 @@ for (const [path, title, description] of [
   [
     '/serijal/vuk-sa-rtnja',
     'Vuk sa Rtnja | Stripoteka',
-    'Vuk sa Rtnja, 2 broja u katalogu. Izdavač: Kula izdanja.',
+    'Vuk sa Rtnja, 2 izdanja u katalogu. Izdavač: Kula izdanja.',
   ],
   [
     '/izdavac/kula-izdanja',

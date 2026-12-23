@@ -52,9 +52,9 @@ Prva verzija je web sajt sa osam funkcija. Cilj: da korisnik može da nađe stri
 - [x] **Katalog:** stripovi, serijali i izdavači koje unosi urednik
 - [x] **Pretraga:** po naslovu, serijalu, autoru i izdavaču, iz polja u zaglavlju svake stranice
 - [ ] **Stranica stripa:** naslovna slika, izdavač, godina, broj, autori, ocene i utisci
-- [ ] **Moje police:** „Imam“, „Pročitao sam“, „Želim“. Police su javne: svako može da ih vidi
+- [x] **Moje police:** „Imam“, „Pročitao sam“, „Želim“. Police su javne: svako može da ih vidi
 - [ ] **Ocena i utisak:** ocena od 1 do 5 i kratak tekst
-- [ ] **Stranica serijala:** svi brojevi po redu, sa oznakom koje korisnik ima
+- [x] **Stranica serijala:** svi brojevi po redu, sa oznakom koje korisnik ima
 - [ ] **Admin panel:** unos i izmena stripova, serijala i izdavača, dostupan samo urednicima (adminima)
 
 Šta namerno nije u prvoj verziji: praćenje drugih korisnika, komentari, mobilna aplikacija, uvoz podataka od izdavača.
