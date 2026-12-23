@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorForm } from '@stripoteka/schemas';
 import { nameTaken, stillHas } from '../common/catalog-errors.js';
+import { fold } from '../common/search-text.js';
 import { sortByName } from '../common/sorting.js';
 import { orRefuse } from '../prisma/refusals.js';
 import { AdminAuthorDto } from './admin-authors.dto.js';
@@ -18,9 +19,12 @@ export class AdminAuthorsService {
     if (search === '') {
       return authors;
     }
-    const text = search.toLowerCase();
+    const text = fold(search);
+    if (text === '') {
+      return [];
+    }
     return authors
-      .filter(({ name }) => name.toLowerCase().includes(text))
+      .filter(({ name }) => fold(name).includes(text))
       .slice(0, MAX_SUGGESTIONS);
   }
 

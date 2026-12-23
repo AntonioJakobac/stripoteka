@@ -361,14 +361,16 @@ describe('Admin catalog (e2e)', () => {
       expect(series.body).toContainEqual({ id, name, publisher });
     });
 
-    it('rule 29: authors are found in any letter case, but marks matter', async () => {
+    it('search, rule 23: authors are found in any letter case, without marks and in Cyrillic', async () => {
       await add('authors', 'Žika Perić');
       const search = (text: string) =>
         namesFrom(`GET authors?q=${encodeURIComponent(PREFIX + text)}`);
 
       expect(await search('ŽIKA PERIĆ')).toEqual(['Žika Perić']);
-      expect(await search('zika')).toEqual([]);
-      expect(await search('%')).toEqual([]);
+      expect(await search('zika')).toEqual(['Žika Perić']);
+      expect(await search('Жика Пер')).toEqual(['Žika Perić']);
+      expect(await search('zikq')).toEqual([]);
+      expect((await admin('GET authors?q=%25')).body).toEqual([]);
     });
 
     it('Server: a search gives 20 authors at most, and no search gives all', async () => {

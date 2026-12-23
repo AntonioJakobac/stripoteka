@@ -75,7 +75,7 @@ Dugme „Masovni uvoz“ i deo „Naslovna strana“ iz dizajna se do tada ne pr
 **Spiskovi**
 
 28. `/admin` otvara stripove, poslednje unete prve, po 50 na strani, sa poljem koje traži po naslovu i serijalu i ukupnim brojem. Neispravan broj strane otvara prvu. Ostali spiskovi su po azbučnom redu iz pravila 9 [kataloga](prikaz-kataloga.md). Prazan spisak kaže „Još nema nijednog stripa.“ (serijala, izdavača, autora), a pretraga bez rezultata „Nema stripa za „…“.“, uz napomenu da se kvačice razlikuju.
-29. Pretraga u admin delu ne razlikuje velika i mala slova. Kvačice razlikuje dok ne napravimo funkciju Pretraga.
+29. Pretraga u admin delu ne razlikuje ni velika i mala slova ni kvačice. Važi pravilo 23 iz [pretrage](pretraga.md).
 30. Admin stranice Google ne prikazuje (`noindex`).
 
 **Dva zahteva u isto vreme**

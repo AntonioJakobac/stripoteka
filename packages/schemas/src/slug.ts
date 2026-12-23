@@ -1,5 +1,5 @@
 /** Letters that do not split into a base letter and a mark. */
-const LETTERS: Record<string, string> = {
+export const LETTERS: Record<string, string> = {
   đ: 'dj',
   ð: 'd',
   ø: 'o',

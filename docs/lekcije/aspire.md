@@ -32,6 +32,8 @@ Ako `api` stoji na `Unhealthy`, a `web` čeka, verovatno bazi fale tabele. To se
 npx prisma migrate deploy
 ```
 
+Ako stripovi postoje, a pretraga ih ne nalazi, u folderu `api/` pokreni i `npm run search-text`. Ta komanda popunjava tekst po kom se traži.
+
 Na novom računaru pre prvog `aspire run` treba još i:
 
 1. u glavnom folderu `npm install`

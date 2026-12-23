@@ -1,4 +1,5 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { searchTextOf } from '../src/common/search-text.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import {
   accountForm,
@@ -116,7 +117,12 @@ describe('Admin editions (e2e)', () => {
   function addSeries(key: string) {
     const name = PREFIX + key;
     return prisma.series.create({
-      data: { name, slug: name, publisher: { create: { name, slug: name } } },
+      data: {
+        name,
+        slug: name,
+        searchText: searchTextOf(name, `${key} storm`),
+        publisher: { create: { name, slug: name } },
+      },
       select: {
         id: true,
         name: true,
@@ -635,6 +641,7 @@ describe('Admin editions (e2e)', () => {
         data: numbers.map((number) => ({
           slug: `${PREFIX}many-${number}`,
           title: `${PREFIX}many ${number}`,
+          searchText: searchTextOf(`${PREFIX}many ${number}`),
           number,
           seriesId: home.id,
           workId: work.id,
@@ -668,7 +675,7 @@ describe('Admin editions (e2e)', () => {
       expect(all.total).toBeGreaterThan(51);
     });
 
-    it('rules 28 and 29: finds by title and series in any letter case, but marks matter', async () => {
+    it('search, rule 23: finds by title and series in any letter case, without marks and in Cyrillic', async () => {
       const series = existing(await addSeries('Šuma'));
       await add('ćup 100%', { series });
       await add('ćup 1000', { series });
@@ -676,17 +683,27 @@ describe('Admin editions (e2e)', () => {
 
       expect(await search('ĆUP 1')).toEqual(['ćup 1000', 'ćup 100%']);
       expect(await search('šUMA')).toEqual(['ćup 1000', 'ćup 100%']);
-      expect(await search('ćup 100%')).toEqual(['ćup 100%']);
+      expect(await search('cup 1000')).toEqual(['ćup 1000']);
+      expect(await search('Шума')).toEqual(['ćup 1000', 'ćup 100%']);
+      const byOtherName = await admin('GET editions?q=uma%20storm').expect(200);
+      expect(keysOf((byOtherName.body as Page).items)).toEqual([
+        'ćup 1000',
+        'ćup 100%',
+      ]);
       const nothing = { items: [], total: 0, page: 1, lastPage: 1 };
-      for (const text of ['cup', 'suma', '%', '_up', '\\']) {
+      for (const text of ['cuq', 'up 1000']) {
         expect(await list(text)).toEqual(nothing);
+      }
+      for (const query of ['%25', '_', '%5C']) {
+        const { body } = await admin(`GET editions?q=${query}`).expect(200);
+        expect(body).toEqual(nothing);
       }
     });
 
     const works = async (query: string) =>
       (await admin(`GET works${query}`).expect(200)).body as Work[];
 
-    it('rules 13 and 29: a story is found by its title, an edition or a series', async () => {
+    it('rule 13, and search, rule 23: a story is found by its title, an edition or a series', async () => {
       const series = existing(await addSeries('Žbun'));
       const { work } = await add('Đak', {
         series,
@@ -701,7 +718,7 @@ describe('Admin editions (e2e)', () => {
         number: 5,
         seriesName: `${PREFIX}Žbun`,
       };
-      for (const text of ['DŽEP', 'đAK', 'žBUN']) {
+      for (const text of ['DŽEP', 'đAK', 'žBUN', 'dzep', 'djak', 'збун']) {
         expect(await search(text)).toEqual([
           {
             id: work.id,
@@ -711,9 +728,8 @@ describe('Admin editions (e2e)', () => {
           },
         ]);
       }
-      for (const text of ['dzep', 'zbun', '%']) {
-        expect(await search(text)).toEqual([]);
-      }
+      expect(await search('dzeq')).toEqual([]);
+      expect(await works('?q=%25')).toEqual([]);
     });
 
     it('Server: at most 20 stories are suggested, the last added ones without a search', async () => {
@@ -730,7 +746,7 @@ describe('Admin editions (e2e)', () => {
   });
 
   it.each(['İstanbul', 'i\u0307stanbul', 'ČUDNI grad'])(
-    'rule 29: finds "%s" when it is copied exactly',
+    'search rule 23: finds "%s" when it is copied exactly',
     async (title) => {
       const { id } = await add(title);
       const q = encodeURIComponent(PREFIX + title);
@@ -738,8 +754,8 @@ describe('Admin editions (e2e)', () => {
       const { body: page } = await admin(`GET editions?q=${q}`).expect(200);
       const { body: works } = await admin(`GET works?q=${q}`).expect(200);
 
-      expect((page as Page).items.map((item) => item.id)).toEqual([id]);
-      expect(works).toHaveLength(1);
+      expect((page as Page).items.map((item) => item.id)).toContain(id);
+      expect(works).not.toEqual([]);
     },
   );
 

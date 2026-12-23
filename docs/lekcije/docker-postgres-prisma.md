@@ -178,7 +178,7 @@ SQL nećemo pisati ručno: to radi Prisma. Ali dobro je znati šta se dešava is
 
 - **Jedinstvenost (unique):** jedan korisnik ima najviše jednu ocenu po delu. Baza odbija drugu, čak i kad server pogreši.
 - **Obavezna polja (NOT NULL):** izdanje mora imati naslov.
-- **`pg_trgm`:** dodatak za pretragu po sličnosti, da „zagr“ nađe „Zagor“. Proverili smo da radi u našem kontejneru.
+- **`pg_trgm`:** dodatak za pretragu po sličnosti, da „zagr“ nađe „Zagor“. Proverili smo da radi u našem kontejneru, ali ga pretraga na kraju ne koristi ([ADR 0024](../adr/0024-pretraga-bez-pg-trgm.md)).
 
 ---
 

@@ -19,6 +19,8 @@ model Publisher {
   name        String
   website     String?
   description String?
+  /// What a search looks through, see src/common/search-text.ts.
+  searchText  String   @default("")
   series      Series[]
 }
 
@@ -29,6 +31,8 @@ model Series {
   altNames    String[]
   description String?
   finished    Boolean   @default(false)
+  /// What a search looks through, see src/common/search-text.ts.
+  searchText  String    @default("")
   publisherId Int
   publisher   Publisher @relation(fields: [publisherId], references: [id])
   editions    Edition[]
@@ -43,6 +47,8 @@ model Edition {
   number       Int?
   year         Int?
   pageCount    Int?
+  /// What a search looks through, see src/common/search-text.ts.
+  searchText   String          @default("")
   /// The name shared by the three files of the cover, without the size.
   coverName    String?         @unique
   coverSource  String?
@@ -66,14 +72,18 @@ model Work {
   title       String
   year        Int?
   description String?
+  /// What a search looks through, see src/common/search-text.ts.
+  searchText  String    @default("")
   editions    Edition[]
   ratings     Rating[]
 }
 
 model Author {
-  id       Int             @id @default(autoincrement())
-  name     String
-  editions EditionAuthor[]
+  id         Int             @id @default(autoincrement())
+  name       String
+  /// What a search looks through, see src/common/search-text.ts.
+  searchText String          @default("")
+  editions   EditionAuthor[]
 }
 
 enum AuthorRole {

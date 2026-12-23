@@ -6,6 +6,7 @@ import { EditionsModule } from './editions/editions.module.js';
 import { ImportModule } from './import/import.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { PublishersModule } from './publishers/publishers.module.js';
+import { SearchModule } from './search/search.module.js';
 import { SeriesModule } from './series/series.module.js';
 
 @Module({
@@ -18,6 +19,7 @@ import { SeriesModule } from './series/series.module.js';
     EditionsModule,
     CoversModule,
     ImportModule,
+    SearchModule,
   ],
 })
 export class AppModule {}

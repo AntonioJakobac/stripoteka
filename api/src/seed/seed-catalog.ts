@@ -1,4 +1,5 @@
 import { PrismaService } from '../prisma/prisma.service.js';
+import { fillSearchText } from '../search/fill-search-text.js';
 import { SeedPublisher } from './catalog.js';
 
 // Prisma skips missing fields, so a value removed from the catalog must be set to null.
@@ -73,6 +74,7 @@ export async function seedCatalog(
       }
     }
   }
+  await fillSearchText(prisma);
 }
 
 /** An editor may have used a name from the catalog. Stops before anything is written. */
