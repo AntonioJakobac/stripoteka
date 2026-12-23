@@ -4,36 +4,23 @@ import { ArrowIcon } from '@/components/arrow-icon';
 import { whiteButtonClass } from '@/components/button-class';
 import { EditionsSearch } from '@/components/admin/editions-search';
 import { EditionsTable } from '@/components/admin/editions-table';
-import { EmptyList } from '@/components/admin/empty-list';
+import { EmptyList } from '@/components/empty-list';
 import { ListPage } from '@/components/admin/list-page';
-import { Pager } from '@/components/admin/pager';
+import { Pager } from '@/components/pager';
 import { EDITION_RECORDS } from '@/lib/admin-records';
 import { requireEditor } from '@/lib/require-editor';
+import { listPath, pageFrom, searchFrom } from '@/lib/search-query';
 import { adminEditionsApi } from '@/services/http/admin';
 
 export const metadata: Metadata = { title: 'Stripovi, urednički panel' };
-
-type Param = string | string[] | undefined;
-
-/** Tidied like on the server, so the page shows what was really searched. */
-const searchFrom = (q: Param) =>
-  typeof q === 'string' ? q.replace(/[\s\p{Cc}]+/gu, ' ').trim() : '';
-
-function listPath(search: string, page?: string) {
-  const query = new URLSearchParams({
-    ...(search && { q: search }),
-    ...(page && page !== '1' && { strana: page }),
-  }).toString();
-  return query ? `/admin?${query}` : '/admin';
-}
 
 export default async function AdminEditionsPage({
   searchParams,
 }: PageProps<'/admin'>) {
   const { q, strana } = await searchParams;
   const search = searchFrom(q);
-  const wantedPage = typeof strana === 'string' ? strana : undefined;
-  const cookie = await requireEditor(listPath(search, wantedPage));
+  const wantedPage = pageFrom(strana);
+  const cookie = await requireEditor(listPath('/admin', search, wantedPage));
   const { items, total, page, lastPage } = await adminEditionsApi.getList(
     cookie,
     { q: search, page: wantedPage },
@@ -69,7 +56,7 @@ export default async function AdminEditionsPage({
       <Pager
         page={page}
         lastPage={lastPage}
-        pathOf={(target) => listPath(search, String(target))}
+        pathOf={(target) => listPath('/admin', search, String(target))}
       />
     </ListPage>
   );

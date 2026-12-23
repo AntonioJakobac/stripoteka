@@ -82,7 +82,13 @@ test('rule 13: says something broke, and recovers on retry', async ({
   });
 });
 
-for (const path of ['/', '/strip/x', '/serijal/x', '/izdavac/x']) {
+for (const path of [
+  '/',
+  '/strip/x',
+  '/serijal/x',
+  '/izdavac/x',
+  '/pretraga?q=x',
+]) {
   test(`rule 16: ${path} has a title when the server is down`, async ({
     page,
   }) => {
@@ -164,6 +170,72 @@ test('asks the API once for a page and its title', async ({ page }) => {
     },
   );
   expect(requests.filter((url) => url === '/editions/x')).toHaveLength(1);
+});
+
+test.describe('search', () => {
+  const found = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      ...edition,
+      slug: `${index}`,
+    }));
+
+  test('rule 14: goes through the pages and keeps the search', async ({
+    page,
+  }) => {
+    const requests: (string | undefined)[] = [];
+    await withFakeApi(
+      (request, reply) => {
+        requests.push(request.url);
+        const wanted = new URL(request.url ?? '', 'http://x').searchParams;
+        const isLast = wanted.get('page') === '2';
+        replyWith({
+          items: found(isLast ? 1 : 50),
+          total: 51,
+          page: isLast ? 2 : 1,
+          lastPage: 2,
+          isGuess: false,
+        })(request, reply);
+      },
+      async () => {
+        await page.goto('/pretraga?q=na%20i%26b');
+        const rows = page.getByRole('main').getByRole('listitem');
+        await expect(rows).toHaveCount(50);
+        // Next also asks for the comics that are in view, before anyone opens them.
+        expect(requests.filter((url) => url?.startsWith('/search'))).toEqual([
+          '/search?q=na+i%26b',
+        ]);
+
+        await page.getByRole('link', { name: 'Sledeća' }).click();
+        await expect(page).toHaveURL('/pretraga?q=na+i%26b&strana=2');
+        await expect(rows).toHaveCount(1);
+        await expect(page.getByRole('main')).toContainText('Strana 2 od 2');
+        await expect(page.getByRole('main')).toContainText(
+          '51 strip za „na i&b“',
+        );
+
+        await page.getByRole('link', { name: 'Prethodna' }).click();
+        await expect(page).toHaveURL('/pretraga?q=na+i%26b');
+        await expect(rows).toHaveCount(50);
+      },
+    );
+  });
+
+  test('rule 15: says so when the catalog is empty', async ({ page }) => {
+    const nothing = {
+      items: [],
+      total: 0,
+      page: 1,
+      lastPage: 1,
+      isGuess: false,
+    };
+    await withFakeApi(replyWith(nothing), async () => {
+      await page.goto('/pretraga');
+      await expect(page.getByRole('main')).toContainText(
+        'Još nema nijednog stripa.',
+      );
+      await expect(page.getByRole('main')).not.toContainText('Hm…');
+    });
+  });
 });
 
 test.describe('account', () => {
@@ -257,12 +329,16 @@ test.describe('account', () => {
           await expect(page.getByRole('heading', { level: 1 })).toHaveText(
             'Naslov',
           );
-          await expect(header(page)).toHaveText('StripotekaSerijali');
+          await expect(header(page)).toHaveText(
+            'StripotekaPretraži katalogSerijali',
+          );
           await expect(page.getByText(INVITATION)).toHaveCount(0);
 
           await page.goto('/prijava');
           await expect(form(page).signIn).toBeVisible();
-          await expect(header(page)).toHaveText('StripotekaSerijali');
+          await expect(header(page)).toHaveText(
+            'StripotekaPretraži katalogSerijali',
+          );
         });
       });
     }
@@ -296,7 +372,9 @@ test.describe('account', () => {
       },
       async () => {
         await page.goto('/strip/x');
-        await expect(header(page)).toHaveText('StripotekaSerijali');
+        await expect(header(page)).toHaveText(
+          'StripotekaPretraži katalogSerijali',
+        );
         await page.getByRole('main').getByRole('link').first().click();
         await expect(page).toHaveURL('/serijal/s');
         await expectSignedIn(page, account.shelfName);
@@ -429,7 +507,9 @@ test.describe('admin', () => {
           BROKEN,
         );
         await expect(page).toHaveTitle(BROKEN_TITLE);
-        await expect(header(page)).toHaveText('StripotekaSerijali');
+        await expect(header(page)).toHaveText(
+          'StripotekaPretraži katalogSerijali',
+        );
       };
       await expectBroken();
       await withFakeApi(serverError, expectBroken);
@@ -533,7 +613,7 @@ test.describe('admin', () => {
       await expect(main).toContainText(`Strana ${number} od 3`);
       await expect(main.getByRole('rowheader')).toHaveCount(50);
       await expect(main.getByRole('rowheader').first()).toContainText(first);
-      await expect(page.getByRole('searchbox')).toHaveValue(q);
+      await expect(main.getByRole('searchbox')).toHaveValue(q);
     };
     await withFakeApi(
       editorAnd((request, reply) => {
