@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { EmptyList } from '@/components/admin/empty-list';
+import { EmptyList } from '@/components/empty-list';
 import { ListPage } from '@/components/admin/list-page';
 import { RecordLink } from '@/components/admin/record-link';
 import { RecordsTable } from '@/components/admin/records-table';

@@ -523,7 +523,7 @@ test.describe('with a series', () => {
       const { methods, release } = await holdWrites(page, EDITIONS);
       await fields[button].dblclick();
       await expect(fields.save).toBeDisabled();
-      const open = await page
+      const open = await main(page)
         .locator('form')
         .locator('input, select, textarea, button')
         .evaluateAll((elements) =>

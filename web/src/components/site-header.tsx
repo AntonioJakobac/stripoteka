@@ -3,11 +3,12 @@ import { getVisitor } from '@/lib/visitor';
 import { SignInLink } from './account/sign-in-link';
 import { SignOutButton } from './account/sign-out-button';
 import { Container } from './container';
+import { HeaderSearch } from './header-search';
 
 const menuLinkClass =
   'rounded-control px-4 leading-11 font-bold no-underline hover:bg-white/15';
 
-export async function SiteHeader() {
+export async function SiteHeader({ withSearch = true }) {
   const visitor = await getVisitor();
 
   return (
@@ -19,6 +20,7 @@ export async function SiteHeader() {
         >
           Stripoteka
         </Link>
+        {withSearch && <HeaderSearch />}
         <div className="flex max-w-full min-w-0 flex-wrap items-center justify-end gap-x-3.5 gap-y-2">
           <nav aria-label="Glavni meni" className="flex flex-wrap">
             <Link href="/" className={menuLinkClass}>
