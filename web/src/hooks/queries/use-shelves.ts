@@ -35,29 +35,30 @@ function useChanges() {
 /**
  * Tells on which shelves an edition is.
  * The back button shows a page as the server first made it, so a later change wins over it.
- * Both times come from our servers, because the clock of the visitor can be wrong.
  */
-export function useShelves({ at, editions }: KnownShelves) {
+export function useShelves({ asOf, editions }: KnownShelves) {
   const changes = useChanges();
 
   return (editionId: number): Shelves => {
     const change = changes[editionId];
-    return change && change.asOf >= at
+    return change && change.asOf >= asOf
       ? change
       : (editions[editionId] ?? NO_SHELVES);
   };
 }
 
 /** For a page whose counts and gaps only the server knows: loads it again when it is older than a change. */
-export function useRefreshAfterChange(at: number) {
+export function useRefreshAfterChange(asOf: number) {
   const router = useRouter();
-  const isOld = Object.values(useChanges()).some(({ asOf }) => asOf >= at);
+  const isOld = Object.values(useChanges()).some(
+    (change) => change.asOf >= asOf,
+  );
 
   useEffect(() => {
     if (isOld) {
       router.refresh();
     }
-  }, [isOld, at, router]);
+  }, [isOld, asOf, router]);
 }
 
 type Change = { shelf: Shelf; on: boolean };

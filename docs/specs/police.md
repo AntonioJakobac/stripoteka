@@ -84,8 +84,8 @@ Zahtev za izmenu ne sadrži čija je polica: server to uzima iz prijave, pa tuđ
 | `PUT /me/shelves/:shelf/:editionId` | stavlja na policu | za to izdanje: `owned`, `read` i `wanted`, da ili ne, i `asOf`, vreme čitanja, da sajt zna šta je novije |
 | `DELETE /me/shelves/:shelf/:editionId` | skida sa police | isto |
 | `GET /me/shelves/editions/:id` | | isto |
-| `GET /me/shelves/series/:id` | | za svako izdanje serijala koje je na nekoj polici: id i police |
-| `GET /users/:slug/shelves/:shelf?page=` | javna | ime, mesec dolaska, broj stripova na sve tri police, broj nepročitanih, serijale ili stripove na strani, i serijale iz pravila 21 |
+| `GET /me/shelves/series/:id` | | `asOf` i `editions`: za svako izdanje serijala koje je na nekoj polici id i police |
+| `GET /users/:slug/shelves/:shelf?page=` | javna | `asOf`, ime, mesec dolaska, broj stripova na sve tri police, broj nepročitanih, serijale ili stripove na strani, i serijale iz pravila 21 |
 
 Nepostojeće izdanje, serijal, korisnik ili polica vraćaju 404. Javna adresa nikad ne vraća email, ni da li je neko urednik. Spajanje rupa (pravilo 16) radi server, da ne šalje stotine hrbata.
 

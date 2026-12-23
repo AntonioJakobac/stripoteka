@@ -728,6 +728,12 @@ export interface components {
       read: boolean;
       wanted: boolean;
     };
+    SeriesShelvesDto: {
+      /** @description The same as in `DatedShelvesDto`. */
+      asOf: number;
+      /** @description Only the editions that are on some shelf. */
+      editions: components['schemas']['EditionShelvesDto'][];
+    };
     ShelfCountsDto: {
       owned: number;
       read: number;
@@ -770,6 +776,8 @@ export interface components {
       total: number;
     };
     ProfileDto: {
+      /** @description Just before the shelves were read, in milliseconds. */
+      asOf: number;
       shelfName: string;
       slug: string;
       /** @description The month of joining, like "2026-03". */
@@ -2426,7 +2434,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['EditionShelvesDto'][];
+          'application/json': components['schemas']['SeriesShelvesDto'];
         };
       };
       401: {

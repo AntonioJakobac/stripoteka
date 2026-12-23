@@ -2,7 +2,7 @@ import { ApiBase, FORM, type Schemas } from './api-base';
 
 export type DatedShelves = Schemas['DatedShelvesDto'];
 export type Shelves = Omit<DatedShelves, 'asOf'>;
-export type EditionShelves = Schemas['EditionShelvesDto'];
+export type SeriesShelves = Schemas['SeriesShelvesDto'];
 export type Shelf = keyof Shelves;
 
 /** For pages made on the server, which have to pass on the visitor's cookie. */
@@ -22,7 +22,7 @@ class ShelvesApi extends ApiBase {
 
   /** Only the editions that are on some shelf. */
   getForSeries(cookie: string, seriesId: number) {
-    return this.get<EditionShelves[]>(
+    return this.get<SeriesShelves>(
       `/me/shelves/series/${seriesId}`,
       onServer(cookie),
     );

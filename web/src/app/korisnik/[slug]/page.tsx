@@ -18,14 +18,8 @@ import { getVisitor } from '@/lib/visitor';
 import { profilesApi } from '@/services/http/profiles';
 import type { Shelf } from '@/services/http/shelves';
 
-const getProfile = pageData(
-  async (slug: string, shelf: Shelf, page?: string) => {
-    const at = Date.now();
-    return {
-      at,
-      profile: await orNotFound(profilesApi.getShelf(slug, shelf, page)),
-    };
-  },
+const getProfile = pageData((slug: string, shelf: Shelf, page?: string) =>
+  orNotFound(profilesApi.getShelf(slug, shelf, page)),
 );
 
 /** The page and its metadata have to ask with the same arguments to share one request. */
@@ -37,7 +31,7 @@ async function profileFrom({
   const shelf = shelfFrom(polica);
   return {
     shelf,
-    ...(await getProfile((await params).slug, shelf, pageFrom(strana))),
+    profile: await getProfile((await params).slug, shelf, pageFrom(strana)),
   };
 }
 
@@ -63,13 +57,14 @@ export async function generateMetadata(
 export default async function ProfilePage(
   props: PageProps<'/korisnik/[slug]'>,
 ) {
-  const { at, shelf, profile } = await profileFrom(props);
-  const { slug, unread, series, editions, page, lastPage, closest } = profile;
+  const { shelf, profile } = await profileFrom(props);
+  const { asOf, slug, unread, series, editions, page, lastPage, closest } =
+    profile;
   const viewer = await viewerOf(slug);
 
   return (
     <>
-      {viewer === 'owner' && <RefreshAfterChange at={at} />}
+      {viewer === 'owner' && <RefreshAfterChange asOf={asOf} />}
       <section className="border-b border-line bg-sand">
         <Container className="pb-12">
           <ProfileHeader profile={profile} shelf={shelf} viewer={viewer} />

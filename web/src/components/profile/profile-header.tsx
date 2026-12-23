@@ -30,6 +30,7 @@ export function ProfileHeader({ profile, shelf, viewer }: Props) {
           <Link
             key={name}
             href={profilePath(slug, name)}
+            prefetch={false}
             aria-current={name === shelf ? 'page' : undefined}
             className={`rounded-control border px-4.5 leading-[50px] font-extrabold no-underline ${name === shelf ? 'border-petrol bg-petrol text-white hover:text-white' : 'border-field bg-paper'}`}
           >

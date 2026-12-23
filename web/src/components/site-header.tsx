@@ -27,8 +27,13 @@ export async function SiteHeader({ withSearch = true }) {
             <Link href="/" className={menuLinkClass}>
               Serijali
             </Link>
+            {/* Otherwise every page would ask the API for the whole profile. */}
             {typeof visitor === 'object' && (
-              <Link href={profilePath(visitor.slug)} className={menuLinkClass}>
+              <Link
+                href={profilePath(visitor.slug)}
+                prefetch={false}
+                className={menuLinkClass}
+              >
                 Moje police
               </Link>
             )}

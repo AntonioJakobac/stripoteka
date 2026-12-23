@@ -3,7 +3,7 @@
 import { useRefreshAfterChange } from '@/hooks/queries/use-shelves';
 
 /** Draws nothing. See the hook. */
-export function RefreshAfterChange({ at }: { at: number }) {
-  useRefreshAfterChange(at);
+export function RefreshAfterChange({ asOf }: { asOf: number }) {
+  useRefreshAfterChange(asOf);
   return null;
 }

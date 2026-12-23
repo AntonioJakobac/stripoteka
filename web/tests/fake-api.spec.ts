@@ -449,12 +449,15 @@ test.describe('account', () => {
     test('shelves, rules 11 and 27: a special with a very long title fits, and is not counted', async ({
       page,
     }) => {
-      await withFakeApi(signedInAnd(replyWith([])), async () => {
-        await page.goto('/serijal/s');
-        await expect(page.getByRole('button', { name: word })).toBeVisible();
-        await expect(page.getByText(/^Imaš/)).toHaveCount(0);
-        await expectNoSidewaysScroll(page);
-      });
+      await withFakeApi(
+        signedInAnd(replyWith({ asOf: 1, editions: [] })),
+        async () => {
+          await page.goto('/serijal/s');
+          await expect(page.getByRole('button', { name: word })).toBeVisible();
+          await expect(page.getByText(/^Imaš/)).toHaveCount(0);
+          await expectNoSidewaysScroll(page);
+        },
+      );
     });
   });
 
@@ -472,6 +475,7 @@ test.describe('account', () => {
     const word = 'Najnesrazmernodugačkijiizmišljeninaslov'.repeat(2);
     const profile = {
       ...account,
+      asOf: 1,
       memberSince: '2026-03',
       counts: { owned: 60, read: 0, wanted: 0 },
       unread: 60,

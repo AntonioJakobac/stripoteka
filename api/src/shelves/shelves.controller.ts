@@ -8,7 +8,7 @@ import { UserId } from '../auth/user-id.js';
 import { IdPipe } from '../common/id.pipe.js';
 import { Shelf } from '../generated/prisma/enums.js';
 import { ShelfPipe, SHELVES } from './shelf.pipe.js';
-import { DatedShelvesDto, EditionShelvesDto } from './shelves.dto.js';
+import { DatedShelvesDto, SeriesShelvesDto } from './shelves.dto.js';
 import { ShelvesService } from './shelves.service.js';
 
 @Controller('me/shelves')
@@ -29,7 +29,7 @@ export class ShelvesController {
   findSeries(
     @UserId() userId: number,
     @Param('id', IdPipe) id: number,
-  ): Promise<EditionShelvesDto[]> {
+  ): Promise<SeriesShelvesDto> {
     return this.shelves.findSeries(userId, id);
   }
 

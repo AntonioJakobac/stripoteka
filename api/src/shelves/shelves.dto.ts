@@ -13,3 +13,10 @@ export class DatedShelvesDto extends ShelvesDto {
 export class EditionShelvesDto extends ShelvesDto {
   editionId: number;
 }
+
+export class SeriesShelvesDto {
+  /** The same as in `DatedShelvesDto`. */
+  asOf: number;
+  /** Only the editions that are on some shelf. */
+  editions: EditionShelvesDto[];
+}
