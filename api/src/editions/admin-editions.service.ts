@@ -7,6 +7,7 @@ import {
   stillHas,
   workChanged,
 } from '../common/catalog-errors.js';
+import { pageAt } from '../common/paging.js';
 import { sortByName } from '../common/sorting.js';
 import { adminCover } from '../covers/cover-fields.js';
 import { CoverFiles } from '../covers/cover-files.js';
@@ -35,9 +36,7 @@ export class AdminEditionsService {
     wantedPage: number,
   ): Promise<AdminEditionPageDto> {
     const total = await this.repository.count(search);
-    const lastPage = Math.max(1, Math.ceil(total / PAGE_SIZE));
-    const page = wantedPage <= lastPage ? wantedPage : 1;
-    const skip = (page - 1) * PAGE_SIZE;
+    const { page, lastPage, skip } = pageAt(wantedPage, total, PAGE_SIZE);
     const items = await this.repository.findNewest(search, skip, PAGE_SIZE);
     return { items, total, page, lastPage };
   }

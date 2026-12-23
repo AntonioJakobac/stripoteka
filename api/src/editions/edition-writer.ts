@@ -1,5 +1,6 @@
 import { EditionForm, SeriesForm } from '@stripoteka/schemas';
 import { freeSlug } from '../common/free-slug.js';
+import { searchTextOf } from '../common/search-text.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { addPublisher } from '../publishers/admin-publishers.repository.js';
 import { addSeries } from '../series/admin-series.repository.js';
@@ -15,6 +16,11 @@ type WorkData = {
   description: string | null;
 };
 type Authors = EditionForm['authors'];
+
+const withSearchText = <T extends { title: string }>(data: T) => ({
+  ...data,
+  searchText: searchTextOf(data.title),
+});
 
 /** The queries of one catalog transaction: either all of them are saved or none. */
 export class EditionWriter {
@@ -68,7 +74,11 @@ export class EditionWriter {
     });
     const create = await this.authorRows(authors);
     return this.transaction.edition.create({
-      data: { ...data, slug: freeSlug(slug, similar), authors: { create } },
+      data: {
+        ...withSearchText(data),
+        slug: freeSlug(slug, similar),
+        authors: { create },
+      },
       select: { id: true },
     });
   }
@@ -77,7 +87,7 @@ export class EditionWriter {
     const create = await this.authorRows(authors);
     await this.transaction.edition.update({
       where: { id },
-      data: { ...data, authors: { deleteMany: {}, create } },
+      data: { ...withSearchText(data), authors: { deleteMany: {}, create } },
     });
   }
 
@@ -96,11 +106,17 @@ export class EditionWriter {
   }
 
   addWork(data: WorkData) {
-    return this.transaction.work.create({ data, select: { id: true } });
+    return this.transaction.work.create({
+      data: withSearchText(data),
+      select: { id: true },
+    });
   }
 
   async updateWork(id: number, data: WorkData) {
-    await this.transaction.work.update({ where: { id }, data });
+    await this.transaction.work.update({
+      where: { id },
+      data: withSearchText(data),
+    });
   }
 
   /** The database refuses when the work has ratings. */
@@ -117,7 +133,10 @@ export class EditionWriter {
       const [saved] = await this.transaction.$queryRaw<{ id: number }[]>`
         SELECT "id" FROM "Author" WHERE lower("name") = lower(${name})`;
       const { id } =
-        saved ?? (await this.transaction.author.create({ data: { name } }));
+        saved ??
+        (await this.transaction.author.create({
+          data: { name, searchText: searchTextOf(name) },
+        }));
       // The database sees a few letters as the same when JavaScript does not, like İ and I.
       if (!rows.some((row) => row.authorId === id && row.role === role)) {
         rows.push({ authorId: id, role });

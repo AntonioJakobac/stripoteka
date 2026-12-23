@@ -2050,6 +2050,44 @@
           "Import"
         ]
       }
+    },
+    "/search": {
+      "get": {
+        "operationId": "SearchController_search",
+        "parameters": [
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchPageDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Search"
+        ]
+      }
     }
   },
   "info": {
@@ -3133,6 +3171,88 @@
         "required": [
           "added",
           "changed"
+        ]
+      },
+      "FoundEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "year": {
+            "type": "number",
+            "nullable": true
+          },
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoverDto"
+              }
+            ]
+          },
+          "series": {
+            "$ref": "#/components/schemas/LinkDto"
+          },
+          "publisher": {
+            "$ref": "#/components/schemas/LinkDto"
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditionAuthorDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "year",
+          "cover",
+          "series",
+          "publisher",
+          "authors"
+        ]
+      },
+      "SearchPageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FoundEditionDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "How many editions were found, on all pages."
+          },
+          "page": {
+            "type": "number"
+          },
+          "lastPage": {
+            "type": "number"
+          },
+          "isGuess": {
+            "type": "boolean",
+            "description": "Nothing matches exactly, so these are found with one mistake allowed in a word."
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "lastPage",
+          "isGuess"
         ]
       }
     }

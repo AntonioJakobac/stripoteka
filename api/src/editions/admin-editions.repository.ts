@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { fold } from '../common/search-text.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { inCatalogTransaction } from '../prisma/catalog-transaction.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -19,14 +20,17 @@ const listItem = {
   },
 } as const;
 
-/** Without the backslashes, % and _ in a search would match anything. */
-const containing = (search: string) => ({
-  contains: search.replace(/[\\%_]/g, '\\$&'),
-  mode: 'insensitive' as const,
-});
+/** A search without a single letter or digit finds nothing, but no search finds all. */
+const containing = (search: string) => {
+  const contains = fold(search);
+  return search && !contains ? { in: [] } : { contains };
+};
 
 const matching = (search: string): Prisma.EditionWhereInput => ({
-  OR: [{ title: containing(search) }, { series: { name: containing(search) } }],
+  OR: [
+    { searchText: containing(search) },
+    { series: { searchText: containing(search) } },
+  ],
 });
 
 @Injectable()
@@ -76,7 +80,7 @@ export class AdminEditionsRepository {
     return this.prisma.work.findMany({
       where: {
         OR: [
-          { title: containing(search) },
+          { searchText: containing(search) },
           { editions: { some: matching(search) } },
         ],
       },

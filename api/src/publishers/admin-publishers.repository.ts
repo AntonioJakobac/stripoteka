@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PublisherForm, toSlug } from '@stripoteka/schemas';
 import { freeSlug } from '../common/free-slug.js';
+import { searchTextOf } from '../common/search-text.js';
 import { Prisma } from '../generated/prisma/client.js';
 import { inCatalogTransaction } from '../prisma/catalog-transaction.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -13,6 +14,11 @@ const select = {
   description: true,
 } as const;
 
+const dataFrom = (form: PublisherForm) => ({
+  ...form,
+  searchText: searchTextOf(form.name),
+});
+
 export async function addPublisher(
   transaction: Prisma.TransactionClient,
   form: PublisherForm,
@@ -23,7 +29,7 @@ export async function addPublisher(
     select: { slug: true },
   });
   return transaction.publisher.create({
-    data: { ...form, slug: freeSlug(slug, similar) },
+    data: { ...dataFrom(form), slug: freeSlug(slug, similar) },
     select,
   });
 }
@@ -48,7 +54,11 @@ export class AdminPublishersRepository {
 
   update(id: number, form: PublisherForm) {
     return inCatalogTransaction(this.prisma, (transaction) =>
-      transaction.publisher.update({ where: { id }, data: form, select }),
+      transaction.publisher.update({
+        where: { id },
+        data: dataFrom(form),
+        select,
+      }),
     );
   }
 

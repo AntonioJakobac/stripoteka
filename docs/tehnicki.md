@@ -86,12 +86,13 @@ Stripove, serijale i izdavače unose i menjaju samo urednici (admini), u admin d
 I tekst u bazi i ono što korisnik ukuca svode se na isti oblik, pa „Zagor“, „zagor“ i „Загор“ daju isti rezultat.
 
 1. **Ćirilica u latinicu:** љ → lj, њ → nj, џ → dž, i tako za sva slova.
-2. **Bez kvačica:** č i ć → c, š → s, ž → z, đ → dj.
+2. **Bez kvačica:** č i ć → c, š → s, ž → z, a „đ“ i „dj“ → d, jer se bez kvačica kuca i „djordje“ i „dorde“. U adresama stranica đ ostaje dj.
 3. **Mala slova** i jedan razmak između reči.
 
-Svaki izdavač, serijal, izdanje i autor ima dodatno polje sa tim svedenim tekstom. Popunjava ga server pri svakom upisu, istom funkcijom kojom svodi i upit.
+Svaki izdavač, serijal, izdanje, autor i delo ima dodatno polje `searchText` sa tim svedenim tekstom. Popunjava ga server pri svakom upisu, istom funkcijom kojom svodi i upit. Posle izmene te funkcije stare redove popunjava komanda `npm run search-text`.
 
-- **Delimično i pogrešno kucanje:** PostgreSQL dodatak pg_trgm nalazi „zagr“ i „zago“; rezultati idu po sličnosti.
+- **Delimično kucanje:** dovoljan je početak reči, pa „zago“ nalazi „Zagor“.
+- **Pogrešno kucanje:** kad nema nijednog rezultata, svaka reč od bar 4 slova sme da ima jednu grešku, pa „zagr“ nalazi „Zagor“ (ADR 0024).
 - **Drugi nazivi:** serijal ima listu drugih naziva (npr. „Tex Willer“ uz „Teks Viler“), i oni ulaze u pretragu.
 - **Šta se pretražuje:** naslov izdanja, serijal, autor i izdavač, kao u planu.
 - **Gde je:** polje za pretragu je u zaglavlju svake stranice i vodi na `/pretraga`.

@@ -27,11 +27,12 @@ PostgreSQL 18 radi u Docker-u (`docker-compose.yml`). Podešavanja su u `.env`, 
 
 ## Prisma
 
-Šema je u `prisma/schema.prisma`, a migracije u `prisma/migrations/`. Bazu preko `PrismaService` (`src/prisma/`) koriste samo `*.repository.ts` klase, probni podaci (`src/seed/`), komanda za urednika (`src/editor/`) i testovi. Generisani kod je u `src/generated/prisma/`; ne menja se ručno i nije u git-u.
+Šema je u `prisma/schema.prisma`, a migracije u `prisma/migrations/`. Bazu preko `PrismaService` (`src/prisma/`) koriste samo `*.repository.ts` klase, probni podaci (`src/seed/`), komanda za urednika (`src/editor/`), komanda za tekst pretrage (`src/search/`) i testovi. Generisani kod je u `src/generated/prisma/`; ne menja se ručno i nije u git-u.
 
 - `npx prisma migrate dev --name <ime>`: posle izmene šeme pravi novu migraciju i menja bazu
 - `npx prisma generate`: ponovo generiše kod. Pokreni ga posle svake migracije i posle `git pull`; `migrate dev` to ne radi sam
 - `npm run seed`: upisuje izmišljene probne stripove, samo u lokalnu bazu
+- `npm run search-text`: popunjava `searchText`, tekst po kom se traži. Pokreni ga posle migracije koja ga dodaje i posle svake izmene funkcije `fold` u `src/common/search-text.ts`
 - `npx prisma studio`: pregled podataka u browseru
 - Ne pokreći `npx prisma init`: u projekat ubacuje skill-ove koje ne želimo.
 
