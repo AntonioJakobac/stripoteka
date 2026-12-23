@@ -55,7 +55,7 @@ async function save(editionId: number, { shelf, on }: Change) {
       : shelvesApi.remove(shelf, editionId));
   } catch (error) {
     const { status = 500 } = error instanceof ApiError ? error : {};
-    if (status < 500) {
+    if (status >= 400 && status < 500) {
       throw error;
     }
     // Only the answer may be lost, with the change already saved.

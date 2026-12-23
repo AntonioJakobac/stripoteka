@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page, type Route, test } from '@playwright/test';
 import {
   BROKEN,
   COMIC,
@@ -99,22 +99,29 @@ test.describe('comic page', () => {
     await expect(page.getByText(BROKEN)).toHaveCount(0);
   });
 
-  test('rule 7: notices that the change was saved when only the answer is lost', async ({
-    page,
-  }) => {
-    await createAccount(page.request);
-    await page.goto(COMIC);
-    await stampButton(page, 'Imam').click();
-    await expectPressed(page, ['Imam']);
-    await page.route('**/api/me/shelves/wanted/*', async (route) => {
-      await route.fetch();
-      await route.abort();
-    });
+  const lostAnswers: Record<string, (route: Route) => Promise<void>> = {
+    'never arrives': (route) => route.abort(),
+    'is empty': (route) => route.fulfill({ status: 200, body: '' }),
+  };
 
-    await stampButton(page, 'Želim').click();
-    await expectPressed(page, ['Želim']);
-    await expect(page.getByText(BROKEN)).toHaveCount(0);
-  });
+  for (const [name, lose] of Object.entries(lostAnswers)) {
+    test(`rule 7: notices that the change was saved when the answer ${name}`, async ({
+      page,
+    }) => {
+      await createAccount(page.request);
+      await page.goto(COMIC);
+      await stampButton(page, 'Imam').click();
+      await expectPressed(page, ['Imam']);
+      await page.route('**/api/me/shelves/wanted/*', async (route) => {
+        await route.fetch();
+        await lose(route);
+      });
+
+      await stampButton(page, 'Želim').click();
+      await expectPressed(page, ['Želim']);
+      await expect(page.getByText(BROKEN)).toHaveCount(0);
+    });
+  }
 
   test('rule 7: an expired session leads to signing in and back', async ({
     page,
