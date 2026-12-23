@@ -30,7 +30,7 @@ describe('spinesOf', () => {
     ['four gaps are joined', '1 (2) (3) (4) (5) 6', '1 (2..5) 6'],
     ['at both ends', '(1) (2) (3) (4) 5 (6) (7) (8) (9)', '(1..4) 5 (6..9)'],
     ['numbers may be missing', '(1) (2) (7) (9) 10', '(1..9) 10'],
-    ['not shown breaks a row', '(1) (2) -3 (4) (5)', '(1) (2) (4) (5)'],
+    ['not shown is skipped', '(1) (2) -3 (4) (5)', '(1..5)'],
     ['without a number is not joined', '(1) (2) (3) (x)', '(1) (2) (3) (x)'],
     ['nothing', '-1', ''],
   ])('%s', (_name, text, expected) => {
