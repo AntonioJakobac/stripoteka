@@ -24,6 +24,21 @@ Redovi `api-installer` i `web-installer` stoje na `NotStarted`. To je u redu: pa
 
 Sve se gasi sa `Ctrl+C`. Gasi se i baza, ali podaci ostaju.
 
+## Kad sajt ne krene
+
+Ako `api` stoji na `Unhealthy`, a `web` čeka, verovatno bazi fale tabele. To se desi na novom računaru, posle brisanja baze, ili kad sa GitHub-a stigne nova migracija. Dok Aspire radi, u drugom terminalu, u folderu `api/`, pokreni:
+
+```
+npx prisma migrate deploy
+```
+
+Na novom računaru pre prvog `aspire run` treba još i:
+
+1. u glavnom folderu `npm install`
+2. u folderu `api/` napraviti `.env` od `.env.example`, pa `npx prisma generate`
+
+Aspire namerno ne menja tabele sam, da se baza ne bi promenila a da to ne primetiš.
+
 ## Gde piše šta se pokreće
 
 U `aspire-apphost/apphost.mts`. Ovo je deo za server:
