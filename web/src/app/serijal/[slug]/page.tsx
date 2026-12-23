@@ -4,6 +4,7 @@ import { Container } from '@/components/container';
 import { Fact } from '@/components/fact';
 import { EditionList } from '@/components/series/edition-list';
 import { SeriesHeader } from '@/components/series/series-header';
+import { shelvesOfSeries } from '@/lib/known-shelves';
 import { pageDataBySlug } from '@/lib/page-data';
 import { countOf, ISSUE } from '@/lib/plural';
 import { seriesApi } from '@/services/http/series';
@@ -28,7 +29,8 @@ export default async function SeriesPage({
   params,
 }: PageProps<'/serijal/[slug]'>) {
   const series = await getSeries((await params).slug);
-  const { finished, publisher, editions } = series;
+  const { id, slug, finished, publisher, editions } = series;
+  const known = await shelvesOfSeries(id);
 
   return (
     <>
@@ -39,7 +41,11 @@ export default async function SeriesPage({
             Izdanja
           </h2>
           {editions.length > 0 ? (
-            <EditionList editions={editions} />
+            <EditionList
+              editions={editions}
+              known={known}
+              path={`/serijal/${slug}`}
+            />
           ) : (
             <p>U katalogu još nema izdanja ovog serijala.</p>
           )}
