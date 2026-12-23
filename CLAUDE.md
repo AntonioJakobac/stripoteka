@@ -20,12 +20,13 @@ stripoteka/   jedan repozitorijum za ceo projekat
 ├── api/      server (NestJS, Prisma, PostgreSQL), pravila u api/CLAUDE.md
 ├── web/      sajt (Next.js), pravila u web/CLAUDE.md
 ├── packages/ kod koji dele server i sajt (zod šeme za forme)
+├── aspire-apphost/ `aspire run` iz korena pokreće bazu, server i sajt (ADR 0023)
 ├── docs/     plan, tehnički dokument, specifikacije, odluke (adr), lekcije
 ├── dizajn/   kopija dizajna i stilovi
 └── .claude/  agenti
 ```
 
-`api/`, `web/` i `packages/*` su jedan npm workspace:
+`api/`, `web/`, `packages/*` i `aspire-apphost/` su jedan npm workspace:
 
 - Paketi se instaliraju samo iz korena, komandom `npm install`. Ona pravi i build šema.
 - Nov paket se upiše u `package.json` foldera koji ga koristi, pa se u korenu pokrene `npm install`. `npm install <paket> -w api` puca zbog greške u npm-u.

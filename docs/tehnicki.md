@@ -22,6 +22,7 @@ Sajt je Next.js, server je NestJS, a baza je PostgreSQL preko Prisme. Sve se pi�
 | Testovi | Vitest i Supertest (server), Playwright (sajt) | Vitest dolazi uz NestJS 12 i brži je; Playwright klikne kroz sajt kao korisnik |
 | Provera koda | oxlint i Prettier (server i sajt) | Ista pravila u celom projektu; oxlint je brz i hvata greške kao zaboravljen await |
 | Lokalna baza | Docker | Baza se pokreće jednom komandom, ista kod svakog ko radi na projektu |
+| Lokalno pokretanje | Aspire | `aspire run` pokreće bazu, server i sajt i prikazuje njihovo stanje i ispise na jednoj stranici |
 
 Verzije biramo kad postavljamo projekte: najnovija stabilna verzija svake tehnologije u tom trenutku.
 

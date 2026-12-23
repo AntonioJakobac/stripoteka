@@ -9,6 +9,7 @@ dist/
 build/
 .next/
 coverage/
+.aspire/
 *.log
 
 # Lična podešavanja i sistemski fajlovi

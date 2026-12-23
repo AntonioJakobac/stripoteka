@@ -2,7 +2,7 @@
 
 Mesto gde ljubitelji stripa sa Balkana vode svoju kolekciju: šta imaju, šta su pročitali i šta im fali.
 
-Projekat je u izradi i još nije javan. Server je u `api/`, a sajt u `web/`. Šta je gotovo, a šta sledi, piše u [docs/proces.md](docs/proces.md#redosled-funkcija).
+Projekat je u izradi i još nije javan. Server je u `api/`, a sajt u `web/`. Komanda `aspire run` pokreće bazu, server i sajt ([uputstvo](docs/lekcije/aspire.md)). Šta je gotovo, a šta sledi, piše u [docs/proces.md](docs/proces.md#redosled-funkcija).
 
 - [docs/plan.md](docs/plan.md): plan proizvoda
 - [docs/tehnicki.md](docs/tehnicki.md): tehnički dokument
