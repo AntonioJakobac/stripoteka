@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { compareNumbers, compareText, sortByName } from '../common/sorting.js';
+import { compareEditions, sortByName } from '../common/sorting.js';
 import { SeriesDto, SeriesListItemDto } from './series.dto.js';
 import { SeriesRepository } from './series.repository.js';
 
@@ -24,12 +24,7 @@ export class SeriesService {
 
     return {
       ...series,
-      editions: series.editions.toSorted(
-        (a, b) =>
-          compareNumbers(a.number, b.number) ||
-          compareNumbers(a.year, b.year) ||
-          compareText(a.title, b.title),
-      ),
+      editions: series.editions.toSorted(compareEditions),
     };
   }
 }

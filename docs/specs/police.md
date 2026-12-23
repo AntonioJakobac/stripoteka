@@ -1,6 +1,6 @@
 # Police
 
-- **Status:** čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/shelves-api`, pa `feature/shelves-web`, pa `feature/profile-web`
 - **Ekrani:** `Strip`, `Serijal`, `Police` i `Profil` u `dizajn/prototip/`
 
@@ -48,7 +48,7 @@ Prijavljen korisnik obeležava stripove koje ima, koje je pročitao i koje želi
 13. Tri police su linkovi sa brojem stripova: „Imam 63“, „Pročitano 51“, „Želim 8“. Svaka ima svoju adresu: bez dodatka je „Imam“, a ostale su `?polica=procitano` i `?polica=zelim`. Nepoznata polica otvara „Imam“.
 14. „Imam“ prikazuje serijale u kojima korisnik ima bar jedno izdanje, svako kao hrbat na polici. Isprekidan hrbat je rupa: broj koji postoji u katalogu, a korisnik ga nema.
 15. „Pročitano“ prikazuje sve što je pročitano, i ono što korisnik nema. Isprekidan hrbat je ovde strip koji ima, a još ga nije pročitao. Zato serijal u kome nešto ima, a ništa nije pročitao, ovde stoji sa samim isprekidanim hrbatima. Iznad piše „Na čitanje čeka još 12.“
-16. Više od tri isprekidana hrbata zaredom spajaju se u jedan, npr. „13 do 250“, koji vodi na stranicu serijala. Tako tri broja iz serijala od 800 ne prave policu od 800 hrbata.
+16. Više od tri isprekidana hrbata zaredom spajaju se u jedan, npr. „13 do 250“, koji vodi na stranicu serijala. Na njemu piše i koliko stripova zamenjuje, jer neki brojevi između mogu da nedostaju u katalogu, a na „Pročitano“ i da ih korisnik nema. Izdanja bez broja se ne spajaju. Tako tri broja iz serijala od 800 ne prave policu od 800 hrbata.
 17. Na hrbatu su naziv serijala i broj, a kod izdanja bez broja njegov naslov. Hrbat je link ka stripu, sa punim opisom za čitač ekrana: „Kapetan Bura 12, Svetionik koji ne spava, na polici“. Boja hrbata zavisi od serijala i uvek je ista, a bira se među bojama dizajna.
 18. „Želim“ prikazuje korice sa serijalom, brojem i naslovom. Pravila za korice su kao svuda: bez dozvole ide prazna korica.
 19. Serijali su po azbučnom redu (pravilo 9 [kataloga](prikaz-kataloga.md)), a u serijalu važi pravilo 6 kataloga. „Želim“ je istim redom.
@@ -81,15 +81,17 @@ Zahtev za izmenu ne sadrži čija je polica: server to uzima iz prijave, pa tuđ
 
 | Adresa | Radi | Vraća |
 | --- | --- | --- |
-| `PUT /me/shelves/:shelf/:editionId` | stavlja na policu | sve police na kojima je to izdanje |
+| `PUT /me/shelves/:shelf/:editionId` | stavlja na policu | za to izdanje: `owned`, `read` i `wanted`, da ili ne |
 | `DELETE /me/shelves/:shelf/:editionId` | skida sa police | isto |
-| `GET /me/shelves/editions/:id` | | police na kojima je to izdanje |
+| `GET /me/shelves/editions/:id` | | isto |
 | `GET /me/shelves/series/:id` | | za svako izdanje serijala koje je na nekoj polici: id i police |
 | `GET /users/:slug/shelves/:shelf?page=` | javna | ime, mesec dolaska, broj stripova na sve tri police, broj nepročitanih, serijale ili stripove na strani, i serijale iz pravila 21 |
 
 Nepostojeće izdanje, serijal, korisnik ili polica vraćaju 404. Javna adresa nikad ne vraća email, ni da li je neko urednik. Spajanje rupa (pravilo 16) radi server, da ne šalje stotine hrbata.
 
 **Baza:** tabela `ShelfItem` već postoji i ne menja se. Urednik i dalje ne može da obriše strip koji je na nečijoj polici (pravilo 26 [unosa](admin-unos.md)).
+
+Izdanja u `GET /series/:slug` od sada imaju i `id`, da dugme na stranici serijala zna šta menja.
 
 Novih paketa nema.
 
@@ -114,9 +116,11 @@ Treći pull request, sajt:
 
 4. Profil i „Moje police“ u meniju (pravila od 12 do 25).
 
-## Odluke koje čekaju odobrenje
+## Odluke
 
-| Pitanje | Predlog | Zašto |
+Korisnik ih je odobrio 2026-12-23.
+
+| Pitanje | Odluka | Zašto |
 | --- | --- | --- |
 | Da li klik na „Želim“ sklanja „Imam“? | da | tako je u dizajnu; tehnički dokument je do sada pominjao samo obrnut smer |
 | Da li se profil vidi u Google-u? | ne | lakše je kasnije uključiti nego povući |

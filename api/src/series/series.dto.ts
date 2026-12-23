@@ -12,6 +12,7 @@ export class SeriesListItemDto extends SeriesSummaryDto {
 }
 
 export class SeriesEditionDto {
+  id: number;
   slug: string;
   title: string;
   number: number | null;

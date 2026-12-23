@@ -227,6 +227,7 @@ describe('Account security (e2e)', () => {
         'GET /search',
         'GET /series',
         'GET /series/{slug}',
+        'GET /users/{slug}/shelves/{shelf}',
         'POST /auth/sign-in',
         'POST /auth/sign-out',
         'POST /auth/sign-up',

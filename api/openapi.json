@@ -2088,6 +2088,231 @@
           "Search"
         ]
       }
+    },
+    "/me/shelves/editions/{id}": {
+      "get": {
+        "operationId": "ShelvesController_findEdition",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShelvesDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Shelves"
+        ]
+      }
+    },
+    "/me/shelves/series/{id}": {
+      "get": {
+        "operationId": "ShelvesController_findSeries",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EditionShelvesDto"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Shelves"
+        ]
+      }
+    },
+    "/me/shelves/{shelf}/{editionId}": {
+      "put": {
+        "operationId": "ShelvesController_add",
+        "parameters": [
+          {
+            "name": "shelf",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "owned",
+                "read",
+                "wanted"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "editionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShelvesDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Shelves"
+        ]
+      },
+      "delete": {
+        "operationId": "ShelvesController_remove",
+        "parameters": [
+          {
+            "name": "shelf",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "owned",
+                "read",
+                "wanted"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "editionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShelvesDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Shelves"
+        ]
+      }
+    },
+    "/users/{slug}/shelves/{shelf}": {
+      "get": {
+        "operationId": "ProfileController_findShelf",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shelf",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "owned",
+                "read",
+                "wanted"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Profile"
+        ]
+      }
     }
   },
   "info": {
@@ -2330,6 +2555,9 @@
       "SeriesEditionDto": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "number"
+          },
           "slug": {
             "type": "string"
           },
@@ -2346,6 +2574,7 @@
           }
         },
         "required": [
+          "id",
           "slug",
           "title",
           "number",
@@ -3253,6 +3482,264 @@
           "page",
           "lastPage",
           "isGuess"
+        ]
+      },
+      "ShelvesDto": {
+        "type": "object",
+        "properties": {
+          "owned": {
+            "type": "boolean"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "wanted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "owned",
+          "read",
+          "wanted"
+        ]
+      },
+      "EditionShelvesDto": {
+        "type": "object",
+        "properties": {
+          "owned": {
+            "type": "boolean"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "wanted": {
+            "type": "boolean"
+          },
+          "editionId": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "owned",
+          "read",
+          "wanted",
+          "editionId"
+        ]
+      },
+      "ShelfCountsDto": {
+        "type": "object",
+        "properties": {
+          "owned": {
+            "type": "number"
+          },
+          "read": {
+            "type": "number"
+          },
+          "wanted": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "owned",
+          "read",
+          "wanted"
+        ]
+      },
+      "SpineDto": {
+        "type": "object",
+        "properties": {
+          "onShelf": {
+            "type": "boolean",
+            "description": "False for a gap: not owned, or on the shelf of read comics, owned but not read."
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "lastNumber": {
+            "type": "number",
+            "nullable": true,
+            "description": "The last number of a long gap that is joined into one spine."
+          },
+          "count": {
+            "type": "number",
+            "description": "How many comics the spine stands for. A joined gap may skip some numbers, so they do not tell."
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true,
+            "description": "Missing on a joined gap, which stands for more editions."
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "onShelf",
+          "number",
+          "lastNumber",
+          "count",
+          "slug",
+          "title"
+        ]
+      },
+      "ShelfSeriesDto": {
+        "type": "object",
+        "properties": {
+          "spines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpineDto"
+            }
+          },
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owned": {
+            "type": "number",
+            "description": "Only editions with a number count, here and in `total`."
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "spines",
+          "id",
+          "slug",
+          "name",
+          "owned",
+          "total"
+        ]
+      },
+      "WantedEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "seriesName": {
+            "type": "string"
+          },
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoverDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "seriesName",
+          "cover"
+        ]
+      },
+      "SeriesProgressDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owned": {
+            "type": "number",
+            "description": "Only editions with a number count, here and in `total`."
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "name",
+          "owned",
+          "total"
+        ]
+      },
+      "ProfileDto": {
+        "type": "object",
+        "properties": {
+          "shelfName": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "memberSince": {
+            "type": "string",
+            "description": "The month of joining, like \"2026-03\"."
+          },
+          "counts": {
+            "$ref": "#/components/schemas/ShelfCountsDto"
+          },
+          "unread": {
+            "type": "number",
+            "description": "How many owned comics are not read."
+          },
+          "series": {
+            "description": "The series on this page of the shelf. Empty for wanted comics.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShelfSeriesDto"
+            }
+          },
+          "editions": {
+            "description": "The comics on this page of the shelf. Only for wanted comics.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WantedEditionDto"
+            }
+          },
+          "page": {
+            "type": "number"
+          },
+          "lastPage": {
+            "type": "number"
+          },
+          "closest": {
+            "description": "The series with the least missing, at most three.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SeriesProgressDto"
+            }
+          }
+        },
+        "required": [
+          "shelfName",
+          "slug",
+          "memberSince",
+          "counts",
+          "unread",
+          "series",
+          "editions",
+          "page",
+          "lastPage",
+          "closest"
         ]
       }
     }

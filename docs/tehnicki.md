@@ -42,7 +42,7 @@ Izdanje je u središtu: na njega se kače serijal, autori i police. Ocena i utis
   - **Korisnik** (email, ime, lozinka, urednik da ili ne) → **Stavka police** (imam, pročitao ili želim) ← izdanje.
   - **Korisnik** → **Ocena i utisak** (ocena 1 do 5, utisak; jedna po korisniku) ← delo.
 
-Strelica ide od jednog ka mnogima: jedan izdavač ima mnogo serijala, jedno izdanje ima mnogo stavki na policama. Korisnik ima najviše jednu ocenu i utisak po delu; prosečna ocena dela računa se iz svih njih. Uz ovo postoji i tabela sesija za prijavu. Svako izdanje pripada serijalu (samostalni album je serijal sa jednim izdanjem) i ima svoje delo. Isto izdanje može biti na polici „imam“ i „pročitao“ u isto vreme; „imam“ sklanja „želim“. Cenu ne vodimo. Tačna polja i tipovi su u Prisma šemi u `api/`.
+Strelica ide od jednog ka mnogima: jedan izdavač ima mnogo serijala, jedno izdanje ima mnogo stavki na policama. Korisnik ima najviše jednu ocenu i utisak po delu; prosečna ocena dela računa se iz svih njih. Uz ovo postoji i tabela sesija za prijavu. Svako izdanje pripada serijalu (samostalni album je serijal sa jednim izdanjem) i ima svoje delo. Isto izdanje može biti na polici „imam“ i „pročitao“ u isto vreme; „imam“ i „želim“ sklanjaju jedno drugo. Cenu ne vodimo. Tačna polja i tipovi su u Prisma šemi u `api/`.
 
 U kodu i bazi tabele imaju engleska imena:
 
@@ -202,6 +202,6 @@ Za sada sve radi samo lokalno, a hosting biramo pred zatvorenu betu.
 
 - [ ] Hosting za betu i javni sajt (predlozi u sekciji Okruženja i hosting).
 - [ ] Servis za slanje mejlova za zaboravljenu lozinku, npr. Resend ili Postmark.
-- [ ] Da li korisnik mora da potvrdi email pre nego što napravi policu?
+- [ ] Da li korisnik mora da potvrdi email pre nego što napravi policu? Za sada ne; odlučuje se pre bete, kad stigne potvrda emaila.
 - [ ] Da li korisnici mogu da prijave neprikladan utisak uredniku, ili to čeka kasniju verziju?
 - [ ] Da li čuvamo istoriju izmena kataloga (ko je i kada menjao), kad bude više urednika?

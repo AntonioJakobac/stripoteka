@@ -66,7 +66,7 @@ Za dodavanje adrese koristi skill `add-endpoint`.
 
 - Svaka adresa traži prijavu, osim kad ima `@Public()`. Javna može da bude samo ako to piše u specifikaciji.
 - Adrese pod `/admin` prave se sa `@AdminController('...')` umesto `@Controller()`: ono traži urednika na svakoj adresi.
-- Ko je prijavljen daje `@CurrentUser()`. Korisnika nikad ne uzimaj iz tela ili adrese zahteva.
+- Ko je prijavljen daje `@CurrentUser()`, a njegov id `@UserId()` iz `src/auth/user-id.ts`. Korisnika nikad ne uzimaj iz tela ili adrese zahteva.
 - Podatke iz forme proverava zod šema iz `@stripoteka/schemas`: `@Body({ schema })`.
 - Greška koju sajt prikazuje je kod, ne tekst: `apiError(status, [{ field, code }])`.
 - `GET` nikad ne menja podatke, jer zaštita od tuđih sajtova proverava samo ostale metode.

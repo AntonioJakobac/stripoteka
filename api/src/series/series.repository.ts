@@ -29,6 +29,7 @@ export class SeriesRepository {
         publisher: { select: { slug: true, name: true } },
         editions: {
           select: {
+            id: true,
             slug: true,
             title: true,
             number: true,
