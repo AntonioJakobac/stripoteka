@@ -2108,7 +2108,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShelvesDto"
+                  "$ref": "#/components/schemas/DatedShelvesDto"
                 }
               }
             }
@@ -2196,7 +2196,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShelvesDto"
+                  "$ref": "#/components/schemas/DatedShelvesDto"
                 }
               }
             }
@@ -2243,7 +2243,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShelvesDto"
+                  "$ref": "#/components/schemas/DatedShelvesDto"
                 }
               }
             }
@@ -3484,9 +3484,13 @@
           "isGuess"
         ]
       },
-      "ShelvesDto": {
+      "DatedShelvesDto": {
         "type": "object",
         "properties": {
+          "asOf": {
+            "type": "number",
+            "description": "Just before the shelves were read, in milliseconds. Tells the site which of two answers is newer."
+          },
           "owned": {
             "type": "boolean"
           },
@@ -3498,6 +3502,7 @@
           }
         },
         "required": [
+          "asOf",
           "owned",
           "read",
           "wanted"
@@ -3506,6 +3511,9 @@
       "EditionShelvesDto": {
         "type": "object",
         "properties": {
+          "editionId": {
+            "type": "number"
+          },
           "owned": {
             "type": "boolean"
           },
@@ -3514,16 +3522,13 @@
           },
           "wanted": {
             "type": "boolean"
-          },
-          "editionId": {
-            "type": "number"
           }
         },
         "required": [
+          "editionId",
           "owned",
           "read",
-          "wanted",
-          "editionId"
+          "wanted"
         ]
       },
       "ShelfCountsDto": {

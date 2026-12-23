@@ -81,7 +81,7 @@ Zahtev za izmenu ne sadrži čija je polica: server to uzima iz prijave, pa tuđ
 
 | Adresa | Radi | Vraća |
 | --- | --- | --- |
-| `PUT /me/shelves/:shelf/:editionId` | stavlja na policu | za to izdanje: `owned`, `read` i `wanted`, da ili ne |
+| `PUT /me/shelves/:shelf/:editionId` | stavlja na policu | za to izdanje: `owned`, `read` i `wanted`, da ili ne, i `asOf`, vreme čitanja, da sajt zna šta je novije |
 | `DELETE /me/shelves/:shelf/:editionId` | skida sa police | isto |
 | `GET /me/shelves/editions/:id` | | isto |
 | `GET /me/shelves/series/:id` | | za svako izdanje serijala koje je na nekoj polici: id i police |

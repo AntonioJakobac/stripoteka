@@ -8,7 +8,7 @@ import { UserId } from '../auth/user-id.js';
 import { IdPipe } from '../common/id.pipe.js';
 import { Shelf } from '../generated/prisma/enums.js';
 import { ShelfPipe, SHELVES } from './shelf.pipe.js';
-import { EditionShelvesDto, ShelvesDto } from './shelves.dto.js';
+import { DatedShelvesDto, EditionShelvesDto } from './shelves.dto.js';
 import { ShelvesService } from './shelves.service.js';
 
 @Controller('me/shelves')
@@ -21,7 +21,7 @@ export class ShelvesController {
   findEdition(
     @UserId() userId: number,
     @Param('id', IdPipe) id: number,
-  ): Promise<ShelvesDto> {
+  ): Promise<DatedShelvesDto> {
     return this.shelves.findEdition(userId, id);
   }
 
@@ -39,7 +39,7 @@ export class ShelvesController {
     @UserId() userId: number,
     @Param('shelf', ShelfPipe) shelf: Shelf,
     @Param('editionId', IdPipe) editionId: number,
-  ): Promise<ShelvesDto> {
+  ): Promise<DatedShelvesDto> {
     return this.shelves.add(userId, editionId, shelf);
   }
 
@@ -49,7 +49,7 @@ export class ShelvesController {
     @UserId() userId: number,
     @Param('shelf', ShelfPipe) shelf: Shelf,
     @Param('editionId', IdPipe) editionId: number,
-  ): Promise<ShelvesDto> {
+  ): Promise<DatedShelvesDto> {
     return this.shelves.remove(userId, editionId, shelf);
   }
 }

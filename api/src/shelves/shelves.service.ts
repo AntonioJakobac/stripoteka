@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Shelf } from '../generated/prisma/enums.js';
 import { orRefuse } from '../prisma/refusals.js';
-import { EditionShelvesDto, ShelvesDto } from './shelves.dto.js';
+import { DatedShelvesDto, EditionShelvesDto } from './shelves.dto.js';
 import { ShelvesRepository } from './shelves.repository.js';
 
 @Injectable()
@@ -12,7 +12,7 @@ export class ShelvesService {
     userId: number,
     editionId: number,
     shelf: Shelf,
-  ): Promise<ShelvesDto> {
+  ): Promise<DatedShelvesDto> {
     await orRefuse(this.repository.add(userId, editionId, shelf), {
       linked: new NotFoundException(),
     });
@@ -23,17 +23,21 @@ export class ShelvesService {
     userId: number,
     editionId: number,
     shelf: Shelf,
-  ): Promise<ShelvesDto> {
+  ): Promise<DatedShelvesDto> {
     await this.repository.remove(userId, editionId, shelf);
     return this.findEdition(userId, editionId);
   }
 
-  async findEdition(userId: number, editionId: number): Promise<ShelvesDto> {
+  async findEdition(
+    userId: number,
+    editionId: number,
+  ): Promise<DatedShelvesDto> {
+    const asOf = Date.now();
     const edition = await this.repository.findEdition(userId, editionId);
     if (!edition) {
       throw new NotFoundException();
     }
-    return shelvesOf(edition.shelfItems);
+    return { ...shelvesOf(edition.shelfItems), asOf };
   }
 
   async findSeries(

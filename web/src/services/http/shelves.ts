@@ -1,6 +1,7 @@
 import { ApiBase, FORM, type Schemas } from './api-base';
 
-export type Shelves = Schemas['ShelvesDto'];
+export type DatedShelves = Schemas['DatedShelvesDto'];
+export type Shelves = Omit<DatedShelves, 'asOf'>;
 export type EditionShelves = Schemas['EditionShelvesDto'];
 export type Shelf = keyof Shelves;
 
@@ -13,7 +14,7 @@ const onServer = (cookie: string) => ({
 class ShelvesApi extends ApiBase {
   /** The browser sends the cookie by itself. */
   getForEdition(editionId: number, cookie?: string) {
-    return this.get<Shelves>(
+    return this.get<DatedShelves>(
       `/me/shelves/editions/${editionId}`,
       cookie === undefined ? undefined : onServer(cookie),
     );
@@ -28,7 +29,7 @@ class ShelvesApi extends ApiBase {
   }
 
   add(shelf: Shelf, editionId: number) {
-    return this.put<Shelves>(
+    return this.put<DatedShelves>(
       `/me/shelves/${shelf}/${editionId}`,
       undefined,
       FORM,
@@ -36,7 +37,7 @@ class ShelvesApi extends ApiBase {
   }
 
   remove(shelf: Shelf, editionId: number) {
-    return this.delete<Shelves>(`/me/shelves/${shelf}/${editionId}`, FORM);
+    return this.delete<DatedShelves>(`/me/shelves/${shelf}/${editionId}`, FORM);
   }
 }
 

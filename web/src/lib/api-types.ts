@@ -715,16 +715,18 @@ export interface components {
       /** @description Nothing matches exactly, so these are found with one mistake allowed in a word. */
       isGuess: boolean;
     };
-    ShelvesDto: {
+    DatedShelvesDto: {
+      /** @description Just before the shelves were read, in milliseconds. Tells the site which of two answers is newer. */
+      asOf: number;
       owned: boolean;
       read: boolean;
       wanted: boolean;
     };
     EditionShelvesDto: {
+      editionId: number;
       owned: boolean;
       read: boolean;
       wanted: boolean;
-      editionId: number;
     };
     ShelfCountsDto: {
       owned: number;
@@ -2391,7 +2393,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['ShelvesDto'];
+          'application/json': components['schemas']['DatedShelvesDto'];
         };
       };
       401: {
@@ -2458,7 +2460,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['ShelvesDto'];
+          'application/json': components['schemas']['DatedShelvesDto'];
         };
       };
       401: {
@@ -2492,7 +2494,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['ShelvesDto'];
+          'application/json': components['schemas']['DatedShelvesDto'];
         };
       };
       401: {

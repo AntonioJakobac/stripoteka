@@ -1,7 +1,10 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import { ProfileDto, SpineDto } from '../src/shelves/profile.dto.js';
-import { EditionShelvesDto, ShelvesDto } from '../src/shelves/shelves.dto.js';
+import {
+  DatedShelvesDto,
+  EditionShelvesDto,
+} from '../src/shelves/shelves.dto.js';
 import { accountForm, cookieOf, send, startApp } from './account-app.js';
 
 const PREFIX = 'e2e-shelves-';
@@ -76,8 +79,14 @@ describe('Shelves (e2e)', () => {
       const [method, path] = route.split(' ');
       return send(app, `${method} /me/shelves/${path}`, { cookie });
     };
-    const change = async (route: string) =>
-      (await me(route).expect(200)).body as ShelvesDto;
+    const change = async (route: string) => {
+      const before = Date.now();
+      const { asOf, ...shelves } = (await me(route).expect(200))
+        .body as DatedShelvesDto;
+      expect(asOf).toBeGreaterThanOrEqual(before);
+      expect(asOf).toBeLessThanOrEqual(Date.now());
+      return shelves;
+    };
     const profile = async (shelf: string, page = '') =>
       (
         await send(
