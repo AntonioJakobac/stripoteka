@@ -26,6 +26,7 @@ Jedan fajl je jedna tehnička odluka. Šta je ADR i kad se piše: [../lekcije/st
 | [0020](0020-browser-zove-server-preko-sajta.md) | Browser zove server preko sajta, kroz React Query | 2026-12-19 | prihvaćeno |
 | [0021](0021-sharp-za-korice.md) | Slike korica obrađuje `sharp` | 2026-12-21 | prihvaćeno |
 | [0022](0022-csv-parse-za-uvoz.md) | CSV fajlove za uvoz čita `csv-parse` | 2026-12-21 | prihvaćeno |
+| [0023](0023-aspire-za-pokretanje.md) | Aspire pokreće bazu, server i sajt na računaru programera | 2026-12-23 | prihvaćeno |
 
 ## Kako se dodaje nova odluka
 

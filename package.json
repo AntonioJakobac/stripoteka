@@ -4,6 +4,7 @@
   "workspaces": [
     "packages/*",
     "api",
-    "web"
+    "web",
+    "aspire-apphost"
   ]
 }
