@@ -13,6 +13,8 @@ export class SpineDto {
   number: number | null;
   /** The last number of a long gap that is joined into one spine. */
   lastNumber: number | null;
+  /** How many comics the spine stands for. A joined gap may skip some numbers, so they do not tell. */
+  count: number;
   /** Missing on a joined gap, which stands for more editions. */
   slug: string | null;
   title: string | null;

@@ -25,7 +25,14 @@ export function spinesOf(editions: SpineEdition[]): SpineDto[] {
       continue;
     }
     const onShelf = place === 'shelf';
-    const spine = { onShelf, number, lastNumber: null, slug, title };
+    const spine = {
+      onShelf,
+      number,
+      lastNumber: null,
+      count: 1,
+      slug,
+      title,
+    };
     // A joined gap says from which number to which, so only numbers can be joined.
     if (place === 'gap' && number !== null) {
       gaps.push(spine);
@@ -42,6 +49,7 @@ const joined = (gaps: SpineDto[]): SpineDto => ({
   onShelf: false,
   number: gaps[0].number,
   lastNumber: gaps[gaps.length - 1].number,
+  count: gaps.length,
   slug: null,
   title: null,
 });

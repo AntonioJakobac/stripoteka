@@ -279,6 +279,7 @@ describe('Shelves (e2e)', () => {
         onShelf: true,
         number: 1,
         lastNumber: null,
+        count: 1,
         slug: `${long.slug}-1`,
         title: 'Naslov 1',
       });

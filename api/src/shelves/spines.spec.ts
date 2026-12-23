@@ -37,9 +37,16 @@ describe('spinesOf', () => {
     expect(shown(text)).toBe(expected);
   });
 
-  it('a joined gap leads to no edition', () => {
-    expect(spinesOf(editions('(1) (2) (3) (4)'))).toEqual([
-      { onShelf: false, number: 1, lastNumber: 4, slug: null, title: null },
+  it('a joined gap leads to no edition, and says how many it stands for', () => {
+    expect(spinesOf(editions('(1) (2) -3 (50) (200)'))).toEqual([
+      {
+        onShelf: false,
+        number: 1,
+        lastNumber: 200,
+        count: 4,
+        slug: null,
+        title: null,
+      },
     ]);
   });
 });
