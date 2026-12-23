@@ -10,7 +10,7 @@ type Props = { editionId: number; known: KnownShelves; back: string };
 
 export function StampButtons({ editionId, known, back }: Props) {
   const shelves = useShelves(known)(editionId);
-  const { change, isPending, error } = useChangeShelf(editionId, known);
+  const { change, waiting, error } = useChangeShelf(editionId);
 
   return (
     <section aria-labelledby="stamps" className="mt-6">
@@ -22,7 +22,7 @@ export function StampButtons({ editionId, known, back }: Props) {
           <ShelfButton
             key={shelf}
             on={shelves[shelf]}
-            waiting={isPending}
+            waiting={waiting}
             onToggle={() => change(shelf, !shelves[shelf])}
             className="min-h-13 px-5"
           >

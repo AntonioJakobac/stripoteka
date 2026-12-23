@@ -11,10 +11,11 @@ const onServer = (cookie: string) => ({
 });
 
 class ShelvesApi extends ApiBase {
-  getForEdition(cookie: string, editionId: number) {
+  /** The browser sends the cookie by itself. */
+  getForEdition(editionId: number, cookie?: string) {
     return this.get<Shelves>(
       `/me/shelves/editions/${editionId}`,
-      onServer(cookie),
+      cookie === undefined ? undefined : onServer(cookie),
     );
   }
 

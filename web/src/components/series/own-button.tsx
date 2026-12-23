@@ -14,13 +14,13 @@ type Props = {
 
 export function OwnButton({ editionId, title, known, back }: Props) {
   const { owned } = useShelves(known)(editionId);
-  const { change, isPending, error } = useChangeShelf(editionId, known);
+  const { change, waiting, error } = useChangeShelf(editionId);
 
   return (
     <>
       <ShelfButton
         on={owned}
-        waiting={isPending}
+        waiting={waiting}
         onToggle={() => change('owned', !owned)}
         aria-label={`Imam ga: ${title}`}
         className="mr-4 min-h-11 flex-none px-4"

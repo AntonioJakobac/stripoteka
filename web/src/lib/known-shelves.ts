@@ -45,7 +45,7 @@ async function knownShelves(
 
 export const shelvesOfEdition = (editionId: number) =>
   knownShelves(async (cookie) => [
-    { ...(await shelvesApi.getForEdition(cookie, editionId)), editionId },
+    { ...(await shelvesApi.getForEdition(editionId, cookie)), editionId },
   ]);
 
 export const shelvesOfSeries = (seriesId: number) =>

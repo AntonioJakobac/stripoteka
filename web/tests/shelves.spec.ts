@@ -99,6 +99,23 @@ test.describe('comic page', () => {
     await expect(page.getByText(BROKEN)).toHaveCount(0);
   });
 
+  test('rule 7: notices that the change was saved when only the answer is lost', async ({
+    page,
+  }) => {
+    await createAccount(page.request);
+    await page.goto(COMIC);
+    await stampButton(page, 'Imam').click();
+    await expectPressed(page, ['Imam']);
+    await page.route('**/api/me/shelves/wanted/*', async (route) => {
+      await route.fetch();
+      await route.abort();
+    });
+
+    await stampButton(page, 'Želim').click();
+    await expectPressed(page, ['Želim']);
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+  });
+
   test('rule 7: an expired session leads to signing in and back', async ({
     page,
   }) => {
@@ -214,6 +231,49 @@ test.describe('rule 26', () => {
     await page.goForward();
     await expectPressed(page, []);
   });
+
+  test('the series waits for a change that the comic page is still saving', async ({
+    page,
+  }) => {
+    await createAccount(page.request);
+    await page.goto(COMIC);
+    const release = await holdRequests(page, SAVING);
+    await stampButton(page, 'Imam').click();
+    await page.getByRole('link', { name: 'Kapetan Bura, broj 12' }).click();
+
+    const button = ownButton(page, 'Svetionik koji ne spava');
+    await expect(button).toBeDisabled();
+    release();
+    await expect(button).toBeEnabled();
+    await expect(page.getByText('Imaš 1 od 3 broja')).toBeVisible();
+  });
+
+  for (const minutes of [-10, 10]) {
+    test(`a clock that is ${minutes} minutes off changes nothing`, async ({
+      page,
+      context,
+    }) => {
+      await page.clock.install({ time: Date.now() + minutes * 60_000 });
+      await createAccount(page.request);
+      await page.goto(COMIC);
+      await page.getByRole('link', { name: 'Kapetan Bura, broj 12' }).click();
+      await expect(page.getByText('Imaš 0 od 3 broja')).toBeVisible();
+      await page.goBack();
+      await stampButton(page, 'Imam').click();
+      await expectPressed(page, ['Imam']);
+      await page.goForward();
+      await expect(page.getByText('Imaš 1 od 3 broja')).toBeVisible();
+
+      const other = await context.newPage();
+      await other.goto(COMIC);
+      await stampButton(other, 'Imam').click();
+      await expectPressed(other, []);
+      await page
+        .getByRole('link', { name: /Svetionik koji ne spava 2024/ })
+        .click();
+      await expectPressed(page, []);
+    });
+  }
 
   test('a page opened later shows what was changed somewhere else', async ({
     page,
