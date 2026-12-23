@@ -1,6 +1,6 @@
 # Pretraga
 
-- **Status:** čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/search-api`, pa `feature/search-web`
 - **Ekrani:** `Pretraga` i `Zaglavlje` u `dizajn/prototip/`
 
@@ -16,7 +16,7 @@ Svako, i bez naloga, iz polja u zaglavlju traži stripove po naslovu, serijalu, 
 | „Poredaj“ i zvezda sa prosekom | sa Ocenama i utiscima |
 | Predlozi dok se kuca | nisu u planu prve verzije |
 | Originalni naslov dela | nije u planu; stranica stripa ga ne prikazuje, pa ne bi bilo jasno zašto je strip nađen |
-| Serijali, autori i izdavači kao posebni rezultati | nisu u planu; do serijala i izdavača se stiže sa stranice stripa |
+| Serijali, autori i izdavači kao posebni rezultati | želimo ih kasnije, posle ove verzije; do tada se do serijala i izdavača stiže sa stranice stripa |
 
 ## Pravila
 
