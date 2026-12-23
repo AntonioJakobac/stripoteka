@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { EditionHeader } from '@/components/edition/edition-header';
 import { OtherEditions } from '@/components/edition/other-editions';
+import { shelvesOfEdition } from '@/lib/known-shelves';
 import { pageDataBySlug } from '@/lib/page-data';
 import { editionsApi } from '@/services/http/editions';
 
@@ -26,10 +27,11 @@ export default async function EditionPage({
   params,
 }: PageProps<'/strip/[slug]'>) {
   const edition = await getEdition((await params).slug);
+  const known = await shelvesOfEdition(edition.id);
 
   return (
     <>
-      <EditionHeader edition={edition} />
+      <EditionHeader edition={edition} known={known} />
       {edition.otherEditions.length > 0 && (
         <OtherEditions editions={edition.otherEditions} />
       )}

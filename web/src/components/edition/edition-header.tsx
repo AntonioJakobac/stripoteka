@@ -1,25 +1,44 @@
 import Link from 'next/link';
 import { Cover } from '@/components/cover';
 import { TitleWithEdit } from '@/components/title-with-edit';
+import type { KnownShelves } from '@/lib/known-shelves';
 import type { Edition } from '@/services/http/editions';
+import { CoverStamps } from './cover-stamps';
 import { EditionFacts } from './edition-facts';
 import { SignInInvitation } from './sign-in-invitation';
+import { StampButtons } from './stamp-buttons';
 
-export function EditionHeader({ edition }: { edition: Edition }) {
+type Props = {
+  edition: Edition;
+  /** Missing when there is nobody to show the buttons to. */
+  known?: KnownShelves;
+};
+
+export function EditionHeader({ edition, known }: Props) {
   const { id, slug, title, number, description, series, cover } = edition;
+
+  const path = `/strip/${slug}`;
 
   return (
     <section className="flex flex-wrap border-b border-line">
       <div className="bg-sand grid flex-[1_1_340px] place-items-center px-8 pt-8 pb-10 md:pt-14 md:pb-16">
-        <div className="w-full max-w-52 md:max-w-90">
+        {/* The stamps share a cell with the image, so the source under it does not move them. */}
+        <div className="grid w-full max-w-52 grid-cols-1 md:max-w-90">
           <Cover
             cover={cover}
             title={title}
             alt={`Korica stripa ${title}`}
             sizes="(min-width: 768px) 360px, 208px"
-            frameClass="shadow-cover"
+            frameClass="col-start-1 row-start-1 shadow-cover"
             withSource
           />
+          {known && (
+            <CoverStamps
+              editionId={id}
+              known={known}
+              className="relative col-start-1 row-start-1 -mr-3.5 mb-7.5 self-end"
+            />
+          )}
         </div>
       </div>
       <div className="min-w-0 flex-[1.4_1_min(100%,480px)] px-[max(16px,4%)] py-6 md:py-12">
@@ -36,7 +55,8 @@ export function EditionHeader({ edition }: { edition: Edition }) {
             {description}
           </p>
         )}
-        <SignInInvitation back={`/strip/${slug}`} />
+        <SignInInvitation back={path} />
+        {known && <StampButtons editionId={id} known={known} back={path} />}
         <EditionFacts edition={edition} />
       </div>
     </section>

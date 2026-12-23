@@ -4,6 +4,8 @@ const rules = new Intl.PluralRules('sr-Latn');
 type Forms = [one: string, few: string, many: string];
 
 export const ISSUE: Forms = ['broj', 'broja', 'brojeva'];
+/** After „od“, for example 3 od 21 broja. */
+export const ISSUE_OF: Forms = ['broja', 'broja', 'brojeva'];
 export const SERIES: Forms = ['serijal', 'serijala', 'serijala'];
 export const COMIC: Forms = ['strip', 'stripa', 'stripova'];
 export const PAGE: Forms = ['strana', 'strane', 'strana'];

@@ -50,6 +50,7 @@ const SESSION = {
 };
 
 const edition = {
+  id: 1,
   title: 'Naslov',
   number: null,
   year: null,
@@ -381,6 +382,79 @@ test.describe('account', () => {
         });
       });
     }
+  });
+
+  test.describe('shelves of a signed-in user', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+    test.beforeEach(({ context }) => context.addCookies([SESSION]));
+
+    const word = 'Najnesrazmernodugačkijiizmišljeninaslov'.repeat(3);
+    const series = {
+      ...edition.series,
+      id: 1,
+      finished: true,
+      description: null,
+      publisher: edition.publisher,
+      editions: [{ id: 1, slug: 'x', title: word, number: null, year: null }],
+    };
+    const signedInAnd =
+      (shelves: RequestListener): RequestListener =>
+      (request, reply) => {
+        const url = request.url ?? '';
+        const listener = url.startsWith('/me/shelves/')
+          ? shelves
+          : replyWith(
+              url === '/me'
+                ? account
+                : url.startsWith('/series/')
+                  ? series
+                  : edition,
+            );
+        listener(request, reply);
+      };
+
+    const unclear: Record<string, RequestListener> = {
+      'never comes': () => {},
+      'is an error': (_request, reply) => {
+        reply.writeHead(500).end('{}');
+      },
+      'is null': replyWith(null),
+      'is something else': replyWith({}),
+    };
+
+    for (const [name, answer] of Object.entries(unclear)) {
+      test(`shelves, rule 8: no buttons when the answer ${name}`, async ({
+        page,
+      }) => {
+        await withFakeApi(signedInAnd(answer), async () => {
+          for (const [path, title] of [
+            ['/strip/x', 'Naslov'],
+            ['/serijal/s', 'Serijal'],
+          ]) {
+            await page.goto(path);
+            await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+              title,
+            );
+            await expectSignedIn(page, account.shelfName);
+            await expect(page.getByText(INVITATION)).toHaveCount(0);
+            await expect(
+              page.getByRole('main').getByRole('button'),
+            ).toHaveCount(0);
+          }
+        });
+      });
+    }
+
+    test('shelves, rules 11 and 27: a special with a very long title fits, and is not counted', async ({
+      page,
+    }) => {
+      await withFakeApi(signedInAnd(replyWith([])), async () => {
+        await page.goto('/serijal/s');
+        await expect(page.getByRole('button', { name: word })).toBeVisible();
+        await expect(page.getByText(/^Imaš/)).toHaveCount(0);
+        await expectNoSidewaysScroll(page);
+      });
+    });
   });
 
   test('rule 17: the next page asks again who is signed in', async ({
