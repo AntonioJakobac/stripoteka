@@ -358,6 +358,70 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/me/shelves/editions/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ShelvesController_findEdition'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/me/shelves/series/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ShelvesController_findSeries'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/me/shelves/{shelf}/{editionId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['ShelvesController_add'];
+    post?: never;
+    delete: operations['ShelvesController_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/users/{slug}/shelves/{shelf}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ProfileController_findShelf'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -422,6 +486,7 @@ export interface components {
       publisher: components['schemas']['LinkDto'];
     };
     SeriesEditionDto: {
+      id: number;
       slug: string;
       title: string;
       number: number | null;
@@ -649,6 +714,73 @@ export interface components {
       lastPage: number;
       /** @description Nothing matches exactly, so these are found with one mistake allowed in a word. */
       isGuess: boolean;
+    };
+    ShelvesDto: {
+      owned: boolean;
+      read: boolean;
+      wanted: boolean;
+    };
+    EditionShelvesDto: {
+      owned: boolean;
+      read: boolean;
+      wanted: boolean;
+      editionId: number;
+    };
+    ShelfCountsDto: {
+      owned: number;
+      read: number;
+      wanted: number;
+    };
+    SpineDto: {
+      /** @description False for a gap: not owned, or on the shelf of read comics, owned but not read. */
+      onShelf: boolean;
+      number: number | null;
+      /** @description The last number of a long gap that is joined into one spine. */
+      lastNumber: number | null;
+      /** @description Missing on a joined gap, which stands for more editions. */
+      slug: string | null;
+      title: string | null;
+    };
+    ShelfSeriesDto: {
+      spines: components['schemas']['SpineDto'][];
+      id: number;
+      slug: string;
+      name: string;
+      /** @description Only editions with a number count, here and in `total`. */
+      owned: number;
+      total: number;
+    };
+    WantedEditionDto: {
+      slug: string;
+      title: string;
+      number: number | null;
+      seriesName: string;
+      cover: components['schemas']['CoverDto'] | null;
+    };
+    SeriesProgressDto: {
+      id: number;
+      slug: string;
+      name: string;
+      /** @description Only editions with a number count, here and in `total`. */
+      owned: number;
+      total: number;
+    };
+    ProfileDto: {
+      shelfName: string;
+      slug: string;
+      /** @description The month of joining, like "2026-03". */
+      memberSince: string;
+      counts: components['schemas']['ShelfCountsDto'];
+      /** @description How many owned comics are not read. */
+      unread: number;
+      /** @description The series on this page of the shelf. Empty for wanted comics. */
+      series: components['schemas']['ShelfSeriesDto'][];
+      /** @description The comics on this page of the shelf. Only for wanted comics. */
+      editions: components['schemas']['WantedEditionDto'][];
+      page: number;
+      lastPage: number;
+      /** @description The series with the least missing, at most three. */
+      closest: components['schemas']['SeriesProgressDto'][];
     };
   };
   responses: never;
@@ -2238,6 +2370,170 @@ export interface operations {
         content: {
           'application/json': components['schemas']['SearchPageDto'];
         };
+      };
+    };
+  };
+  ShelvesController_findEdition: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ShelvesDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ShelvesController_findSeries: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EditionShelvesDto'][];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ShelvesController_add: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        shelf: 'owned' | 'read' | 'wanted';
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ShelvesDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ShelvesController_remove: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        shelf: 'owned' | 'read' | 'wanted';
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ShelvesDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ProfileController_findShelf: {
+    parameters: {
+      query?: {
+        page?: number;
+      };
+      header?: never;
+      path: {
+        slug: string;
+        shelf: 'owned' | 'read' | 'wanted';
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProfileDto'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

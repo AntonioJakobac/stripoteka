@@ -1,6 +1,6 @@
 # Police
 
-- **Status:** čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/shelves-api`, pa `feature/shelves-web`, pa `feature/profile-web`
 - **Ekrani:** `Strip`, `Serijal`, `Police` i `Profil` u `dizajn/prototip/`
 
@@ -81,15 +81,17 @@ Zahtev za izmenu ne sadrži čija je polica: server to uzima iz prijave, pa tuđ
 
 | Adresa | Radi | Vraća |
 | --- | --- | --- |
-| `PUT /me/shelves/:shelf/:editionId` | stavlja na policu | sve police na kojima je to izdanje |
+| `PUT /me/shelves/:shelf/:editionId` | stavlja na policu | za to izdanje: `owned`, `read` i `wanted`, da ili ne |
 | `DELETE /me/shelves/:shelf/:editionId` | skida sa police | isto |
-| `GET /me/shelves/editions/:id` | | police na kojima je to izdanje |
+| `GET /me/shelves/editions/:id` | | isto |
 | `GET /me/shelves/series/:id` | | za svako izdanje serijala koje je na nekoj polici: id i police |
 | `GET /users/:slug/shelves/:shelf?page=` | javna | ime, mesec dolaska, broj stripova na sve tri police, broj nepročitanih, serijale ili stripove na strani, i serijale iz pravila 21 |
 
 Nepostojeće izdanje, serijal, korisnik ili polica vraćaju 404. Javna adresa nikad ne vraća email, ni da li je neko urednik. Spajanje rupa (pravilo 16) radi server, da ne šalje stotine hrbata.
 
 **Baza:** tabela `ShelfItem` već postoji i ne menja se. Urednik i dalje ne može da obriše strip koji je na nečijoj polici (pravilo 26 [unosa](admin-unos.md)).
+
+Izdanja u `GET /series/:slug` od sada imaju i `id`, da dugme na stranici serijala zna šta menja.
 
 Novih paketa nema.
 
@@ -114,9 +116,11 @@ Treći pull request, sajt:
 
 4. Profil i „Moje police“ u meniju (pravila od 12 do 25).
 
-## Odluke koje čekaju odobrenje
+## Odluke
 
-| Pitanje | Predlog | Zašto |
+Korisnik ih je odobrio 2026-12-23.
+
+| Pitanje | Odluka | Zašto |
 | --- | --- | --- |
 | Da li klik na „Želim“ sklanja „Imam“? | da | tako je u dizajnu; tehnički dokument je do sada pominjao samo obrnut smer |
 | Da li se profil vidi u Google-u? | ne | lakše je kasnije uključiti nego povući |
