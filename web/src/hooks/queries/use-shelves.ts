@@ -24,8 +24,15 @@ const CHANGES = ['shelf-changes'];
  */
 let newestPage = 0;
 
+/** When the last change was saved, until a page asks about it. */
+let lastSave = -Infinity;
+
+/** The server may have read the shelves for a page this long before the page is shown. */
+const PAGE_LOAD_MS = 10_000;
+
 /** `at` is when the server made the page that asks. */
 function useChanges(at: number) {
+  const router = useRouter();
   const { data: changes = {} } = useQuery<Changes>({
     queryKey: CHANGES,
     queryFn: skipToken,
@@ -33,8 +40,16 @@ function useChanges(at: number) {
   });
 
   useEffect(() => {
-    newestPage = Math.max(newestPage, at);
-  }, [at]);
+    if (at <= newestPage) {
+      return;
+    }
+    newestPage = at;
+    // Someone who clicks a shelf and then a link can get a page made just before the save.
+    if (performance.now() - lastSave < PAGE_LOAD_MS) {
+      lastSave = -Infinity;
+      router.refresh();
+    }
+  }, [at, router]);
 
   return changes;
 }
@@ -98,11 +113,13 @@ export function useChangeShelf(editionId: number) {
   const { mutate, error } = useMutation({
     mutationKey,
     mutationFn: (change: Change) => save(editionId, change),
-    onSuccess: (shelves) =>
+    onSuccess: (shelves) => {
+      lastSave = performance.now();
       client.setQueryData<Changes>(CHANGES, (changes) => ({
         ...changes,
         [editionId]: { after: newestPage, shelves },
-      })),
+      }));
+    },
   });
 
   return {

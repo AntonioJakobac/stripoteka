@@ -185,6 +185,38 @@ test('rule 26: the back button shows the shelves after a change', async ({
   );
 });
 
+test('rule 26: a profile made just before the save catches up', async ({
+  page,
+}) => {
+  await profileWith(page.request);
+  await page.goto('/strip/kapetan-bura-12');
+  const profileRead = Promise.withResolvers<void>();
+  const saved = Promise.withResolvers<void>();
+  let held = false;
+  await page.route('**/korisnik/**', async (route) => {
+    if (held || route.request().headers()['next-router-prefetch']) {
+      return route.fallback();
+    }
+    held = true;
+    const response = await route.fetch();
+    profileRead.resolve();
+    await saved.promise;
+    await route.fulfill({ response });
+  });
+  await page.route('**/api/me/shelves/**', async (route) => {
+    await profileRead.promise;
+    await route.fallback();
+  });
+
+  const owned = page.getByRole('button', { name: 'Imam', exact: true });
+  await owned.click();
+  await header(page).getByRole('link', { name: 'Moje police' }).click();
+  await expect(owned).toHaveAttribute('aria-pressed', 'true');
+  saved.resolve();
+
+  await expect(shelves(page).getByText('Imam 1')).toBeVisible();
+});
+
 test('rule 27: works on a phone and with the keyboard', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   const { path } = await profileWith(page.request, [
