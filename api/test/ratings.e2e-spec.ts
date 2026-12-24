@@ -1,4 +1,6 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
+import type { Response } from 'supertest';
+import { Prisma } from '../src/generated/prisma/client.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import { FoundEditionDto, SearchPageDto } from '../src/search/search.dto.js';
 import { ProfileDto } from '../src/shelves/profile.dto.js';
@@ -272,6 +274,72 @@ describe('Ratings and reviews (e2e)', () => {
         }
         await own(`DELETE ${id}?withReview=true`);
       }
+    });
+
+    /** Sends the request in the middle of a transaction, and ends it when the request waits for it. */
+    async function whileWaiting(
+      start: (transaction: Prisma.TransactionClient) => Promise<unknown>,
+      request: () => PromiseLike<Response>,
+      finish: () => Promise<unknown> = async () => {},
+    ) {
+      let response: Promise<Response> | undefined;
+      await prisma.$transaction(async (transaction) => {
+        await start(transaction);
+        const [{ pid }] = await transaction.$queryRaw<{ pid: number }[]>`
+          SELECT pg_backend_pid() AS "pid"`;
+        response = Promise.resolve(request());
+        await vi.waitUntil(
+          async () => {
+            const waiting = await prisma.$queryRaw<unknown[]>`
+              SELECT "pid" FROM pg_stat_activity
+              WHERE ${pid}::int = ANY(pg_blocking_pids("pid"))`;
+            return waiting.length > 0;
+          },
+          { timeout: 3000 },
+        );
+        await finish();
+      });
+      return response!;
+    }
+
+    it('rule 1: a rating goes to the new story when an editor moves the edition meanwhile', async () => {
+      const from = await addWork('move-from', [2020, 2021]);
+      const to = await addWork('move-to');
+      const { me, own, row } = await addUser('move');
+      await own(`PUT ${from.id}`, { value: 2 });
+
+      const response = await whileWaiting(
+        (transaction) =>
+          transaction.$executeRaw`SELECT FROM "Rating" WHERE "workId" = ${from.workId} FOR UPDATE`,
+        () => me(`PUT ${from.id}`, { value: 5 }),
+        () =>
+          prisma.edition.update({
+            where: { id: from.id },
+            data: { workId: to.workId },
+          }),
+      );
+      expect(response.status).toBe(200);
+      expect(response.body).toMatchObject({ workId: to.workId, value: 5 });
+      expect((await row(from.workId))!.value).toBe(2);
+    });
+
+    it('rule 1: a rating is saved when the old story is deleted meanwhile', async () => {
+      const from = await addWork('gone-from');
+      const to = await addWork('gone-to');
+      const { me } = await addUser('gone');
+
+      const response = await whileWaiting(
+        async (transaction) => {
+          await transaction.edition.update({
+            where: { id: from.id },
+            data: { workId: to.workId },
+          });
+          await transaction.work.delete({ where: { id: from.workId } });
+        },
+        () => me(`PUT ${from.id}`, { value: 5 }),
+      );
+      expect(response.status).toBe(200);
+      expect(response.body).toMatchObject({ workId: to.workId, value: 5 });
     });
 
     it('Server: wrong forms are 400 with a code, and change nothing', async () => {

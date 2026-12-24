@@ -1,6 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma, type Rating } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { refusalOf } from '../prisma/refusals.js';
+
+type Change<T> = (
+  transaction: Prisma.TransactionClient,
+  workId: number,
+  rating: Rating | null,
+) => Promise<T>;
+
+/** Thrown inside a transaction, so nothing of it is saved. */
+class EditionMoved extends Error {}
 
 @Injectable()
 export class RatingsRepository {
@@ -94,30 +104,42 @@ export class RatingsRepository {
     });
   }
 
+  /** An editor may move the edition to another story meanwhile, so then it starts again, once. */
+  private async change<T>(userId: number, editionId: number, work: Change<T>) {
+    try {
+      return await this.changeOnce(userId, editionId, work);
+    } catch (error) {
+      // The old story may also be deleted, and then the database refuses the rating.
+      if (error instanceof EditionMoved || refusalOf(error) === 'linked') {
+        return this.changeOnce(userId, editionId, work);
+      }
+      throw error;
+    }
+  }
+
   /** Gives `work` the rating as it is, and nobody can change it until `work` is done. */
-  private change<T>(
-    userId: number,
-    editionId: number,
-    work: (
-      transaction: Prisma.TransactionClient,
-      workId: number,
-      rating: Rating | null,
-    ) => Promise<T>,
-  ) {
+  private changeOnce<T>(userId: number, editionId: number, work: Change<T>) {
     return this.prisma.$transaction(async (transaction) => {
+      const findEdition = () =>
+        transaction.edition.findUniqueOrThrow({
+          where: { id: editionId },
+          select: { workId: true },
+        });
       // The lock on the user stops their other requests, also while there is no rating to lock.
       await transaction.$executeRaw`SELECT FROM "User" WHERE "id" = ${userId} FOR NO KEY UPDATE`;
-      const { workId } = await transaction.edition.findUniqueOrThrow({
-        where: { id: editionId },
-        select: { workId: true },
-      });
+      const { workId } = await findEdition();
       // The lock on the rating stops an editor who is deleting the review.
       await transaction.$executeRaw`
         SELECT FROM "Rating" WHERE "userId" = ${userId} AND "workId" = ${workId} FOR UPDATE`;
       const rating = await transaction.rating.findUnique({
         where: { userId_workId: { userId, workId } },
       });
-      return work(transaction, workId, rating);
+      const result = await work(transaction, workId, rating);
+      // A lock on the edition would make ratings wait for a whole import.
+      if ((await findEdition()).workId !== workId) {
+        throw new EditionMoved();
+      }
+      return result;
     });
   }
 }
