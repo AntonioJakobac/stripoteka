@@ -323,6 +323,30 @@ describe('Ratings and reviews (e2e)', () => {
       expect((await row(from.workId))!.value).toBe(2);
     });
 
+    it('rule 9: a consent to delete a review counts only for the story it was given for', async () => {
+      const from = await addWork('consent-from', [2020, 2021]);
+      const to = await addWork('consent-to');
+      const { me, own, row } = await addUser('consent');
+      for (const { id } of [from, to]) {
+        await own(`PUT ${id}`, { value: 2 });
+        await own(`PUT ${id}/review`, { review: 'Moj' });
+      }
+
+      const response = await whileWaiting(
+        (transaction) =>
+          transaction.$executeRaw`SELECT FROM "Rating" WHERE "workId" = ${from.workId} FOR UPDATE`,
+        () => me(`DELETE ${from.id}?withReview=true`),
+        () =>
+          prisma.edition.update({
+            where: { id: from.id },
+            data: { workId: to.workId },
+          }),
+      );
+      expect(response.status).toBe(200);
+      expect(await row(from.workId)).toBeNull();
+      expect(await row(to.workId)).toMatchObject({ value: 2, review: 'Moj' });
+    });
+
     it('rule 1: a rating is saved when the old story is deleted meanwhile', async () => {
       const from = await addWork('gone-from');
       const to = await addWork('gone-to');
