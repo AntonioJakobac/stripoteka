@@ -203,5 +203,5 @@ Za sada sve radi samo lokalno, a hosting biramo pred zatvorenu betu.
 - [ ] Hosting za betu i javni sajt (predlozi u sekciji Okruženja i hosting).
 - [ ] Servis za slanje mejlova za zaboravljenu lozinku, npr. Resend ili Postmark.
 - [ ] Da li korisnik mora da potvrdi email pre nego što napravi policu? Za sada ne; odlučuje se pre bete, kad stigne potvrda emaila.
-- [ ] Da li korisnici mogu da prijave neprikladan utisak uredniku, ili to čeka kasniju verziju?
+- [x] Da li korisnici mogu da prijave neprikladan utisak uredniku? Ne u prvoj verziji.
 - [ ] Da li čuvamo istoriju izmena kataloga (ko je i kada menjao), kad bude više urednika?

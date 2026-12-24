@@ -1,6 +1,6 @@
 # Ocene i utisci
 
-- **Status:** čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/ratings-api`, pa `feature/ratings-web`, pa `feature/ratings-lists-web`
 - **Ekrani:** `Strip`, `StripGost`, `Profil` i `Pretraga` u `dizajn/prototip/`
 
@@ -65,6 +65,7 @@ Prijavljen korisnik oceni priču od 1 do 5 i, ako želi, napiše kratak utisak. 
 26. Prosek, svoja ocena i utisci su već u HTML-u, pa nema treptaja. Posle klika i povratka dugmetom „nazad“ vidi se novo stanje na stranici stripa, na drugom izdanju iste priče i na svom profilu. U pretrazi posle „nazad“ sme da ostane stari prosek do sledeće pretrage.
 27. Stranice rade na širini od 390 px, bez pomeranja levo-desno, i samo tastaturom. Čitač ekrana dugme čita kao „Ocena 4 od 5“. Dugačka reč bez razmaka ne širi stranicu.
 28. Kad ne radi ceo server, važi pravilo 13 iz [kataloga](prikaz-kataloga.md).
+29. Pri registraciji ispod polja „Ime na polici“ piše „Ime je javno i stoji uz tvoje police i utiske.“
 
 ## Ko šta sme
 
@@ -120,19 +121,21 @@ Prvi pull request, server:
 
 Drugi pull request, sajt:
 
-3. Ocena i utisci na stranici stripa (pravila od 10 do 20 i od 26 do 28).
+3. Ocena i utisci na stranici stripa (pravila od 10 do 20 i od 26 do 29).
 
 Treći pull request, sajt:
 
 4. Profil, pretraga i brisanje od strane urednika (pravila od 21 do 25).
 
-## Pitanja za korisnika
+## Odluke
 
-| Pitanje | Predlog | Zašto |
+Korisnik ih je odobrio 2026-12-24.
+
+| Pitanje | Odluka | Zašto |
 | --- | --- | --- |
 | Da li ocena sama stavlja strip na „Pročitano“? | ne | pečat i ocena ostaju dve jasne radnje, pa ocena ne menja policu bez znanja korisnika |
 | Šta urednik briše kod neprikladnog utiska? | samo tekst | ocena sama ne može da bude neprikladna |
-| Da li imena uz utiske smeju da se nađu na Google-u? | da | stranica stripa mora da bude vidljiva, a ime je nadimak koji je korisnik sam izabrao. Tada u drugom pull requestu, pri registraciji, ispod polja „Ime na polici“ piše „Ime je javno i stoji uz tvoje police i utiske.“ |
+| Da li imena uz utiske smeju da se nađu na Google-u? | da | stranica stripa mora da bude vidljiva, a ime je nadimak koji je korisnik sam izabrao. Zato važi pravilo 29 |
 | Da li čitaoci mogu da prijave neprikladan utisak? | ne za sada | u beti ima 20 do 50 poznatih korisnika. Do tada urednik nalazi utisak samo kad naiđe na njega |
 | Da li vlasnik saznaje da mu je urednik obrisao utisak? | ne za sada | traži još jedan podatak u bazi i nov tekst na sajtu; u beti se to rešava porukom |
 | Da li je potrebna potvrda emaila pre utiska? | ne za sada | isto kao kod polica: odlučuje se pre bete |
