@@ -10,6 +10,7 @@ import { type SpineEdition, spinesOf } from './spines.js';
 const SERIES_ON_PAGE = 20;
 const WANTED_ON_PAGE = 50;
 const MAX_CLOSEST = 3;
+const MAX_LAST_RATINGS = 3;
 
 type Progress = Pick<SeriesProgressDto, keyof SeriesProgressDto>;
 type NamedSeries = { id: number; name: string; publisher: { name: string } };
@@ -82,7 +83,23 @@ export class ProfileService {
       unread: [...owned].filter((id) => !read.has(id)).length,
       ...content,
       closest: closestToWhole(allSeries),
+      lastRatings: await this.lastRatings(userId),
     };
+  }
+
+  private async lastRatings(userId: number) {
+    const ratings = await this.repository.findLastRatings(
+      userId,
+      MAX_LAST_RATINGS,
+    );
+    return ratings.flatMap(({ value, review, work }) =>
+      work.editions.map(({ series, ...edition }) => ({
+        ...withVisibleCover(edition),
+        seriesName: series.name,
+        value,
+        review,
+      })),
+    );
   }
 
   private async spinesPage(

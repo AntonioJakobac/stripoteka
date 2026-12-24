@@ -40,7 +40,7 @@ Pravila:
 
 - Postojeća migracija se nikad ne menja; ispravka je nova migracija.
 - Šema i njena migracija idu u isti commit.
-- Pravila koja šema ne može da izrazi proverava servis: ocena je od 1 do 5, a dodavanje na policu „imam“ uklanja „želim“.
+- Pravila koja šema ne može da izrazi proverava servis, npr. dodavanje na policu „imam“ uklanja „želim“. Da je ocena od 1 do 5 proverava i sama baza, u migraciji `reviews`.
 
 ## NestJS 12
 

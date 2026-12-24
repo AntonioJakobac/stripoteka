@@ -4,7 +4,7 @@ import { Injectable, PipeTransform } from '@nestjs/common';
 @Injectable()
 export class PagePipe implements PipeTransform<unknown, number> {
   transform(value: unknown) {
-    return typeof value === 'string' && /^[1-9]\d{0,5}$/.test(value)
+    return typeof value === 'string' && /^[1-9]\d*$/.test(value)
       ? Number(value)
       : 1;
   }

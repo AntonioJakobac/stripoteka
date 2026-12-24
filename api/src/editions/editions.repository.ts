@@ -25,6 +25,7 @@ export class EditionsRepository {
         },
         work: {
           select: {
+            id: true,
             description: true,
             editions: {
               where: { slug: { not: slug } },

@@ -1,6 +1,9 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { PrismaService } from '../src/prisma/prisma.service.js';
+import { FoundEditionDto, SearchPageDto } from '../src/search/search.dto.js';
+import { ProfileDto } from '../src/shelves/profile.dto.js';
 import { OwnRatingDto } from '../src/ratings/ratings.dto.js';
+import { ReviewPageDto } from '../src/ratings/reviews.dto.js';
 import {
   accountForm,
   cookieOf,
@@ -314,6 +317,283 @@ describe('Ratings and reviews (e2e)', () => {
       ]) {
         await send(app, route).expect(401);
       }
+    });
+  });
+
+  /** Many readers at once, without the API. The last one is the newest. */
+  async function addReviews(workId: number, key: string, count: number) {
+    const names = Array.from(
+      { length: count },
+      (_, index) => `${PREFIX}${key}-${index + 1}`,
+    );
+    const users = await prisma.user.createManyAndReturn({
+      data: names.map((name) => ({
+        email: name,
+        shelfName: name,
+        slug: name,
+        passwordHash: '',
+      })),
+    });
+    const start = Date.parse('2026-01-01T00:00:00Z');
+    await prisma.rating.createMany({
+      data: users.map(({ id: userId, slug }, index) => ({
+        userId,
+        workId,
+        value: 4,
+        review: slug,
+        reviewedAt: new Date(start + index * 1000),
+      })),
+    });
+    return names;
+  }
+
+  const reviews = async (slug: string, query = '') =>
+    (await send(app, `GET /editions/${slug}/reviews${query}`).expect(200))
+      .body as ReviewPageDto;
+  const texts = ({ items }: ReviewPageDto) => items.map(({ review }) => review);
+
+  describe('public reviews', () => {
+    it('rule 14: all editions of the story show them, without anything private', async () => {
+      const { id, editions } = await addWork('public', [2020, 2021]);
+      const ana = await addUser('public-ana');
+      const boris = await addUser('public-boris');
+      await ana.own(`PUT ${id}`, { value: 5 });
+      await boris.own(`PUT ${id}`, { value: 2 });
+      const none = { items: [], page: 1, lastPage: 1 };
+      expect(await reviews(editions[1].slug)).toEqual(none);
+
+      await ana.own(`PUT ${id}/review`, { review: 'Odlično' });
+      expect(await reviews(editions[1].slug)).toEqual({
+        ...none,
+        items: [
+          {
+            id: expect.any(Number) as number,
+            shelfName: ana.slug,
+            slug: ana.slug,
+            value: 5,
+            review: 'Odlično',
+          },
+        ],
+      });
+      await send(app, `GET /editions/${PREFIX}nema/reviews`).expect(404);
+    });
+
+    it('rule 14: the newest is first, and the same time goes by entry', async () => {
+      const { workId, id, editions } = await addWork('order');
+      const [first, second, third] = await addReviews(workId, 'order', 3);
+      const { slug } = editions[0];
+      expect(texts(await reviews(slug))).toEqual([third, second, first]);
+
+      await prisma.rating.updateMany({
+        where: { workId },
+        data: { reviewedAt: new Date('2026-01-01T00:00:00Z') },
+      });
+      expect(texts(await reviews(slug))).toEqual([third, second, first]);
+
+      const { own } = await addUser('order-new');
+      await own(`PUT ${id}`, { value: 1 });
+      await own(`PUT ${id}/review`, { review: 'Nov' });
+      expect(texts(await reviews(slug))[0]).toBe('Nov');
+    });
+
+    it('rules 14 and 15: twenty on a page, without the review of the reader', async () => {
+      const { workId, editions } = await addWork('pages');
+      const names = await addReviews(workId, 'pages', 21);
+      const { slug } = editions[0];
+
+      const first = await reviews(slug);
+      expect(first).toMatchObject({ page: 1, lastPage: 2 });
+      expect(first.items).toHaveLength(20);
+      for (const page of ['2', '3', '99999999999999999999']) {
+        const last = await reviews(slug, `?page=${page}`);
+        expect(last).toMatchObject({ page: 2, lastPage: 2 });
+        expect(texts(last)).toEqual([names[0]]);
+      }
+      for (const page of ['abc', '0', '-1', '1.5', '']) {
+        expect((await reviews(slug, `?page=${page}`)).page).toBe(1);
+      }
+
+      const without = await reviews(slug, `?page=2&except=${names[20]}`);
+      expect(without).toMatchObject({ page: 1, lastPage: 1 });
+      expect(texts(without)).toEqual(names.slice(0, 20).toReversed());
+      for (const except of ['nepoznat', '%00', '']) {
+        expect((await reviews(slug, `?except=${except}`)).lastPage).toBe(2);
+      }
+    });
+  });
+
+  describe('average', () => {
+    it('rules 4 and 23: on the page of a comic and in search', async () => {
+      const { id, editions } = await addWork('average', [2020, 2021]);
+      const { slug } = (await addWork('average-none')).editions[0];
+      await prisma.edition.updateMany({
+        where: { slug: { startsWith: `${PREFIX}average` } },
+        data: { searchText: ' prosekocena ' },
+      });
+      for (const [index, value] of [4, 4, 4, 5].entries()) {
+        const { own } = await addUser(`average-${index}`);
+        await own(`PUT ${id}`, { value });
+      }
+      const rating = { average: 4.3, count: 4 };
+
+      for (const edition of editions) {
+        const { body } = await send(app, `GET /editions/${edition.slug}`);
+        expect(body).toMatchObject({ rating });
+      }
+      const { body: unrated } = await send(app, `GET /editions/${slug}`);
+      expect(unrated).toMatchObject({ rating: NO_RATINGS });
+
+      const { items } = (await send(app, 'GET /search?q=prosekocena'))
+        .body as SearchPageDto;
+      const found = (item: FoundEditionDto) => [item.slug, item.rating];
+      expect(Object.fromEntries(items.map(found))).toEqual({
+        [editions[0].slug]: rating,
+        [editions[1].slug]: rating,
+        [slug]: NO_RATINGS,
+      });
+      expect(items[0]).not.toHaveProperty('workId');
+    });
+  });
+
+  const lastRatings = async (slug: string) =>
+    (
+      (await send(app, `GET /users/${slug}/shelves/owned`).expect(200))
+        .body as ProfileDto
+    ).lastRatings;
+
+  describe('last ratings on the profile', () => {
+    it('rule 21: the three that the user changed last', async () => {
+      const { own, slug } = await addUser('last');
+      const ids: number[] = [];
+      for (const key of ['a', 'b', 'c', 'd']) {
+        const { id } = await addWork(`last-${key}`);
+        ids.push(id);
+        await own(`PUT ${id}`, { value: 3 });
+      }
+      const shown = async () =>
+        (await lastRatings(slug)).map((item) => item.slug.at(-3));
+      expect(await shown()).toEqual(['d', 'c', 'b']);
+
+      await own(`PUT ${ids[0]}/review`, { review: 'Kasnije' });
+      expect(await shown()).toEqual(['a', 'd', 'c']);
+      await own(`PUT ${ids[1]}`, { value: 3 });
+      expect(await shown()).toEqual(['a', 'd', 'c']);
+      await own(`PUT ${ids[1]}`, { value: 4 });
+      expect(await shown()).toEqual(['b', 'a', 'd']);
+      await own(`DELETE ${ids[0]}/review`);
+      expect(await shown()).toEqual(['a', 'b', 'd']);
+    });
+
+    it('rule 22: shows the oldest edition, and a cover only when it is allowed', async () => {
+      const { own, slug } = await addUser('oldest');
+      const { id, editions } = await addWork('oldest', [
+        null,
+        2010,
+        2005,
+        2005,
+      ]);
+      const cover = {
+        coverName: `${PREFIX}cover`,
+        coverSource: 'Izvor',
+        coverWidth: 500,
+        coverHeight: 700,
+      };
+      const where = { id: editions[2].id };
+      await prisma.edition.update({ where, data: { ...cover, number: 7 } });
+      await own(`PUT ${id}`, { value: 5 });
+      await own(`PUT ${id}/review`, { review: 'Prvo izdanje' });
+
+      expect(await lastRatings(slug)).toEqual([
+        {
+          slug: editions[2].slug,
+          title: editions[2].slug,
+          number: 7,
+          seriesName: `${PREFIX}s`,
+          cover: null,
+          value: 5,
+          review: 'Prvo izdanje',
+        },
+      ]);
+      await prisma.edition.update({ where, data: { coverAllowed: true } });
+      expect((await lastRatings(slug))[0].cover).toMatchObject({
+        source: 'Izvor',
+      });
+    });
+  });
+
+  describe('an editor', () => {
+    async function addEditor(key: string) {
+      const user = await addUser(key);
+      await prisma.user.update({
+        where: { id: user.userId },
+        data: { isEditor: true },
+      });
+      const remove = (id: number, review?: string) =>
+        send(app, `DELETE /admin/reviews/${id}`, {
+          cookie: user.cookie,
+          body: { review },
+        });
+      return { ...user, remove };
+    }
+
+    it('rules 21 and 24: deletes only the text, and the profile stays in order', async () => {
+      const { id, workId, editions } = await addWork('admin');
+      const owner = await addUser('admin-owner');
+      const editor = await addEditor('admin-editor');
+      await owner.own(`PUT ${id}`, { value: 2 });
+      await owner.own(`PUT ${id}/review`, { review: 'Ružno\n\nbaš' });
+      const before = (await owner.row(workId))!;
+      const [{ id: reviewId, review }] = (await reviews(editions[0].slug))
+        .items;
+
+      await editor.remove(reviewId, review).expect(204);
+      expect(await owner.row(workId)).toEqual({
+        ...before,
+        review: null,
+        reviewedAt: null,
+      });
+      expect((await reviews(editions[0].slug)).items).toEqual([]);
+
+      const again = await owner.own(`PUT ${id}/review`, { review: 'Lepše' });
+      expect(again).toMatchObject({ value: 2, review: 'Lepše' });
+    });
+
+    it('rule 25: a deleted review is not an error, and a changed one stays', async () => {
+      const { id, workId } = await addWork('changed');
+      const owner = await addUser('changed-owner');
+      const editor = await addEditor('changed-editor');
+      await owner.own(`PUT ${id}`, { value: 2 });
+      await owner.own(`PUT ${id}/review`, { review: 'Novo' });
+      const { id: reviewId } = (await owner.row(workId))!;
+
+      const refused = await editor.remove(reviewId, 'Staro');
+      expect(refused.status).toBe(409);
+      expect(refused.body).toEqual(errors({ code: 'REVIEW_CHANGED' }));
+      expect((await owner.row(workId))!.review).toBe('Novo');
+      const empty = await editor.remove(reviewId);
+      expect(empty.status).toBe(400);
+      expect(empty.body).toEqual(
+        errors({ field: 'review', code: 'REVIEW_LENGTH' }),
+      );
+
+      await owner.own(`DELETE ${id}/review`);
+      await editor.remove(reviewId, 'Novo').expect(204);
+      await owner.own(`DELETE ${id}`);
+      await editor.remove(reviewId, 'Novo').expect(204);
+    });
+
+    it('Who may do what: others may not delete a review', async () => {
+      const { id, workId } = await addWork('forbidden');
+      const { own, row, cookie } = await addUser('forbidden');
+      await own(`PUT ${id}`, { value: 2 });
+      await own(`PUT ${id}/review`, { review: 'Moje' });
+      const { id: reviewId } = (await row(workId))!;
+      const route = `DELETE /admin/reviews/${reviewId}`;
+      const body = { review: 'Moje' };
+
+      await send(app, route, { body }).expect(401);
+      await send(app, route, { body, cookie }).expect(403);
+      expect((await row(workId))!.review).toBe('Moje');
     });
   });
 });
