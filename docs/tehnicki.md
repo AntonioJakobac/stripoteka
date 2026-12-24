@@ -76,7 +76,7 @@ U NestJS-u ovo radi čuvar (Guard): jedan za „mora biti prijavljen“, jedan z
 
 Stripove, serijale i izdavače unose i menjaju samo urednici (admini), u admin delu sajta na adresi `/admin`.
 
-- **Šta je u njemu:** unos i izmena izdanja, serijala, izdavača, autora i dela, otpremanje korica, masovni uvoz i brisanje neprikladnih utisaka.
+- **Šta je u njemu:** unos i izmena izdanja, serijala, izdavača, autora i dela, otpremanje korica, masovni uvoz. Neprikladan utisak urednik briše na stranici stripa.
 - **Zaštita na dva mesta:** sajt sakriva link ka admin delu, posetioca šalje na prijavu, a običnog korisnika na početnu; server odbija svaku izmenu kataloga od nekog ko nije urednik (greška 403), i kad neko zaobiđe sajt.
 - **Kako neko postaje urednik:** nema registracije za urednike. Urednik se prvo registruje kao običan korisnik, a onda mu komanda u `api/` (`npm run editor -- add <email>`) dodeli ulogu; `remove` je oduzima. Dodela uloge iz samog admin dela čeka kasniju verziju.
 - **Brisanje:** pogrešan unos može da se obriše samo ako ništa ne visi o njemu: izdavač bez serijala, serijal i autor bez izdanja, izdanje koje nije ni na jednoj polici. Sa poslednjim izdanjem briše se i delo, a ako delo ima ocene, brisanje se odbija.
@@ -203,5 +203,5 @@ Za sada sve radi samo lokalno, a hosting biramo pred zatvorenu betu.
 - [ ] Hosting za betu i javni sajt (predlozi u sekciji Okruženja i hosting).
 - [ ] Servis za slanje mejlova za zaboravljenu lozinku, npr. Resend ili Postmark.
 - [ ] Da li korisnik mora da potvrdi email pre nego što napravi policu? Za sada ne; odlučuje se pre bete, kad stigne potvrda emaila.
-- [ ] Da li korisnici mogu da prijave neprikladan utisak uredniku, ili to čeka kasniju verziju?
+- [x] Da li korisnici mogu da prijave neprikladan utisak uredniku? Ne u prvoj verziji.
 - [ ] Da li čuvamo istoriju izmena kataloga (ko je i kada menjao), kad bude više urednika?
