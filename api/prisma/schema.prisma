@@ -139,15 +139,19 @@ model ShelfItem {
 }
 
 model Rating {
-  id        Int      @id @default(autoincrement())
-  value     Int
-  review    String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  workId    Int
-  work      Work     @relation(fields: [workId], references: [id])
+  id         Int       @id @default(autoincrement())
+  /// From 1 to 5. Prisma cannot describe that, so the check is only in the migration "reviews".
+  value      Int
+  review     String?
+  /// When the review was published. Missing without a review, and editing does not move it.
+  reviewedAt DateTime?
+  createdAt  DateTime  @default(now())
+  /// When the user last changed the rating or the review. An editor who deletes a review does not move it.
+  updatedAt  DateTime  @updatedAt
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workId     Int
+  work       Work      @relation(fields: [workId], references: [id])
 
   @@unique([userId, workId])
   @@index([workId])

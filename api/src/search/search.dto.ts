@@ -1,6 +1,7 @@
 import { LinkDto } from '../common/link.dto.js';
 import { CoverDto } from '../covers/covers.dto.js';
 import { EditionAuthorDto } from '../editions/editions.dto.js';
+import { RatingSummaryDto } from '../ratings/ratings.dto.js';
 
 export class FoundEditionDto {
   slug: string;
@@ -11,6 +12,7 @@ export class FoundEditionDto {
   series: LinkDto;
   publisher: LinkDto;
   authors: EditionAuthorDto[];
+  rating: RatingSummaryDto;
 }
 
 export class SearchPageDto {

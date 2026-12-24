@@ -223,6 +223,7 @@ describe('Account security (e2e)', () => {
       expect(open.toSorted()).toEqual([
         'GET /covers/{name}',
         'GET /editions/{slug}',
+        'GET /editions/{slug}/reviews',
         'GET /publishers/{slug}',
         'GET /search',
         'GET /series',

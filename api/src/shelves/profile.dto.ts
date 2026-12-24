@@ -41,6 +41,12 @@ export class WantedEditionDto {
   cover: CoverDto | null;
 }
 
+/** Shown as the oldest edition of the story, because the rating belongs to the story. */
+export class RatedEditionDto extends WantedEditionDto {
+  value: number;
+  review: string | null;
+}
+
 export class ProfileDto {
   /** Just before the shelves were read, in milliseconds. */
   asOf: number;
@@ -59,4 +65,6 @@ export class ProfileDto {
   lastPage: number;
   /** The series with the least missing, at most three. */
   closest: SeriesProgressDto[];
+  /** The ratings that the user changed last, at most three. */
+  lastRatings: RatedEditionDto[];
 }

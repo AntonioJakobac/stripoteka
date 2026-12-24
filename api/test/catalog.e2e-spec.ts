@@ -204,6 +204,7 @@ describe('Catalog (e2e)', () => {
         number: 2,
         year: 2020,
         pageCount: 96,
+        rating: { average: null, count: 0 },
         cover: null,
         description: 'Opis priče.',
         series: { slug: `${PREFIX}series`, name: 'Žuti mornar' },

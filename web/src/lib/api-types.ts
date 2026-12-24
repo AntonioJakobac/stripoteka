@@ -309,6 +309,71 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/me/ratings/{editionId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['RatingsController_findOwn'];
+    put: operations['RatingsController_setValue'];
+    post?: never;
+    delete: operations['RatingsController_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/me/ratings/{editionId}/review': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['RatingsController_setReview'];
+    post?: never;
+    delete: operations['RatingsController_removeReview'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/editions/{slug}/reviews': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ReviewsController_findPage'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/admin/reviews/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Deletes only the text that the editor has seen; the rating stays. */
+    delete: operations['AdminReviewsController_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/admin/import/preview': {
     parameters: {
       query?: never;
@@ -534,6 +599,11 @@ export interface components {
       role: components['schemas']['AuthorRole'];
       name: string;
     };
+    RatingSummaryDto: {
+      /** @description Already rounded to one decimal. Missing without ratings. */
+      average: number | null;
+      count: number;
+    };
     OtherEditionDto: {
       slug: string;
       title: string;
@@ -554,6 +624,7 @@ export interface components {
       series: components['schemas']['LinkDto'];
       publisher: components['schemas']['LinkDto'];
       authors: components['schemas']['EditionAuthorDto'][];
+      rating: components['schemas']['RatingSummaryDto'];
       otherEditions: components['schemas']['OtherEditionDto'][];
     };
     AdminEditionListItemDto: {
@@ -607,6 +678,28 @@ export interface components {
       title: string;
       year: number | null;
       editions: components['schemas']['WorkEditionDto'][];
+    };
+    OwnRatingDto: {
+      /** @description Just before the rating was read, in milliseconds. Tells the site which of two answers is newer. */
+      asOf: number;
+      /** @description Editions with the same work share the rating. */
+      workId: number;
+      value: number | null;
+      review: string | null;
+      rating: components['schemas']['RatingSummaryDto'];
+    };
+    ReviewDto: {
+      id: number;
+      shelfName: string;
+      /** @description The page address of the profile. */
+      slug: string;
+      value: number;
+      review: string;
+    };
+    ReviewPageDto: {
+      items: components['schemas']['ReviewDto'][];
+      page: number;
+      lastPage: number;
     };
     ImportNameDto: {
       name: string;
@@ -705,6 +798,7 @@ export interface components {
       series: components['schemas']['LinkDto'];
       publisher: components['schemas']['LinkDto'];
       authors: components['schemas']['EditionAuthorDto'][];
+      rating: components['schemas']['RatingSummaryDto'];
     };
     SearchPageDto: {
       items: components['schemas']['FoundEditionDto'][];
@@ -775,6 +869,15 @@ export interface components {
       owned: number;
       total: number;
     };
+    RatedEditionDto: {
+      slug: string;
+      title: string;
+      number: number | null;
+      seriesName: string;
+      cover: components['schemas']['CoverDto'] | null;
+      value: number;
+      review: string | null;
+    };
     ProfileDto: {
       /** @description Just before the shelves were read, in milliseconds. */
       asOf: number;
@@ -793,6 +896,8 @@ export interface components {
       lastPage: number;
       /** @description The series with the least missing, at most three. */
       closest: components['schemas']['SeriesProgressDto'][];
+      /** @description The ratings that the user changed last, at most three. */
+      lastRatings: components['schemas']['RatedEditionDto'][];
     };
   };
   responses: never;
@@ -2274,6 +2379,301 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  RatingsController_findOwn: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  RatingsController_setValue: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          value: number;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  RatingsController_remove: {
+    parameters: {
+      query?: {
+        withReview?: boolean;
+      };
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  RatingsController_setReview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          review: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  RatingsController_removeReview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  ReviewsController_findPage: {
+    parameters: {
+      query?: {
+        page?: number;
+        /** @description The profile whose review is left out */
+        except?: string;
+      };
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReviewPageDto'];
+        };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminReviewsController_remove: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          review: string;
+        };
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
       };
     };
   };

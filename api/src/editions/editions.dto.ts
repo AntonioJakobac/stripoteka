@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { LinkDto } from '../common/link.dto.js';
 import { CoverDto } from '../covers/covers.dto.js';
 import { AuthorRole } from '../generated/prisma/enums.js';
+import { RatingSummaryDto } from '../ratings/ratings.dto.js';
 
 export class EditionAuthorDto {
   name: string;
@@ -31,5 +32,6 @@ export class EditionDto {
   series: LinkDto;
   publisher: LinkDto;
   authors: EditionAuthorDto[];
+  rating: RatingSummaryDto;
   otherEditions: OtherEditionDto[];
 }

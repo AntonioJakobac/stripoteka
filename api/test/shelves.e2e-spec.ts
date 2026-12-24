@@ -426,6 +426,7 @@ describe('Shelves (e2e)', () => {
           page: 1,
           lastPage: 1,
           closest: [],
+          lastRatings: [],
         });
       }
     });

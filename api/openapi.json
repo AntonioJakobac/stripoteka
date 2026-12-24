@@ -1966,6 +1966,382 @@
         ]
       }
     },
+    "/me/ratings/{editionId}": {
+      "get": {
+        "operationId": "RatingsController_findOwn",
+        "parameters": [
+          {
+            "name": "editionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnRatingDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Ratings"
+        ]
+      },
+      "put": {
+        "operationId": "RatingsController_setValue",
+        "parameters": [
+          {
+            "name": "editionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "value"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnRatingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Ratings"
+        ]
+      },
+      "delete": {
+        "operationId": "RatingsController_remove",
+        "parameters": [
+          {
+            "name": "editionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "withReview",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnRatingDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Ratings"
+        ]
+      }
+    },
+    "/me/ratings/{editionId}/review": {
+      "put": {
+        "operationId": "RatingsController_setReview",
+        "parameters": [
+          {
+            "name": "editionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "review": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "review"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnRatingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Ratings"
+        ]
+      },
+      "delete": {
+        "operationId": "RatingsController_removeReview",
+        "parameters": [
+          {
+            "name": "editionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnRatingDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Ratings"
+        ]
+      }
+    },
+    "/editions/{slug}/reviews": {
+      "get": {
+        "operationId": "ReviewsController_findPage",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "except",
+            "required": false,
+            "in": "query",
+            "description": "The profile whose review is left out",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewPageDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reviews"
+        ]
+      }
+    },
+    "/admin/reviews/{id}": {
+      "delete": {
+        "operationId": "AdminReviewsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "review": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "review"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": ""
+          },
+          "403": {
+            "description": ""
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Deletes only the text that the editor has seen; the rating stays.",
+        "tags": [
+          "AdminReviews"
+        ]
+      }
+    },
     "/admin/import/preview": {
       "post": {
         "operationId": "ImportController_preview",
@@ -2749,6 +3125,23 @@
           "name"
         ]
       },
+      "RatingSummaryDto": {
+        "type": "object",
+        "properties": {
+          "average": {
+            "type": "number",
+            "nullable": true,
+            "description": "Already rounded to one decimal. Missing without ratings."
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "average",
+          "count"
+        ]
+      },
       "OtherEditionDto": {
         "type": "object",
         "properties": {
@@ -2833,6 +3226,9 @@
               "$ref": "#/components/schemas/EditionAuthorDto"
             }
           },
+          "rating": {
+            "$ref": "#/components/schemas/RatingSummaryDto"
+          },
           "otherEditions": {
             "type": "array",
             "items": {
@@ -2852,6 +3248,7 @@
           "series",
           "publisher",
           "authors",
+          "rating",
           "otherEditions"
         ]
       },
@@ -3069,6 +3466,87 @@
           "title",
           "year",
           "editions"
+        ]
+      },
+      "OwnRatingDto": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "number",
+            "description": "Just before the rating was read, in milliseconds. Tells the site which of two answers is newer."
+          },
+          "workId": {
+            "type": "number",
+            "description": "Editions with the same work share the rating."
+          },
+          "value": {
+            "type": "number",
+            "nullable": true
+          },
+          "review": {
+            "type": "string",
+            "nullable": true
+          },
+          "rating": {
+            "$ref": "#/components/schemas/RatingSummaryDto"
+          }
+        },
+        "required": [
+          "asOf",
+          "workId",
+          "value",
+          "review",
+          "rating"
+        ]
+      },
+      "ReviewDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "shelfName": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "description": "The page address of the profile."
+          },
+          "value": {
+            "type": "number"
+          },
+          "review": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shelfName",
+          "slug",
+          "value",
+          "review"
+        ]
+      },
+      "ReviewPageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewDto"
+            }
+          },
+          "page": {
+            "type": "number"
+          },
+          "lastPage": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "page",
+          "lastPage"
         ]
       },
       "ImportNameDto": {
@@ -3436,6 +3914,9 @@
             "items": {
               "$ref": "#/components/schemas/EditionAuthorDto"
             }
+          },
+          "rating": {
+            "$ref": "#/components/schemas/RatingSummaryDto"
           }
         },
         "required": [
@@ -3446,7 +3927,8 @@
           "cover",
           "series",
           "publisher",
-          "authors"
+          "authors",
+          "rating"
         ]
       },
       "SearchPageDto": {
@@ -3703,6 +4185,49 @@
           "total"
         ]
       },
+      "RatedEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "seriesName": {
+            "type": "string"
+          },
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoverDto"
+              }
+            ]
+          },
+          "value": {
+            "type": "number"
+          },
+          "review": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "seriesName",
+          "cover",
+          "value",
+          "review"
+        ]
+      },
       "ProfileDto": {
         "type": "object",
         "properties": {
@@ -3753,6 +4278,13 @@
             "items": {
               "$ref": "#/components/schemas/SeriesProgressDto"
             }
+          },
+          "lastRatings": {
+            "description": "The ratings that the user changed last, at most three.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RatedEditionDto"
+            }
           }
         },
         "required": [
@@ -3766,7 +4298,8 @@
           "editions",
           "page",
           "lastPage",
-          "closest"
+          "closest",
+          "lastRatings"
         ]
       }
     }

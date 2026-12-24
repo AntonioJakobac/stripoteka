@@ -66,6 +66,7 @@ export class SearchRepository {
       where: { id: { in: rows.map(({ id }) => id) } },
       select: {
         id: true,
+        workId: true,
         slug: true,
         title: true,
         number: true,

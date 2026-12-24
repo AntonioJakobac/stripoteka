@@ -3,6 +3,7 @@ import { pageAt } from '../common/paging.js';
 import { fold } from '../common/search-text.js';
 import { sortByName } from '../common/sorting.js';
 import { withVisibleCover } from '../covers/cover-fields.js';
+import { RatingsService } from '../ratings/ratings.service.js';
 import { isOneMistakeAway } from './one-mistake.js';
 import { SearchPageDto } from './search.dto.js';
 import { SearchRepository, Wanted } from './search.repository.js';
@@ -13,7 +14,10 @@ const MAX_NUMBER = 2 ** 31 - 1;
 
 @Injectable()
 export class SearchService {
-  constructor(private readonly repository: SearchRepository) {}
+  constructor(
+    private readonly repository: SearchRepository,
+    private readonly ratings: RatingsService,
+  ) {}
 
   async search(text: string, wantedPage: number): Promise<SearchPageDto> {
     const words = wordsOf(text);
@@ -28,17 +32,23 @@ export class SearchService {
 
     const { page, lastPage, skip } = pageAt(wantedPage, total, PAGE_SIZE);
     const editions = await this.repository.findPage(wanted, skip, PAGE_SIZE);
-    const items = editions.map(({ id: _id, series, authors, ...edition }) => {
-      const { publisher, ...seriesLink } = series;
-      return {
-        ...withVisibleCover(edition),
-        series: seriesLink,
-        publisher,
-        authors: sortByName(
-          authors.map(({ author, role }) => ({ name: author.name, role })),
-        ),
-      };
-    });
+    const summaryOf = await this.ratings.findSummaries(
+      editions.map(({ workId }) => workId),
+    );
+    const items = editions.map(
+      ({ id: _id, workId, series, authors, ...edition }) => {
+        const { publisher, ...seriesLink } = series;
+        return {
+          ...withVisibleCover(edition),
+          series: seriesLink,
+          publisher,
+          authors: sortByName(
+            authors.map(({ author, role }) => ({ name: author.name, role })),
+          ),
+          rating: summaryOf(workId),
+        };
+      },
+    );
     return { items, total, page, lastPage, isGuess };
   }
 

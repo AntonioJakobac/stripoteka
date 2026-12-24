@@ -140,6 +140,7 @@ describe('Search (e2e)', () => {
           slug: `${PREFIX}12`,
           title: 'Šetqač',
           number: 12,
+          rating: { average: null, count: 0 },
           year: null,
           cover: null,
           series: { slug: `${PREFIX}bura`, name: 'Kapqetan Burqa' },
