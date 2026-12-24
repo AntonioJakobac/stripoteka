@@ -422,6 +422,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/me/ratings/{editionId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['RatingsController_findOwn'];
+    put: operations['RatingsController_setValue'];
+    post?: never;
+    delete: operations['RatingsController_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/me/ratings/{editionId}/review': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['RatingsController_setReview'];
+    post?: never;
+    delete: operations['RatingsController_removeReview'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -793,6 +825,20 @@ export interface components {
       lastPage: number;
       /** @description The series with the least missing, at most three. */
       closest: components['schemas']['SeriesProgressDto'][];
+    };
+    RatingSummaryDto: {
+      /** @description Already rounded to one decimal. Missing without ratings. */
+      average: number | null;
+      count: number;
+    };
+    OwnRatingDto: {
+      /** @description Just before the rating was read, in milliseconds. Tells the site which of two answers is newer. */
+      asOf: number;
+      /** @description Editions with the same work share the rating. */
+      workId: number;
+      value: number | null;
+      review: string | null;
+      rating: components['schemas']['RatingSummaryDto'];
     };
   };
   responses: never;
@@ -2540,6 +2586,217 @@ export interface operations {
         content: {
           'application/json': components['schemas']['ProfileDto'];
         };
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  RatingsController_findOwn: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  RatingsController_setValue: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          value: number;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  RatingsController_remove: {
+    parameters: {
+      query?: {
+        withReview?: boolean;
+      };
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  RatingsController_setReview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          review: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApiErrorsDto'];
+        };
+      };
+    };
+  };
+  RatingsController_removeReview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        editionId: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OwnRatingDto'];
+        };
+      };
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       404: {
         headers: {
