@@ -89,6 +89,7 @@ for (const path of [
   '/serijal/x',
   '/izdavac/x',
   '/pretraga?q=x',
+  '/korisnik/x',
 ]) {
   test(`rule 16: ${path} has a title when the server is down`, async ({
     page,
@@ -448,12 +449,106 @@ test.describe('account', () => {
     test('shelves, rules 11 and 27: a special with a very long title fits, and is not counted', async ({
       page,
     }) => {
-      await withFakeApi(signedInAnd(replyWith([])), async () => {
-        await page.goto('/serijal/s');
-        await expect(page.getByRole('button', { name: word })).toBeVisible();
-        await expect(page.getByText(/^Imaš/)).toHaveCount(0);
+      await withFakeApi(
+        signedInAnd(replyWith({ asOf: 1, editions: [] })),
+        async () => {
+          await page.goto('/serijal/s');
+          await expect(page.getByRole('button', { name: word })).toBeVisible();
+          await expect(page.getByText(/^Imaš/)).toHaveCount(0);
+          await expectNoSidewaysScroll(page);
+        },
+      );
+    });
+  });
+
+  test.describe('profile on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    const comicOnShelf = (number: number) => ({
+      onShelf: true,
+      number,
+      lastNumber: null,
+      count: 1,
+      slug: `s-${number}`,
+      title: `Broj ${number}`,
+    });
+    const word = 'Najnesrazmernodugačkijiizmišljeninaslov'.repeat(2);
+    const profile = {
+      ...account,
+      asOf: 1,
+      memberSince: '2026-03',
+      counts: { owned: 60, read: 0, wanted: 0 },
+      unread: 60,
+      series: [
+        {
+          id: 1,
+          slug: 's',
+          name: word,
+          owned: 60,
+          total: 298,
+          spines: [
+            ...Array.from({ length: 60 }, (_, i) => comicOnShelf(i + 1)),
+            {
+              onShelf: false,
+              number: 61,
+              lastNumber: 300,
+              count: 238,
+              slug: null,
+              title: null,
+            },
+          ],
+        },
+      ],
+      editions: [],
+      page: 2,
+      lastPage: 3,
+      closest: [{ id: 1, slug: 's', name: word, owned: 60, total: 298 }],
+    };
+
+    test('shelves, rules 12, 16, 20 and 27: a long shelf scrolls inside itself', async ({
+      page,
+    }) => {
+      await withFakeApi(replyWith(profile), async () => {
+        await page.goto('/korisnik/jelena?polica=procitano&strana=2');
+        await expect(page.getByText('od marta 2026.')).toBeVisible();
+        const gap = page.getByRole('link', { name: /61 do 300/ });
+        await expect(gap).toHaveText('61 do 300238 stripova');
+        await expect(gap).toHaveAttribute('href', '/serijal/s');
         await expectNoSidewaysScroll(page);
+        await gap.focus();
+        await expect(gap).toBeInViewport();
+        await expectNoSidewaysScroll(page);
+
+        await expect(
+          page.getByRole('link', { name: 'Prethodna' }),
+        ).toHaveAttribute('href', '/korisnik/jelena?polica=procitano');
+        await expect(
+          page.getByRole('link', { name: 'Sledeća' }),
+        ).toHaveAttribute('href', '/korisnik/jelena?polica=procitano&strana=3');
       });
+    });
+
+    test('shelves, rule 12: claims nothing when it is unknown who is looking', async ({
+      page,
+      context,
+    }) => {
+      await context.addCookies([SESSION]);
+      await withFakeApi(
+        (request, reply) => {
+          if (request.url === '/me') {
+            reply.writeHead(500).end('{}');
+          } else {
+            replyWith(profile)(request, reply);
+          }
+        },
+        async () => {
+          await page.goto('/korisnik/jelena');
+          await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+            'Police: Jelena',
+          );
+          await expect(page.getByText('Gledaš tuđe police')).toHaveCount(0);
+        },
+      );
     });
   });
 

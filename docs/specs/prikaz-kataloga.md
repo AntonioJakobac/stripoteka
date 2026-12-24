@@ -33,7 +33,7 @@ Podaci koje dizajn prikazuje, a baza ih nema, izostavljaju se: crno-belo ili kol
 
 **Stranica serijala**, `/serijal/<slug>`
 
-5. Prikazuje naziv, opis, izdavača (link), da li serijal izlazi ili je završen i koliko brojeva ima u katalogu.
+5. Prikazuje naziv, opis, izdavača (link), da li serijal izlazi ili je završen i koliko izdanja ima u katalogu.
 6. Izdanja su poređana po broju. Ona bez broja su na kraju, po godini pa po naslovu.
 7. Klik na izdanje otvara stranicu stripa.
 

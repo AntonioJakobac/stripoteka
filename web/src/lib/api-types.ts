@@ -715,16 +715,24 @@ export interface components {
       /** @description Nothing matches exactly, so these are found with one mistake allowed in a word. */
       isGuess: boolean;
     };
-    ShelvesDto: {
+    DatedShelvesDto: {
+      /** @description Just before the shelves were read, in milliseconds. Tells the site which of two answers is newer. */
+      asOf: number;
       owned: boolean;
       read: boolean;
       wanted: boolean;
     };
     EditionShelvesDto: {
+      editionId: number;
       owned: boolean;
       read: boolean;
       wanted: boolean;
-      editionId: number;
+    };
+    SeriesShelvesDto: {
+      /** @description The same as in `DatedShelvesDto`. */
+      asOf: number;
+      /** @description Only the editions that are on some shelf. */
+      editions: components['schemas']['EditionShelvesDto'][];
     };
     ShelfCountsDto: {
       owned: number;
@@ -768,6 +776,8 @@ export interface components {
       total: number;
     };
     ProfileDto: {
+      /** @description Just before the shelves were read, in milliseconds. */
+      asOf: number;
       shelfName: string;
       slug: string;
       /** @description The month of joining, like "2026-03". */
@@ -2391,7 +2401,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['ShelvesDto'];
+          'application/json': components['schemas']['DatedShelvesDto'];
         };
       };
       401: {
@@ -2424,7 +2434,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['EditionShelvesDto'][];
+          'application/json': components['schemas']['SeriesShelvesDto'];
         };
       };
       401: {
@@ -2458,7 +2468,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['ShelvesDto'];
+          'application/json': components['schemas']['DatedShelvesDto'];
         };
       };
       401: {
@@ -2492,7 +2502,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['ShelvesDto'];
+          'application/json': components['schemas']['DatedShelvesDto'];
         };
       };
       401: {

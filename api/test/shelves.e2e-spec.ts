@@ -1,7 +1,7 @@
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { PrismaService } from '../src/prisma/prisma.service.js';
 import { ProfileDto, SpineDto } from '../src/shelves/profile.dto.js';
-import { EditionShelvesDto, ShelvesDto } from '../src/shelves/shelves.dto.js';
+import { DatedShelvesDto } from '../src/shelves/shelves.dto.js';
 import { accountForm, cookieOf, send, startApp } from './account-app.js';
 
 const PREFIX = 'e2e-shelves-';
@@ -76,8 +76,14 @@ describe('Shelves (e2e)', () => {
       const [method, path] = route.split(' ');
       return send(app, `${method} /me/shelves/${path}`, { cookie });
     };
-    const change = async (route: string) =>
-      (await me(route).expect(200)).body as ShelvesDto;
+    const change = async (route: string) => {
+      const before = Date.now();
+      const { asOf, ...shelves } = (await me(route).expect(200))
+        .body as DatedShelvesDto;
+      expect(asOf).toBeGreaterThanOrEqual(before);
+      expect(asOf).toBeLessThanOrEqual(Date.now());
+      return shelves;
+    };
     const profile = async (shelf: string, page = '') =>
       (
         await send(
@@ -178,7 +184,10 @@ describe('Shelves (e2e)', () => {
 
       await first.change(`PUT owned/${id}`);
       expect(await second.change(`GET editions/${id}`)).toEqual(NONE);
-      expect((await second.me(`GET series/${seriesId}`)).body).toEqual([]);
+      expect((await second.me(`GET series/${seriesId}`)).body).toEqual({
+        asOf: expect.any(Number) as number,
+        editions: [],
+      });
       await second.change(`DELETE owned/${id}`);
       await second.change(`PUT wanted/${id}`);
       expect(await first.change(`GET editions/${id}`)).toEqual({
@@ -195,10 +204,13 @@ describe('Shelves (e2e)', () => {
       await change(`PUT wanted/${idOf(3)}`);
 
       const { body } = await me(`GET series/${id}`).expect(200);
-      expect(body as EditionShelvesDto[]).toEqual([
-        { editionId: idOf(1), owned: true, read: true, wanted: false },
-        { editionId: idOf(3), owned: false, read: false, wanted: true },
-      ]);
+      expect(body).toEqual({
+        asOf: expect.any(Number) as number,
+        editions: [
+          { editionId: idOf(1), owned: true, read: true, wanted: false },
+          { editionId: idOf(3), owned: false, read: false, wanted: true },
+        ],
+      });
     });
 
     it('Server: what does not exist is 404, and nothing is saved', async () => {
@@ -403,6 +415,7 @@ describe('Shelves (e2e)', () => {
           `GET /users/${PREFIX}empty/shelves/${shelf}`,
         ).expect(200);
         expect(body).toEqual({
+          asOf: expect.any(Number) as number,
           shelfName: `${PREFIX}empty`,
           slug: `${PREFIX}empty`,
           memberSince: '2026-03',

@@ -1,6 +1,6 @@
 import { Container } from '@/components/container';
 import { TitleWithEdit } from '@/components/title-with-edit';
-import { ISSUE, pluralize } from '@/lib/plural';
+import { EDITION, pluralize } from '@/lib/plural';
 import type { Series } from '@/services/http/series';
 
 export function SeriesHeader({ series }: { series: Series }) {
@@ -28,7 +28,7 @@ export function SeriesHeader({ series }: { series: Series }) {
           <span className="text-[56px] leading-none text-petrol">
             {editions.length}
           </span>{' '}
-          {pluralize(editions.length, ISSUE)} u katalogu
+          {pluralize(editions.length, EDITION)} u katalogu
         </p>
       </Container>
     </section>

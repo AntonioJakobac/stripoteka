@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { profilePath } from '@/lib/profile-path';
 import { getVisitor } from '@/lib/visitor';
 import { SignInLink } from './account/sign-in-link';
 import { SignOutButton } from './account/sign-out-button';
@@ -26,6 +27,16 @@ export async function SiteHeader({ withSearch = true }) {
             <Link href="/" className={menuLinkClass}>
               Serijali
             </Link>
+            {/* Otherwise every page would ask the API for the whole profile. */}
+            {typeof visitor === 'object' && (
+              <Link
+                href={profilePath(visitor.slug)}
+                prefetch={false}
+                className={menuLinkClass}
+              >
+                Moje police
+              </Link>
+            )}
             {typeof visitor === 'object' && visitor.isEditor && (
               <Link href="/admin" className={menuLinkClass}>
                 Urednički panel

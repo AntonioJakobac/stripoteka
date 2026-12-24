@@ -29,6 +29,7 @@ export class ProfileService {
     shelf: Shelf,
     wantedPage: number,
   ): Promise<ProfileDto> {
+    const asOf = Date.now();
     const user = await this.repository.findUser(slug);
     if (!user) {
       throw new NotFoundException();
@@ -69,6 +70,7 @@ export class ProfileService {
             wantedPage,
           );
     return {
+      asOf,
       shelfName,
       slug: user.slug,
       memberSince: monthOf(createdAt),

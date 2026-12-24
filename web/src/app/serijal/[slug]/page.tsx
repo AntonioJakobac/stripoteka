@@ -6,7 +6,7 @@ import { EditionList } from '@/components/series/edition-list';
 import { SeriesHeader } from '@/components/series/series-header';
 import { shelvesOfSeries } from '@/lib/known-shelves';
 import { pageDataBySlug } from '@/lib/page-data';
-import { countOf, ISSUE } from '@/lib/plural';
+import { countOf, EDITION } from '@/lib/plural';
 import { seriesApi } from '@/services/http/series';
 
 const getSeries = pageDataBySlug((slug: string) => seriesApi.getBySlug(slug));
@@ -21,7 +21,7 @@ export async function generateMetadata({
     title: name,
     description:
       description ??
-      `${name}, ${countOf(editions.length, ISSUE)} u katalogu. Izdavač: ${publisher.name}.`,
+      `${name}, ${countOf(editions.length, EDITION)} u katalogu. Izdavač: ${publisher.name}.`,
   };
 }
 

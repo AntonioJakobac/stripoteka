@@ -2108,7 +2108,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShelvesDto"
+                  "$ref": "#/components/schemas/DatedShelvesDto"
                 }
               }
             }
@@ -2144,10 +2144,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/EditionShelvesDto"
-                  }
+                  "$ref": "#/components/schemas/SeriesShelvesDto"
                 }
               }
             }
@@ -2196,7 +2193,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShelvesDto"
+                  "$ref": "#/components/schemas/DatedShelvesDto"
                 }
               }
             }
@@ -2243,7 +2240,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ShelvesDto"
+                  "$ref": "#/components/schemas/DatedShelvesDto"
                 }
               }
             }
@@ -3484,9 +3481,13 @@
           "isGuess"
         ]
       },
-      "ShelvesDto": {
+      "DatedShelvesDto": {
         "type": "object",
         "properties": {
+          "asOf": {
+            "type": "number",
+            "description": "Just before the shelves were read, in milliseconds. Tells the site which of two answers is newer."
+          },
           "owned": {
             "type": "boolean"
           },
@@ -3498,6 +3499,7 @@
           }
         },
         "required": [
+          "asOf",
           "owned",
           "read",
           "wanted"
@@ -3506,6 +3508,9 @@
       "EditionShelvesDto": {
         "type": "object",
         "properties": {
+          "editionId": {
+            "type": "number"
+          },
           "owned": {
             "type": "boolean"
           },
@@ -3514,16 +3519,33 @@
           },
           "wanted": {
             "type": "boolean"
-          },
-          "editionId": {
-            "type": "number"
           }
         },
         "required": [
+          "editionId",
           "owned",
           "read",
-          "wanted",
-          "editionId"
+          "wanted"
+        ]
+      },
+      "SeriesShelvesDto": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "number",
+            "description": "The same as in `DatedShelvesDto`."
+          },
+          "editions": {
+            "description": "Only the editions that are on some shelf.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EditionShelvesDto"
+            }
+          }
+        },
+        "required": [
+          "asOf",
+          "editions"
         ]
       },
       "ShelfCountsDto": {
@@ -3684,6 +3706,10 @@
       "ProfileDto": {
         "type": "object",
         "properties": {
+          "asOf": {
+            "type": "number",
+            "description": "Just before the shelves were read, in milliseconds."
+          },
           "shelfName": {
             "type": "string"
           },
@@ -3730,6 +3756,7 @@
           }
         },
         "required": [
+          "asOf",
           "shelfName",
           "slug",
           "memberSince",

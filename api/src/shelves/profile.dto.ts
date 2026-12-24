@@ -42,6 +42,8 @@ export class WantedEditionDto {
 }
 
 export class ProfileDto {
+  /** Just before the shelves were read, in milliseconds. */
+  asOf: number;
   shelfName: string;
   slug: string;
   /** The month of joining, like "2026-03". */

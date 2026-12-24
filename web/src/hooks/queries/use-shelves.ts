@@ -5,45 +5,60 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import type { KnownShelves } from '@/lib/known-shelves';
 import { ApiError } from '@/services/http/api-base';
-import { type Shelf, type Shelves, shelvesApi } from '@/services/http/shelves';
+import {
+  type DatedShelves,
+  type Shelf,
+  type Shelves,
+  shelvesApi,
+} from '@/services/http/shelves';
 
 const NO_SHELVES: Shelves = { owned: false, read: false, wanted: false };
 
 /** What the visitor changed since the site was opened, by the id of the edition. */
-type Changes = Record<number, { after: number; shelves: Shelves }>;
+type Changes = Record<number, DatedShelves>;
 
 const CHANGES = ['shelf-changes'];
 
-/**
- * The time of the newest page the browser has shown. Changes are placed after it, and not
- * by the clock of the visitor, which can be wrong. Only effects write it, so never the server.
- */
-let newestPage = 0;
-
-/**
- * Tells on which shelves an edition is.
- * The back button shows a page as the server first made it, so a later change wins over it.
- */
-export function useShelves({ at, editions }: KnownShelves) {
+function useChanges() {
   const { data: changes = {} } = useQuery<Changes>({
     queryKey: CHANGES,
     queryFn: skipToken,
     gcTime: Infinity,
   });
+  return changes;
+}
 
-  useEffect(() => {
-    newestPage = Math.max(newestPage, at);
-  }, [at]);
+/**
+ * Tells on which shelves an edition is.
+ * The back button shows a page as the server first made it, so a later change wins over it.
+ */
+export function useShelves({ asOf, editions }: KnownShelves) {
+  const changes = useChanges();
 
   return (editionId: number): Shelves => {
     const change = changes[editionId];
-    return change && change.after >= at
-      ? change.shelves
+    return change && change.asOf >= asOf
+      ? change
       : (editions[editionId] ?? NO_SHELVES);
   };
+}
+
+/** For a page whose counts and gaps only the server knows: loads it again when it is older than a change. */
+export function useRefreshAfterChange(asOf: number) {
+  const router = useRouter();
+  const isOld = Object.values(useChanges()).some(
+    (change) => change.asOf >= asOf,
+  );
+
+  useEffect(() => {
+    if (isOld) {
+      router.refresh();
+    }
+  }, [isOld, asOf, router]);
 }
 
 type Change = { shelf: Shelf; on: boolean };
@@ -81,7 +96,7 @@ export function useChangeShelf(editionId: number) {
     onSuccess: (shelves) =>
       client.setQueryData<Changes>(CHANGES, (changes) => ({
         ...changes,
-        [editionId]: { after: newestPage, shelves },
+        [editionId]: shelves,
       })),
   });
 
