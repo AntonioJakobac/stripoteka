@@ -1,6 +1,6 @@
 # Lokalizacija
 
-- **Status:** čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/localization`, pa `feature/localization-admin`, pa `feature/localization-import`
 - **Ekrani:** nema novih, izgled se ne menja
 
@@ -63,7 +63,7 @@ Ništa se ne menja. Tekstovi admin dela nisu tajna: pristup admin delu i dalje p
 
 `next-intl` (licenca MIT), dodaje se samo u `web/`. Sa sobom povlači još oko 25 malih paketa. ADR ide u isti commit sa paketom.
 
-Jedan fajl za ceo sajt je najjednostavniji. Cena je da browser uz stranicu dobije i tekstove koje ona ne koristi. Predlog granice: do 15 KB po stranici, u sažetom obliku u kom putuje do browsera. Ako je više, admin tekstovi se šalju samo admin stranicama. Meri se u svakom pull requestu, a u ADR se upisuje prva izmerena vrednost.
+Jedan fajl za ceo sajt je najjednostavniji. Cena je da browser uz stranicu dobije i tekstove koje ona ne koristi. Granica je 15 KB po stranici, u sažetom obliku u kom putuje do browsera. Ako je više, admin tekstovi se šalju samo admin stranicama. Meri se u svakom pull requestu, a u ADR se upisuje prva izmerena vrednost.
 
 ## Dokumenti koji se menjaju
 
