@@ -87,7 +87,8 @@ Agenti ne rade commit, push ni merge. Njihova uputstva su u `.claude/agents/`. K
 | Admin deo: masovni uvoz | gotovo |
 | 4. **Pretraga** | gotovo |
 | 5. **Police** | gotovo |
-| 6. **Ocene i utisci** | server u izradi |
+| **Lokalizacija:** tekstovi sajta u JSON fajlu | specifikacija |
+| 6. **Ocene i utisci** | server gotov, sajt posle lokalizacije |
 
 Admin deo traži nalog, jer samo urednik sme da menja katalog.
 
