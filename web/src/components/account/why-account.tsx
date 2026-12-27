@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { Burst } from './burst';
+import { Burst } from '@/components/burst';
 
 const stampClass =
   'border-2 border-petrol bg-paper px-2 py-1.5 text-sm leading-none font-extrabold whitespace-nowrap text-petrol';

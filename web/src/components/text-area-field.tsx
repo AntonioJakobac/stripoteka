@@ -5,7 +5,7 @@ import {
   type FieldProps,
 } from './field-frame';
 
-type Props = FieldProps & { rows: number };
+type Props = FieldProps & { rows: number; placeholder?: string };
 
 export function TextAreaField({
   name,

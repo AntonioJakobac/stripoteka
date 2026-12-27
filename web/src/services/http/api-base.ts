@@ -22,6 +22,12 @@ const TIMEOUT_MS = 5000;
 /** For sending a form. */
 export const FORM = { timeoutMs: 10_000 };
 
+/** For pages made on the server, which have to pass on the visitor's cookie. */
+export const onServer = (cookie: string) => ({
+  timeoutMs: 2000,
+  headers: { Cookie: cookie },
+});
+
 const client = axios.create({
   // The browser does not know the address of the API; src/proxy.ts passes /api on to it.
   baseURL: typeof window === 'undefined' ? apiUrl() : '/api',

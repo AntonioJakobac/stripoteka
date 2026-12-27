@@ -1,15 +1,9 @@
-import { ApiBase, FORM, type Schemas } from './api-base';
+import { ApiBase, FORM, onServer, type Schemas } from './api-base';
 
 export type DatedShelves = Schemas['DatedShelvesDto'];
 export type Shelves = Omit<DatedShelves, 'asOf'>;
 export type SeriesShelves = Schemas['SeriesShelvesDto'];
 export type Shelf = keyof Shelves;
-
-/** For pages made on the server, which have to pass on the visitor's cookie. */
-const onServer = (cookie: string) => ({
-  timeoutMs: 2000,
-  headers: { Cookie: cookie },
-});
 
 class ShelvesApi extends ApiBase {
   /** The browser sends the cookie by itself. */

@@ -28,8 +28,6 @@ export function DeleteRecord({ api, kind, record, locked, onRemoving }: Props) {
         id={record.id}
         label={records(`${kind.id}.delete`)}
         question={records(`${kind.id}.deleteQuestion`, { name: record.name })}
-        yes={t('yes')}
-        no={t('no')}
         locked={locked}
         onRemoving={onRemoving}
         onRemoved={() => openAfterChange(kind.listPath)}

@@ -64,6 +64,23 @@ test('rule 8: after „od“ the noun has another form', () => {
   ]);
 });
 
+test('ratings, rule 10: the whole sentence agrees with the number', () => {
+  const b = (text: string) => text;
+  expect(
+    [1, 2, 5, 11, 21, 348, 1000].map((count) =>
+      translate.markup('Rating.summary', { average: 5, count, b }),
+    ),
+  ).toEqual([
+    '5,0 od 5, ocenio 1 čitalac',
+    '5,0 od 5, ocenila 2 čitaoca',
+    '5,0 od 5, ocenilo 5 čitalaca',
+    '5,0 od 5, ocenilo 11 čitalaca',
+    '5,0 od 5, ocenio 21 čitalac',
+    '5,0 od 5, ocenilo 348 čitalaca',
+    '5,0 od 5, ocenilo 1000 čitalaca',
+  ]);
+});
+
 test('rule 9: every month has its name', () => {
   const months = Array.from({ length: 12 }, (_, index) =>
     translate('Profile.memberSince', {

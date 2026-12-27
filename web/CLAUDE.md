@@ -29,6 +29,7 @@ Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e 
 - `src/lib/page-data.ts`: način na koji stranica zove servis. `pageDataBySlug` je za stranice koje možda ne postoje: kad server vrati 404, prikazuje se „Nema te stranice“. `pageData` je za stranice koje uvek postoje, kao početna. Sve ostale greške prikazuju „Nešto je puklo“.
 - `src/lib/visitor.ts`: `getVisitor()` kaže ko gleda stranicu: prijavljen korisnik, `guest` ili `unknown`, kad server nije odgovorio. Na `unknown` stranica ne tvrdi ništa.
 - `src/lib/known-shelves.ts`: police prijavljenog korisnika za stranicu stripa ili serijala. Vraća `undefined` za posetioca i kad server ne odgovori jasno; tada stranica ne crta dugmad. Rezultat ide u hookove iz `use-shelves.ts`, koji pamte i ono što je korisnik kliknuo. Tako i stranica otvorena dugmetom „nazad“, koju Next vraća onakvu kakva je bila, pokazuje novo stanje.
+- `src/lib/known-ratings.ts`: isto za svoju ocenu i utisak (`ownRatingOf`), i utisci drugih (`reviewsOf`). Izmene pamti `use-ratings.ts` po priči (`workId`), jer izdanja iste priče dele ocenu. Dugmad za ocenu i forma za utisak dele jedno čekanje.
 - `src/lib/profile-path.ts`: adrese polica na profilu (`/korisnik/<adresa>?polica=zelim&strana=2`). Profil crta samo server; kad je stariji od nečega što je vlasnik kliknuo, `RefreshAfterChange` ga ponovo učita.
 - `src/lib/require-editor.ts`: svaka stranica pod `/admin` prvo zove `requireEditor(adresa)`. Posetioca šalje na prijavu, običnog korisnika na početnu, a uredniku vraća kolačić za pozive servera. Stranica za izmenu podatke uzima kroz `recordForEditor`, koji to radi sam, a za nepostojeći id prikazuje „Nema te stranice“. Provera nije u `admin/layout.tsx` jer se on ne pokreće ponovo pri prelasku na drugu stranicu.
 - `src/lib/sign-in-path.ts`: link na prijavu i provera kuda se posle nje vraća. Adresu iz `?nazad=` uvek propusti kroz `safeBackPath`.
@@ -59,6 +60,7 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 - Korice i kadrovi stripa imaju oštre uglove, a dugmad i polja `rounded-control`. Linije su 1 px (`border-line`, a za polja `border-field`).
 - Klase za dugmad su u `src/components/button-class.ts`. Žuta (`lamp`) je samo za ocene, a crvena (`red`) samo za greške i brisanje.
 - Korica se crta samo kroz `Cover`, koji sam stavi praznu koricu kad slike nema ili ne može da se učita. `next/image` se za korice ne koristi, jer pamti kopije i kad izgubimo dozvolu.
+- Pitanje pre brisanja je `Question`. Sam uzima fokus, a kad se zatvori, komponenta koja ga je otvorila vraća fokus.
 - Najmanja visina dugmeta je 44 px.
 - Izgled ekrana je u `../dizajn/prototip/`.
 

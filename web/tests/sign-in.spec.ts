@@ -255,7 +255,8 @@ test.describe('return address', () => {
 test.describe('invitation', () => {
   test('rule 18: leads a visitor to both forms and back', async ({ page }) => {
     const link = (name: string) =>
-      page.getByRole('main').getByRole('link', { name });
+      // The first one, because there is another invitation under the reviews.
+      page.getByRole('main').getByRole('link', { name }).first();
 
     await page.goto(COMIC);
     await expect(page.getByText(INVITATION)).toBeVisible();
