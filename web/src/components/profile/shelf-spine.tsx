@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { COMIC, countOf } from '@/lib/plural';
+import { useTranslations } from 'next-intl';
 import type { ShelfSeries, Spine } from '@/services/http/profiles';
 
 /** Not yellow, which is for ratings, and not red, which is for errors. */
@@ -21,15 +21,21 @@ type Props = {
 };
 
 export function ShelfSpine({ series, spine, gapLabel }: Props) {
+  const t = useTranslations('Profile');
+  const common = useTranslations('Common');
   const { onShelf, number, lastNumber, count, slug, title } = spine;
   const joined = slug === null;
-  const range = `${number} do ${lastNumber}`;
+  const range =
+    number !== null && lastNumber !== null
+      ? t('range', { from: number, to: lastNumber })
+      : '';
+  const comics = common('comicCount', { count });
   const text = joined ? range : number === null ? title : series.name;
   const label = [
     joined
-      ? `${series.name} ${range}, ${countOf(count, COMIC)}`
+      ? `${series.name} ${range}, ${comics}`
       : `${series.name}${number === null ? '' : ` ${number}`}, ${title}`,
-    onShelf ? 'na polici' : gapLabel,
+    onShelf ? t('onShelf') : gapLabel,
   ].join(', ');
 
   return (
@@ -43,9 +49,7 @@ export function ShelfSpine({ series, spine, gapLabel }: Props) {
     >
       <span className="min-h-0 flex-1 rotate-180 truncate text-right text-[19px] [writing-mode:vertical-rl]">
         {text}
-        {joined && (
-          <span className="block text-base">{countOf(count, COMIC)}</span>
-        )}
+        {joined && <span className="block text-base">{comics}</span>}
       </span>
       {!joined && number !== null && (
         <span className="mt-2 text-lg leading-none">{number}</span>

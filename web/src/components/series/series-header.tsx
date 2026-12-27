@@ -1,9 +1,11 @@
+import { useTranslations } from 'next-intl';
 import { Container } from '@/components/container';
 import { TitleWithEdit } from '@/components/title-with-edit';
-import { EDITION, pluralize } from '@/lib/plural';
 import type { Series } from '@/services/http/series';
 
 export function SeriesHeader({ series }: { series: Series }) {
+  const t = useTranslations('Series');
+  const editLabel = useTranslations('EditLink');
   const { name, description, editions } = series;
 
   return (
@@ -12,7 +14,7 @@ export function SeriesHeader({ series }: { series: Series }) {
         <div className="min-w-0 flex-[1_1_min(100%,460px)]">
           <TitleWithEdit
             path={`/admin/serijali/${series.id}`}
-            label="Izmeni serijal"
+            label={editLabel('series')}
           >
             <h1 className="font-extrabold text-[clamp(32px,5vw,60px)] leading-[1.05]">
               {name}
@@ -28,7 +30,7 @@ export function SeriesHeader({ series }: { series: Series }) {
           <span className="text-[56px] leading-none text-petrol">
             {editions.length}
           </span>{' '}
-          {pluralize(editions.length, EDITION)} u katalogu
+          {t('countLabel', { count: editions.length })}
         </p>
       </Container>
     </section>

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 /** What every kind of field gets from `useForm` and from its form. */
@@ -45,6 +46,8 @@ export function FieldFrame({
   error,
   children,
 }: Texts & { children: ReactNode }) {
+  const t = useTranslations('Fields');
+
   return (
     <div>
       <label
@@ -53,7 +56,7 @@ export function FieldFrame({
       >
         {label}
         {required && (
-          <span className="text-[15px] font-normal"> (obavezno)</span>
+          <span className="text-[15px] font-normal"> {t('required')}</span>
         )}
       </label>
       <div className="relative">{children}</div>

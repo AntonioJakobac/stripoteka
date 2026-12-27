@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { Container } from '@/components/container';
 import { EmptyList } from '@/components/empty-list';
 import { Pager } from '@/components/pager';
 import { FoundEditions } from '@/components/search/found-editions';
 import { SearchHeader } from '@/components/search/search-header';
 import { pageData } from '@/lib/page-data';
-import { COMIC, countOf } from '@/lib/plural';
 import {
   listPath,
   MAX_SEARCH_LENGTH,
@@ -26,23 +26,25 @@ const shortened = (search: string) =>
 const hasWords = (search: string) =>
   /[\p{L}\p{N}]/u.test(search.normalize('NFKD'));
 
-function resultTitle(search: string, { total, isGuess }: Result) {
+async function resultTitle(search: string, { total, isGuess }: Result) {
+  const t = await getTranslations('Search');
   if (!hasWords(search)) {
-    return `${countOf(total, COMIC)} u katalogu`;
+    return t('all', { count: total });
   }
   return isGuess
-    ? `Nema stripa za „${search}“. Možda tražiš nešto od ovoga:`
-    : `${countOf(total, COMIC)} za „${search}“`;
+    ? t('guess', { search })
+    : t('found', { count: total, search });
 }
 
 export async function generateMetadata({
   searchParams,
 }: PageProps<'/pretraga'>): Promise<Metadata> {
   const search = shortened(searchFrom((await searchParams).q));
+  const t = await getTranslations('Search');
+  const common = await getTranslations('Common');
   return {
-    title: hasWords(search) ? `Pretraga: ${search}` : 'Pretraga',
-    description:
-      'Nađi strip po naslovu, serijalu, autoru ili izdavaču, latinicom ili ćirilicom.',
+    title: hasWords(search) ? t('pageTitle', { search }) : common('search'),
+    description: t('description'),
     robots: { index: false },
   };
 }
@@ -54,28 +56,26 @@ export default async function SearchPage({
   const search = shortened(searchFrom(q));
   const result = await find(search, pageFrom(strana));
   const { items, total, page, lastPage } = result;
+  const t = await getTranslations('Search');
 
   return (
     <>
       <SearchHeader search={search} />
       <Container className="pt-10 pb-16">
         {total === 0 && !hasWords(search) ? (
-          <EmptyList title="Još nema nijednog stripa." />
+          <EmptyList title={t('emptyCatalog')} />
         ) : (
           <>
             <h2
               aria-live="polite"
               className="mb-5 font-extrabold text-[clamp(24px,2.6vw,32px)] leading-tight"
             >
-              {resultTitle(search, result)}
+              {await resultTitle(search, result)}
             </h2>
             {total > 0 ? (
               <FoundEditions editions={items} />
             ) : (
-              <EmptyList
-                title="Hm… ništa."
-                text="Probaj kraće ime ili drugo slovo."
-              />
+              <EmptyList title={t('nothingTitle')} text={t('nothingText')} />
             )}
           </>
         )}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { Container } from '@/components/container';
 import { EmptyList } from '@/components/empty-list';
 import { Pager } from '@/components/pager';
@@ -47,9 +48,10 @@ export async function generateMetadata(
   props: PageProps<'/korisnik/[slug]'>,
 ): Promise<Metadata> {
   const { shelfName } = (await profileFrom(props)).profile;
+  const t = await getTranslations('Profile');
   return {
-    title: `Police: ${shelfName}`,
-    description: `Stripovi koje ${shelfName} ima, čita i želi.`,
+    title: t('title', { name: shelfName }),
+    description: t('description', { name: shelfName }),
     robots: { index: false },
   };
 }
@@ -61,6 +63,7 @@ export default async function ProfilePage(
   const { asOf, slug, unread, series, editions, page, lastPage, closest } =
     profile;
   const viewer = await viewerOf(slug);
+  const t = await getTranslations('Profile');
 
   return (
     <>
@@ -70,19 +73,17 @@ export default async function ProfilePage(
           <ProfileHeader profile={profile} shelf={shelf} viewer={viewer} />
           {shelf === 'read' && unread > 0 && (
             <p className="mb-2 text-lg font-extrabold">
-              Na čitanje čeka još {unread}.
+              {t('unread', { count: unread })}
             </p>
           )}
           {series.length > 0 && (
             <>
               <SeriesShelves
                 series={series}
-                gapLabel={shelf === 'read' ? 'čeka na čitanje' : 'prazno mesto'}
+                gapLabel={t(shelf === 'read' ? 'gapRead' : 'gapOwned')}
               />
               <p className="mt-6.5 font-bold">
-                {shelf === 'read'
-                  ? 'Isprekidan hrbat je strip koji čeka na čitanje.'
-                  : 'Isprekidan hrbat je rupa na polici: broj koji fali.'}
+                {t(shelf === 'read' ? 'gapsRead' : 'gapsOwned')}
               </p>
             </>
           )}
@@ -90,18 +91,17 @@ export default async function ProfilePage(
           {series.length + editions.length === 0 &&
             (viewer === 'owner' ? (
               <EmptyList
-                title="Ovde još nema stripova."
-                text={
-                  <>
+                title={t('ownEmptyTitle')}
+                text={t.rich('ownEmptyText', {
+                  link: (text) => (
                     <Link href="/pretraga" className="font-extrabold">
-                      Nađi strip
-                    </Link>{' '}
-                    i udari pečat.
-                  </>
-                }
+                      {text}
+                    </Link>
+                  ),
+                })}
               />
             ) : (
-              <EmptyList title="Na ovoj polici još nema stripova." />
+              <EmptyList title={t('empty')} />
             ))}
           <Pager
             page={page}

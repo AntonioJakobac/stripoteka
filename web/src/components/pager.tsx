@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { whiteButtonClass } from '@/components/button-class';
 
 type Props = {
@@ -8,6 +9,7 @@ type Props = {
 };
 
 export function Pager({ page, lastPage, pathOf }: Props) {
+  const t = useTranslations('Pager');
   if (lastPage <= 1) {
     return null;
   }
@@ -25,14 +27,14 @@ export function Pager({ page, lastPage, pathOf }: Props) {
 
   return (
     <nav
-      aria-label="Strane spiska"
+      aria-label={t('label')}
       className="mt-7 flex flex-wrap items-center justify-center gap-3"
     >
-      {button('Prethodna', page - 1)}
+      {button(t('previous'), page - 1)}
       <span className="font-extrabold">
-        Strana {page} od {lastPage}
+        {t('position', { page, lastPage })}
       </span>
-      {button('Sledeća', page + 1)}
+      {button(t('next'), page + 1)}
     </nav>
   );
 }

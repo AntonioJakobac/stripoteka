@@ -157,6 +157,8 @@ Glavni `CLAUDE.md` u korenu se učitava uvek, a `api/CLAUDE.md` i `web/CLAUDE.md
 
 Sve u kodu i git-u je na engleskom (imena, tabele, commit poruke), a tekst na sajtu i adrese stranica na srpskom.
 
+**Tekstovi sajta** su u jednom fajlu, `web/messages/sr.json`, a ne u komponentama. Sajt ih čita paketom `next-intl`. Zato se rečenica menja na jednom mestu, a kasnije može da se doda i drugi jezik.
+
 **Kako sajt i server znaju isti oblik podataka:** server automatski opisuje sve svoje adrese i podatke (OpenAPI, preko Swagger-a), a sajt iz tog opisa pravi TypeScript tipove komandom. Tako ne prepisujemo tipove ručno na dva mesta.
 
 **Server (`api/`), jedan modul po delu:**

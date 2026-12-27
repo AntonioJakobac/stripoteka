@@ -1,19 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { FormField } from '@/components/form-field';
 import { useSignUpForm } from '@/hooks/forms/use-sign-up-form';
-import { errorTexts } from '@/lib/error-texts';
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { signInPath } from '@/lib/sign-in-path';
 import { AccountForm } from './account-form';
 import { PasswordField } from './password-field';
 
-const texts: typeof errorTexts = {
-  ...errorTexts,
-  TOO_MANY_ATTEMPTS: 'Previše pokušaja. Probaj ponovo za sat vremena.',
-};
-
 export function SignUpForm({ back }: { back: string }) {
+  const t = useTranslations('Account');
+  const common = useTranslations('Common');
+  const { textOf } = useErrorTexts();
   const { formProps, field, formError, canSend } = useSignUpForm(back);
   const shelfName = field('shelfName');
   const email = field('email');
@@ -22,45 +21,45 @@ export function SignUpForm({ back }: { back: string }) {
   return (
     <AccountForm
       formProps={formProps}
-      error={formError && texts[formError]}
-      button="Napravi nalog"
+      error={textOf(formError, 'signUp')}
+      button={common('signUp')}
       canSend={canSend}
     >
       <FormField
         {...shelfName}
-        error={shelfName.error && texts[shelfName.error]}
-        label="Ime na polici"
+        error={textOf(shelfName.error)}
+        label={t('shelfName')}
         autoComplete="nickname"
-        placeholder="Na primer: Jelena"
-        hint="Vide ga drugi čitaoci; od njega je adresa tvoje police."
+        placeholder={t('shelfNamePlaceholder')}
+        hint={t('shelfNameHint')}
       />
       <FormField
         {...email}
         error={
           email.error && (
             <>
-              {texts[email.error]}
+              {textOf(email.error)}
               {email.error === 'EMAIL_TAKEN' && (
                 <>
                   {' '}
                   <Link href={signInPath(back)} replace>
-                    Prijavi se
+                    {common('signIn')}
                   </Link>
                 </>
               )}
             </>
           )
         }
-        label="Email"
+        label={t('email')}
         type="email"
         autoComplete="email"
         placeholder="ime@primer.rs"
       />
       <PasswordField
         {...password}
-        error={password.error && texts[password.error]}
+        error={textOf(password.error)}
         autoComplete="new-password"
-        hint="Najmanje 8 znakova."
+        hint={t('passwordHint')}
       />
     </AccountForm>
   );

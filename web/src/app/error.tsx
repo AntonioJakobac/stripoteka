@@ -1,6 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 import { buttonClass } from '@/components/button-class';
 import { MessagePage } from '@/components/message-page';
@@ -13,6 +14,8 @@ type Props = {
 };
 
 export default function ErrorPage({ retry, reset }: Props) {
+  const t = useTranslations('Broken');
+  const common = useTranslations('Common');
   const query = useSearchParams().toString();
   const failedQuery = useRef(query);
 
@@ -26,13 +29,10 @@ export default function ErrorPage({ retry, reset }: Props) {
 
   return (
     <>
-      <title>Nešto je puklo | Stripoteka</title>
-      <MessagePage
-        title="Nešto je puklo, probaj ponovo"
-        text="Stranica trenutno ne može da se učita. Obično proradi za koji minut."
-      >
+      <title>{`${t('pageTitle')} | Stripoteka`}</title>
+      <MessagePage title={t('title')} text={t('text')}>
         <button type="button" onClick={() => retry()} className={buttonClass}>
-          Probaj ponovo
+          {common('retry')}
         </button>
       </MessagePage>
     </>

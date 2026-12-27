@@ -1,6 +1,6 @@
 import { type CoverForm, coverSchema } from '@stripoteka/schemas';
 import { useSaveCover } from '@/hooks/queries/use-catalog';
-import { errorTexts } from '@/lib/error-texts';
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { CATALOG_STATUS_CODES } from '@/lib/form-errors';
 import type { AdminCover } from '@/services/http/admin';
 import { useChosenImage } from './use-chosen-image';
@@ -19,6 +19,7 @@ const CHECKING = 'CHECKING';
 export function useCoverForm({ editionId, cover, onSaved }: Options) {
   const { mutateAsync: save } = useSaveCover(editionId);
   const { image, choose } = useChosenImage();
+  const { textOf } = useErrorTexts();
   // A permission is for one image, so every image has a checkbox of its own.
   const permission = image ? `allowed.${image.id}` : 'allowed';
 
@@ -64,7 +65,7 @@ export function useCoverForm({ editionId, cover, onSaved }: Options) {
 
   const withText = (name: string) => {
     const props = field(name);
-    return { ...props, error: props.error && errorTexts[props.error] };
+    return { ...props, error: textOf(props.error) };
   };
   const imageField = withText('image');
 
@@ -85,6 +86,6 @@ export function useCoverForm({ editionId, cover, onSaved }: Options) {
       ...field(permission),
       defaultChecked: values[permission] === 'on',
     },
-    error: formError && errorTexts[formError],
+    error: textOf(formError),
   };
 }

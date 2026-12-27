@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { type ComponentProps, useState } from 'react';
 import { FormField } from '@/components/form-field';
 
@@ -9,19 +10,20 @@ type Props = Omit<
 >;
 
 export function PasswordField(props: Props) {
+  const t = useTranslations('Account');
   const [visible, setVisible] = useState(false);
 
   return (
     <FormField
       {...props}
-      label="Lozinka"
+      label={t('password')}
       type={visible ? 'text' : 'password'}
       autoCapitalize="none"
       button={
         <button
           type="button"
           onClick={() => setVisible(!visible)}
-          aria-label={visible ? 'Sakrij lozinku' : 'Prikaži lozinku'}
+          aria-label={t(visible ? 'hidePassword' : 'showPassword')}
           className="absolute top-1 right-1 grid size-11 cursor-pointer place-items-center rounded-full"
         >
           <svg

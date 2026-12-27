@@ -1,6 +1,6 @@
 import { useSaveRecord } from '@/hooks/queries/use-catalog';
+import { type ErrorPlace, useErrorTexts } from '@/hooks/use-error-texts';
 import type { RecordKind } from '@/lib/admin-records';
-import { errorTexts } from '@/lib/error-texts';
 import { CATALOG_STATUS_CODES } from '@/lib/form-errors';
 import { openAfterChange } from '@/lib/open-after-change';
 import type { AdminApi } from '@/services/http/admin';
@@ -14,7 +14,8 @@ type Options<Data, Item, Name extends string> = Omit<
   kind: RecordKind;
   /** Missing for a new record. */
   id?: number;
-  textsFor?: (name: string) => typeof errorTexts;
+  /** Which fields have their own texts for some errors. */
+  placeOf?: (name: string) => ErrorPlace | undefined;
   /** What to do after saving, when it is not to open the list. */
   onSaved?: (item: Item, button?: string) => void;
 };
@@ -28,11 +29,12 @@ export function useRecordForm<
   api,
   kind,
   id,
-  textsFor = () => errorTexts,
+  placeOf = () => undefined,
   onSaved = () => openAfterChange(kind.listPath),
   ...options
 }: Options<Data, Item, Name>) {
   const { mutateAsync: save } = useSaveRecord(api, id);
+  const { textOf } = useErrorTexts();
   const { field, formError, ...form } = useForm<Data, Name>({
     ...options,
     statusCodes: CATALOG_STATUS_CODES,
@@ -41,10 +43,10 @@ export function useRecordForm<
 
   return {
     ...form,
-    error: formError && errorTexts[formError],
+    error: textOf(formError),
     field: (name: Name) => {
       const props = field(name);
-      return { ...props, error: props.error && textsFor(name)[props.error] };
+      return { ...props, error: textOf(props.error, placeOf(name)) };
     },
   };
 }

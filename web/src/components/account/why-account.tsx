@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { Burst } from './burst';
 
@@ -24,25 +25,32 @@ function Reason({ picture, text }: { picture: ReactNode; text: string }) {
 }
 
 export function WhyAccount() {
+  const t = useTranslations('WhyAccount');
+  const shelfLabel = useTranslations('Shelves');
+
   return (
     <aside className="flex min-w-0 flex-[1_1_360px] flex-col gap-5.5 rounded-card border border-line bg-petrol p-6 text-paper md:p-8">
       <div>
         <p className="mb-2.5 inline-block rounded-control bg-sand px-3.5 leading-7.5 font-extrabold text-ink">
-          Zašto nalog?
+          {t('label')}
         </p>
         <h2 className="font-extrabold text-[clamp(30px,3.4vw,42px)] leading-[1.1] text-balance">
-          Tvoja polica te čeka
+          {t('title')}
         </h2>
       </div>
       <ul className="grid gap-5">
         <Reason
           picture={
             <div className="grid justify-items-start gap-1">
-              <span className={`${stampClass} -rotate-6`}>Imam</span>
-              <span className={`${stampClass} ml-4.5 rotate-4`}>Pročitano</span>
+              <span className={`${stampClass} -rotate-6`}>
+                {shelfLabel('owned')}
+              </span>
+              <span className={`${stampClass} ml-4.5 rotate-4`}>
+                {shelfLabel('read')}
+              </span>
             </div>
           }
-          text="Udari pečat „Imam“, „Pročitano“ ili „Želim“ na svaki broj."
+          text={t('stamps')}
         />
         <Reason
           picture={
@@ -50,7 +58,7 @@ export function WhyAccount() {
               <Burst value="5" />
             </div>
           }
-          text="Oceni prascima od „Jao!“ do „BUM!“ i napiši svoj utisak."
+          text={t('ratings')}
         />
         <Reason
           picture={
@@ -60,12 +68,11 @@ export function WhyAccount() {
               ))}
             </div>
           }
-          text="Vidi koji brojevi ti fale do cele slike na hrbatima."
+          text={t('gaps')}
         />
       </ul>
       <p className="mt-auto rounded-bubble bg-paper px-5.5 py-4 text-ink">
-        Bez naloga i dalje možeš da pretražuješ katalog, čitaš utiske i gledaš
-        tuđe police.
+        {t('without')}
       </p>
     </aside>
   );

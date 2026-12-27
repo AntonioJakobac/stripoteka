@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { type ComponentProps, useEffect, useRef, useState } from 'react';
 import { BlankCover } from './blank-cover';
 
@@ -23,6 +24,7 @@ export function CoverImage({
   source,
   ...image
 }: Props) {
+  const t = useTranslations('Cover');
   const [broken, setBroken] = useState<string>();
   const ref = useRef<HTMLImageElement>(null);
 
@@ -51,7 +53,7 @@ export function CoverImage({
       />
       {source && (
         <p className="mt-6 w-fit bg-paper px-2.5 py-0.5 text-[15px] wrap-anywhere">
-          Izvor: {source}
+          {t('source', { source })}
         </p>
       )}
     </>

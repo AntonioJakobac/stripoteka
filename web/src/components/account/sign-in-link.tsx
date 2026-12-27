@@ -1,10 +1,12 @@
 'use client';
 
 import { usePathname, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { headerButtonClass } from '@/components/button-class';
 import { safeBackPath, signInPath } from '@/lib/sign-in-path';
 
 export function SignInLink() {
+  const common = useTranslations('Common');
   const pathname = usePathname();
   const params = useSearchParams();
   const backParams = params.getAll('nazad');
@@ -19,7 +21,7 @@ export function SignInLink() {
   // Not a Link: someone who signed in in another tab has to get a new header too.
   return (
     <a href={signInPath(back)} className={headerButtonClass}>
-      Prijavi se
+      {common('signIn')}
     </a>
   );
 }

@@ -5,7 +5,6 @@ import {
 } from '@stripoteka/schemas';
 import { EDITION_RECORDS } from '@/lib/admin-records';
 import { editionIn, numberIn } from '@/lib/edition-values';
-import { authorTexts, errorTexts } from '@/lib/error-texts';
 import type { FormError } from '@/lib/form-errors';
 import { openAfterChange } from '@/lib/open-after-change';
 import { type AdminEdition, adminEditionsApi } from '@/services/http/admin';
@@ -53,8 +52,7 @@ export function useEditionForm({ edition, initial, onSavedForNext }: Options) {
     initial,
     solves,
     place,
-    textsFor: (name) =>
-      name.startsWith('authors.') ? authorTexts : errorTexts,
+    placeOf: (name) => (name.startsWith('authors.') ? 'author' : undefined),
     onSaved: (saved, button) => {
       if (button === SAVE_AND_NEXT && onSavedForNext) {
         onSavedForNext(saved);

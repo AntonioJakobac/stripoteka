@@ -3,8 +3,8 @@ import { flushSync } from 'react-dom';
 import { redButtonClass, whiteButtonClass } from '@/components/button-class';
 import { FormAlert } from '@/components/form-alert';
 import { useDeleteRecord } from '@/hooks/queries/use-catalog';
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { useReady } from '@/hooks/use-ready';
-import { actionTexts } from '@/lib/error-texts';
 import { CATALOG_STATUS_CODES, formErrorsFrom } from '@/lib/form-errors';
 
 type Props = {
@@ -21,9 +21,6 @@ type Props = {
   onRemoved: () => void;
 };
 
-const textOf = (error: unknown) =>
-  actionTexts[formErrorsFrom(error, () => false, CATALOG_STATUS_CODES)[0].code];
-
 /** A button that asks once more before it removes something. */
 export function ConfirmedRemoval({
   api,
@@ -37,6 +34,7 @@ export function ConfirmedRemoval({
   onRemoved,
 }: Props) {
   const ready = useReady();
+  const { isKnown, textOf } = useErrorTexts();
   const questionId = useId();
   const [asking, setAsking] = useState(false);
   // Not from the mutation, which changes too late to stop a fast second click.
@@ -44,6 +42,10 @@ export function ConfirmedRemoval({
   const answers = useRef<HTMLFieldSetElement>(null);
   const start = useRef<HTMLButtonElement>(null);
   const { mutate, reset, error } = useDeleteRecord(api, id);
+
+  const [failure] = error
+    ? formErrorsFrom(error, isKnown, () => false, CATALOG_STATUS_CODES)
+    : [];
 
   // The pressed button disappears, so the focus has to go to what replaced it.
   const show = (next: boolean) => {
@@ -71,7 +73,7 @@ export function ConfirmedRemoval({
 
   return (
     <>
-      <FormAlert>{error && textOf(error)}</FormAlert>
+      <FormAlert>{textOf(failure?.code, 'action')}</FormAlert>
       {asking ? (
         <fieldset
           ref={answers}

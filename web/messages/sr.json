@@ -1,0 +1,237 @@
+{
+  "Common": {
+    "signIn": "Prijavi se",
+    "signUp": "Napravi nalog",
+    "series": "Serijali",
+    "publisher": "Izdavač",
+    "search": "Pretraga",
+    "retry": "Probaj ponovo",
+    "issue": "{series}, broj {number, number, ::group-off}",
+    "year": "{year, number, ::group-off}.",
+    "publisherAndYear": "{publisher}, {year, number, ::group-off}.",
+    "comicCount": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}}"
+  },
+  "Roles": {
+    "WRITER": "Scenario",
+    "ARTIST": "Crtež",
+    "COLORIST": "Boja"
+  },
+  "Shelves": {
+    "owned": "Imam",
+    "read": "Pročitano",
+    "wanted": "Želim",
+    "error": "Nešto je puklo, probaj ponovo.",
+    "signedOut": "Prijava je istekla. <link>Prijavi se ponovo</link>"
+  },
+  "Fields": {
+    "required": "(obavezno)"
+  },
+  "Pager": {
+    "label": "Strane spiska",
+    "previous": "Prethodna",
+    "next": "Sledeća",
+    "position": "Strana {page, number, ::group-off} od {lastPage, number, ::group-off}"
+  },
+  "Cover": {
+    "source": "Izvor: {source}"
+  },
+  "EditLink": {
+    "text": "Izmeni",
+    "edition": "Izmeni strip",
+    "series": "Izmeni serijal",
+    "publisher": "Izmeni izdavača"
+  },
+  "Site": {
+    "description": "Mesto gde ljubitelji stripa sa Balkana vode svoju kolekciju: šta imaju, šta su pročitali i šta im fali.",
+    "footer": "Sajt je u izradi. Svi stripovi, izdavači i autori na njemu su za sada izmišljeni."
+  },
+  "Header": {
+    "menu": "Glavni meni",
+    "myShelves": "Moje police",
+    "admin": "Urednički panel",
+    "signOut": "Odjavi se",
+    "searchLabel": "Pretraži katalog",
+    "searchPlaceholder": "Strip, serijal, autor ili izdavač",
+    "searchButton": "Traži u katalogu"
+  },
+  "NotFound": {
+    "title": "Nema te stranice",
+    "text": "Adresa je možda pogrešno ukucana ili je stranica uklonjena.",
+    "home": "Idi na početnu"
+  },
+  "Broken": {
+    "pageTitle": "Nešto je puklo",
+    "title": "Nešto je puklo, probaj ponovo",
+    "text": "Stranica trenutno ne može da se učita. Obično proradi za koji minut."
+  },
+  "Home": {
+    "intro": "Svi serijali u katalogu, po abecedi.",
+    "empty": "U katalogu još nema serijala."
+  },
+  "SeriesCard": {
+    "finished": "Završen",
+    "ongoing": "Izlazi",
+    "issueCount": "{count, number, ::group-off} {count, plural, one {broj} few {broja} other {brojeva}}",
+    "open": "Otvori serijal"
+  },
+  "Publisher": {
+    "description": "{name}, izdavač stripova. {count, number, ::group-off} {count, plural, one {serijal} few {serijala} other {serijala}} u katalogu.",
+    "website": "Sajt izdavača",
+    "seriesLabel": "{count, plural, one {serijal} few {serijala} other {serijala}}",
+    "editionsLabel": "{count, plural, one {izdanje} few {izdanja} other {izdanja}}",
+    "empty": "U katalogu još nema serijala ovog izdavača."
+  },
+  "Series": {
+    "description": "{name}, {count, number, ::group-off} {count, plural, one {izdanje} few {izdanja} other {izdanja}} u katalogu. Izdavač: {publisher}.",
+    "countLabel": "{count, plural, one {izdanje} few {izdanja} other {izdanja}} u katalogu",
+    "editions": "Izdanja",
+    "empty": "U katalogu još nema izdanja ovog serijala.",
+    "status": "Izlaženje",
+    "finished": "Serijal je završen",
+    "ongoing": "Serijal izlazi",
+    "own": "Imam ga",
+    "ownLabel": "Imam ga: {title}",
+    "ownedAll": "Imaš sve, {owned, number, ::group-off} od {total, number, ::group-off}!",
+    "ownedSome": "Imaš {owned, number, ::group-off} od {total, number, ::group-off} {total, plural, one {broja} few {broja} other {brojeva}}"
+  },
+  "Edition": {
+    "description": "{title}, {issue}. Izdavač: {publisher}.",
+    "coverAlt": "Korica stripa {title}",
+    "year": "Godina",
+    "pageCount": "Strana",
+    "stamps": "Udari pečat",
+    "otherEditions": "Ista priča, druga izdanja",
+    "invitation": "Prijavi se da vodiš svoju policu i ocenjuješ stripove"
+  },
+  "Search": {
+    "pageTitle": "Pretraga: {search}",
+    "description": "Nađi strip po naslovu, serijalu, autoru ili izdavaču, latinicom ili ćirilicom.",
+    "catalog": "Katalog",
+    "label": "Naslov, serijal, autor ili izdavač",
+    "placeholder": "Na primer: Kapetan Bura",
+    "button": "Traži",
+    "hint": "Radi i latinicom i ćirilicom, sa kvačicama ili bez njih.",
+    "all": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}} u katalogu",
+    "found": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}} za „{search}“",
+    "guess": "Nema stripa za „{search}“. Možda tražiš nešto od ovoga:",
+    "emptyCatalog": "Još nema nijednog stripa.",
+    "nothingTitle": "Hm… ništa.",
+    "nothingText": "Probaj kraće ime ili drugo slovo."
+  },
+  "Account": {
+    "tabs": "Prijava ili registracija",
+    "signInTab": "Prijava",
+    "signUpTab": "Registracija",
+    "signInDescription": "Prijavi se na svoju policu.",
+    "signUpDescription": "Napravi nalog i vodi evidenciju o svojim stripovima.",
+    "signInTitle": "Dobro došao nazad",
+    "signInText": "Tvoje police su tamo gde si ih ostavio.",
+    "signUpText": "Treba ti ime na polici, email i lozinka.",
+    "toSignIn": "Već imaš nalog? <link>Prijavi se</link>",
+    "toSignUp": "Nemaš nalog? <link>Registruj se</link>",
+    "email": "Email",
+    "password": "Lozinka",
+    "passwordHint": "Najmanje 8 znakova.",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
+    "shelfName": "Ime na polici",
+    "shelfNamePlaceholder": "Na primer: Jelena",
+    "shelfNameHint": "Vide ga drugi čitaoci; od njega je adresa tvoje police."
+  },
+  "WhyAccount": {
+    "label": "Zašto nalog?",
+    "title": "Tvoja polica te čeka",
+    "stamps": "Udari pečat „Imam“, „Pročitano“ ili „Želim“ na svaki broj.",
+    "ratings": "Oceni prascima od „Jao!“ do „BUM!“ i napiši svoj utisak.",
+    "gaps": "Vidi koji brojevi ti fale do cele slike na hrbatima.",
+    "without": "Bez naloga i dalje možeš da pretražuješ katalog, čitaš utiske i gledaš tuđe police."
+  },
+  "Profile": {
+    "title": "Police: {name}",
+    "ownTitle": "Moje police",
+    "description": "Stripovi koje {name} ima, čita i želi.",
+    "memberSince": "Na Stripoteci od {month, select, m01 {januara} m02 {februara} m03 {marta} m04 {aprila} m05 {maja} m06 {juna} m07 {jula} m08 {avgusta} m09 {septembra} m10 {oktobra} m11 {novembra} m12 {decembra} other {}} {year}.",
+    "foreign": "Gledaš tuđe police. Javne su, ali samo vlasnik može da ih menja.",
+    "shelves": "Police",
+    "unread": "Na čitanje čeka još {count, number, ::group-off}.",
+    "gapsOwned": "Isprekidan hrbat je rupa na polici: broj koji fali.",
+    "gapsRead": "Isprekidan hrbat je strip koji čeka na čitanje.",
+    "onShelf": "na polici",
+    "gapOwned": "prazno mesto",
+    "gapRead": "čeka na čitanje",
+    "range": "{from, number, ::group-off} do {to, number, ::group-off}",
+    "ownEmptyTitle": "Ovde još nema stripova.",
+    "ownEmptyText": "<link>Nađi strip</link> i udari pečat.",
+    "empty": "Na ovoj polici još nema stripova.",
+    "closest": "Najbliže celoj slici",
+    "progress": "{owned, number, ::group-off} od {total, number, ::group-off}"
+  },
+  "Errors": {
+    "SHELF_NAME_LENGTH": "Ime ima od 3 do 30 znakova.",
+    "SHELF_NAME_CHARACTERS": "Koristi latinicu, cifre, razmak i crticu. Na početku i kraju mora biti slovo ili cifra.",
+    "SHELF_NAME_TAKEN": "To ime je zauzeto. Probaj drugo.",
+    "EMAIL_INVALID": "Upiši ispravan email.",
+    "EMAIL_TAKEN": "Već postoji nalog sa ovim emailom.",
+    "EMAIL_REQUIRED": "Upiši email.",
+    "PASSWORD_LENGTH": "Lozinka ima od 8 do 128 znakova.",
+    "PASSWORD_REQUIRED": "Upiši lozinku.",
+    "WRONG_CREDENTIALS": "Email ili lozinka nisu tačni.",
+    "TOO_MANY_ATTEMPTS": "Previše pokušaja. Probaj ponovo za 15 minuta.",
+    "TITLE_LENGTH": "Naslov ima od 1 do 200 znakova.",
+    "SERIES_REQUIRED": "Izaberi serijal.",
+    "WORK_REQUIRED": "Izaberi delo.",
+    "NUMBER_RANGE": "Broj je ceo, od 0 do 9999.",
+    "YEAR_RANGE": "Godina je od 1900 do 2100.",
+    "PAGE_COUNT_RANGE": "Broj strana je od 1 do 5000.",
+    "AUTHORS_COUNT": "Najviše 20 autora.",
+    "AUTHOR_REPEATED": "Ovaj autor već ima tu ulogu.",
+    "ROLE_INVALID": "Izaberi ulogu.",
+    "EDITION_EXISTS": "Taj strip već postoji u ovom serijalu.",
+    "WORK_CHANGED": "Strip je u međuvremenu prebačen na drugo delo. Otvori formu ponovo.",
+    "WORK_RATED": "Priča ima ocene, a ovo joj je jedino izdanje.",
+    "ON_SHELF": "Ne može da se obriše, jer je na nečijoj polici.",
+    "NAME_LENGTH": "Naziv ima od 1 do 100 znakova.",
+    "NAME_TAKEN": "To već postoji u katalogu.",
+    "NO_LETTERS": "Upiši bar jedno slovo ili cifru.",
+    "LATIN_ONLY": "Koristi latinicu.",
+    "PUBLISHER_REQUIRED": "Izaberi izdavača.",
+    "ALT_NAMES": "Najviše 10 naziva, svaki do 100 znakova.",
+    "DESCRIPTION_LENGTH": "Opis ima najviše 2000 znakova.",
+    "WEBSITE_INVALID": "Upiši celu adresu, npr. {website}",
+    "IMAGE_REQUIRED": "Izaberi sliku.",
+    "IMAGE_INVALID": "Slika mora da bude ispravan JPG, PNG ili WebP.",
+    "IMAGE_TOO_BIG": "Slika sme da ima najviše 10 MB.",
+    "IMAGE_SIZE": "Slika mora da bude visoka bar 1000 px, sa stranama do 8000 px, a jedna strana najviše tri puta duža od druge.",
+    "SOURCE_LENGTH": "Izvor ima od 1 do 200 znakova.",
+    "COVER_CHANGED": "Korica je u međuvremenu promenjena. Otvori formu ponovo.",
+    "NOT_FOUND": "To je u međuvremenu obrisano. Izaberi drugo.",
+    "HAS_SERIES": "Ne može da se obriše dok ima serijale.",
+    "HAS_EDITIONS": "Ne može da se obriše dok ima stripove.",
+    "FILE_REQUIRED": "Izaberi fajl.",
+    "FILE_TYPE": "Fajl mora da bude CSV ili JSON.",
+    "FILE_TOO_BIG": "Fajl sme da ima najviše 2 MB.",
+    "FILE_ENCODING": "Fajl nije u UTF-8 zapisu. U Excelu izaberi „CSV UTF-8“.",
+    "FILE_BROKEN": "Fajl ne može da se pročita.",
+    "FILE_EMPTY": "U fajlu nema nijednog stripa.",
+    "TOO_MANY_ROWS": "Fajl sme da ima najviše 1000 stripova.",
+    "AUTHOR_FORMAT": "Autor se piše kao „{author}“, a uloge su {writer}, {artist} i {colorist}.",
+    "WORK_AMBIGUOUS": "Više dela ima taj naslov. Ovaj strip unesi kroz formu.",
+    "IMPORT_CHANGED": "Katalog je u međuvremenu promenjen. Proveri fajl ponovo.",
+    "IMPORT_UNKNOWN": "Ne znamo da li je uvoz uspeo. Proveri fajl ponovo.",
+    "SIGNED_OUT": "Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.",
+    "NOT_EDITOR": "Više nemaš pravo da menjaš katalog.",
+    "GONE": "Ovo je u međuvremenu obrisano.",
+    "BROKEN": "Nešto je puklo, probaj ponovo"
+  },
+  "ErrorsFor": {
+    "author": {
+      "NAME_LENGTH": "Ime ima od 1 do 100 znakova."
+    },
+    "signUp": {
+      "TOO_MANY_ATTEMPTS": "Previše pokušaja. Probaj ponovo za sat vremena."
+    },
+    "action": {
+      "SIGNED_OUT": "Prijava je istekla. Prijavi se u novoj kartici, pa probaj ponovo."
+    }
+  }
+}

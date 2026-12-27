@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { useReady } from '@/hooks/use-ready';
 import {
   type FormError,
@@ -66,6 +67,7 @@ export function useForm<Data, Name extends string = keyof Data & string>({
 }: FormOptions<Data, Name>) {
   const formRef = useRef<HTMLFormElement>(null);
   const ready = useReady();
+  const { isKnown } = useErrorTexts();
   const [values, setValues] = useState(initial);
   const [shown, setShown] = useState<Record<string, boolean>>({});
   const [serverErrors, setServerErrors] = useState<FormError[]>([]);
@@ -187,7 +189,7 @@ export function useForm<Data, Name extends string = keyof Data & string>({
           place({ field, code: '' }, values) ?? '',
         );
       setServerErrors(
-        formErrorsFrom(error, hasField, statusCodes).map((item) => ({
+        formErrorsFrom(error, isKnown, hasField, statusCodes).map((item) => ({
           ...item,
           field: place(item, values),
         })),

@@ -1,7 +1,4 @@
 import type { Shelf } from '@/services/http/shelves';
 
-export const SHELVES: [shelf: Shelf, label: string][] = [
-  ['owned', 'Imam'],
-  ['read', 'Pročitano'],
-  ['wanted', 'Želim'],
-];
+/** In the order in which the site shows them. */
+export const SHELVES: Shelf[] = ['owned', 'read', 'wanted'];

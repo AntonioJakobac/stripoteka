@@ -17,7 +17,7 @@ Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e 
 
 ## Next.js 16
 
-- Verzija je verovatno novija od onoga što znaš. Pre pisanja koda pogledaj uputstvo u `node_modules/next/dist/docs/`.
+- Verzija je verovatno novija od onoga što znaš. Pre pisanja koda pogledaj uputstvo u `../node_modules/next/dist/docs/`.
 - `agentRules` i `agentUpgrade` u `next.config.ts` ostaju isključeni, inače `next dev` pravi svoj `AGENTS.md`.
 
 ## Raspored
@@ -34,7 +34,7 @@ Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e 
 - `src/lib/sign-in-path.ts`: link na prijavu i provera kuda se posle nje vraća. Adresu iz `?nazad=` uvek propusti kroz `safeBackPath`.
 - `src/proxy.ts`: radi pre svake stranice. Pozive browsera na `/api/...` prosleđuje serveru, a neispravne adrese, npr. `/strip/100%`, šalje na „Nema te stranice“.
 - `src/lib/search-query.ts`: sređuje upit i pravi adrese strana (`?q=…&strana=2`) za `/pretraga` i `/admin`.
-- `src/lib/plural.ts`: slaganje broja i imenice (1 broj, 2 broja, 5 brojeva).
+- `messages/sr.json`: svi tekstovi sajta (pravila su ispod, u delu Tekst). `src/lib/plural.ts` je samo za tekstove admin dela koji se još nisu preselili.
 - `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije. Nalog napravljen u testu ima email sa prefiksom `TEST_EMAIL_PREFIX` i briše se na kraju. Testovi koji dodaju zapise u katalog su u `admin-*.spec.ts` i rade tek posle svih ostalih; samo njih pokreće `npm run test:e2e -- admin-lists.spec.ts --no-deps`.
 - Stranica ne sme da dobije `loading.tsx` ako može da vrati 404: tada Next pošalje 200 pre nego što sazna da stranice nema.
 
@@ -46,7 +46,7 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 - Podaci koje korisnik menja (police, ocene) ili traži unutar forme idu kroz React Query hookove u `src/hooks/queries/`.
 - Svaka forma ima svoj hook u `src/hooks/forms/`, napravljen od zajedničkog `use-form.ts` i zod šeme iz `@stripoteka/schemas`. Komponenta samo crta, a polja su `FormField`, `TextAreaField`, `SelectField` i `CheckboxField`. Forme u admin delu koriste `use-record-form.ts`, koji čuva zapis i otvara njegov spisak. Ime polja je ista putanja koju server šalje u grešci, npr. `series.publisher.name` ili `authors.2.name`. Forma za strip ima uslovna polja i redove, pa su njen početni sadržaj i prevod u oblik za server u `src/lib/edition-values.ts`.
 - Korica ima svoju formu na istoj stranici, `use-cover-form.ts`. Čuva se odvojeno, pa `EditEdition` zna da li je korica menjana i dok nije sačuvana, ne pušta čuvanje stripa.
-- Greška je kod; tekst za nju je u `src/lib/error-texts.ts`. Novi kod sa servera mora da dobije tekst, inače forma kaže „Nešto je puklo“.
+- Greška je kod; tekst za nju je u `sr.json`, pod `Errors`, a čita ga `useErrorTexts()`. Gde isti kod traži drugi tekst, on je pod `ErrorsFor`. Novi kod sa servera mora da dobije tekst, inače forma kaže „Nešto je puklo“.
 - Posle prijave i odjave stranica se učita ponovo (`window.location`), da ništa na njoj ne ostane od prethodnog korisnika.
 - Forma proverava unos dok korisnik kuca (najmanja i najveća dužina, dozvoljeni znakovi), a greška piše ispod polja. Polje koje nije dirano nema grešku, a za email greška čeka izlazak iz polja. Dugme za slanje ili nastavak je isključeno dok unos nije ispravan i dok se forma šalje.
 - Stanje ekrana koje deli više komponenti ide u Redux Toolkit slice, u `src/store/`. Podaci sa servera ne idu u Redux.
@@ -65,3 +65,11 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 ## Tekst
 
 Tekst na sajtu i adrese stranica su na srpskom, latinicom. Imena u kodu su na engleskom.
+
+Tekst koji neko vidi ili čuje ne piše se u komponenti, nego u `messages/sr.json` (ADR 0026). Javni deo i poruke o greškama su već tamo, a admin deo se seli po `../docs/specs/lokalizacija.md`.
+
+- U `async` komponenti: `const t = await getTranslations('Series')`, u ostalima: `const t = useTranslations('Series')`. Zatim `t('empty')`.
+- Ključ je na engleskom, grupisan po delu sajta. Tekst koji više delova koristi u istom značenju je u `Common`.
+- Rečenica je cela, a podatak u njoj ima ime: `"Nema stripa za „{search}“."`. Link usred rečenice je oznaka, `<link>…</link>`, i crta se sa `t.rich`.
+- Broj se piše `{count, number, ::group-off}`, jer bi `#` dao „1.000“. Oblici uz njega: `{count, plural, one {broj} few {broja} other {brojeva}}`.
+- Build javlja grešku za ključ koji ne postoji i za podatak koji fali.

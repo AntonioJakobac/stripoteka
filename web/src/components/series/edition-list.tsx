@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import type { KnownShelves } from '@/lib/known-shelves';
 import type { Series } from '@/services/http/series';
 import { OwnButton } from './own-button';
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function EditionList({ editions, known, path }: Props) {
+  const common = useTranslations('Common');
   const numbered = editions.filter(({ number }) => number !== null);
 
   return (
@@ -38,7 +40,9 @@ export function EditionList({ editions, known, path }: Props) {
               <span className="min-w-0 leading-tight">
                 <span className="font-extrabold">{title}</span>
                 {year !== null && (
-                  <span className="block text-[15px]">{year}.</span>
+                  <span className="block text-[15px]">
+                    {common('year', { year })}
+                  </span>
                 )}
               </span>
             </Link>
