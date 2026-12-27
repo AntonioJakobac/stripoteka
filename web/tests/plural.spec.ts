@@ -29,6 +29,19 @@ test('rule 8: the noun agrees with the number, which has no dot', () => {
   expect(
     [1, 2, 5, 1000].map((count) => translate('Common.comicCount', { count })),
   ).toEqual(['1 strip', '2 stripa', '5 stripova', '1000 stripova']);
+  expect(
+    [1, 2, 5, 11, 21, 22, 1000].map((count) =>
+      translate('Import.pageCount', { count }),
+    ),
+  ).toEqual([
+    '1 strana',
+    '2 strane',
+    '5 strana',
+    '11 strana',
+    '21 strana',
+    '22 strane',
+    '1000 strana',
+  ]);
 });
 
 test('rule 8: after „od“ the noun has another form', () => {

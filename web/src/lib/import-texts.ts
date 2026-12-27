@@ -1,14 +1,14 @@
+import type { useTranslations } from 'next-intl';
 import type { Schemas } from '@/services/http/api-base';
 import type { ImportRow } from '@/services/http/admin';
 
-/** A place in the file is a row in CSV, and an item in JSON. */
-export type PlaceWords = { one: string; label: string; inside: string };
+/** A place in the file is a row in CSV, and an item in JSON. Each has its own texts. */
+export type FilePlace = 'row' | 'item';
 
-const ROW: PlaceWords = { one: 'red', label: 'Red', inside: 'redu' };
-const ITEM: PlaceWords = { one: 'stavka', label: 'Stavka', inside: 'stavci' };
+export type ImportTexts = ReturnType<typeof useTranslations<'Import'>>;
 
-export const placeWordsFor = (fileName: string) =>
-  /\.json$/i.test(fileName) ? ITEM : ROW;
+export const placeIn = (fileName: string): FilePlace =>
+  /\.json$/i.test(fileName) ? 'item' : 'row';
 
 export const comicName = ({
   seriesName,
@@ -20,16 +20,19 @@ export const comicName = ({
 /** What happens with the story that the file names. */
 export function workText(
   { kind, title, row, edition }: Schemas['ImportWorkDto'],
-  words: PlaceWords,
+  place: FilePlace,
+  t: ImportTexts,
 ) {
   switch (kind) {
     case 'SAME_AS_EDITION':
-      return `Ista priča kao: ${edition ? comicName(edition) : title}`;
+      return t('sameStoryAsEdition', {
+        name: edition ? comicName(edition) : title,
+      });
     case 'SAME_AS_ROW':
-      return `Ista priča kao ${words.one} ${row}`;
+      return row !== null && t(`${place}.sameStory`, { row });
     case 'NEW':
-      return `Novo delo: ${title}`;
+      return t('newStory', { title });
     case 'KEPT':
-      return `Ostaje kod svog dela: ${title}. Vezu menja samo forma.`;
+      return t('keptStory', { title });
   }
 }

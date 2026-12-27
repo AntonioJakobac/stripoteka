@@ -1,13 +1,16 @@
+import { useTranslations } from 'next-intl';
 import type { ImportPreview } from '@/services/http/admin';
 
 type Item = { name: string; publisher?: string; similarTo: string | null };
 
 /** The names that the import would add, where a typing mistake is easy to notice. */
 export function ImportNews({ preview }: { preview: ImportPreview }) {
+  const t = useTranslations('Import');
+  const records = useTranslations('Records');
   const groups: { title: string; items: Item[] }[] = [
-    { title: 'Izdavači', items: preview.publishers },
+    { title: records('publisher.list'), items: preview.publishers },
     {
-      title: 'Serijali',
+      title: records('series.list'),
       items: preview.series.map((series) => ({
         name: series.name,
         publisher: series.publisherName,
@@ -18,7 +21,7 @@ export function ImportNews({ preview }: { preview: ImportPreview }) {
             .join(', '),
       })),
     },
-    { title: 'Autori', items: preview.authors },
+    { title: records('author.list'), items: preview.authors },
   ].filter(({ items }) => items.length > 0);
 
   if (groups.length === 0) {
@@ -30,9 +33,9 @@ export function ImportNews({ preview }: { preview: ImportPreview }) {
         id="import-news"
         className="mb-1.5 text-2xl leading-tight font-extrabold"
       >
-        Novo u katalogu
+        {t('news')}
       </h2>
-      <p className="mb-4">Proveri da nema greške u kucanju.</p>
+      <p className="mb-4">{t('newsText')}</p>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] items-start gap-5">
         {groups.map(({ title, items }) => (
           <div
@@ -51,7 +54,7 @@ export function ImportNews({ preview }: { preview: ImportPreview }) {
                   )}
                   {similarTo && (
                     <span className="mt-1 block w-fit rounded-control border border-field bg-sand px-3 text-[15px] font-extrabold">
-                      Liči na: {similarTo}
+                      {t('similarTo', { name: similarTo })}
                     </span>
                   )}
                 </li>

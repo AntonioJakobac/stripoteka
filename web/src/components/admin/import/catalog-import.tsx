@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useErrorTexts } from '@/hooks/use-error-texts';
 import { useImport } from '@/hooks/use-import';
 import { useReady } from '@/hooks/use-ready';
@@ -11,6 +12,7 @@ import { ImportPreview } from './import-preview';
 import { ImportProblems } from './import-problems';
 
 export function CatalogImport() {
+  const t = useTranslations('Import');
   const ready = useReady();
   const { textOf } = useErrorTexts();
   const { step, check, choose, confirm } = useImport();
@@ -34,7 +36,7 @@ export function CatalogImport() {
         {step.kind === 'checking' && (
           <span className="mt-6 flex items-center gap-3 rounded-row border border-line bg-white px-5 py-3 font-extrabold">
             <Spinner />
-            Proveravam fajl…
+            {t('checking')}
           </span>
         )}
       </output>

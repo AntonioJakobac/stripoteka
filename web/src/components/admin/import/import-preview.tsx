@@ -1,6 +1,6 @@
+import { useTranslations } from 'next-intl';
 import { buttonClass } from '@/components/button-class';
-import { comicName, placeWordsFor, workText } from '@/lib/import-texts';
-import { countOf, PAGE } from '@/lib/plural';
+import { comicName, placeIn, workText } from '@/lib/import-texts';
 import type {
   ImportPreview as Preview,
   ImportRow,
@@ -17,11 +17,6 @@ type Props = {
   onConfirm: () => void;
 };
 
-const detailsOf = ({ publisherName, year, pageCount, authors }: ImportRow) =>
-  [publisherName, year, pageCount !== null && countOf(pageCount, PAGE), authors]
-    .filter(Boolean)
-    .join(' · ');
-
 export function ImportPreview({
   fileName,
   preview,
@@ -29,8 +24,24 @@ export function ImportPreview({
   onConfirm,
 }: Props) {
   const { added, changed, unchanged, rows } = preview;
-  const words = placeWordsFor(fileName);
-  const list = { label: words.label, nameOf: comicName };
+  const t = useTranslations('Import');
+  const work = useTranslations('WorkChoice');
+  const place = placeIn(fileName);
+  const list = { place, nameOf: comicName };
+  const file = t.rich('file', {
+    name: fileName,
+    b: (text) => <b>{text}</b>,
+  });
+
+  const detailsOf = ({ publisherName, year, pageCount, authors }: ImportRow) =>
+    [
+      publisherName,
+      year,
+      pageCount !== null && t('pageCount', { count: pageCount }),
+      authors,
+    ]
+      .filter(Boolean)
+      .join(' · ');
 
   return (
     <>
@@ -45,15 +56,13 @@ export function ImportPreview({
             tabIndex={-1}
             className="text-2xl leading-tight font-extrabold outline-none"
           >
-            Pregled pre uvoza
+            {t('preview')}
           </h2>
-          <p className="mt-1 mb-4">
-            Fajl: <b>{fileName}</b>
-          </p>
+          <p className="mt-1 mb-4">{file}</p>
           <dl className="mb-5 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-            <Count label="Novi stripovi" count={added} />
-            <Count label="Izmenjeni" count={changed} />
-            <Count label="Bez izmena" count={unchanged} />
+            <Count label={t('addedCount')} count={added} />
+            <Count label={t('changedCount')} count={changed} />
+            <Count label={t('unchangedCount')} count={unchanged} />
           </dl>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <button
@@ -62,14 +71,12 @@ export function ImportPreview({
               disabled={importing}
               className={`${buttonClass} min-h-14 px-8 text-lg`}
             >
-              Uvezi
+              {t('confirm')}
             </button>
             <output
               className={`flex-[1_1_260px] ${importing ? 'font-extrabold' : ''}`}
             >
-              {importing
-                ? 'Uvozim stripove…'
-                : 'Ništa se ne upisuje dok ne klikneš „Uvezi“.'}
+              {importing ? t('importing') : t('confirmHint')}
             </output>
           </div>
         </section>
@@ -84,24 +91,22 @@ export function ImportPreview({
             tabIndex={-1}
             className="mb-1 text-2xl leading-tight font-extrabold outline-none"
           >
-            Sve iz ovog fajla je već u katalogu.
+            {t('nothing')}
           </h2>
-          <p>
-            Fajl: <b>{fileName}</b>
-          </p>
+          <p>{file}</p>
         </section>
       )}
       <ImportNews preview={preview} />
       <ImportRows
         {...list}
-        title="Delo"
+        title={work('title')}
         rows={rows.filter(({ work }) => work)}
         all
-        contentOf={({ work }) => work && <p>{workText(work, words)}</p>}
+        contentOf={(row) => row.work && <p>{workText(row.work, place, t)}</p>}
       />
       <ImportRows
         {...list}
-        title="Izmenjeni stripovi"
+        title={t('changed')}
         rows={rows.filter(({ kind }) => kind === 'CHANGED')}
         contentOf={({ publisherName, changes }) => (
           <>
@@ -112,7 +117,7 @@ export function ImportPreview({
       />
       <ImportRows
         {...list}
-        title="Novi stripovi"
+        title={t('added')}
         rows={rows.filter(({ kind }) => kind === 'NEW')}
         contentOf={(row) => <p className="text-[15px]">{detailsOf(row)}</p>}
       />

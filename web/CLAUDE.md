@@ -34,7 +34,7 @@ Posle izmene pokreni lint i testove za deo koji menjaš, npr. `npm run test:e2e 
 - `src/lib/sign-in-path.ts`: link na prijavu i provera kuda se posle nje vraća. Adresu iz `?nazad=` uvek propusti kroz `safeBackPath`.
 - `src/proxy.ts`: radi pre svake stranice. Pozive browsera na `/api/...` prosleđuje serveru, a neispravne adrese, npr. `/strip/100%`, šalje na „Nema te stranice“.
 - `src/lib/search-query.ts`: sređuje upit i pravi adrese strana (`?q=…&strana=2`) za `/pretraga` i `/admin`.
-- `messages/sr.json`: svi tekstovi sajta (pravila su ispod, u delu Tekst). `src/lib/plural.ts` je samo za tekstove uvoza, koji se još nisu preselili.
+- `messages/sr.json`: svi tekstovi sajta (pravila su ispod, u delu Tekst).
 - `tests/`: Playwright testovi. Ime testa počinje brojem pravila iz specifikacije. Nalog napravljen u testu ima email sa prefiksom `TEST_EMAIL_PREFIX` i briše se na kraju. Testovi koji dodaju zapise u katalog su u `admin-*.spec.ts` i rade tek posle svih ostalih; samo njih pokreće `npm run test:e2e -- admin-lists.spec.ts --no-deps`.
 - Stranica ne sme da dobije `loading.tsx` ako može da vrati 404: tada Next pošalje 200 pre nego što sazna da stranice nema.
 
@@ -66,7 +66,7 @@ Razlozi su u `../docs/adr/0016-gde-sajt-drzi-podatke.md`. Folderi i paketi se do
 
 Tekst na sajtu i adrese stranica su na srpskom, latinicom. Imena u kodu su na engleskom.
 
-Tekst koji neko vidi ili čuje ne piše se u komponenti, nego u `messages/sr.json` (ADR 0026). Još se nisu preselili samo tekstovi uvoza (`../docs/specs/lokalizacija.md`).
+Tekst koji neko vidi ili čuje ne piše se u komponenti, nego u `messages/sr.json` (ADR 0026). Lint (`react/jsx-no-literals`) javlja grešku za tekst između oznaka i u atributima `placeholder`, `label`, `aria-label`, `alt` i `title`. Tekst u konstantama i u `src/lib/` lint ne vidi, pa na njega pazi sam. Šta sme da ostane u kodu piše u pravilu 2 u `../docs/specs/lokalizacija.md`, a dozvoljeni znakovi su u `.oxlintrc.json`.
 
 - U `async` komponenti: `const t = await getTranslations('Series')`, u ostalima: `const t = useTranslations('Series')`. Zatim `t('empty')`.
 - Ključ je na engleskom, grupisan po delu sajta. Tekst koji više delova koristi u istom značenju je u `Common`.

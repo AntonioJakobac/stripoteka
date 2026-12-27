@@ -1,8 +1,13 @@
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { CATALOG_STATUS_CODES, formErrorsFrom } from '@/lib/form-errors';
-import { type ImportProblem, importProblemsFrom } from '@/lib/import-problems';
-import { placeWordsFor } from '@/lib/import-texts';
+import {
+  type ImportProblem,
+  importProblemsFrom,
+  importProblemText,
+} from '@/lib/import-problems';
+import { placeIn } from '@/lib/import-texts';
 import type { ImportPreview, ImportResult } from '@/services/http/admin';
 import { usePreviewImport, useSaveImport } from './queries/use-catalog';
 import { useErrorTexts } from './use-error-texts';
@@ -34,12 +39,20 @@ export function useImport() {
   const { mutateAsync: save } = useSaveImport();
   const router = useRouter();
   const { isKnown, textOf } = useErrorTexts();
+  const t = useTranslations('Import');
+  const problemTexts = useTranslations('ImportProblems');
   const [isSent, setIsSent] = useState(false);
 
   const codeOf = (error: unknown) =>
     formErrorsFrom(error, isKnown, () => false, CATALOG_STATUS_CODES)[0].code;
   const problemsIn = (error: unknown, { name }: File) =>
-    importProblemsFrom(error, placeWordsFor(name), textOf);
+    importProblemsFrom(error, (item) =>
+      importProblemText(item, placeIn(name), {
+        t,
+        problems: problemTexts,
+        textOf,
+      }),
+    );
 
   // Otherwise the back button shows the list without the new comics. Done on leaving,
   // since a failed refresh would replace the result of the import with an error page.

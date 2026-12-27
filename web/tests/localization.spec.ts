@@ -85,6 +85,10 @@ test('rule 16: no admin page shows a key instead of a text', async ({
     );
     await expectNoKeys(page);
   }
+
+  await page.goto('/admin/uvoz');
+  await page.getByText('Kako izgleda fajl').click();
+  await expectNoKeys(page);
 });
 
 const HARD_SEARCH = `zz{search} <b>'q'</b> {`;
