@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { profilePath } from '@/lib/profile-path';
 import { getVisitor } from '@/lib/visitor';
 import { SignInLink } from './account/sign-in-link';
@@ -11,6 +12,8 @@ const menuLinkClass =
 
 export async function SiteHeader({ withSearch = true }) {
   const visitor = await getVisitor();
+  const t = await getTranslations('Header');
+  const common = await getTranslations('Common');
 
   return (
     <header className="bg-petrol-dark py-3 text-white">
@@ -23,9 +26,9 @@ export async function SiteHeader({ withSearch = true }) {
         </Link>
         {withSearch && <HeaderSearch />}
         <div className="flex max-w-full min-w-0 flex-wrap items-center justify-end gap-x-3.5 gap-y-2">
-          <nav aria-label="Glavni meni" className="flex flex-wrap">
+          <nav aria-label={t('menu')} className="flex flex-wrap">
             <Link href="/" className={menuLinkClass}>
-              Serijali
+              {common('series')}
             </Link>
             {/* Otherwise every page would ask the API for the whole profile. */}
             {typeof visitor === 'object' && (
@@ -34,12 +37,12 @@ export async function SiteHeader({ withSearch = true }) {
                 prefetch={false}
                 className={menuLinkClass}
               >
-                Moje police
+                {t('myShelves')}
               </Link>
             )}
             {typeof visitor === 'object' && visitor.isEditor && (
               <Link href="/admin" className={menuLinkClass}>
-                Urednički panel
+                {t('admin')}
               </Link>
             )}
           </nav>

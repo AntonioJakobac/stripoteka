@@ -3,7 +3,7 @@ import { describedBy, fieldClass, FieldFrame } from '@/components/field-frame';
 import type { EditionFormState } from '@/hooks/forms/use-edition-form';
 import { useWorks } from '@/hooks/queries/use-catalog';
 import { useDebounced } from '@/hooks/use-debounced';
-import { actionTexts, errorTexts } from '@/lib/error-texts';
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { CATALOG_STATUS_CODES, formErrorsFrom } from '@/lib/form-errors';
 import type { AdminWork } from '@/services/http/admin';
 
@@ -29,6 +29,7 @@ const editionsOf = ({ editions }: AdminWork) =>
 
 export function WorkSearch({ form, chosen, onChoose }: Props) {
   const { field, values } = form;
+  const { isKnown, textOf } = useErrorTexts();
   const { name, error, readOnly, onValueChange } = field('work.id');
   const [search, setSearch] = useState('');
   const { data: found, error: failure } = useWorks(useDebounced(search.trim()));
@@ -37,7 +38,7 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
     ...(chosen && !found?.some(({ id }) => id === chosen.id) ? [chosen] : []),
     ...(found ?? []),
   ];
-  const notChosen = search !== '' && !values[name] && errorTexts.WORK_REQUIRED;
+  const notChosen = search !== '' && !values[name] && textOf('WORK_REQUIRED');
 
   return (
     <>
@@ -91,10 +92,15 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
         {(failure || error || notChosen) && (
           <p className="text-[15px] font-bold text-red">
             {failure
-              ? actionTexts[
-                  formErrorsFrom(failure, () => false, CATALOG_STATUS_CODES)[0]
-                    .code
-                ]
+              ? textOf(
+                  formErrorsFrom(
+                    failure,
+                    isKnown,
+                    () => false,
+                    CATALOG_STATUS_CODES,
+                  )[0].code,
+                  'action',
+                )
               : (error ?? notChosen)}
           </p>
         )}

@@ -1,5 +1,5 @@
+import type { useErrorTexts } from '@/hooks/use-error-texts';
 import { ApiError, type Schemas } from '@/services/http/api-base';
-import { authorTexts, errorTexts } from './error-texts';
 import type { PlaceWords } from './import-texts';
 
 export type ImportProblem = {
@@ -11,9 +11,14 @@ export type ImportProblem = {
   isWholeFile: boolean;
 };
 
+type TextOf = ReturnType<typeof useErrorTexts>['textOf'];
 type ImportError = Schemas['ImportErrorDto'];
 
-function textOf({ code, field, row, other }: ImportError, words: PlaceWords) {
+function problemText(
+  { code, field, row, other }: ImportError,
+  words: PlaceWords,
+  textOf: TextOf,
+) {
   switch (code) {
     case 'COLUMN_MISSING':
       return `Fali kolona „${field}“.`;
@@ -27,10 +32,8 @@ function textOf({ code, field, row, other }: ImportError, words: PlaceWords) {
       return other && `Ovaj strip je već u ${words.inside} ${other.row}.`;
     case 'NUMBER_MISMATCH':
       return other && mismatchText(other, words);
-    default: {
-      const texts = field === 'autori' ? authorTexts : errorTexts;
-      return Object.hasOwn(texts, code) ? texts[code] : undefined;
-    }
+    default:
+      return textOf(code, field === 'autori' ? 'author' : undefined);
   }
 }
 
@@ -47,6 +50,7 @@ function mismatchText(
 export function importProblemsFrom(
   error: unknown,
   words: PlaceWords,
+  textOf: TextOf,
 ): ImportProblem[] | undefined {
   if (
     !(error instanceof ApiError) ||
@@ -56,7 +60,7 @@ export function importProblemsFrom(
     return undefined;
   }
   const problems = (error.errors as (ImportError | null)[]).flatMap((item) => {
-    const text = item && textOf(item, words);
+    const text = item && problemText(item, words, textOf);
     return text
       ? {
           row: item.row,

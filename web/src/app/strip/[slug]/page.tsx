@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { EditionHeader } from '@/components/edition/edition-header';
 import { OtherEditions } from '@/components/edition/other-editions';
 import { shelvesOfEdition } from '@/lib/known-shelves';
@@ -16,10 +17,12 @@ export async function generateMetadata({
     (await params).slug,
   );
   const issue = number === null ? series.name : `${series.name} ${number}`;
+  const t = await getTranslations('Edition');
   return {
     title: `${title}, ${issue}`,
     description:
-      description ?? `${title}, ${issue}. Izdavač: ${publisher.name}.`,
+      description ??
+      t('description', { title, issue, publisher: publisher.name }),
   };
 }
 

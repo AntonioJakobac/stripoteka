@@ -1,11 +1,15 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { headerButtonClass } from '@/components/button-class';
 import { useSignOut } from '@/hooks/queries/use-account';
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { useReady } from '@/hooks/use-ready';
-import { BROKEN, errorTexts } from '@/lib/error-texts';
+import { BROKEN } from '@/lib/form-errors';
 
 export function SignOutButton() {
+  const t = useTranslations('Header');
+  const { textOf } = useErrorTexts();
   const ready = useReady();
   const { mutate: signOut, isIdle, isError } = useSignOut();
 
@@ -17,13 +21,13 @@ export function SignOutButton() {
         disabled={!ready || !(isIdle || isError)}
         className={headerButtonClass}
       >
-        Odjavi se
+        {t('signOut')}
       </button>
       <div
         role="alert"
         className="basis-full text-right font-bold empty:hidden"
       >
-        {isError && errorTexts[BROKEN]}
+        {isError && textOf(BROKEN)}
       </div>
     </>
   );

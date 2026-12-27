@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Cover } from '@/components/cover';
 import { TitleWithEdit } from '@/components/title-with-edit';
 import type { KnownShelves } from '@/lib/known-shelves';
@@ -17,6 +18,9 @@ type Props = {
 export function EditionHeader({ edition, known }: Props) {
   const { id, slug, title, number, description, series, cover } = edition;
 
+  const t = useTranslations('Edition');
+  const common = useTranslations('Common');
+  const editLabel = useTranslations('EditLink');
   const path = `/strip/${slug}`;
 
   return (
@@ -27,7 +31,7 @@ export function EditionHeader({ edition, known }: Props) {
           <Cover
             cover={cover}
             title={title}
-            alt={`Korica stripa ${title}`}
+            alt={t('coverAlt', { title })}
             sizes="(min-width: 768px) 360px, 208px"
             frameClass="col-start-1 row-start-1 shadow-cover"
             withSource
@@ -43,9 +47,14 @@ export function EditionHeader({ edition, known }: Props) {
       </div>
       <div className="min-w-0 flex-[1.4_1_min(100%,480px)] px-[max(16px,4%)] py-6 md:py-12">
         <Link href={`/serijal/${series.slug}`} className="font-extrabold">
-          {number === null ? series.name : `${series.name}, broj ${number}`}
+          {number === null
+            ? series.name
+            : common('issue', { series: series.name, number })}
         </Link>
-        <TitleWithEdit path={`/admin/stripovi/${id}`} label="Izmeni strip">
+        <TitleWithEdit
+          path={`/admin/stripovi/${id}`}
+          label={editLabel('edition')}
+        >
           <h1 className="mt-2 mb-3 font-extrabold text-[clamp(28px,4.2vw,52px)] leading-[1.08] text-balance">
             {title}
           </h1>

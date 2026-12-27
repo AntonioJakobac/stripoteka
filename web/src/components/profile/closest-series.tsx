@@ -1,12 +1,15 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Container } from '@/components/container';
 import type { Profile } from '@/services/http/profiles';
 
 export function ClosestSeries({ closest }: Pick<Profile, 'closest'>) {
+  const t = useTranslations('Profile');
+
   return (
     <Container className="pt-10 pb-12">
       <h2 className="mb-5 font-extrabold text-[clamp(24px,2.6vw,32px)] leading-tight">
-        Najbliže celoj slici
+        {t('closest')}
       </h2>
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-12 gap-y-7">
         {closest.map(({ id, slug, name, owned, total }) => (
@@ -16,7 +19,7 @@ export function ClosestSeries({ closest }: Pick<Profile, 'closest'>) {
                 {name}
               </Link>{' '}
               <span className="flex-none">
-                {owned} od {total}
+                {t('progress', { owned, total })}
               </span>
             </div>
             <div

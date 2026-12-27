@@ -5,6 +5,7 @@ import { type ImportProblem, importProblemsFrom } from '@/lib/import-problems';
 import { placeWordsFor } from '@/lib/import-texts';
 import type { ImportPreview, ImportResult } from '@/services/http/admin';
 import { usePreviewImport, useSaveImport } from './queries/use-catalog';
+import { useErrorTexts } from './use-error-texts';
 
 const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -26,16 +27,19 @@ function problemOf({ name, size }: File) {
   return size > MAX_BYTES ? 'FILE_TOO_BIG' : undefined;
 }
 
-const codeOf = (error: unknown) =>
-  formErrorsFrom(error, () => false, CATALOG_STATUS_CODES)[0].code;
-
 /** Where an editor is with a file: choosing it, checking it, or importing it. */
 export function useImport() {
   const [step, setStep] = useState<ImportStep>({ kind: 'empty' });
   const { mutateAsync: preview } = usePreviewImport();
   const { mutateAsync: save } = useSaveImport();
   const router = useRouter();
+  const { isKnown, textOf } = useErrorTexts();
   const [isSent, setIsSent] = useState(false);
+
+  const codeOf = (error: unknown) =>
+    formErrorsFrom(error, isKnown, () => false, CATALOG_STATUS_CODES)[0].code;
+  const problemsIn = (error: unknown, { name }: File) =>
+    importProblemsFrom(error, placeWordsFor(name), textOf);
 
   // Otherwise the back button shows the list without the new comics. Done on leaving,
   // since a failed refresh would replace the result of the import with an error page.
@@ -49,7 +53,7 @@ export function useImport() {
     try {
       setStep({ kind: 'checked', file, preview: await preview(file) });
     } catch (error) {
-      const problems = importProblemsFrom(error, placeWordsFor(file.name));
+      const problems = problemsIn(error, file);
       setStep(
         problems
           ? { kind: 'refused', file, problems }
@@ -83,7 +87,7 @@ export function useImport() {
       const { fingerprint } = shown;
       setStep({ kind: 'done', result: await save({ file, fingerprint }) });
     } catch (error) {
-      const problems = importProblemsFrom(error, placeWordsFor(file.name));
+      const problems = problemsIn(error, file);
       const code = codeOf(error);
       if (problems) {
         setStep({ kind: 'refused', file, problems });

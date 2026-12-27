@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { getVisitor } from '@/lib/visitor';
 import { whiteButtonClass } from './button-class';
@@ -11,12 +12,13 @@ export async function TitleWithEdit({ path, label, children }: Props) {
   if (typeof visitor !== 'object' || !visitor.isEditor) {
     return children;
   }
+  const t = await getTranslations('EditLink');
 
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
       <div className="min-w-0 md:max-w-[calc(100%-7.5rem)]">{children}</div>
       <Link href={path} aria-label={label} className={whiteButtonClass}>
-        Izmeni
+        {t('text')}
       </Link>
     </div>
   );

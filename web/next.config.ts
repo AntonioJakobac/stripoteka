@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
   // Without these two, `next dev` writes its own AGENTS.md into the project.
@@ -20,4 +21,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withNextIntl = createNextIntlPlugin({
+  // Writes messages/sr.d.json.ts, so the build knows which values each sentence needs.
+  experimental: { createMessagesDeclaration: './messages/sr.json' },
+});
+
+export default withNextIntl(nextConfig);

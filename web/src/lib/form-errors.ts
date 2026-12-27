@@ -1,5 +1,6 @@
 import { ApiError } from '@/services/http/api-base';
-import { BROKEN, errorTexts } from './error-texts';
+
+export const BROKEN = 'BROKEN';
 
 export type FormError = { field?: string; code: string; slug?: string };
 
@@ -15,6 +16,7 @@ export const CATALOG_STATUS_CODES: StatusCodes = {
 /** The errors to show after a failed request. Anything unclear is one BROKEN error. */
 export function formErrorsFrom(
   error: unknown,
+  isKnown: (code: unknown) => boolean,
   hasField: (name: string) => boolean,
   statusCodes: StatusCodes = {},
 ): FormError[] {
@@ -25,9 +27,7 @@ export function formErrorsFrom(
     errors.length > 0 &&
     errors.every(
       (item: Partial<FormError> | null) =>
-        typeof item?.code === 'string' &&
-        Object.hasOwn(errorTexts, item.code) &&
-        (!item.field || hasField(item.field)),
+        isKnown(item?.code) && (!item?.field || hasField(item.field)),
     );
   return understood
     ? (errors as FormError[])

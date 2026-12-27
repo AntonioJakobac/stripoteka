@@ -1,8 +1,8 @@
 'use client';
 
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { useImport } from '@/hooks/use-import';
 import { useReady } from '@/hooks/use-ready';
-import { actionTexts } from '@/lib/error-texts';
 import { FileHelp } from './file-help';
 import { FilePicker } from './file-picker';
 import { ImportDone } from './import-done';
@@ -12,6 +12,7 @@ import { ImportProblems } from './import-problems';
 
 export function CatalogImport() {
   const ready = useReady();
+  const { textOf } = useErrorTexts();
   const { step, check, choose, confirm } = useImport();
   const isBusy = step.kind === 'checking' || step.kind === 'importing';
 
@@ -21,9 +22,7 @@ export function CatalogImport() {
         <FilePicker
           fileName={'file' in step ? step.file.name : undefined}
           error={
-            step.kind === 'empty' && step.code
-              ? actionTexts[step.code]
-              : undefined
+            step.kind === 'empty' ? textOf(step.code, 'action') : undefined
           }
           locked={!ready || isBusy}
           onChoose={(file) => void choose(file)}
@@ -45,12 +44,12 @@ export function CatalogImport() {
       )}
       {step.kind === 'failed' && (
         <ImportFailure
-          text={actionTexts[step.code]}
+          text={textOf(step.code, 'action')}
           onRetry={() => void check(step.file)}
         />
       )}
       {step.kind === 'checked' && step.code && (
-        <ImportFailure text={actionTexts[step.code]} />
+        <ImportFailure text={textOf(step.code, 'action')} />
       )}
       {(step.kind === 'checked' || step.kind === 'importing') && (
         <ImportPreview

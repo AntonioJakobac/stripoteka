@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 import { whiteButtonClass } from '@/components/button-class';
@@ -5,7 +6,7 @@ import { FormField } from '@/components/form-field';
 import { PlusIcon } from '@/components/plus-icon';
 import { SelectField } from '@/components/select-field';
 import type { EditionFormState } from '@/hooks/forms/use-edition-form';
-import { errorTexts } from '@/lib/error-texts';
+import { useErrorTexts } from '@/hooks/use-error-texts';
 import { ROLES } from '@/lib/roles';
 
 type Props = { form: EditionFormState; suggestions: string[] };
@@ -16,6 +17,8 @@ const roleOf = (index: number) => `authors.${index}.role`;
 
 export function AuthorRows({ form, suggestions }: Props) {
   const { field, values, removeRow, sending } = form;
+  const { textOf } = useErrorTexts();
+  const roleName = useTranslations('Roles');
   // Each row keeps its key when the rows before it are gone, and with it the text in its inputs.
   const [keys, setKeys] = useState(() => {
     const given = Object.keys(values).filter((name) =>
@@ -70,11 +73,11 @@ export function AuthorRows({ form, suggestions }: Props) {
               </div>
               <SelectField
                 {...role}
-                error={role.error ?? (missingRole && errorTexts.ROLE_INVALID)}
+                error={role.error ?? (missingRole && textOf('ROLE_INVALID'))}
                 label={`Uloga autora ${index + 1}`}
                 labelHidden
                 placeholder="Uloga"
-                options={ROLES.map(([id, name]) => ({ id, name }))}
+                options={ROLES.map((id) => ({ id, name: roleName(id) }))}
               />
               <button
                 type="button"

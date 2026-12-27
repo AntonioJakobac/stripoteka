@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Cover } from '@/components/cover';
 import type { FoundEdition } from '@/services/http/search';
 
@@ -24,6 +25,7 @@ function FoundEditionCard({
   publisher,
   authors,
 }: FoundEdition) {
+  const common = useTranslations('Common');
   // One person can have two roles.
   const names = [...new Set(authors.map(({ name }) => name))];
 
@@ -37,13 +39,17 @@ function FoundEditionCard({
       </div>
       <div className="min-w-0 flex-1 leading-snug">
         <span className="block text-[15px] font-extrabold text-petrol">
-          {number === null ? series.name : `${series.name}, broj ${number}`}
+          {number === null
+            ? series.name
+            : common('issue', { series: series.name, number })}
         </span>
         <span className="mt-0.5 mb-1.5 block text-xl leading-tight font-extrabold">
           {title}
         </span>
         <span className="block font-bold">
-          {year === null ? publisher.name : `${publisher.name}, ${year}.`}
+          {year === null
+            ? publisher.name
+            : common('publisherAndYear', { publisher: publisher.name, year })}
         </span>
         {names.length > 0 && (
           <span className="block text-[15px]">{names.join(', ')}</span>

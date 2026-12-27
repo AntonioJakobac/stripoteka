@@ -1,21 +1,23 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { buttonClass } from '@/components/button-class';
 import { MessagePage } from '@/components/message-page';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('NotFound');
   // Next leaves out the title template here, because the layout has a slot.
-  title: { absolute: 'Nema te stranice | Stripoteka' },
-};
+  return { title: { absolute: `${t('title')} | Stripoteka` } };
+}
 
 export default function NotFound() {
+  const t = useTranslations('NotFound');
+
   return (
-    <MessagePage
-      title="Nema te stranice"
-      text="Adresa je možda pogrešno ukucana ili je stranica uklonjena."
-    >
+    <MessagePage title={t('title')} text={t('text')}>
       <Link href="/" className={buttonClass}>
-        Idi na početnu
+        {t('home')}
       </Link>
     </MessagePage>
   );

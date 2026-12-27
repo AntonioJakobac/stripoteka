@@ -2,7 +2,7 @@ import { whiteButtonClass } from '@/components/button-class';
 import { focusOnShow } from './focus-on-show';
 
 type Props = {
-  text: string;
+  text?: string;
   /** Checks the same file again. Missing while its preview still holds. */
   onRetry?: () => void;
 };
