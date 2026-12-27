@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { RecordPage } from '@/components/admin/record-page';
 import { SeriesForm } from '@/components/admin/series-form';
 import { SERIES_RECORDS } from '@/lib/admin-records';
+import { adminTitle } from '@/lib/admin-title';
 import { recordForEditor } from '@/lib/require-editor';
 import { adminPublishersApi, adminSeriesApi } from '@/services/http/admin';
 
@@ -18,7 +19,7 @@ export async function generateMetadata({
 }: PageProps<'/admin/serijali/[id]'>): Promise<Metadata> {
   // Asked for here too, so a record that does not exist gets the title of the 404 page.
   await getSeries((await params).id);
-  return { title: 'Izmena serijala, urednički panel' };
+  return adminTitle(SERIES_RECORDS, 'edit');
 }
 
 export default async function EditSeriesPage({

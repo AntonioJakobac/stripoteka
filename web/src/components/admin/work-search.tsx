@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { describedBy, fieldClass, FieldFrame } from '@/components/field-frame';
 import type { EditionFormState } from '@/hooks/forms/use-edition-form';
@@ -13,21 +14,9 @@ type Props = {
   onChoose: (work: AdminWork) => void;
 };
 
-const TEXTS = { name: 'work-search', label: 'Traži delo' };
-
-const titleOf = ({ title, year }: AdminWork) =>
-  year === null ? title : `${title}, ${year}.`;
-
-const editionsOf = ({ editions }: AdminWork) =>
-  editions
-    .map(({ seriesName, number, title }) =>
-      number === null
-        ? `${seriesName}, ${title}`
-        : `${seriesName}, broj ${number}`,
-    )
-    .join('; ');
-
 export function WorkSearch({ form, chosen, onChoose }: Props) {
+  const t = useTranslations('WorkChoice');
+  const common = useTranslations('Common');
   const { field, values } = form;
   const { isKnown, textOf } = useErrorTexts();
   const { name, error, readOnly, onValueChange } = field('work.id');
@@ -39,15 +28,28 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
     ...(found ?? []),
   ];
   const notChosen = search !== '' && !values[name] && textOf('WORK_REQUIRED');
+  const texts = { name: 'work-search', label: t('search') };
+
+  const titleOf = ({ title, year }: AdminWork) =>
+    year === null ? title : t('titleAndYear', { title, year });
+
+  const editionsOf = ({ editions }: AdminWork) =>
+    editions
+      .map(({ seriesName, number, title }) =>
+        number === null
+          ? `${seriesName}, ${title}`
+          : common('issue', { series: seriesName, number }),
+      )
+      .join('; ');
 
   return (
     <>
-      <FieldFrame {...TEXTS}>
+      <FieldFrame {...texts}>
         <input
-          {...describedBy(TEXTS)}
+          {...describedBy(texts)}
           type="search"
           autoComplete="off"
-          placeholder="Naslov dela, izdanja ili serijal"
+          placeholder={t('searchPlaceholder')}
           readOnly={readOnly}
           onChange={(event) => setSearch(event.target.value)}
           onKeyDown={(event) => {
@@ -60,7 +62,7 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
         />
       </FieldFrame>
       <fieldset className="flex min-w-0 flex-col gap-2.5">
-        <legend className="sr-only">Pronađena dela</legend>
+        <legend className="sr-only">{t('found')}</legend>
         {works.map((work) => (
           <label
             key={work.id}
@@ -86,9 +88,7 @@ export function WorkSearch({ form, chosen, onChoose }: Props) {
         ))}
       </fieldset>
       <div aria-live="polite" className="ml-[22px] empty:hidden">
-        {found?.length === 0 && (
-          <p>Nema takvog dela. Ako ga još nismo uneli, izaberi „Novo delo“.</p>
-        )}
+        {found?.length === 0 && <p>{t('nothing')}</p>}
         {(failure || error || notChosen) && (
           <p className="text-[15px] font-bold text-red">
             {failure

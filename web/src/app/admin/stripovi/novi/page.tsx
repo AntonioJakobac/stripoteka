@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
 import { NewEdition } from '@/components/admin/new-edition';
 import { RecordPage } from '@/components/admin/record-page';
 import { EDITION_RECORDS } from '@/lib/admin-records';
+import { adminTitle } from '@/lib/admin-title';
 import { getEditionChoices } from '@/lib/edition-choices';
 import { requireEditor } from '@/lib/require-editor';
 
-export const metadata: Metadata = { title: 'Novi strip, urednički panel' };
+export const generateMetadata = () => adminTitle(EDITION_RECORDS, 'newOne');
 
 export default async function NewEditionPage() {
   const cookie = await requireEditor(`${EDITION_RECORDS.path}/novi`);

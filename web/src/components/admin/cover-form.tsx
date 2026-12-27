@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { whiteButtonClass } from '@/components/button-class';
 import { CheckboxField } from '@/components/checkbox-field';
@@ -37,6 +38,7 @@ export function CoverForm({
   onSaved,
   onCancel,
 }: Props) {
+  const t = useTranslations('CoverForm');
   const ready = useReady();
   const form = useCoverForm({ editionId: id, cover, onSaved });
   const { image, isChanged, sending } = form;
@@ -67,7 +69,7 @@ export function CoverForm({
           <CoverImage
             src={src}
             title={title}
-            alt={chosen ? 'Izabrana slika' : 'Sačuvana korica'}
+            alt={chosen ? t('chosenAlt') : t('savedAlt')}
             className="h-auto"
           />
         )}
@@ -75,28 +77,26 @@ export function CoverForm({
       <div className="flex min-w-0 flex-col gap-4">
         {image && <b className="min-w-0 wrap-anywhere">{image.file.name}</b>}
         {!image && cover && !cover.allowed && (
-          <p className="font-bold">
-            Posetioci ne vide ovu koricu, jer nema dozvole.
-          </p>
+          <p className="font-bold">{t('hidden')}</p>
         )}
         <FormField
           {...form.sourceField}
           readOnly={isBusy}
-          label="Izvor"
+          label={t('source')}
           required
           autoComplete="off"
-          hint="Izdavač, ili ko je dao sliku. Piše ispod korice."
+          hint={t('sourceHint')}
         />
         <CheckboxField
           key={form.permissionField.name}
           {...form.permissionField}
           readOnly={isBusy}
-          label="Izdavač je dao dozvolu da koristimo sliku"
+          label={t('allowed')}
         />
         <FormAlert>{form.error}</FormAlert>
         <div className="flex flex-wrap items-center gap-4">
           <SubmitButton canSend={form.canSend && !isBusy}>
-            Sačuvaj koricu
+            {t('save')}
           </SubmitButton>
           {isChanged && (
             <button
@@ -105,21 +105,21 @@ export function CoverForm({
               disabled={isBusy}
               className={whiteButtonClass}
             >
-              Poništi izmene
+              {t('undo')}
             </button>
           )}
           <output className="font-bold">
-            {sending && image && 'Šaljem sliku…'}
+            {sending && image && t('sending')}
           </output>
         </div>
         {cover && !image && (
           <ConfirmedRemoval
             api={adminCoversApi}
             id={id}
-            label="Ukloni koricu"
-            question="Ukloniti koricu?"
-            yes="Da, ukloni"
-            no="Ne uklanjaj"
+            label={t('remove')}
+            question={t('removeQuestion')}
+            yes={t('removeYes')}
+            no={t('removeNo')}
             locked={locked || sending}
             onRemoving={setRemoving}
             onRemoved={() => onSaved(null)}

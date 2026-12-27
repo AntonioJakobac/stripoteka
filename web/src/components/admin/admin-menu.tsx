@@ -2,33 +2,44 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { Container } from '@/components/container';
+import {
+  AUTHOR_RECORDS,
+  EDITION_RECORDS,
+  PUBLISHER_RECORDS,
+  SERIES_RECORDS,
+} from '@/lib/admin-records';
 
 const LINKS = [
-  { href: '/admin', name: 'Stripovi' },
-  { href: '/admin/serijali', name: 'Serijali' },
-  { href: '/admin/izdavaci', name: 'Izdavači' },
-  { href: '/admin/autori', name: 'Autori' },
+  EDITION_RECORDS,
+  SERIES_RECORDS,
+  PUBLISHER_RECORDS,
+  AUTHOR_RECORDS,
 ];
 
 export function AdminMenu() {
+  const t = useTranslations('Admin');
+  const header = useTranslations('Header');
+  const records = useTranslations('Records');
   const pathname = usePathname();
   const current =
-    LINKS.slice(1).find(({ href }) => pathname.startsWith(href)) ?? LINKS[0];
+    LINKS.slice(1).find(({ listPath }) => pathname.startsWith(listPath)) ??
+    LINKS[0];
 
   return (
     <div className="border-b border-line bg-sand py-3">
       <Container className="flex flex-wrap items-center justify-between gap-x-7 gap-y-2">
-        <span className="text-xl font-extrabold">Urednički panel</span>
-        <nav aria-label="Urednički meni" className="flex flex-wrap gap-1">
-          {LINKS.map(({ href, name }) => (
+        <span className="text-xl font-extrabold">{header('admin')}</span>
+        <nav aria-label={t('menu')} className="flex flex-wrap gap-1">
+          {LINKS.map(({ id, listPath }) => (
             <Link
-              key={href}
-              href={href}
-              aria-current={href === current.href ? 'page' : undefined}
+              key={id}
+              href={listPath}
+              aria-current={id === current.id ? 'page' : undefined}
               className="rounded-control px-3.5 leading-11 font-extrabold no-underline outline-petrol hover:text-petrol focus-visible:outline-3 aria-[current]:bg-petrol aria-[current]:text-white"
             >
-              {name}
+              {records(`${id}.list`)}
             </Link>
           ))}
         </nav>

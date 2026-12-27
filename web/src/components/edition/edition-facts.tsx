@@ -36,7 +36,7 @@ export function EditionFacts({ edition }: { edition: Edition }) {
         <Link href={`/izdavac/${publisher.slug}`}>{publisher.name}</Link>
       </Fact>
       {year !== null && (
-        <Fact label={t('year')}>{common('year', { year })}</Fact>
+        <Fact label={common('yearLabel')}>{common('year', { year })}</Fact>
       )}
       {pageCount !== null && <Fact label={t('pageCount')}>{pageCount}</Fact>}
     </dl>

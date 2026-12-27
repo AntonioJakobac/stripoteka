@@ -17,6 +17,7 @@ const roleOf = (index: number) => `authors.${index}.role`;
 
 export function AuthorRows({ form, suggestions }: Props) {
   const { field, values, removeRow, sending } = form;
+  const t = useTranslations('EditionForm');
   const { textOf } = useErrorTexts();
   const roleName = useTranslations('Roles');
   // Each row keeps its key when the rows before it are gone, and with it the text in its inputs.
@@ -64,26 +65,26 @@ export function AuthorRows({ form, suggestions }: Props) {
               <div className="max-sm:col-span-2">
                 <FormField
                   {...field(nameOf(index))}
-                  label={`Autor ${index + 1}`}
+                  label={t('author', { number: index + 1 })}
                   labelHidden
                   autoComplete="off"
-                  placeholder="Ime i prezime"
+                  placeholder={t('authorPlaceholder')}
                   list="author-names"
                 />
               </div>
               <SelectField
                 {...role}
                 error={role.error ?? (missingRole && textOf('ROLE_INVALID'))}
-                label={`Uloga autora ${index + 1}`}
+                label={t('role', { number: index + 1 })}
                 labelHidden
-                placeholder="Uloga"
+                placeholder={t('rolePlaceholder')}
                 options={ROLES.map((id) => ({ id, name: roleName(id) }))}
               />
               <button
                 type="button"
                 onClick={() => remove(index)}
                 disabled={sending}
-                aria-label={`Ukloni autora ${index + 1}`}
+                aria-label={t('removeAuthor', { number: index + 1 })}
                 className="mt-0.5 grid size-12 cursor-pointer place-items-center rounded-full border border-field bg-white text-red"
               >
                 <svg aria-hidden="true" viewBox="0 0 14 14" className="size-4">
@@ -113,7 +114,7 @@ export function AuthorRows({ form, suggestions }: Props) {
         className={`${whiteButtonClass} self-start bg-sand!`}
       >
         <PlusIcon />
-        Dodaj autora
+        {t('addAuthor')}
       </button>
     </>
   );

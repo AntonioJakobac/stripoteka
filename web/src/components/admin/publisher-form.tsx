@@ -1,8 +1,10 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { FormField } from '@/components/form-field';
 import { TextAreaField } from '@/components/text-area-field';
 import { usePublisherForm } from '@/hooks/forms/use-publisher-form';
+import { WEBSITE_EXAMPLE } from '@/hooks/use-error-texts';
 import { PUBLISHER_RECORDS } from '@/lib/admin-records';
 import { adminPublishersApi, type AdminPublisher } from '@/services/http/admin';
 import { DeleteRecord } from './delete-record';
@@ -12,6 +14,7 @@ import { RecordForm } from './record-form';
 type Props = { publisher?: AdminPublisher };
 
 export function PublisherForm({ publisher }: Props) {
+  const t = useTranslations('RecordFields');
   const { formProps, field, error, canSend } = usePublisherForm(publisher?.id);
 
   return (
@@ -25,22 +28,22 @@ export function PublisherForm({ publisher }: Props) {
         <FormCard>
           <FormField
             {...field('name')}
-            label="Naziv"
+            label={t('name')}
             required
             autoComplete="off"
             defaultValue={publisher?.name}
           />
           <FormField
             {...field('website')}
-            label="Sajt"
+            label={t('website')}
             type="url"
             autoComplete="off"
-            placeholder="https://primer.rs"
+            placeholder={WEBSITE_EXAMPLE}
             defaultValue={publisher?.website ?? undefined}
           />
           <TextAreaField
             {...field('description')}
-            label="Opis"
+            label={t('description')}
             rows={5}
             defaultValue={publisher?.description ?? undefined}
           />

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { whiteButtonClass } from '@/components/button-class';
 import { useFileDrop } from '@/hooks/use-file-drop';
@@ -11,6 +12,7 @@ type Props = {
 };
 
 export function ImagePicker({ children, error, locked, onChoose }: Props) {
+  const t = useTranslations('CoverForm');
   const { over, dropProps } = useFileDrop(onChoose, locked);
 
   return (
@@ -36,13 +38,13 @@ export function ImagePicker({ children, error, locked, onChoose }: Props) {
             <circle cx="9" cy="9" r="2" />
             <path d="m21 15-5-5L5 21" />
           </svg>
-          Prevuci sliku ovde
+          {t('drop')}
         </div>
       )}
       <label
         className={`${whiteButtonClass} cursor-pointer text-center outline-offset-2 outline-petrol focus-within:outline-3 has-disabled:cursor-default has-disabled:opacity-60`}
       >
-        {children ? 'Izaberi drugu sliku' : 'Izaberi sliku'}
+        {children ? t('chooseOther') : t('choose')}
         <input
           type="file"
           name="image"
@@ -69,9 +71,7 @@ export function ImagePicker({ children, error, locked, onChoose }: Props) {
             </p>
           )}
         </div>
-        <p id="image-hint">
-          JPG, PNG ili WebP do 10 MB, najmanje 1000 px po visini.
-        </p>
+        <p id="image-hint">{t('imageHint')}</p>
       </div>
     </div>
   );

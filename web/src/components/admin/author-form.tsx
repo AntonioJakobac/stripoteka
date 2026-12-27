@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { FormField } from '@/components/form-field';
 import { useAuthorForm } from '@/hooks/forms/use-author-form';
 import { AUTHOR_RECORDS } from '@/lib/admin-records';
@@ -11,6 +12,7 @@ import { RecordForm } from './record-form';
 type Props = { author?: AdminAuthor };
 
 export function AuthorForm({ author }: Props) {
+  const t = useTranslations('RecordFields');
   const { formProps, field, error, canSend } = useAuthorForm(author?.id);
 
   return (
@@ -24,7 +26,7 @@ export function AuthorForm({ author }: Props) {
         <FormCard>
           <FormField
             {...field('name')}
-            label="Ime"
+            label={t('authorName')}
             required
             autoComplete="off"
             defaultValue={author?.name}

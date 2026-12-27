@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import type { RecordKind } from '@/lib/admin-records';
 import { openAfterChange } from '@/lib/open-after-change';
 import type { AdminApi } from '@/services/http/admin';
@@ -14,18 +15,21 @@ type Props = {
 };
 
 export function DeleteRecord({ api, kind, record, locked, onRemoving }: Props) {
+  const t = useTranslations('Removal');
+  const records = useTranslations('Records');
+
   return (
     <section
-      aria-label="Brisanje"
+      aria-label={t('label')}
       className="mt-10 flex flex-col gap-4 rounded-card border border-dashed border-field px-5 py-5 md:px-6"
     >
       <ConfirmedRemoval
         api={api}
         id={record.id}
-        label={`Obriši ${kind.one}`}
-        question={`Obrisati ${kind.one} „${record.name}“?`}
-        yes="Da, obriši"
-        no="Ne briši"
+        label={records(`${kind.id}.delete`)}
+        question={records(`${kind.id}.deleteQuestion`, { name: record.name })}
+        yes={t('yes')}
+        no={t('no')}
         locked={locked}
         onRemoving={onRemoving}
         onRemoved={() => openAfterChange(kind.listPath)}

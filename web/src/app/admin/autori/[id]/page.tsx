@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { RecordPage } from '@/components/admin/record-page';
 import { AuthorForm } from '@/components/admin/author-form';
 import { AUTHOR_RECORDS } from '@/lib/admin-records';
+import { adminTitle } from '@/lib/admin-title';
 import { recordForEditor } from '@/lib/require-editor';
 import { adminAuthorsApi } from '@/services/http/admin';
 
@@ -14,7 +15,7 @@ export async function generateMetadata({
 }: PageProps<'/admin/autori/[id]'>): Promise<Metadata> {
   // Asked for here too, so a record that does not exist gets the title of the 404 page.
   await getAuthor((await params).id);
-  return { title: 'Izmena autora, urednički panel' };
+  return adminTitle(AUTHOR_RECORDS, 'edit');
 }
 
 export default async function EditAuthorPage({
