@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { buttonClass } from '@/components/button-class';
 import { useFileDrop } from '@/hooks/use-file-drop';
 
@@ -10,6 +11,7 @@ type Props = {
 };
 
 export function FilePicker({ fileName, error, locked, onChoose }: Props) {
+  const t = useTranslations('Import');
   const { over, dropProps } = useFileDrop(onChoose, locked);
 
   return (
@@ -29,10 +31,10 @@ export function FilePicker({ fileName, error, locked, onChoose }: Props) {
           <path d="M14 2v6h6M8 13h8M8 17h5" />
         </svg>
         <span className="max-w-full font-extrabold wrap-anywhere">
-          {fileName ?? 'Prevuci CSV ili JSON fajl ovde'}
+          {fileName ?? t('drop')}
         </span>
         <span className={buttonClass}>
-          {fileName ? 'Izaberi drugi fajl' : 'Izaberi fajl'}
+          {fileName ? t('chooseOther') : t('choose')}
         </span>
         <input
           type="file"

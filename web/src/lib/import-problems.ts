@@ -1,6 +1,7 @@
+import type { useTranslations } from 'next-intl';
 import type { useErrorTexts } from '@/hooks/use-error-texts';
 import { ApiError, type Schemas } from '@/services/http/api-base';
-import type { PlaceWords } from './import-texts';
+import type { FilePlace, ImportTexts } from './import-texts';
 
 export type ImportProblem = {
   row?: number;
@@ -11,46 +12,57 @@ export type ImportProblem = {
   isWholeFile: boolean;
 };
 
-type TextOf = ReturnType<typeof useErrorTexts>['textOf'];
 type ImportError = Schemas['ImportErrorDto'];
 
-function problemText(
-  { code, field, row, other }: ImportError,
-  words: PlaceWords,
-  textOf: TextOf,
+type Texts = {
+  t: ImportTexts;
+  problems: ReturnType<typeof useTranslations<'ImportProblems'>>;
+  textOf: ReturnType<typeof useErrorTexts>['textOf'];
+};
+
+/** Undefined for a code that means nothing to the site. */
+export function importProblemText(
+  { code, field: column = '', row, other }: ImportError,
+  place: FilePlace,
+  { t, problems, textOf }: Texts,
 ) {
   switch (code) {
     case 'COLUMN_MISSING':
-      return `Fali kolona „${field}“.`;
+      return problems('columnMissing', { column });
     case 'COLUMN_UNKNOWN':
       return row === undefined
-        ? `Nepoznata kolona „${field}“.`
-        : `Nepoznato polje „${field}“.`;
+        ? problems('columnUnknown', { column })
+        : problems('fieldUnknown', { column });
     case 'COLUMN_REPEATED':
-      return `Kolona „${field}“ postoji dva puta.`;
+      return problems('columnRepeated', { column });
     case 'EDITION_REPEATED':
-      return other && `Ovaj strip je već u ${words.inside} ${other.row}.`;
+      return other?.row === undefined
+        ? undefined
+        : t(`${place}.repeated`, { row: other.row });
     case 'NUMBER_MISMATCH':
-      return other && mismatchText(other, words);
+      return other && mismatchText(other, place, { t, problems });
     default:
-      return textOf(code, field === 'autori' ? 'author' : undefined);
+      return textOf(code, column === 'autori' ? 'author' : undefined);
   }
 }
 
 function mismatchText(
   { row, title, number }: Schemas['ImportOtherDto'],
-  words: PlaceWords,
+  place: FilePlace,
+  { t, problems }: Pick<Texts, 't' | 'problems'>,
 ) {
-  const inCatalog = number === null ? 'bez broja' : `sa brojem ${number}`;
-  const where = row === undefined ? inCatalog : `u ${words.inside} ${row}`;
-  return `U serijalu već postoji „${title}“ ${where}. Proveri broj ili unesi strip kroz formu.`;
+  if (row !== undefined) {
+    return t(`${place}.mismatch`, { title, row });
+  }
+  return number === null
+    ? problems('mismatchNoNumber', { title })
+    : problems('mismatchNumber', { title, number });
 }
 
 /** What the server found wrong in the file. Undefined when it failed for another reason. */
 export function importProblemsFrom(
   error: unknown,
-  words: PlaceWords,
-  textOf: TextOf,
+  textOf: (item: ImportError) => string | undefined,
 ): ImportProblem[] | undefined {
   if (
     !(error instanceof ApiError) ||
@@ -60,7 +72,7 @@ export function importProblemsFrom(
     return undefined;
   }
   const problems = (error.errors as (ImportError | null)[]).flatMap((item) => {
-    const text = item && problemText(item, words, textOf);
+    const text = item && textOf(item);
     return text
       ? {
           row: item.row,

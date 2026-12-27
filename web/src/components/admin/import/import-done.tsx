@@ -1,10 +1,13 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { buttonClass } from '@/components/button-class';
 import { EDITION_RECORDS } from '@/lib/admin-records';
 import type { ImportResult } from '@/services/http/admin';
 import { focusOnShow } from './focus-on-show';
 
 export function ImportDone({ result }: { result: ImportResult }) {
+  const t = useTranslations('Import');
+
   return (
     <section
       ref={focusOnShow}
@@ -16,14 +19,17 @@ export function ImportDone({ result }: { result: ImportResult }) {
         id="import-done"
         className="mb-1.5 text-2xl leading-tight font-extrabold text-petrol"
       >
-        Uvoz je gotov.
+        {t('done')}
       </h2>
       <p className="mb-4">
-        Novi stripovi: <b>{result.added}</b>. Izmenjeni: <b>{result.changed}</b>
-        .
+        {t.rich('doneCounts', {
+          added: result.added,
+          changed: result.changed,
+          b: (text) => <b>{text}</b>,
+        })}
       </p>
       <Link href={EDITION_RECORDS.listPath} className={buttonClass}>
-        Spisak stripova
+        {t('toList')}
       </Link>
     </section>
   );

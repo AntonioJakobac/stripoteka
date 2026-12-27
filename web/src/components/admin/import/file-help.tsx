@@ -1,18 +1,24 @@
+import { useTranslations } from 'next-intl';
 import { ArrowIcon } from '@/components/arrow-icon';
 import { whiteButtonClass } from '@/components/button-class';
+import { EXAMPLES } from '@/hooks/use-error-texts';
 
-const REQUIRED = ['izdavac', 'serijal', 'naslov'];
-const OPTIONAL = ['broj', 'godina', 'strana', 'autori', 'delo'];
+const REQUIRED = { publisher: 'izdavac', series: 'serijal', title: 'naslov' };
+const WORK = 'delo';
+const OPTIONAL = ['broj', 'godina', 'strana', 'autori', WORK];
+const AUTHORS = `${EXAMPLES.author}|Damir Lukin:${EXAMPLES.artist}`;
 
-const EXAMPLES = [
-  { file: 'stripoteka-primer.csv', name: 'Primer CSV' },
-  { file: 'stripoteka-primer.json', name: 'Primer JSON' },
-];
+const FILES = [
+  { file: 'stripoteka-primer.csv', name: 'csvExample' },
+  { file: 'stripoteka-primer.json', name: 'jsonExample' },
+] as const;
 
 const columnClass =
   'rounded-control border border-field px-3 font-spine text-base leading-7 font-extrabold';
 
 export function FileHelp({ open }: { open: boolean }) {
+  const t = useTranslations('FileHelp');
+
   return (
     <details
       open={open}
@@ -33,17 +39,14 @@ export function FileHelp({ open }: { open: boolean }) {
             strokeLinejoin="round"
           />
         </svg>
-        Kako izgleda fajl
+        {t('title')}
       </summary>
       <div className="grid gap-3.5 pt-1 pb-6">
-        <p>
-          CSV ili JSON, do 2 MB i 1000 stripova, u zapisu UTF-8. Jedan red je
-          jedan strip.
-        </p>
+        <p>{t('format')}</p>
         <div>
-          <p className="mb-2 font-extrabold">Kolone, bilo kojim redom</p>
+          <p className="mb-2 font-extrabold">{t('columns')}</p>
           <div className="flex flex-wrap gap-2">
-            {REQUIRED.map((name) => (
+            {Object.values(REQUIRED).map((name) => (
               <code key={name} className={`${columnClass} bg-sand`}>
                 {name}
               </code>
@@ -54,29 +57,19 @@ export function FileHelp({ open }: { open: boolean }) {
               </code>
             ))}
           </div>
-          <p className="mt-2 text-[15px]">
-            Obavezne su izdavac, serijal i naslov. Ostale smeju da fale.
-          </p>
+          <p className="mt-2 text-[15px]">{t('required', REQUIRED)}</p>
         </div>
         <div>
-          <p className="mb-2 font-extrabold">Autori, svi u jednoj ćeliji</p>
+          <p className="mb-2 font-extrabold">{t('authors')}</p>
           <code className="block rounded-row border border-line bg-paper px-4 py-2.5 font-spine font-extrabold">
-            Vesna Murat:scenario|Damir Lukin:crtež
+            {AUTHORS}
           </code>
-          <p className="mt-2 text-[15px]">
-            Uloge su scenario, crtež i boja. Osoba sa dve uloge piše se dva
-            puta.
-          </p>
+          <p className="mt-2 text-[15px]">{t('roles', EXAMPLES)}</p>
         </div>
-        <p>
-          Kolonu <b>delo</b> popuni samo kad povezuješ više izdanja iste priče.
-        </p>
-        <p>
-          Postojeći strip se prepoznaje po izdavaču, serijalu i broju. Prazna
-          ćelija kod njega ne menja ništa.
-        </p>
+        <p>{t.rich('work', { work: WORK, b: (text) => <b>{text}</b> })}</p>
+        <p>{t('existing')}</p>
         <div className="flex flex-wrap gap-x-4 gap-y-3">
-          {EXAMPLES.map(({ file, name }) => (
+          {FILES.map(({ file, name }) => (
             <a
               key={file}
               href={`/${file}`}
@@ -84,7 +77,7 @@ export function FileHelp({ open }: { open: boolean }) {
               className={`${whiteButtonClass} bg-sand!`}
             >
               <ArrowIcon direction="down" />
-              {name}
+              {t(name)}
             </a>
           ))}
         </div>

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { whiteButtonClass } from '@/components/button-class';
 import { focusOnShow } from './focus-on-show';
 
@@ -8,6 +9,8 @@ type Props = {
 };
 
 export function ImportFailure({ text, onRetry }: Props) {
+  const t = useTranslations('Import');
+
   return (
     <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-row border-2 border-red bg-white px-5 py-3">
       <p
@@ -19,7 +22,7 @@ export function ImportFailure({ text, onRetry }: Props) {
       </p>
       {onRetry && (
         <button type="button" onClick={onRetry} className={whiteButtonClass}>
-          Proveri ponovo
+          {t('checkAgain')}
         </button>
       )}
     </div>

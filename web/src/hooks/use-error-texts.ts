@@ -6,7 +6,7 @@ export type ErrorPlace = 'author' | 'signUp' | 'action';
 export const WEBSITE_EXAMPLE = 'https://primer.rs';
 
 /** What the texts mention, but no translation may change. */
-const EXAMPLES = {
+export const EXAMPLES = {
   website: WEBSITE_EXAMPLE,
   author: 'Vesna Murat:scenario',
   writer: 'scenario',

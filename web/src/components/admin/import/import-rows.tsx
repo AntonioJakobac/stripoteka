@@ -1,6 +1,8 @@
+import { useTranslations } from 'next-intl';
 import { type ReactNode, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { whiteButtonClass } from '@/components/button-class';
+import type { FilePlace } from '@/lib/import-texts';
 import type { ImportRow } from '@/services/http/admin';
 import { PlaceTag } from './place-tag';
 
@@ -8,8 +10,7 @@ const STEP = 100;
 
 type Props = {
   title: string;
-  /** Stands before the number of the row. */
-  label: string;
+  place: FilePlace;
   rows: ImportRow[];
   /** Shows a long list whole. */
   all?: boolean;
@@ -20,12 +21,13 @@ type Props = {
 /** One list of comics in the preview. Nothing when it is empty. */
 export function ImportRows({
   title,
-  label,
+  place,
   rows,
   all = false,
   nameOf,
   contentOf,
 }: Props) {
+  const t = useTranslations('Import');
   const titleId = useId();
   const [limit, setLimit] = useState(STEP);
   const list = useRef<HTMLUListElement>(null);
@@ -55,7 +57,7 @@ export function ImportRows({
             className="border-line px-5 py-3 outline-none not-last:border-b"
           >
             <p>
-              <PlaceTag>{`${label} ${row.row}`}</PlaceTag>
+              <PlaceTag>{t(`${place}.label`, { row: row.row })}</PlaceTag>
               <b>{nameOf(row)}</b>
             </p>
             {contentOf(row)}
@@ -68,7 +70,7 @@ export function ImportRows({
           onClick={showMore}
           className={`${whiteButtonClass} mt-4`}
         >
-          Prikaži još
+          {t('showMore')}
         </button>
       )}
     </section>
