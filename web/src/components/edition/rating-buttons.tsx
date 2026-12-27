@@ -24,9 +24,17 @@ export function RatingButtons({ editionId, known, back }: Props) {
   const { value, review } = useOwnRating(known);
   const { change, waiting, error } = useChangeRating(editionId, known.workId);
   const [asking, setAsking] = useState(false);
+  const [seenReview, setSeenReview] = useState(review);
   const buttons = useRef<HTMLDivElement>(null);
-  // The review may be gone in the meantime, and then there is nothing to ask about.
-  const isAsking = asking && review !== null;
+
+  // The question goes away with the review, and must not come back with the next one.
+  // Only at the change: after a refusal, `asking` may be set just before the review is known.
+  if (review !== seenReview) {
+    setSeenReview(review);
+    if (review === null) {
+      setAsking(false);
+    }
+  }
 
   const choose = (chosen: number) => {
     if (waiting) {
@@ -86,10 +94,11 @@ export function RatingButtons({ editionId, known, back }: Props) {
           {value !== null && t(WORDS[value - 1])}
         </span>
       </div>
-      {isAsking && (
+      {asking && review !== null && (
         <div className="mt-3">
           <Question
             text={t('removeWithReview')}
+            locked={waiting}
             onYes={() => {
               close();
               change({ kind: 'unrate', withReview: true });
@@ -98,10 +107,7 @@ export function RatingButtons({ editionId, known, back }: Props) {
           />
         </div>
       )}
-      <ShelfError
-        error={isConflict(error) && review !== null ? null : error}
-        back={back}
-      />
+      <ShelfError error={isConflict(error) ? null : error} back={back} />
     </section>
   );
 }

@@ -31,7 +31,6 @@ export function Question({
     <fieldset
       ref={focusOnShow}
       tabIndex={-1}
-      disabled={locked}
       aria-labelledby={id}
       className="min-w-0 outline-none"
     >
@@ -39,10 +38,21 @@ export function Question({
         <b>{text}</b> {note}
       </p>
       <div className="flex flex-wrap gap-4">
-        <button type="button" onClick={onYes} className={redButtonClass}>
+        <button
+          type="button"
+          onClick={onYes}
+          // Not on the fieldset, because a disabled one cannot take the focus.
+          disabled={locked}
+          className={redButtonClass}
+        >
           {yes ?? t('yes')}
         </button>
-        <button type="button" onClick={onNo} className={whiteButtonClass}>
+        <button
+          type="button"
+          onClick={onNo}
+          disabled={locked}
+          className={whiteButtonClass}
+        >
           {no ?? t('no')}
         </button>
       </div>

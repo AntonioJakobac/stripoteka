@@ -84,11 +84,16 @@ export function useChangeRating(editionId: number, workId: number) {
   // Counts a change from another page too, when it is still being saved.
   const waiting = useIsMutating({ mutationKey }) > 0;
 
-  const remember = (own: OwnRating) =>
+  const remember = (own: OwnRating) => {
     client.setQueryData<Changes>(CHANGES, (changes) => ({
       ...changes,
       [own.workId]: own,
     }));
+    // An editor has moved the edition to another story, so this page shows the wrong one.
+    if (own.workId !== workId) {
+      router.refresh();
+    }
+  };
 
   const save = async (change: RatingChange) => {
     try {
@@ -98,33 +103,30 @@ export function useChangeRating(editionId: number, workId: number) {
       if (status >= 400 && status < 500 && !isConflict(error)) {
         throw error;
       }
-      const own = await ratingsApi.getOwn(editionId).catch(() => undefined);
-      if (own && isConflict(error)) {
+      // When this fails too, its error is thrown, so after a conflict the page always knows the new state.
+      const own = await ratingsApi.getOwn(editionId);
+      if (isConflict(error)) {
         remember(own);
+        throw error;
       }
       // Only the answer may be lost, with the change already saved.
-      if (!own || isConflict(error) || !isSaved(own, change)) {
+      if (!isSaved(own, change)) {
         throw error;
       }
       return own;
     }
   };
 
-  const { mutate, mutateAsync, error } = useMutation({
+  const { mutate, mutateAsync, error, reset } = useMutation({
     mutationKey,
     mutationFn: save,
-    onSuccess: (own) => {
-      remember(own);
-      // An editor has moved the edition to another story, so this page shows the wrong one.
-      if (own.workId !== workId) {
-        router.refresh();
-      }
-    },
+    onSuccess: remember,
   });
 
   return {
     waiting,
     error,
+    forgetError: reset,
     changeAsync: mutateAsync,
     change: (change: RatingChange, options?: Parameters<typeof mutate>[1]) => {
       // A double click is faster than the next drawing of the buttons.

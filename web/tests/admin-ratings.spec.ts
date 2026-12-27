@@ -64,7 +64,7 @@ test.beforeEach(() => {
 
 test.afterEach(() => {
   runSql(
-    `DELETE FROM "Rating" WHERE "workId" IN (SELECT "id" FROM "Work" WHERE "title" = 'Priča ${id}');`,
+    `DELETE FROM "Rating" WHERE "workId" IN (SELECT "id" FROM "Work" WHERE "title" LIKE '%${id}');`,
   );
   deleteRecords(id);
 });
@@ -447,6 +447,135 @@ test('rules 1 and 26: another edition and the back button show the new state', a
   await expectRated(page, 4, 'Tras!');
   await expect(own(page)).toContainText('Isti utisak');
   await expect(average(page)).toHaveText('4,0');
+});
+
+test.describe('what is open or said does not outlive its reason', () => {
+  const question = (page: Page, name: string) =>
+    page.getByRole('group', { name });
+  const fail = (page: Page) =>
+    page.route(API, (route) => route.fulfill({ status: 500 }));
+
+  test.beforeEach(async ({ page }) => {
+    addStory();
+    await createAccount(page.request);
+    await page.goto(comic);
+    await star(page, 3).click();
+    await expectRated(page, 3);
+  });
+
+  test('rules 8 and 12: a question does not come back with a new review', async ({
+    page,
+  }) => {
+    await publish(page, 'Prvi');
+    await button(page, 'Obriši').click();
+    await star(page, 3).click();
+    await question(page, REMOVE_BOTH)
+      .getByRole('button', { name: 'Da, obriši' })
+      .click();
+    await expectRated(page, null);
+    await star(page, 3).click();
+    await publish(page, 'Drugi');
+    await expect(page.getByRole('group')).toHaveCount(0);
+
+    await star(page, 3).click();
+    await expect(question(page, REMOVE_BOTH)).toBeVisible();
+    await button(page, 'Obriši').click();
+    await question(page, REMOVE_REVIEW)
+      .getByRole('button', { name: 'Da, obriši' })
+      .click();
+    await publish(page, 'Treći');
+    await expect(page.getByRole('group')).toHaveCount(0);
+  });
+
+  test('rule 9: a refusal that became a question is not an error later', async ({
+    page,
+  }) => {
+    await changeElsewhere(page, 'PUT', '/review', { review: 'Iz druge' });
+    await star(page, 3).click();
+    await expect(question(page, REMOVE_BOTH)).toBeVisible();
+    await button(page, 'Ne briši').click();
+    await button(page, 'Obriši').click();
+    await button(page, 'Da, obriši').click();
+    await expect(field(page)).toBeVisible();
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+  });
+
+  test('rule 17: an error goes away with the change that caused it', async ({
+    page,
+  }) => {
+    await publish(page, 'Stari');
+    await fail(page);
+    await button(page, 'Izmeni').click();
+    await field(page).fill('Novi');
+    await button(page, 'Sačuvaj utisak').click();
+    await expect(page.getByText(BROKEN)).toBeVisible();
+    await button(page, 'Odustani').click();
+    await expect(own(page)).toContainText('Stari');
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+
+    await button(page, 'Obriši').click();
+    await button(page, 'Da, obriši').click();
+    await expect(page.getByText(BROKEN)).toBeVisible();
+    await page.unroute(API);
+    await button(page, 'Izmeni').click();
+    await field(page).fill('Novi');
+    await button(page, 'Sačuvaj utisak').click();
+    await expect(own(page)).toContainText('Novi');
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+  });
+
+  test('rule 13: a question waits while something is being saved', async ({
+    page,
+  }) => {
+    await publish(page, 'Tekst');
+    await button(page, 'Obriši').click();
+    let release = await holdRequests(page, API);
+    await star(page, 4).click();
+    await expect(button(page, 'Da, obriši')).toBeDisabled();
+    release();
+    await expectRated(page, 4);
+    await button(page, 'Ne briši').click();
+    await page.unroute(API);
+
+    await button(page, 'Izmeni').click();
+    await star(page, 4).click();
+    await field(page).fill('Drugi tekst');
+    release = await holdRequests(page, API);
+    await button(page, 'Sačuvaj utisak').click();
+    await expect(button(page, 'Da, obriši')).toBeDisabled();
+    release();
+    await expect(button(page, 'Da, obriši')).toBeEnabled();
+  });
+
+  test('rule 17: says what to do when the comic moved to another story', async ({
+    page,
+  }) => {
+    await field(page).fill('Važan tekst');
+    runSql(
+      `INSERT INTO "Work" ("title") VALUES ('Nova ${id}');
+       UPDATE "Edition" SET "workId" = (SELECT "id" FROM "Work" WHERE "title" = 'Nova ${id}') WHERE "slug" = 'meki-${id}';`,
+    );
+    await button(page, 'Objavi utisak').click();
+    await expect(own(page).getByText(RATE_FIRST)).toBeVisible();
+    await expectRated(page, null);
+    await expect(field(page)).toHaveValue('Važan tekst');
+    await star(page, 5).click();
+    await button(page, 'Objavi utisak').click();
+    await expect(own(page).getByRole('paragraph')).toHaveText('Važan tekst');
+  });
+
+  test('rule 16: a text typed before the page was ready stays too', async ({
+    page,
+  }) => {
+    const release = await holdRequests(page, '**/_next/static/**/*.js*');
+    await page.reload({ waitUntil: 'commit' });
+    await field(page).fill('Brzi prsti');
+    await expect(star(page, 3)).toBeDisabled();
+    release();
+    await star(page, 3).click();
+    await expectRated(page, null);
+    await expect(field(page)).toHaveValue('Brzi prsti');
+  });
 });
 
 test.describe('rule 27: on a phone', () => {

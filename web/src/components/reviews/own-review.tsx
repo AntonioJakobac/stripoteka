@@ -23,7 +23,7 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
   const t = useTranslations('Reviews');
   const ready = useReady();
   const { value, review } = useOwnRating(known);
-  const { change, changeAsync, waiting, error } = useChangeRating(
+  const { change, waiting, error, forgetError } = useChangeRating(
     editionId,
     known.workId,
   );
@@ -34,6 +34,11 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
   const [asking, setAsking] = useState(false);
   const section = useRef<HTMLElement>(null);
 
+  // The question goes away with the review, and must not come back with the next one.
+  if (asking && review === null) {
+    setAsking(false);
+  }
+
   // The pressed button is gone, so the focus goes to what holds the new content.
   const finish = () => {
     setWriting(false);
@@ -42,6 +47,7 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
   };
 
   const edit = () => {
+    forgetError();
     flushSync(() => setWriting(true));
     document.getElementById('review')?.focus();
   };
@@ -56,13 +62,11 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
       return (
         <ReviewForm
           key={round}
+          editionId={editionId}
+          workId={known.workId}
           review={review}
           isRated={value !== null}
-          waiting={waiting}
-          send={async (text) => {
-            await changeAsync({ kind: 'write', review: text });
-            finish();
-          }}
+          onSaved={finish}
           onWrite={() => setWriting(true)}
           onCancel={finish}
         />
@@ -80,6 +84,7 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
           {asking ? (
             <Question
               text={t('removeOwn')}
+              locked={waiting}
               onYes={() => {
                 closeQuestion();
                 change({ kind: 'erase' });
