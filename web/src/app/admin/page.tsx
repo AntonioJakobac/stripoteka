@@ -1,5 +1,5 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
 import { ArrowIcon } from '@/components/arrow-icon';
 import { whiteButtonClass } from '@/components/button-class';
 import { EditionsSearch } from '@/components/admin/editions-search';
@@ -8,11 +8,12 @@ import { EmptyList } from '@/components/empty-list';
 import { ListPage } from '@/components/admin/list-page';
 import { Pager } from '@/components/pager';
 import { EDITION_RECORDS } from '@/lib/admin-records';
+import { adminTitle } from '@/lib/admin-title';
 import { requireEditor } from '@/lib/require-editor';
 import { listPath, pageFrom, searchFrom } from '@/lib/search-query';
 import { adminEditionsApi } from '@/services/http/admin';
 
-export const metadata: Metadata = { title: 'Stripovi, urednički panel' };
+export const generateMetadata = () => adminTitle(EDITION_RECORDS, 'list');
 
 export default async function AdminEditionsPage({
   searchParams,
@@ -25,15 +26,17 @@ export default async function AdminEditionsPage({
     cookie,
     { q: search, page: wantedPage },
   );
+  const t = await getTranslations('Admin');
+  const records = await getTranslations('Records.edition');
 
   return (
     <ListPage
-      title={EDITION_RECORDS.list}
+      title={records('list')}
       newRecord={EDITION_RECORDS}
       otherButton={
         <Link href="/admin/uvoz" className={whiteButtonClass}>
           <ArrowIcon direction="up" />
-          Masovni uvoz
+          {t('import')}
         </Link>
       }
     >
@@ -44,14 +47,11 @@ export default async function AdminEditionsPage({
         <EditionsTable editions={items} />
       ) : search ? (
         <EmptyList
-          title={`Nema stripa za „${search}“.`}
-          text="Probaj drugi naslov ili serijal."
+          title={t('nothingTitle', { search })}
+          text={t('nothingText')}
         />
       ) : (
-        <EmptyList
-          title="Još nema nijednog stripa."
-          text="Prvi unesi dugmetom „Novi strip“."
-        />
+        <EmptyList title={records('empty')} text={records('emptyText')} />
       )}
       <Pager
         page={page}

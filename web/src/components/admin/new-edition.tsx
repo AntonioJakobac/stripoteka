@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { EMPTY_VALUES, valuesAfter } from '@/lib/edition-values';
 import type { AdminEdition } from '@/services/http/admin';
@@ -28,6 +29,7 @@ const choicesAfter = (
 
 /** The form for a new comic. It starts again for every next issue. */
 export function NewEdition(props: { choices: EditionChoices }) {
+  const t = useTranslations('EditionForm');
   const [choices, setChoices] = useState(props.choices);
   const [initial, setInitial] = useState(EMPTY_VALUES);
   const [round, setRound] = useState(0);
@@ -38,7 +40,7 @@ export function NewEdition(props: { choices: EditionChoices }) {
     setChoices(choicesAfter(choices, saved));
     setInitial(next);
     setRound(round + 1);
-    setMessage(`Sačuvano. Sledeći je broj ${next.number}.`);
+    setMessage(t('savedNext', { number: Number(next.number) }));
   };
 
   return (

@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { useCallback, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { AdminCover, AdminEdition } from '@/services/http/admin';
@@ -19,6 +20,7 @@ const savedLater = new WeakMap<AdminEdition, { cover: AdminCover | null }>();
 
 /** Saved apart from the rest of the edition, so nothing typed in the other form is touched. */
 export function EditionCover({ edition, locked, onStatus }: Props) {
+  const t = useTranslations('CoverForm');
   const [cover, setCover] = useState(
     (savedLater.get(edition) ?? edition).cover,
   );
@@ -45,7 +47,7 @@ export function EditionCover({ edition, locked, onStatus }: Props) {
     flushSync(() => {
       setCover(saved);
       setRound(round + 1);
-      setMessage(saved ? 'Korica je sačuvana.' : 'Korica je uklonjena.');
+      setMessage(saved ? t('saved') : t('removed'));
     });
     messageRef.current?.focus();
   };
@@ -57,7 +59,7 @@ export function EditionCover({ edition, locked, onStatus }: Props) {
 
   return (
     <div ref={partRef} className="mt-10">
-      <FormCard title="Naslovna strana">
+      <FormCard title={t('title')}>
         {message && (
           <output
             ref={messageRef}

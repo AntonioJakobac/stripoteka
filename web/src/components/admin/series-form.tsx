@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { CheckboxField } from '@/components/checkbox-field';
 import { FormField } from '@/components/form-field';
 import { SelectField } from '@/components/select-field';
@@ -18,6 +19,8 @@ import { RecordForm } from './record-form';
 type Props = { series?: AdminSeries; publishers: AdminPublisherListItem[] };
 
 export function SeriesForm({ series, publishers }: Props) {
+  const t = useTranslations('RecordFields');
+  const common = useTranslations('Common');
   const { formProps, field, error, canSend } = useSeriesForm(series?.id);
 
   return (
@@ -31,34 +34,34 @@ export function SeriesForm({ series, publishers }: Props) {
         <FormCard>
           <FormField
             {...field('name')}
-            label="Naziv"
+            label={t('name')}
             required
             autoComplete="off"
             defaultValue={series?.name}
           />
           <SelectField
             {...field('publisherId')}
-            label="Izdavač"
+            label={common('publisher')}
             required
-            placeholder="Izaberi izdavača"
+            placeholder={t('choosePublisher')}
             options={publishers}
             defaultValue={series && String(series.publisher.id)}
           />
           <CheckboxField
             {...field('finished')}
-            label="Serijal je završen"
+            label={t('finished')}
             defaultChecked={series?.finished}
           />
           <TextAreaField
             {...field('altNames')}
-            label="Drugi nazivi"
-            hint="Svaki u svom redu, najviše 10."
+            label={t('altNames')}
+            hint={t('altNamesHint')}
             rows={4}
             defaultValue={series?.altNames.join('\n')}
           />
           <TextAreaField
             {...field('description')}
-            label="Opis"
+            label={t('description')}
             rows={5}
             defaultValue={series?.description ?? undefined}
           />

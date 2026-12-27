@@ -39,7 +39,7 @@ export function SearchHeader({ search }: { search: string }) {
                 type="submit"
                 className="cursor-pointer rounded-r-[9px] bg-petrol px-6 font-extrabold text-white transition-[filter] duration-150 hover:brightness-108 active:brightness-94 motion-reduce:transition-none"
               >
-                {t('button')}
+                {common('find')}
               </button>
             </div>
             <p id="q-hint" className="mt-2.5 text-[15px] font-bold">

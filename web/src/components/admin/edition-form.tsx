@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { whiteButtonClass } from '@/components/button-class';
 import { FormField } from '@/components/form-field';
@@ -52,6 +53,10 @@ export function EditionForm({
   onSending,
   obstacle,
 }: Props) {
+  const t = useTranslations('EditionForm');
+  const fields = useTranslations('RecordFields');
+  const common = useTranslations('Common');
+  const work = useTranslations('WorkChoice');
   const form = useEditionForm({ edition, initial, onSavedForNext });
   const {
     field,
@@ -101,7 +106,7 @@ export function EditionForm({
             {existingSlug && (
               <>
                 {' '}
-                <Link href={`/strip/${existingSlug}`}>Otvori taj strip</Link>
+                <Link href={`/strip/${existingSlug}`}>{t('openExisting')}</Link>
               </>
             )}
           </>
@@ -115,36 +120,42 @@ export function EditionForm({
             disabled={!canSaveForNext}
             className={`${whiteButtonClass} min-h-14`}
           >
-            Sačuvaj i unesi sledeći broj
+            {t('saveAndNext')}
           </button>
         )
       }
     >
-      <FormCard title="Izdanje">
+      <FormCard title={t('edition')}>
         <FormField
           {...field('title')}
-          label="Naslov"
+          label={fields('title')}
           required
           autoComplete="off"
         />
         <SeriesChoice form={form} choices={choices}>
-          <FormField {...field('number')} {...number} label="Broj" />
+          <FormField
+            {...field('number')}
+            {...number}
+            label={fields('number')}
+          />
         </SeriesChoice>
         <FieldRow>
-          <FormField {...field('year')} {...number} label="Godina" />
-          <FormField {...field('pageCount')} {...number} label="Broj strana" />
+          <FormField
+            {...field('year')}
+            {...number}
+            label={common('yearLabel')}
+          />
+          <FormField
+            {...field('pageCount')}
+            {...number}
+            label={fields('pageCount')}
+          />
         </FieldRow>
       </FormCard>
-      <FormCard
-        title="Autori"
-        text="Ista osoba može imati više uloga, svaka ide u svoj red."
-      >
+      <FormCard title={fields('authors')} text={t('authorsText')}>
         <AuthorRows form={form} suggestions={choices.authors} />
       </FormCard>
-      <FormCard
-        title="Delo"
-        text="Delo je originalna priča. Kad ista priča izađe ponovo, u drugom povezu ili kod drugog izdavača, poveži oba izdanja sa istim delom."
-      >
+      <FormCard title={work('title')} text={work('text')}>
         <WorkChoice form={form} current={edition?.work} />
       </FormCard>
     </RecordForm>

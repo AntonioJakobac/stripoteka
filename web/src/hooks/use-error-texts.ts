@@ -3,9 +3,11 @@ import { useMessages, useTranslations } from 'next-intl';
 /** Where the same code needs another text: „Ime“ of an author, not „Naziv“. */
 export type ErrorPlace = 'author' | 'signUp' | 'action';
 
+export const WEBSITE_EXAMPLE = 'https://primer.rs';
+
 /** What the texts mention, but no translation may change. */
 const EXAMPLES = {
-  website: 'https://primer.rs',
+  website: WEBSITE_EXAMPLE,
   author: 'Vesna Murat:scenario',
   writer: 'scenario',
   artist: 'crtež',

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { EDITION_RECORDS } from '@/lib/admin-records';
 import { valuesOf } from '@/lib/edition-values';
@@ -12,6 +13,7 @@ import { type EditionChoices, EditionForm } from './edition-form';
 type Props = { edition: AdminEdition; choices: EditionChoices };
 
 export function EditEdition({ edition, choices }: Props) {
+  const t = useTranslations('EditionForm');
   const [coverStatus, setCoverStatus] = useState<CoverStatus>('saved');
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -25,11 +27,7 @@ export function EditEdition({ edition, choices }: Props) {
         locked={deleting || coverStatus === 'sending'}
         onSending={setSaving}
         // Saving opens another page, and the cover would be lost without a word.
-        obstacle={
-          coverStatus === 'unsaved'
-            ? 'Korica nije sačuvana. Sačuvaj je ili poništi izmene.'
-            : undefined
-        }
+        obstacle={coverStatus === 'unsaved' ? t('coverUnsaved') : undefined}
       />
       <EditionCover
         edition={edition}

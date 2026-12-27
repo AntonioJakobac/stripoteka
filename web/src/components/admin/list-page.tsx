@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { buttonClass } from '@/components/button-class';
 import { Container } from '@/components/container';
 import { PlusIcon } from '@/components/plus-icon';
@@ -15,6 +16,8 @@ type Props = {
 };
 
 export function ListPage({ title, newRecord, otherButton, children }: Props) {
+  const records = useTranslations('Records');
+
   return (
     <Container className="pt-9 pb-16">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
@@ -26,7 +29,7 @@ export function ListPage({ title, newRecord, otherButton, children }: Props) {
           {newRecord && (
             <Link href={`${newRecord.path}/novi`} className={buttonClass}>
               <PlusIcon />
-              {newRecord.newOne}
+              {records(`${newRecord.id}.newOne`)}
             </Link>
           )}
         </div>

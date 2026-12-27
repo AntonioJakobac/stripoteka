@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { FormField } from '@/components/form-field';
 import { SelectField } from '@/components/select-field';
@@ -18,6 +19,10 @@ export function SeriesChoice({
   choices,
   children,
 }: Props) {
+  const t = useTranslations('EditionForm');
+  const fields = useTranslations('RecordFields');
+  const common = useTranslations('Common');
+  const records = useTranslations('Records');
   const chosen = choices.series.find(
     ({ id }) => String(id) === values['series.id'],
   );
@@ -28,20 +33,23 @@ export function SeriesChoice({
         <div>
           <SelectField
             {...field('series.id')}
-            label="Serijal"
+            label={fields('series')}
             required
-            placeholder="Izaberi serijal"
+            placeholder={t('chooseSeries')}
             options={[
               ...choices.series.map(({ id, name, publisher }) => ({
                 id,
                 name: `${name} (${publisher.name})`,
               })),
-              { id: NEW, name: '+ Novi serijal…' },
+              { id: NEW, name: t('newSeriesOption') },
             ]}
           />
           {chosen && (
             <p className="mt-1.5 ml-[22px]">
-              Izdavač: <b>{chosen.publisher.name}</b>
+              {t.rich('chosenPublisher', {
+                publisher: chosen.publisher.name,
+                b: (text) => <b>{text}</b>,
+              })}
             </p>
           )}
         </div>
@@ -49,28 +57,28 @@ export function SeriesChoice({
       </div>
       {values['series.id'] === NEW && (
         <fieldset className="flex min-w-0 flex-col gap-4 rounded-row border border-line bg-paper p-5">
-          <legend className="sr-only">Novi serijal</legend>
+          <legend className="sr-only">{records('series.newOne')}</legend>
           <FormField
             {...field('series.name')}
-            label="Naziv novog serijala"
+            label={t('newSeriesName')}
             required
             autoComplete="off"
           />
           <FieldRow>
             <SelectField
               {...field('series.publisher.id')}
-              label="Izdavač"
+              label={common('publisher')}
               required
-              placeholder="Izaberi izdavača"
+              placeholder={fields('choosePublisher')}
               options={[
                 ...choices.publishers,
-                { id: NEW, name: '+ Novi izdavač…' },
+                { id: NEW, name: t('newPublisherOption') },
               ]}
             />
             {values['series.publisher.id'] === NEW && (
               <FormField
                 {...field('series.publisher.name')}
-                label="Naziv novog izdavača"
+                label={t('newPublisherName')}
                 required
                 autoComplete="off"
               />

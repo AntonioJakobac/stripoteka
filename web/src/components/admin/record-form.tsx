@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import type { ComponentProps, ReactNode } from 'react';
 import { FormAlert } from '@/components/form-alert';
 import { SubmitButton } from '@/components/submit-button';
@@ -22,6 +23,9 @@ export function RecordForm({
   otherButton,
   children,
 }: Props) {
+  const t = useTranslations('Admin');
+  const records = useTranslations('Records');
+
   return (
     <form
       {...formProps}
@@ -33,10 +37,12 @@ export function RecordForm({
       {children}
       <FormAlert>{error}</FormAlert>
       <div className="flex flex-wrap items-center gap-x-4.5 gap-y-4">
-        <SubmitButton canSend={canSend}>{`Sačuvaj ${kind.one}`}</SubmitButton>
+        <SubmitButton canSend={canSend}>
+          {records(`${kind.id}.save`)}
+        </SubmitButton>
         {otherButton}
         <Link href={kind.listPath} className="px-2 leading-11 font-extrabold">
-          Odustani
+          {t('cancel')}
         </Link>
       </div>
     </form>

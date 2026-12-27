@@ -28,12 +28,13 @@ const hasWords = (search: string) =>
 
 async function resultTitle(search: string, { total, isGuess }: Result) {
   const t = await getTranslations('Search');
+  const common = await getTranslations('Common');
   if (!hasWords(search)) {
     return t('all', { count: total });
   }
   return isGuess
     ? t('guess', { search })
-    : t('found', { count: total, search });
+    : common('comicsFound', { count: total, search });
 }
 
 export async function generateMetadata({

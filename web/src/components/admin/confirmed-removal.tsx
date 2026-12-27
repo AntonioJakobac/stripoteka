@@ -1,3 +1,4 @@
+import { useTranslations } from 'next-intl';
 import { useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { redButtonClass, whiteButtonClass } from '@/components/button-class';
@@ -33,6 +34,7 @@ export function ConfirmedRemoval({
   onRemoving,
   onRemoved,
 }: Props) {
+  const t = useTranslations('Removal');
   const ready = useReady();
   const { isKnown, textOf } = useErrorTexts();
   const questionId = useId();
@@ -83,7 +85,7 @@ export function ConfirmedRemoval({
           className="min-w-0 outline-none"
         >
           <p id={questionId} className="mb-3.5">
-            <b>{question}</b> Ovo ne može da se vrati.
+            <b>{question}</b> {t('final')}
           </p>
           <div className="flex flex-wrap gap-4">
             <button type="button" onClick={remove} className={redButtonClass}>
