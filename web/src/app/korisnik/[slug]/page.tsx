@@ -5,6 +5,7 @@ import { Container } from '@/components/container';
 import { EmptyList } from '@/components/empty-list';
 import { Pager } from '@/components/pager';
 import { ClosestSeries } from '@/components/profile/closest-series';
+import { LastRatings } from '@/components/profile/last-ratings';
 import {
   ProfileHeader,
   type Viewer,
@@ -60,8 +61,8 @@ export default async function ProfilePage(
   props: PageProps<'/korisnik/[slug]'>,
 ) {
   const { shelf, profile } = await profileFrom(props);
-  const { asOf, slug, unread, series, editions, page, lastPage, closest } =
-    profile;
+  const { asOf, slug, unread, series, editions, page, lastPage } = profile;
+  const { lastRatings, closest } = profile;
   const viewer = await viewerOf(slug);
   const t = await getTranslations('Profile');
 
@@ -110,7 +111,12 @@ export default async function ProfilePage(
           />
         </Container>
       </section>
-      {closest.length > 0 && <ClosestSeries closest={closest} />}
+      {lastRatings.length + closest.length > 0 && (
+        <Container className="flex flex-wrap gap-x-14 gap-y-9 pt-10 pb-12">
+          {lastRatings.length > 0 && <LastRatings lastRatings={lastRatings} />}
+          {closest.length > 0 && <ClosestSeries closest={closest} />}
+        </Container>
+      )}
     </>
   );
 }

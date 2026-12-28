@@ -51,9 +51,9 @@ Prva verzija je web sajt sa osam funkcija. Cilj: da korisnik može da nađe stri
 - [x] **Nalog:** registracija i prijava emailom (kasnije i Google nalogom); pri registraciji korisnik bira javno ime na polici. Potreban samo za police, ocene i utiske; sve ostalo radi i bez naloga
 - [x] **Katalog:** stripovi, serijali i izdavači koje unosi urednik
 - [x] **Pretraga:** po naslovu, serijalu, autoru i izdavaču, iz polja u zaglavlju svake stranice
-- [ ] **Stranica stripa:** naslovna slika, izdavač, godina, broj, autori, ocene i utisci
+- [x] **Stranica stripa:** naslovna slika, izdavač, godina, broj, autori, ocene i utisci
 - [x] **Moje police:** „Imam“, „Pročitao sam“, „Želim“. Police su javne: svako može da ih vidi
-- [ ] **Ocena i utisak:** ocena od 1 do 5 i kratak tekst
+- [x] **Ocena i utisak:** ocena od 1 do 5 i kratak tekst
 - [x] **Stranica serijala:** svi brojevi po redu, sa oznakom koje korisnik ima
 - [ ] **Admin panel:** unos i izmena stripova, serijala i izdavača, dostupan samo urednicima (adminima)
 

@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { whiteButtonClass } from '@/components/button-class';
 import { CheckboxField } from '@/components/checkbox-field';
+import { ConfirmedRemoval } from '@/components/confirmed-removal';
 import { CoverImage } from '@/components/cover-image';
 import { FormAlert } from '@/components/form-alert';
 import { FormField } from '@/components/form-field';
@@ -13,7 +14,6 @@ import {
   type AdminEdition,
   adminCoversApi,
 } from '@/services/http/admin';
-import { ConfirmedRemoval } from './confirmed-removal';
 import { ImagePicker } from './image-picker';
 
 /** What the rest of the page has to know. `unsaved` is anything changed, but not sent. */

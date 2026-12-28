@@ -5,8 +5,6 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 import type { KnownShelves } from '@/lib/known-shelves';
 import { ApiError } from '@/services/http/api-base';
 import {
@@ -23,7 +21,7 @@ type Changes = Record<number, DatedShelves>;
 
 const CHANGES = ['shelf-changes'];
 
-function useChanges() {
+export function useShelfChanges() {
   const { data: changes = {} } = useQuery<Changes>({
     queryKey: CHANGES,
     queryFn: skipToken,
@@ -37,7 +35,7 @@ function useChanges() {
  * The back button shows a page as the server first made it, so a later change wins over it.
  */
 export function useShelves({ asOf, editions }: KnownShelves) {
-  const changes = useChanges();
+  const changes = useShelfChanges();
 
   return (editionId: number): Shelves => {
     const change = changes[editionId];
@@ -45,20 +43,6 @@ export function useShelves({ asOf, editions }: KnownShelves) {
       ? change
       : (editions[editionId] ?? NO_SHELVES);
   };
-}
-
-/** For a page whose counts and gaps only the server knows: loads it again when it is older than a change. */
-export function useRefreshAfterChange(asOf: number) {
-  const router = useRouter();
-  const isOld = Object.values(useChanges()).some(
-    (change) => change.asOf >= asOf,
-  );
-
-  useEffect(() => {
-    if (isOld) {
-      router.refresh();
-    }
-  }, [isOld, asOf, router]);
 }
 
 type Change = { shelf: Shelf; on: boolean };

@@ -9,7 +9,15 @@ import {
   holdRequests,
   tabTo,
 } from './account';
-import { deleteRecords, main, newRecordId, SIGNED_OUT } from './admin';
+import {
+  deleteRecords,
+  main,
+  newRecordId,
+  NOT_EDITOR,
+  setRole,
+  SIGNED_OUT,
+  SIGNED_OUT_DELETING,
+} from './admin';
 import { runSql, TEST_EMAIL_PREFIX } from './database';
 
 const RATE_FIRST = 'Prvo oceni strip, pa napiši utisak.';
@@ -686,6 +694,186 @@ test.describe('what is open or said does not outlive its reason', () => {
     await star(page, 3).click();
     await expectRated(page, null);
     await expect(field(page)).toHaveValue('Brzi prsti');
+  });
+});
+
+test.describe('last ratings on the profile', () => {
+  const last = (page: Page) =>
+    page.getByRole('region', { name: 'Poslednje ocene' });
+
+  test('rules 21, 22 and 26: shows what the user thinks, and keeps up with it', async ({
+    page,
+  }) => {
+    addStory();
+    runSql(`UPDATE "Edition" SET "year" = 1990 WHERE "slug" = 'tvrdi-${id}';`);
+    await createAccount(page.request);
+    const { slug } = await (await page.request.get('/api/me')).json();
+    await page.goto(`/korisnik/${slug}`);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(last(page)).toHaveCount(0);
+
+    await page.goto(comic);
+    await star(page, 4).click();
+    await expectRated(page, 4);
+    await page.getByRole('link', { name: 'Moje police' }).click();
+    const row = last(page).getByRole('listitem');
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText(`Serija ${id}`);
+    await expect(row).toContainText('Ocena 4 od 5');
+    await expect(row).not.toContainText('„');
+
+    // The oldest edition of the story, not the one that was rated.
+    await row.click({ position: { x: 5, y: 5 } });
+    await expect(page).toHaveURL(`/strip/tvrdi-${id}`);
+    await publish(page, `Red.\n${'Dugačak utisak. '.repeat(60)}`.trim());
+    await page.goBack();
+    await expect(row).toContainText('„Red.');
+    const lines = await row
+      .getByRole('paragraph')
+      .evaluate(
+        (text) =>
+          text.clientHeight / parseFloat(getComputedStyle(text).lineHeight),
+      );
+    expect(Math.round(lines)).toBe(3);
+
+    await page.goForward();
+    await star(page, 4).click();
+    await button(page, 'Da, obriši').click();
+    await expectRated(page, null);
+    await page.goBack();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Moje police',
+    );
+    await expect(last(page)).toHaveCount(0);
+  });
+
+  test('rule 21: others see it too', async ({ page }) => {
+    addStory([{ value: 5, review: '<b>Sjajno</b>' }]);
+    await page.goto(`/korisnik/citac-${id}-0`);
+    await expect(last(page).getByRole('listitem')).toContainText(
+      '„<b>Sjajno</b>“',
+    );
+  });
+});
+
+test('rule 23: a search result has the average', async ({ page }) => {
+  addStory();
+  runSql(
+    `UPDATE "Edition" SET "searchText" = ' ${id} ' WHERE "slug" LIKE '%${id}';`,
+  );
+  const results = main(page)
+    .getByRole('listitem')
+    .filter({ hasText: `Priča ${id}` });
+  const search = `/pretraga?q=${id}`;
+  await page.goto(search);
+  await expect(results).toHaveCount(2);
+  await expect(results.getByText('Prosečna ocena')).toHaveCount(0);
+
+  await createAccount(page.request);
+  await changeElsewhere(page, 'PUT', '', { value: 5 });
+  await page.goto(search);
+  await expect(results.getByText('Prosečna ocena 5,0 od 5')).toHaveCount(2);
+});
+
+test.describe('an editor deletes a review', () => {
+  const REMOVE = 'Obriši utisak';
+  const items = (page: Page) => reviews(page).getByRole('listitem');
+
+  async function openAsEditor(page: Page) {
+    addStory([
+      { value: 5, review: 'Prvi utisak' },
+      { value: 4, review: 'Ružan utisak' },
+    ]);
+    const account = await createAccount(page.request);
+    setRole(account, true);
+    await page.goto(comic);
+    return account;
+  }
+
+  test('rule 24: only the text goes away, and does not come back', async ({
+    page,
+  }) => {
+    const account = await openAsEditor(page);
+    await star(page, 3).click();
+    await publish(page, 'Moj utisak');
+    await expect(button(page, REMOVE)).toHaveCount(2);
+
+    const ugly = items(page).filter({ hasText: 'Ružan utisak' });
+    const remove = ugly.getByRole('button', { name: REMOVE });
+    await remove.click();
+    const question = page.getByRole('group', {
+      name: `Obrisati utisak korisnika Čitač ${id} 1?`,
+    });
+    await expect(question).toBeFocused();
+    await button(page, 'Ne briši').click();
+    await expect(remove).toBeFocused();
+    await remove.click();
+    await button(page, 'Da, obriši').click();
+    await expect(items(page)).toHaveCount(1);
+    await expect(items(page)).toContainText('Prvi utisak');
+    await expect(main(page)).toContainText('4,0 od 5, ocenila 3 čitaoca');
+
+    await items(page).getByRole('link').click();
+    await expect(page).toHaveURL(`/korisnik/citac-${id}-0`);
+    await expect(button(page, REMOVE)).toHaveCount(0);
+    await page.goBack();
+    await expect(items(page)).toHaveCount(1);
+    await expect(items(page)).toContainText('Prvi utisak');
+
+    setRole(account, false);
+    await page.reload();
+    await expect(items(page)).toHaveCount(1);
+    await expect(button(page, REMOVE)).toHaveCount(0);
+  });
+
+  test('rule 25: does not delete a text that the editor has not seen', async ({
+    page,
+  }) => {
+    await openAsEditor(page);
+    const change = (text: string, review: string) =>
+      runSql(
+        `UPDATE "Rating" SET "review" = ${review} WHERE "review" = '${text}' AND "workId" IN (SELECT "id" FROM "Work" WHERE "title" = 'Priča ${id}');`,
+      );
+    change('Ružan utisak', "'Lep utisak'");
+    await button(page, REMOVE).first().click();
+    await button(page, 'Da, obriši').click();
+    await expect(
+      items(page)
+        .first()
+        .getByText(
+          'Utisak je u međuvremenu promenjen. Učitaj stranicu ponovo.',
+        ),
+    ).toBeVisible();
+    await page.reload();
+    await expect(items(page).first()).toContainText('Lep utisak');
+
+    change('Lep utisak', 'NULL');
+    await button(page, REMOVE).first().click();
+    await button(page, 'Da, obriši').click();
+    await expect(items(page)).toHaveCount(1);
+    await expect(items(page)).toContainText('Prvi utisak');
+  });
+
+  test('rule 24: says why it was not deleted', async ({ page }) => {
+    const account = await openAsEditor(page);
+    const tryRemoving = async (text: string) => {
+      await button(page, REMOVE).first().click();
+      await button(page, 'Da, obriši').click();
+      await expect(items(page).first().getByRole('alert')).toHaveText(text);
+      await expect(items(page)).toHaveCount(2);
+    };
+    setRole(account, false);
+    await tryRemoving(NOT_EDITOR);
+    await page.context().clearCookies();
+    await tryRemoving(SIGNED_OUT_DELETING);
+  });
+
+  test('rule 27: fits on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openAsEditor(page);
+    await button(page, REMOVE).first().click();
+    await expect(button(page, 'Da, obriši')).toBeVisible();
+    await expectNoSidewaysScroll(page);
   });
 });
 

@@ -530,6 +530,17 @@ test.describe('account', () => {
       page: 2,
       lastPage: 3,
       closest: [{ id: 1, slug: 's', name: word, owned: 60, total: 298 }],
+      lastRatings: [
+        {
+          slug: 's-1',
+          title: word,
+          number: 1,
+          seriesName: word,
+          cover: null,
+          value: 5,
+          review: word.repeat(12),
+        },
+      ],
     };
 
     test('shelves, rules 12, 16, 20 and 27: a long shelf scrolls inside itself', async ({

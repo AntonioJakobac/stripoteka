@@ -4,6 +4,7 @@ export type AuthorRole = Schemas['AuthorRole'];
 export type EditionAuthor = Schemas['EditionAuthorDto'];
 export type Cover = Schemas['CoverDto'];
 export type Edition = Schemas['EditionDto'];
+export type Review = Schemas['ReviewDto'];
 export type ReviewPage = Schemas['ReviewPageDto'];
 
 class EditionsApi extends ApiBase {
