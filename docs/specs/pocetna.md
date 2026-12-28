@@ -1,6 +1,6 @@
 # Početna
 
-- **Status:** nacrt, čeka odobrenje
+- **Status:** odobreno
 - **Grane:** `feature/home-api`, pa `feature/home-web`
 - **Ekrani:** `Main`, `TelPocetna`, `Fotelja` i `Pretraga` u `dizajn/prototip/`
 
