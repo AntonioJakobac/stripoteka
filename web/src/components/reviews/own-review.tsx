@@ -31,16 +31,18 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
   const [writing, setWriting] = useState(false);
   // A new round starts with an empty form.
   const [round, setRound] = useState(0);
-  const [asking, setAsking] = useState(false);
+  // The id of the story, because an editor can move the edition to another one.
+  const [askingAbout, setAskingAbout] = useState<number | null>(null);
   const section = useRef<HTMLElement>(null);
 
   // The question goes away with the review, and must not come back with the next one.
-  if (asking && review === null) {
-    setAsking(false);
+  if (askingAbout !== null && review === null) {
+    setAskingAbout(null);
   }
 
   // The pressed button is gone, so the focus goes to what holds the new content.
   const finish = () => {
+    forgetError();
     setWriting(false);
     setRound(round + 1);
     section.current?.focus();
@@ -53,7 +55,7 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
   };
 
   const closeQuestion = () => {
-    setAsking(false);
+    setAskingAbout(null);
     section.current?.focus();
   };
 
@@ -81,7 +83,7 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
           <h3 className="font-extrabold">{t('own')}</h3>
         </ReviewBubble>
         <div className="mt-4 sm:ml-20">
-          {asking ? (
+          {askingAbout === known.workId ? (
             <Question
               text={t('removeOwn')}
               locked={waiting}
@@ -103,7 +105,10 @@ export function OwnReview({ editionId, known, shelfName, back }: Props) {
               </button>
               <button
                 type="button"
-                onClick={() => setAsking(true)}
+                onClick={() => {
+                  forgetError();
+                  setAskingAbout(known.workId);
+                }}
                 disabled={!ready || waiting}
                 className={`${whiteButtonClass} text-red!`}
               >

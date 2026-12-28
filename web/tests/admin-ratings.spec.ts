@@ -454,6 +454,19 @@ test.describe('what is open or said does not outlive its reason', () => {
     page.getByRole('group', { name });
   const fail = (page: Page) =>
     page.route(API, (route) => route.fulfill({ status: 500 }));
+  const moveTo = (story: string) =>
+    runSql(
+      `UPDATE "Edition" SET "workId" = (SELECT "id" FROM "Work" WHERE "title" = '${story} ${id}') WHERE "slug" = 'meki-${id}';`,
+    );
+
+  /** Another story, which the same user has rated and reviewed. */
+  async function addReviewedStory(page: Page) {
+    runSql(`INSERT INTO "Work" ("title") VALUES ('Nova ${id}');`);
+    moveTo('Nova');
+    await changeElsewhere(page, 'PUT', '', { value: 5 });
+    await changeElsewhere(page, 'PUT', '/review', { review: 'O novoj' });
+    moveTo('Priča');
+  }
 
   test.beforeEach(async ({ page }) => {
     addStory();
@@ -522,6 +535,70 @@ test.describe('what is open or said does not outlive its reason', () => {
     await button(page, 'Sačuvaj utisak').click();
     await expect(own(page)).toContainText('Novi');
     await expect(page.getByText(BROKEN)).toHaveCount(0);
+  });
+
+  test('rule 17: an error of a deletion does not come back under a new review', async ({
+    page,
+  }) => {
+    await publish(page, 'Stari');
+    await fail(page);
+    await button(page, 'Obriši').click();
+    await button(page, 'Da, obriši').click();
+    await expect(page.getByText(BROKEN)).toBeVisible();
+    await button(page, 'Obriši').click();
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+    await button(page, 'Da, obriši').click();
+    await expect(page.getByText(BROKEN)).toBeVisible();
+    await page.unroute(API);
+
+    await star(page, 3).click();
+    await button(page, 'Da, obriši').click();
+    await expectRated(page, null);
+    await star(page, 3).click();
+    await publish(page, 'Novi');
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+  });
+
+  test('rule 9: says so when the review that stopped the change is gone', async ({
+    page,
+  }) => {
+    await changeElsewhere(page, 'PUT', '/review', { review: 'Iz druge' });
+    await page.route(API, async (route) => {
+      const response = await route.fetch();
+      if (response.status() === 409) {
+        await changeElsewhere(page, 'DELETE', '/review');
+      }
+      await route.fulfill({ response });
+    });
+    await star(page, 3).click();
+    await expect(page.getByText(BROKEN)).toBeVisible();
+    await publish(page, 'Tekst');
+    await expect(page.getByRole('group')).toHaveCount(0);
+  });
+
+  test('rule 12: does not ask about the review of another story', async ({
+    page,
+  }) => {
+    await addReviewedStory(page);
+    moveTo('Nova');
+    await star(page, 3).click();
+    await expect(own(page)).toContainText('O novoj');
+    await expectRated(page, 5);
+    await expect(page.getByRole('group')).toHaveCount(0);
+  });
+
+  test('rule 8: an open question does not move to another story', async ({
+    page,
+  }) => {
+    await publish(page, 'O staroj');
+    await addReviewedStory(page);
+    await button(page, 'Obriši').click();
+    await expect(question(page, REMOVE_REVIEW)).toBeVisible();
+    moveTo('Nova');
+    await star(page, 4).click();
+    await expect(own(page)).toContainText('O novoj');
+    await expectRated(page, 4);
+    await expect(page.getByRole('group')).toHaveCount(0);
   });
 
   test('rule 13: a question waits while something is being saved', async ({

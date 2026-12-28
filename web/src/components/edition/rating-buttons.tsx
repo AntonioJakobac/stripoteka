@@ -23,16 +23,17 @@ export function RatingButtons({ editionId, known, back }: Props) {
   const ready = useReady();
   const { value, review } = useOwnRating(known);
   const { change, waiting, error } = useChangeRating(editionId, known.workId);
-  const [asking, setAsking] = useState(false);
+  // The id of the story, because an editor can move the edition to another one.
+  const [askingAbout, setAskingAbout] = useState<number | null>(null);
   const [seenReview, setSeenReview] = useState(review);
   const buttons = useRef<HTMLDivElement>(null);
 
   // The question goes away with the review, and must not come back with the next one.
-  // Only at the change: after a refusal, `asking` may be set just before the review is known.
+  // Only at the change: after a refusal, `askingAbout` may be set just before the review is known.
   if (review !== seenReview) {
     setSeenReview(review);
     if (review === null) {
-      setAsking(false);
+      setAskingAbout(null);
     }
   }
 
@@ -41,22 +42,25 @@ export function RatingButtons({ editionId, known, back }: Props) {
       return;
     }
     if (chosen !== value) {
-      setAsking(false);
+      setAskingAbout(null);
       change({ kind: 'rate', value: chosen });
     } else if (review !== null) {
-      setAsking(true);
+      setAskingAbout(known.workId);
     } else {
       change(
         { kind: 'unrate', withReview: false },
         // It was written somewhere else, and this page has only now found out.
-        { onError: (refusal) => setAsking(isConflict(refusal)) },
+        {
+          onError: (refusal) =>
+            setAskingAbout(isConflict(refusal) ? known.workId : null),
+        },
       );
     }
   };
 
   // The pressed button is gone, so the focus goes back to the rating.
   const close = () => {
-    setAsking(false);
+    setAskingAbout(null);
     buttons.current?.querySelector<HTMLElement>('[aria-pressed=true]')?.focus();
   };
 
@@ -94,7 +98,7 @@ export function RatingButtons({ editionId, known, back }: Props) {
           {value !== null && t(WORDS[value - 1])}
         </span>
       </div>
-      {asking && review !== null && (
+      {askingAbout === known.workId && review !== null && (
         <div className="mt-3">
           <Question
             text={t('removeWithReview')}
