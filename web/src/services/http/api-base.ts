@@ -55,8 +55,8 @@ export abstract class ApiBase {
     return this.request<T>({ method: 'PUT', url: path, data }, options);
   }
 
-  protected delete<T>(path: string, options?: Options) {
-    return this.request<T>({ method: 'DELETE', url: path }, options);
+  protected delete<T>(path: string, options?: Options, data?: unknown) {
+    return this.request<T>({ method: 'DELETE', url: path, data }, options);
   }
 
   private async request<T>(

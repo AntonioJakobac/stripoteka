@@ -18,6 +18,15 @@ type Changes = Record<number, OwnRating>;
 
 const CHANGES = ['rating-changes'];
 
+export function useRatingChanges() {
+  const { data: changes = {} } = useQuery<Changes>({
+    queryKey: CHANGES,
+    queryFn: skipToken,
+    gcTime: Infinity,
+  });
+  return changes;
+}
+
 /**
  * What the visitor thinks of a story, or nothing when the server did not say.
  * The back button shows a page as the server first made it, so a later change wins over it.
@@ -25,11 +34,7 @@ const CHANGES = ['rating-changes'];
 export function useOwnRating<Known extends OwnRating | undefined>(
   known: Known,
 ): Known | OwnRating {
-  const { data: changes = {} } = useQuery<Changes>({
-    queryKey: CHANGES,
-    queryFn: skipToken,
-    gcTime: Infinity,
-  });
+  const changes = useRatingChanges();
   const change = known && changes[known.workId];
   return known && change && change.asOf >= known.asOf ? change : known;
 }

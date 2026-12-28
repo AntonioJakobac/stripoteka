@@ -108,6 +108,7 @@
   },
   "Rating": {
     "average": "{average, number, ::.0}",
+    "averageLabel": "Prosečna ocena {average, number, ::.0} od 5",
     "summary": "<b>{average, number, ::.0} od 5</b>, {count, plural, one {ocenio} few {ocenila} other {ocenilo}} {count, number, ::group-off} {count, plural, one {čitalac} few {čitaoca} other {čitalaca}}",
     "question": "Koliko je prasnulo?",
     "label": "Ocena {value, number} od 5",
@@ -132,7 +133,9 @@
     "rateFirst": "Prvo oceni strip, pa napiši utisak.",
     "edit": "Izmeni",
     "remove": "Obriši",
-    "removeOwn": "Obrisati utisak?"
+    "removeOwn": "Obrisati utisak?",
+    "removeOther": "Obriši utisak",
+    "removeOtherQuestion": "Obrisati utisak korisnika {name}?"
   },
   "Search": {
     "pageTitle": "Pretraga: {search}",
@@ -192,6 +195,8 @@
     "ownEmptyTitle": "Ovde još nema stripova.",
     "ownEmptyText": "<link>Nađi strip</link> i udari pečat.",
     "empty": "Na ovoj polici još nema stripova.",
+    "lastRatings": "Poslednje ocene",
+    "review": "„{review}“",
     "closest": "Najbliže celoj slici",
     "progress": "{owned, number, ::group-off} od {total, number, ::group-off}"
   },
@@ -457,6 +462,7 @@
     "RATING_RANGE": "Ocena je od 1 do 5.",
     "REVIEW_LENGTH": "Utisak ima od 1 do 1000 znakova.",
     "NOT_RATED": "Prvo oceni strip, pa napiši utisak.",
+    "REVIEW_CHANGED": "Utisak je u međuvremenu promenjen. Učitaj stranicu ponovo.",
     "SIGNED_OUT": "Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.",
     "NOT_EDITOR": "Više nemaš pravo da menjaš katalog.",
     "GONE": "Ovo je u međuvremenu obrisano.",

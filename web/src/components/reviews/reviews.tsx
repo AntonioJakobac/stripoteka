@@ -8,6 +8,7 @@ import type { ReviewPage } from '@/services/http/editions';
 import type { OwnRating } from '@/services/http/ratings';
 import { NoReviews } from './no-reviews';
 import { OwnReview } from './own-review';
+import { RemoveReview } from './remove-review';
 import { ReviewBubble } from './review-bubble';
 
 type Props = {
@@ -23,6 +24,8 @@ type Props = {
 export async function Reviews({ editionId, path, own, reviews }: Props) {
   const visitor = await getVisitor();
   const t = await getTranslations('Reviews');
+  const canRemove = (slug: string) =>
+    typeof visitor === 'object' && visitor.isEditor && visitor.slug !== slug;
 
   return (
     <section
@@ -67,6 +70,15 @@ export async function Reviews({ editionId, path, own, reviews }: Props) {
                     })}
                   </p>
                 </ReviewBubble>
+                {canRemove(slug) && (
+                  <div className="mt-3 flex flex-col gap-3 sm:ml-20">
+                    <RemoveReview
+                      id={id}
+                      shelfName={shelfName}
+                      review={review}
+                    />
+                  </div>
+                )}
               </li>
             ))}
           </ul>

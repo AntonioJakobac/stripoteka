@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Burst } from '@/components/burst';
 import { Cover } from '@/components/cover';
 import type { FoundEdition } from '@/services/http/search';
 
@@ -24,8 +25,10 @@ function FoundEditionCard({
   series,
   publisher,
   authors,
+  rating: { average },
 }: FoundEdition) {
   const common = useTranslations('Common');
+  const t = useTranslations('Rating');
   // One person can have two roles.
   const names = [...new Set(authors.map(({ name }) => name))];
 
@@ -55,6 +58,14 @@ function FoundEditionCard({
           <span className="block text-[15px]">{names.join(', ')}</span>
         )}
       </div>
+      {average !== null && (
+        <div className="w-14.5 flex-none">
+          <span className="sr-only">{t('averageLabel', { average })}</span>
+          <div aria-hidden="true">
+            <Burst value={t('average', { average })} />
+          </div>
+        </div>
+      )}
     </Link>
   );
 }

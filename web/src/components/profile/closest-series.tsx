@@ -1,14 +1,19 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Container } from '@/components/container';
 import type { Profile } from '@/services/http/profiles';
 
 export function ClosestSeries({ closest }: Pick<Profile, 'closest'>) {
   const t = useTranslations('Profile');
 
   return (
-    <Container className="pt-10 pb-12">
-      <h2 className="mb-5 font-extrabold text-[clamp(24px,2.6vw,32px)] leading-tight">
+    <section
+      aria-labelledby="closest"
+      className="min-w-0 flex-[1_1_min(100%,300px)]"
+    >
+      <h2
+        id="closest"
+        className="mb-5 font-extrabold text-[clamp(24px,2.6vw,32px)] leading-tight"
+      >
         {t('closest')}
       </h2>
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-x-12 gap-y-7">
@@ -34,6 +39,6 @@ export function ClosestSeries({ closest }: Pick<Profile, 'closest'>) {
           </li>
         ))}
       </ul>
-    </Container>
+    </section>
   );
 }

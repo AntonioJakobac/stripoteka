@@ -83,6 +83,15 @@ class AdminWorksApi extends ApiBase {
 
 export const adminWorksApi = new AdminWorksApi();
 
+class AdminReviewsApi extends ApiBase {
+  /** `review` is the text that the editor has seen. The server keeps a newer one. */
+  remove(id: number, review: string) {
+    return this.delete<void>(`/admin/reviews/${id}`, FORM, { review });
+  }
+}
+
+export const adminReviewsApi = new AdminReviewsApi();
+
 const FILE_TIMEOUT_MS = 60_000;
 
 class AdminCoversApi extends ApiBase {

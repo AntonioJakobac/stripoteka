@@ -1,10 +1,10 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { ConfirmedRemoval } from '@/components/confirmed-removal';
 import type { RecordKind } from '@/lib/admin-records';
 import { openAfterChange } from '@/lib/open-after-change';
 import type { AdminApi } from '@/services/http/admin';
-import { ConfirmedRemoval } from './confirmed-removal';
 
 type Props = {
   api: AdminApi<never, unknown, unknown>;
