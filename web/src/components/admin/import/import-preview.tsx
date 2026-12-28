@@ -5,7 +5,7 @@ import type {
   ImportPreview as Preview,
   ImportRow,
 } from '@/services/http/admin';
-import { focusOnShow } from './focus-on-show';
+import { focusOnShow } from '@/lib/focus-on-show';
 import { ImportChanges } from './import-changes';
 import { ImportNews } from './import-news';
 import { ImportRows } from './import-rows';

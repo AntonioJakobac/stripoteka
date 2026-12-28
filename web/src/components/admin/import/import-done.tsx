@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { buttonClass } from '@/components/button-class';
 import { EDITION_RECORDS } from '@/lib/admin-records';
 import type { ImportResult } from '@/services/http/admin';
-import { focusOnShow } from './focus-on-show';
+import { focusOnShow } from '@/lib/focus-on-show';
 
 export function ImportDone({ result }: { result: ImportResult }) {
   const t = useTranslations('Import');

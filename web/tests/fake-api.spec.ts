@@ -61,6 +61,7 @@ const edition = {
   authors: [],
   otherEditions: [],
   cover: null,
+  rating: { average: null, count: 0 },
 };
 
 test('rule 13: says something broke, and recovers on retry', async ({
@@ -446,6 +447,32 @@ test.describe('account', () => {
       });
     }
 
+    for (const [name, answer] of Object.entries(unclear)) {
+      test(`ratings, rule 20: no buttons and no reviews when the answer ${name}`, async ({
+        page,
+      }) => {
+        const listener: RequestListener = (request, reply) =>
+          /^\/me\/ratings|\/reviews/.test(request.url ?? '')
+            ? answer(request, reply)
+            : replyWith(
+                request.url === '/me'
+                  ? account
+                  : { ...edition, rating: { average: 4.5, count: 1000 } },
+              )(request, reply);
+        await withFakeApi(listener, async () => {
+          await page.goto('/strip/x');
+          const main = page.getByRole('main');
+          await expect(main).toContainText('4,5 od 5, ocenilo 1000 čitalaca');
+          await expect(main).toContainText(
+            'Utisci trenutno ne mogu da se učitaju.',
+          );
+          await expect(main.getByRole('button')).toHaveCount(0);
+          await expect(main.getByRole('textbox')).toHaveCount(0);
+          await expect(main).not.toContainText(/Prijavi se|Prvo oceni/);
+        });
+      });
+    }
+
     test('shelves, rules 11 and 27: a special with a very long title fits, and is not counted', async ({
       page,
     }) => {
@@ -644,6 +671,7 @@ test.describe('on a phone', () => {
       publisher: link,
       authors: [{ name: word, role: 'WRITER' }],
       otherEditions: [{ ...edition, slug: 'y', publisher: link }],
+      rating: { average: 4.5, count: 1000 },
       cover: {
         small: '/covers/x-160.webp',
         medium: '/covers/x-480.webp',

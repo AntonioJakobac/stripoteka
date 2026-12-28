@@ -8,14 +8,21 @@ const points = RADII.flatMap((radius, index) => {
   return [point(radius, angle), point(32, angle + Math.PI / 12)];
 }).join(' ');
 
-export function Burst({ value }: { value: string }) {
+type Props = {
+  value: string;
+  /** Only the edge, for a rating that is not given. */
+  empty?: boolean;
+};
+
+/** The yellow star of every rating. */
+export function Burst({ value, empty = false }: Props) {
   return (
     <svg viewBox="0 0 100 100" className="w-full font-extrabold">
       <polygon
         points={points}
         strokeWidth="2.5"
         strokeLinejoin="round"
-        className="fill-lamp stroke-lamp"
+        className={`stroke-lamp ${empty ? 'fill-white' : 'fill-lamp'}`}
       />
       <text
         x="48"

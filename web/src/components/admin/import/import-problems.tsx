@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type { ImportProblem } from '@/lib/import-problems';
 import { placeIn } from '@/lib/import-texts';
-import { focusOnShow } from './focus-on-show';
+import { focusOnShow } from '@/lib/focus-on-show';
 import { PlaceTag } from './place-tag';
 
 const SHOWN = 100;

@@ -4,8 +4,12 @@ import { Cover } from '@/components/cover';
 import { TitleWithEdit } from '@/components/title-with-edit';
 import type { KnownShelves } from '@/lib/known-shelves';
 import type { Edition } from '@/services/http/editions';
+import type { OwnRating } from '@/services/http/ratings';
+import { CoverBurst } from './cover-burst';
 import { CoverStamps } from './cover-stamps';
 import { EditionFacts } from './edition-facts';
+import { RatingButtons } from './rating-buttons';
+import { RatingSentence } from './rating-sentence';
 import { SignInInvitation } from './sign-in-invitation';
 import { StampButtons } from './stamp-buttons';
 
@@ -13,10 +17,13 @@ type Props = {
   edition: Edition;
   /** Missing when there is nobody to show the buttons to. */
   known?: KnownShelves;
+  /** The same, for the rating. */
+  own?: OwnRating;
 };
 
-export function EditionHeader({ edition, known }: Props) {
-  const { id, slug, title, number, description, series, cover } = edition;
+export function EditionHeader({ edition, known, own }: Props) {
+  const { id, slug, title, number, description, series, cover, rating } =
+    edition;
 
   const t = useTranslations('Edition');
   const common = useTranslations('Common');
@@ -35,6 +42,11 @@ export function EditionHeader({ edition, known }: Props) {
             sizes="(min-width: 768px) 360px, 208px"
             frameClass="col-start-1 row-start-1 shadow-cover"
             withSource
+          />
+          <CoverBurst
+            rating={rating}
+            own={own}
+            className="relative col-start-1 row-start-1 -mb-5.5 -ml-5.5 self-end"
           />
           {known && (
             <CoverStamps
@@ -64,8 +76,10 @@ export function EditionHeader({ edition, known }: Props) {
             {description}
           </p>
         )}
+        <RatingSentence rating={rating} own={own} />
         <SignInInvitation back={path} />
         {known && <StampButtons editionId={id} known={known} back={path} />}
+        {own && <RatingButtons editionId={id} known={own} back={path} />}
         <EditionFacts edition={edition} />
       </div>
     </section>

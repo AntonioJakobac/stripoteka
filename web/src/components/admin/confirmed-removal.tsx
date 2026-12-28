@@ -1,8 +1,9 @@
 import { useTranslations } from 'next-intl';
-import { useId, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { redButtonClass, whiteButtonClass } from '@/components/button-class';
+import { whiteButtonClass } from '@/components/button-class';
 import { FormAlert } from '@/components/form-alert';
+import { Question } from '@/components/question';
 import { useDeleteRecord } from '@/hooks/queries/use-catalog';
 import { useErrorTexts } from '@/hooks/use-error-texts';
 import { useReady } from '@/hooks/use-ready';
@@ -14,8 +15,8 @@ type Props = {
   /** On the first button. */
   label: string;
   question: string;
-  yes: string;
-  no: string;
+  yes?: string;
+  no?: string;
   /** While something else is being sent. */
   locked?: boolean;
   onRemoving?: (removing: boolean) => void;
@@ -37,11 +38,9 @@ export function ConfirmedRemoval({
   const t = useTranslations('Removal');
   const ready = useReady();
   const { isKnown, textOf } = useErrorTexts();
-  const questionId = useId();
   const [asking, setAsking] = useState(false);
   // Not from the mutation, which changes too late to stop a fast second click.
   const [removing, setRemoving] = useState(false);
-  const answers = useRef<HTMLFieldSetElement>(null);
   const start = useRef<HTMLButtonElement>(null);
   const { mutate, reset, error } = useDeleteRecord(api, id);
 
@@ -50,14 +49,14 @@ export function ConfirmedRemoval({
     : [];
 
   // The pressed button disappears, so the focus has to go to what replaced it.
-  const show = (next: boolean) => {
-    flushSync(() => setAsking(next));
-    (next ? answers : start).current?.focus();
+  const close = () => {
+    flushSync(() => setAsking(false));
+    start.current?.focus();
   };
 
   const ask = () => {
     reset();
-    show(true);
+    setAsking(true);
   };
 
   const remove = () => {
@@ -68,7 +67,7 @@ export function ConfirmedRemoval({
       onError: () => {
         setRemoving(false);
         onRemoving?.(false);
-        show(false);
+        close();
       },
     });
   };
@@ -77,29 +76,15 @@ export function ConfirmedRemoval({
     <>
       <FormAlert>{textOf(failure?.code, 'action')}</FormAlert>
       {asking ? (
-        <fieldset
-          ref={answers}
-          tabIndex={-1}
-          disabled={removing || locked}
-          aria-labelledby={questionId}
-          className="min-w-0 outline-none"
-        >
-          <p id={questionId} className="mb-3.5">
-            <b>{question}</b> {t('final')}
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <button type="button" onClick={remove} className={redButtonClass}>
-              {yes}
-            </button>
-            <button
-              type="button"
-              onClick={() => show(false)}
-              className={whiteButtonClass}
-            >
-              {no}
-            </button>
-          </div>
-        </fieldset>
+        <Question
+          text={question}
+          note={t('final')}
+          yes={yes}
+          no={no}
+          locked={removing || locked}
+          onYes={remove}
+          onNo={close}
+        />
       ) : (
         <button
           ref={start}

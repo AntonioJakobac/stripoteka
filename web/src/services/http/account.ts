@@ -1,5 +1,5 @@
 import type { SignIn, SignUp } from '@stripoteka/schemas';
-import { ApiBase, FORM, type Schemas } from './api-base';
+import { ApiBase, FORM, onServer, type Schemas } from './api-base';
 
 export type Account = Schemas['AccountDto'];
 export type CurrentUser = Schemas['CurrentUserDto'];
@@ -17,12 +17,8 @@ class AccountApi extends ApiBase {
     return this.post<void>('/auth/sign-out', undefined, FORM);
   }
 
-  /** For pages made on the server, which have to pass on the visitor's cookie. */
   getCurrent(cookie: string) {
-    return this.get<CurrentUser>('/me', {
-      timeoutMs: 2000,
-      headers: { Cookie: cookie },
-    });
+    return this.get<CurrentUser>('/me', onServer(cookie));
   }
 }
 

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { whiteButtonClass } from '@/components/button-class';
-import { focusOnShow } from './focus-on-show';
+import { focusOnShow } from '@/lib/focus-on-show';
 
 type Props = {
   text?: string;

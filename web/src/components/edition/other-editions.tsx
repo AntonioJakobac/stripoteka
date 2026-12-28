@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { Container } from '@/components/container';
 import { Cover } from '@/components/cover';
 import type { Edition } from '@/services/http/editions';
 
@@ -11,11 +10,17 @@ export function OtherEditions({ editions }: Props) {
   const common = useTranslations('Common');
 
   return (
-    <Container className="py-12">
-      <h2 className="mb-5 font-extrabold text-2xl leading-tight">
+    <section
+      aria-labelledby="other-editions"
+      className="min-w-0 flex-[1_1_270px]"
+    >
+      <h2
+        id="other-editions"
+        className="mb-5 font-extrabold text-2xl leading-tight"
+      >
         {t('otherEditions')}
       </h2>
-      <ul className="max-w-2xl">
+      <ul>
         {editions.map((other) => (
           <li
             key={other.slug}
@@ -46,6 +51,6 @@ export function OtherEditions({ editions }: Props) {
           </li>
         ))}
       </ul>
-    </Container>
+    </section>
   );
 }

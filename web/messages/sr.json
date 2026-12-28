@@ -12,7 +12,8 @@
     "yearLabel": "Godina",
     "publisherAndYear": "{publisher}, {year, number, ::group-off}.",
     "comicCount": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}}",
-    "comicsFound": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}} za „{search}“"
+    "comicsFound": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}} za „{search}“",
+    "cancel": "Odustani"
   },
   "Roles": {
     "WRITER": "Scenario",
@@ -105,6 +106,34 @@
     "otherEditions": "Ista priča, druga izdanja",
     "invitation": "Prijavi se da vodiš svoju policu i ocenjuješ stripove"
   },
+  "Rating": {
+    "average": "{average, number, ::.0}",
+    "summary": "<b>{average, number, ::.0} od 5</b>, {count, plural, one {ocenio} few {ocenila} other {ocenilo}} {count, number, ::group-off} {count, plural, one {čitalac} few {čitaoca} other {čitalaca}}",
+    "question": "Koliko je prasnulo?",
+    "label": "Ocena {value, number} od 5",
+    "awful": "Jao!",
+    "weak": "Hm…",
+    "good": "Može!",
+    "great": "Tras!",
+    "best": "BUM!",
+    "removeWithReview": "Obrisati ocenu i utisak?"
+  },
+  "Reviews": {
+    "title": "Utisci čitalaca",
+    "gives": "<link>{name}</link> daje {value, number} od 5",
+    "none": "Još nema utisaka.",
+    "noneBeFirst": "Još nema utisaka. Budi prvi.",
+    "broken": "Utisci trenutno ne mogu da se učitaju.",
+    "invitation": "Utiske pišu čitaoci sa nalogom. <link>Prijavi se</link> i dodaj svoj.",
+    "own": "Tvoj utisak",
+    "placeholder": "Bez otkrivanja kraja, molimo",
+    "publish": "Objavi utisak",
+    "save": "Sačuvaj utisak",
+    "rateFirst": "Prvo oceni strip, pa napiši utisak.",
+    "edit": "Izmeni",
+    "remove": "Obriši",
+    "removeOwn": "Obrisati utisak?"
+  },
   "Search": {
     "pageTitle": "Pretraga: {search}",
     "description": "Nađi strip po naslovu, serijalu, autoru ili izdavaču, latinicom ili ćirilicom.",
@@ -136,7 +165,7 @@
     "hidePassword": "Sakrij lozinku",
     "shelfName": "Ime na polici",
     "shelfNamePlaceholder": "Na primer: Jelena",
-    "shelfNameHint": "Vide ga drugi čitaoci; od njega je adresa tvoje police."
+    "shelfNameHint": "Ime je javno i stoji uz tvoje police i utiske."
   },
   "WhyAccount": {
     "label": "Zašto nalog?",
@@ -175,8 +204,7 @@
     "searchLabel": "Traži po naslovu i serijalu",
     "showAll": "Prikaži sve stripove",
     "nothingTitle": "Nema stripa za „{search}“.",
-    "nothingText": "Probaj drugi naslov ili serijal.",
-    "cancel": "Odustani"
+    "nothingText": "Probaj drugi naslov ili serijal."
   },
   "Records": {
     "edition": {
@@ -426,6 +454,9 @@
     "WORK_AMBIGUOUS": "Više dela ima taj naslov. Ovaj strip unesi kroz formu.",
     "IMPORT_CHANGED": "Katalog je u međuvremenu promenjen. Proveri fajl ponovo.",
     "IMPORT_UNKNOWN": "Ne znamo da li je uvoz uspeo. Proveri fajl ponovo.",
+    "RATING_RANGE": "Ocena je od 1 do 5.",
+    "REVIEW_LENGTH": "Utisak ima od 1 do 1000 znakova.",
+    "NOT_RATED": "Prvo oceni strip, pa napiši utisak.",
     "SIGNED_OUT": "Prijava je istekla. Prijavi se u novoj kartici, pa sačuvaj ponovo.",
     "NOT_EDITOR": "Više nemaš pravo da menjaš katalog.",
     "GONE": "Ovo je u međuvremenu obrisano.",

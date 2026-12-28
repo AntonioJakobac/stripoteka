@@ -23,7 +23,7 @@ export function RecordForm({
   otherButton,
   children,
 }: Props) {
-  const t = useTranslations('Admin');
+  const common = useTranslations('Common');
   const records = useTranslations('Records');
 
   return (
@@ -42,7 +42,7 @@ export function RecordForm({
         </SubmitButton>
         {otherButton}
         <Link href={kind.listPath} className="px-2 leading-11 font-extrabold">
-          {t('cancel')}
+          {common('cancel')}
         </Link>
       </div>
     </form>

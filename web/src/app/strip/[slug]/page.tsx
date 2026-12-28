@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { Container } from '@/components/container';
 import { EditionHeader } from '@/components/edition/edition-header';
 import { OtherEditions } from '@/components/edition/other-editions';
+import { Reviews } from '@/components/reviews/reviews';
+import { ownRatingOf, reviewsOf } from '@/lib/known-ratings';
 import { shelvesOfEdition } from '@/lib/known-shelves';
 import { pageDataBySlug } from '@/lib/page-data';
+import { pageFrom } from '@/lib/search-query';
 import { editionsApi } from '@/services/http/editions';
 
 const getEdition = pageDataBySlug((slug: string) =>
@@ -28,16 +32,29 @@ export async function generateMetadata({
 
 export default async function EditionPage({
   params,
+  searchParams,
 }: PageProps<'/strip/[slug]'>) {
   const edition = await getEdition((await params).slug);
-  const known = await shelvesOfEdition(edition.id);
+  const { id, slug, otherEditions } = edition;
+  const { utisci } = await searchParams;
+  const [known, own] = await Promise.all([
+    shelvesOfEdition(id),
+    ownRatingOf(id),
+  ]);
+  const reviews = await reviewsOf(slug, pageFrom(utisci), own);
 
   return (
     <>
-      <EditionHeader edition={edition} known={known} />
-      {edition.otherEditions.length > 0 && (
-        <OtherEditions editions={edition.otherEditions} />
-      )}
+      <EditionHeader edition={edition} known={known} own={own} />
+      <Container className="flex flex-wrap gap-x-11 gap-y-10 py-12">
+        <Reviews
+          editionId={id}
+          path={`/strip/${slug}`}
+          own={own}
+          reviews={reviews}
+        />
+        {otherEditions.length > 0 && <OtherEditions editions={otherEditions} />}
+      </Container>
     </>
   );
 }
