@@ -826,6 +826,29 @@ test.describe('an editor deletes a review', () => {
     await expect(button(page, REMOVE)).toHaveCount(0);
   });
 
+  test('rule 17: warns before the reload takes an unsaved text', async ({
+    page,
+  }) => {
+    await openAsEditor(page);
+    const dialogs: string[] = [];
+    page.on('dialog', async (dialog) => {
+      dialogs.push(dialog.type());
+      await dialog.dismiss();
+    });
+    await star(page, 3).click();
+    await field(page).fill('Još pišem');
+    await button(page, REMOVE).first().click();
+    await button(page, 'Da, obriši').click();
+    await expect.poll(() => dialogs).toEqual(['beforeunload']);
+    await expect(field(page)).toHaveValue('Još pišem');
+
+    await publish(page, 'Još pišem');
+    await page.reload();
+    await expect(items(page)).toHaveCount(1);
+    await expect(own(page)).toContainText('Još pišem');
+    expect(dialogs).toHaveLength(1);
+  });
+
   test('rule 25: does not delete a text that the editor has not seen', async ({
     page,
   }) => {

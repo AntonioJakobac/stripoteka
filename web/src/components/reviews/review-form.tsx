@@ -6,6 +6,7 @@ import { SubmitButton } from '@/components/submit-button';
 import { TextAreaField } from '@/components/text-area-field';
 import { useReviewForm } from '@/hooks/forms/use-review-form';
 import { useChangeRating } from '@/hooks/queries/use-ratings';
+import { useUnsavedWarning } from '@/hooks/use-unsaved-warning';
 
 type Props = {
   editionId: number;
@@ -40,6 +41,7 @@ export function ReviewForm({
     },
   });
   const isChanged = (values.review ?? '') !== (review ?? '');
+  useUnsavedWarning(isChanged);
 
   // Not in the event of the field, which misses what was typed before the page was ready.
   useEffect(() => {
