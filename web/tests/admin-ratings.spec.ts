@@ -574,6 +574,40 @@ test.describe('what is open or said does not outlive its reason', () => {
     await expect(page.getByText(BROKEN)).toBeVisible();
     await publish(page, 'Tekst');
     await expect(page.getByRole('group')).toHaveCount(0);
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+  });
+
+  test('rule 12: an error of the rating goes away when the question opens', async ({
+    page,
+  }) => {
+    await publish(page, 'Tekst');
+    await fail(page);
+    await star(page, 4).click();
+    await expect(page.getByText(BROKEN)).toBeVisible();
+    await star(page, 3).click();
+    await expect(question(page, REMOVE_BOTH)).toBeVisible();
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+    await button(page, 'Ne briši').click();
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
+    await star(page, 4).click();
+    await expect(page.getByText(BROKEN)).toBeVisible();
+  });
+
+  test('rule 9: a rating that is already gone is not an error', async ({
+    page,
+  }) => {
+    await changeElsewhere(page, 'PUT', '/review', { review: 'Iz druge' });
+    await page.route(API, async (route) => {
+      const response = await route.fetch();
+      if (response.status() === 409) {
+        await changeElsewhere(page, 'DELETE', '?withReview=true');
+      }
+      await route.fulfill({ response });
+    });
+    await star(page, 3).click();
+    await expectRated(page, null);
+    await expect(button(page, 'Objavi utisak')).toHaveCount(0);
+    await expect(page.getByText(BROKEN)).toHaveCount(0);
   });
 
   test('rule 12: does not ask about the review of another story', async ({

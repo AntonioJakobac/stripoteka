@@ -107,17 +107,20 @@ export function useChangeRating(editionId: number, workId: number) {
       const own = await ratingsApi.getOwn(editionId);
       if (isConflict(error)) {
         remember(own);
-        // The review that stopped it is already gone, so there is nothing to ask about.
-        if (change.kind === 'unrate' && own.review === null) {
-          throw new Error('The review is gone', { cause: error });
-        }
-        throw error;
       }
-      // Only the answer may be lost, with the change already saved.
-      if (!isSaved(own, change)) {
-        throw error;
+      // Only the answer may be lost, or another tab has already done the same.
+      if (isSaved(own, change)) {
+        return own;
       }
-      return own;
+      // The review that stopped it is already gone, so there is nothing to ask about.
+      if (
+        isConflict(error) &&
+        change.kind === 'unrate' &&
+        own.review === null
+      ) {
+        throw new Error('The review is gone', { cause: error });
+      }
+      throw error;
     }
   };
 

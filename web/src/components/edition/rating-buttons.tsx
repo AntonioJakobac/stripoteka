@@ -26,12 +26,15 @@ export function RatingButtons({ editionId, known, back }: Props) {
   // The id of the story, because an editor can move the edition to another one.
   const [askingAbout, setAskingAbout] = useState<number | null>(null);
   const [seenReview, setSeenReview] = useState(review);
+  // An error stays only until the review changes or the question opens.
+  const [oldError, setOldError] = useState<Error | null>(null);
   const buttons = useRef<HTMLDivElement>(null);
 
   // The question goes away with the review, and must not come back with the next one.
   // Only at the change: after a refusal, `askingAbout` may be set just before the review is known.
   if (review !== seenReview) {
     setSeenReview(review);
+    setOldError(error);
     if (review === null) {
       setAskingAbout(null);
     }
@@ -45,6 +48,7 @@ export function RatingButtons({ editionId, known, back }: Props) {
       setAskingAbout(null);
       change({ kind: 'rate', value: chosen });
     } else if (review !== null) {
+      setOldError(error);
       setAskingAbout(known.workId);
     } else {
       change(
@@ -111,7 +115,10 @@ export function RatingButtons({ editionId, known, back }: Props) {
           />
         </div>
       )}
-      <ShelfError error={isConflict(error) ? null : error} back={back} />
+      <ShelfError
+        error={isConflict(error) || error === oldError ? null : error}
+        back={back}
+      />
     </section>
   );
 }
