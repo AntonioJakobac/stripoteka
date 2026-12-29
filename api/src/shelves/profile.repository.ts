@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { coverFields } from '../covers/cover-fields.js';
 import { Shelf } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { shownEdition } from '../ratings/shown-edition.js';
 
 @Injectable()
 export class ProfileRepository {
@@ -74,11 +75,7 @@ export class ProfileRepository {
         work: {
           select: {
             editions: {
-              orderBy: [
-                { year: { sort: 'asc', nulls: 'last' } },
-                { id: 'asc' },
-              ],
-              take: 1,
+              ...shownEdition,
               select: {
                 slug: true,
                 title: true,

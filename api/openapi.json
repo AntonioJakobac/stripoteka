@@ -2446,6 +2446,18 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "rating",
+                "year"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2684,6 +2696,27 @@
         },
         "tags": [
           "Profile"
+        ]
+      }
+    },
+    "/home": {
+      "get": {
+        "operationId": "HomeController_find",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Home"
         ]
       }
     }
@@ -4300,6 +4333,179 @@
           "lastPage",
           "closest",
           "lastRatings"
+        ]
+      },
+      "NewestEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "seriesName": {
+            "type": "string"
+          },
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoverDto"
+              }
+            ]
+          },
+          "publisherName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "seriesName",
+          "cover",
+          "publisherName"
+        ]
+      },
+      "TopRatedEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "seriesName": {
+            "type": "string"
+          },
+          "cover": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CoverDto"
+              }
+            ]
+          },
+          "rating": {
+            "$ref": "#/components/schemas/RatingSummaryDto"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "seriesName",
+          "cover",
+          "rating"
+        ]
+      },
+      "ReviewedEditionDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number",
+            "nullable": true
+          },
+          "seriesName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "number",
+          "seriesName"
+        ]
+      },
+      "HomeReviewDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "shelfName": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "description": "The page address of the profile."
+          },
+          "value": {
+            "type": "number"
+          },
+          "review": {
+            "type": "string"
+          },
+          "edition": {
+            "description": "The oldest edition of the story.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReviewedEditionDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "shelfName",
+          "slug",
+          "value",
+          "review",
+          "edition"
+        ]
+      },
+      "HomeDto": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "number",
+            "description": "Just before everything was read, in milliseconds."
+          },
+          "newest": {
+            "description": "The newest comics, at most five and one per series.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewestEditionDto"
+            }
+          },
+          "topRated": {
+            "description": "The best rated stories, at most four.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopRatedEditionDto"
+            }
+          },
+          "reviews": {
+            "description": "The newest reviews, at most three and one per reader.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HomeReviewDto"
+            }
+          }
+        },
+        "required": [
+          "asOf",
+          "newest",
+          "topRated",
+          "reviews"
         ]
       }
     }

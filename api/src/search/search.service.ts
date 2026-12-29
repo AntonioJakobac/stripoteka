@@ -7,6 +7,7 @@ import { RatingsService } from '../ratings/ratings.service.js';
 import { isOneMistakeAway } from './one-mistake.js';
 import { SearchPageDto } from './search.dto.js';
 import { SearchRepository, Wanted } from './search.repository.js';
+import type { Sort } from './sort.pipe.js';
 
 const PAGE_SIZE = 50;
 const MAX_SEARCH_LENGTH = 100;
@@ -19,7 +20,11 @@ export class SearchService {
     private readonly ratings: RatingsService,
   ) {}
 
-  async search(text: string, wantedPage: number): Promise<SearchPageDto> {
+  async search(
+    text: string,
+    wantedPage: number,
+    sort?: Sort,
+  ): Promise<SearchPageDto> {
     const words = wordsOf(text);
     let wanted = words.map(exactly);
     let total = await this.repository.count(wanted);
@@ -31,7 +36,12 @@ export class SearchService {
     }
 
     const { page, lastPage, skip } = pageAt(wantedPage, total, PAGE_SIZE);
-    const editions = await this.repository.findPage(wanted, skip, PAGE_SIZE);
+    const editions = await this.repository.findPage(
+      wanted,
+      skip,
+      PAGE_SIZE,
+      sort,
+    );
     const summaryOf = await this.ratings.findSummaries(
       editions.map(({ workId }) => workId),
     );

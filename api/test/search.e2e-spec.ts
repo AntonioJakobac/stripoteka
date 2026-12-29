@@ -238,6 +238,92 @@ describe('Search (e2e)', () => {
     }
   });
 
+  // The numbers of these rules are from docs/specs/pocetna.md.
+  describe('order (home page rules 21 to 23)', () => {
+    const order = async (text: string, rest: string) =>
+      (await search(text, rest)).items.map(({ slug }) =>
+        slug.replace(PREFIX, ''),
+      );
+
+    /** Gives an edition a story of its own, with these ratings. */
+    async function rate(key: string, values: number[]) {
+      const work = await prisma.work.create({
+        data: { title: `Ocenqo ${key}` },
+      });
+      await prisma.edition.updateMany({
+        where: { slug: { in: key.split(' ').map((one) => PREFIX + one) } },
+        data: { workId: work.id },
+      });
+      for (const [index, value] of values.entries()) {
+        const name = `${PREFIX}reader-${index}`;
+        const user = await prisma.user.upsert({
+          where: { slug: name },
+          update: {},
+          create: {
+            slug: name,
+            email: name,
+            shelfName: name,
+            passwordHash: '',
+          },
+        });
+        await prisma.rating.create({
+          data: { userId: user.id, workId: work.id, value },
+        });
+      }
+    }
+
+    it('rule 22: the newest year first, and in a year the largest number', async () => {
+      const { id } = await prisma.publisher.findUniqueOrThrow({
+        where: { slug: `${PREFIX}kula` },
+      });
+      await addSeries(id, 'years-b', { name: 'Godqina b' }, [
+        { key: 'b9', title: 'Naslov', number: 9, year: 2024 },
+        { key: 'b1', title: 'Naslov', number: 1, year: 2025 },
+      ]);
+      await addSeries(id, 'years-a', { name: 'Godqina a' }, [
+        { key: 'a-none', title: 'Naslov', number: 20 },
+        { key: 'a2', title: 'Naslov', number: 2, year: 2024 },
+        { key: 'a-special', title: 'Naslov', year: 2024 },
+        { key: 'a10', title: 'Naslov', number: 10, year: 2024 },
+      ]);
+      await fillSearchText(prisma);
+
+      expect(await order('godqina', '&sort=year')).toEqual([
+        'b1',
+        'a10',
+        'a2',
+        'a-special',
+        'b9',
+        'a-none',
+      ]);
+    });
+
+    it('rule 22: stories with 3 ratings by the average, then the usual order', async () => {
+      await rate('late', [5, 5]);
+      await rate('12 early', [4, 4, 5]);
+      await rate('cat', [5, 5, 4]);
+      const best = ['cat', '12', 'early', '1', '11', 'late'];
+
+      expect(await order('burqa', '&sort=rating')).toEqual(best);
+      // The groups of the usual order come after the ratings.
+      expect(await order('lukqin', '&sort=rating')).toEqual(['12', 'o2', '1']);
+    });
+
+    it('rules 21 and 23: the order changes nothing else, and an unknown one is the usual', async () => {
+      const usual = await search('burqa');
+      for (const rest of ['&sort=', '&sort=RATING', '&sort=year&sort=year']) {
+        expect(await search('burqa', rest)).toEqual(usual);
+      }
+      for (const sort of ['rating', 'year']) {
+        const sorted = await search('burqa', `&sort=${sort}`);
+        expect(sorted.total).toBe(usual.total);
+        expect(new Set(sorted.items)).toEqual(new Set(usual.items));
+      }
+      expect(await order('', '&sort=rating')).toHaveLength(50);
+      expect(await order('orbqtia', '&sort=year')).toEqual(['k1', 'o2', 'o1']);
+    });
+  });
+
   it('rule 15: a search without letters and digits gives the whole catalog', async () => {
     const total = await prisma.edition.count();
     expect(total).toBeGreaterThan(0);

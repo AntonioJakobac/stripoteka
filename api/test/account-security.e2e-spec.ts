@@ -224,6 +224,7 @@ describe('Account security (e2e)', () => {
         'GET /covers/{name}',
         'GET /editions/{slug}',
         'GET /editions/{slug}/reviews',
+        'GET /home',
         'GET /publishers/{slug}',
         'GET /search',
         'GET /series',
