@@ -40,15 +40,15 @@ Podaci koje dizajn prikazuje, a baza ih nema, izostavljaju se: crno-belo ili kol
 **Stranica izdavača**, `/izdavac/<slug>`
 
 8. Prikazuje naziv, opis, link ka sajtu izdavača, i koliko serijala i izdanja ima u katalogu.
-9. Serijali su poređani po azbučnom redu naše latinice (c, č, ć, d, dž, đ…). Uz svaki stoji da li izlazi i koliko ima brojeva.
+9. Serijali su poređani po azbučnom redu naše latinice (c, č, ć, d, dž, đ…). Uz svaki stoji da li izlazi i koliko ima izdanja, jer se broje i ona bez broja.
 
 **Početna**, `/`
 
-10. Za sada prikazuje spisak svih serijala, istim redom kao pravilo 9, sa imenom izdavača. Prava početna iz dizajna dolazi kad postoje ocene i pretraga.
+10. Na dnu prikazuje spisak svih serijala, istim redom kao pravilo 9, sa imenom izdavača. Ostatak strane opisuje [Početna](pocetna.md).
 
 **Svuda**
 
-11. Broj i imenica se slažu: 1 broj, 2 broja, 5 brojeva, 11 brojeva, 21 broj.
+11. Broj i imenica se slažu: 1 izdanje, 2 izdanja, 5 izdanja, 11 izdanja, 21 izdanje.
 12. Adresa koja ne postoji prikazuje „Nema te stranice“ sa linkom na početnu i vraća 404.
 13. Kad server ne radi, sajt prikazuje „Nešto je puklo, probaj ponovo“ sa dugmetom, bez tehničkih detalja.
 14. Serijal bez izdanja i izdavač bez serijala prikazuju kratku poruku, ne praznu stranicu.

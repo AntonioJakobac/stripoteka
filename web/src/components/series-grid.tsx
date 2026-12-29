@@ -40,7 +40,7 @@ export function SeriesGrid({ series }: Props) {
           </div>
           <div className="flex items-center justify-between gap-3">
             <span className="font-bold">
-              {t('issueCount', { count: editionCount })}
+              {t('editionCount', { count: editionCount })}
             </span>
             <span
               aria-hidden

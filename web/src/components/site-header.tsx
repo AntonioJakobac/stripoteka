@@ -27,7 +27,7 @@ export async function SiteHeader({ withSearch = true }) {
         {withSearch && <HeaderSearch />}
         <div className="flex max-w-full min-w-0 flex-wrap items-center justify-end gap-x-3.5 gap-y-2">
           <nav aria-label={t('menu')} className="flex flex-wrap">
-            <Link href="/" className={menuLinkClass}>
+            <Link href="/#serijali" className={menuLinkClass}>
               {common('series')}
             </Link>
             {/* Otherwise every page would ask the API for the whole profile. */}

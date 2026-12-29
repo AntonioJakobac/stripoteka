@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Burst } from '@/components/burst';
 import { Cover } from '@/components/cover';
+import { IssueLine } from '@/components/issue-line';
 import type { FoundEdition } from '@/services/http/search';
 
 export function FoundEditions({ editions }: { editions: FoundEdition[] }) {
@@ -41,11 +42,7 @@ function FoundEditionCard({
         <Cover cover={cover} title={title} alt="" sizes="92px" cropped />
       </div>
       <div className="min-w-0 flex-1 leading-snug">
-        <span className="block text-[15px] font-extrabold text-petrol">
-          {number === null
-            ? series.name
-            : common('issue', { series: series.name, number })}
-        </span>
+        <IssueLine seriesName={series.name} number={number} />
         <span className="mt-0.5 mb-1.5 block text-xl leading-tight font-extrabold">
           {title}
         </span>

@@ -57,7 +57,7 @@ Posetilac na početnoj vidi čemu Stripoteka služi, šta je novo i šta čitaoc
 
 **Svi serijali**
 
-18. Na dnu su kartice svih serijala, kao na sadašnjoj početnoj. To je jedino mesto sa kog se vidi ceo katalog po serijalima. Prazan katalog kaže „U katalogu još nema serijala.“
+18. Na dnu su kartice svih serijala, kao na sadašnjoj početnoj. To je jedino mesto sa kog se vidi ceo katalog po serijalima, pa link „Serijali“ u meniju vodi pravo na taj deo. Prazan katalog kaže „U katalogu još nema serijala.“
 19. Na kartici serijala, ovde i kod izdavača, piše „4 izdanja“ umesto „4 broja“, jer se broje i izdanja bez broja (1 izdanje, 2 izdanja, 5 izdanja, 21 izdanje).
 
 **Poredaj u pretrazi**

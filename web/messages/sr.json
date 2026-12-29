@@ -69,13 +69,27 @@
     "text": "Stranica trenutno ne može da se učita. Obično proradi za koji minut."
   },
   "Home": {
-    "intro": "Svi serijali u katalogu, po abecedi.",
+    "title": "Svi tvoji stripovi na jednoj polici",
+    "intro": "Obeleži šta imaš, šta je pročitano i šta želiš, pa oceni svaki strip.",
+    "start": "Napravi svoju policu",
+    "owned": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}} na polici.",
+    "skipShelf": "Preskoči policu",
+    "purr": "Prrr…",
+    "newest": "Napravi mesto na polici",
+    "newestText": "Najnovija izdanja u katalogu",
+    "topRated": "Najjači prasak",
+    "ratingCount": "{count, number, ::group-off} {count, plural, one {ocena} few {ocene} other {ocena}}",
+    "reviews": "Šta kažu čitaoci",
+    "aboutComic": "o stripu <link>{comic}</link>",
+    "comicWithNumber": "{series} {number, number, ::group-off}",
+    "comicWithTitle": "{series}, {title}",
+    "allSeries": "Svi serijali",
     "empty": "U katalogu još nema serijala."
   },
   "SeriesCard": {
     "finished": "Završen",
     "ongoing": "Izlazi",
-    "issueCount": "{count, number, ::group-off} {count, plural, one {broj} few {broja} other {brojeva}}",
+    "editionCount": "{count, number, ::group-off} {count, plural, one {izdanje} few {izdanja} other {izdanja}}",
     "open": "Otvori serijal"
   },
   "Publisher": {
@@ -147,6 +161,11 @@
     "all": "{count, number, ::group-off} {count, plural, one {strip} few {stripa} other {stripova}} u katalogu",
     "guess": "Nema stripa za „{search}“. Možda tražiš nešto od ovoga:",
     "emptyCatalog": "Još nema nijednog stripa.",
+    "order": "Poredaj",
+    "bySeries": "Po serijalu i broju",
+    "byRating": "Najbolje ocenjeni",
+    "byYear": "Najnoviji",
+    "ratingNote": "Prvo idu stripovi sa bar 3 ocene.",
     "nothingTitle": "Hm… ništa.",
     "nothingText": "Probaj kraće ime ili drugo slovo."
   },

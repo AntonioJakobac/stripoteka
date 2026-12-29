@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { ChoiceLinks } from '@/components/choice-links';
 import { profilePath } from '@/lib/profile-path';
 import { SHELVES } from '@/lib/shelves';
 import type { Profile } from '@/services/http/profiles';
@@ -30,19 +30,14 @@ export function ProfileHeader({ profile, shelf, viewer }: Props) {
           </p>
         )}
       </div>
-      <nav aria-label={t('shelves')} className="flex flex-wrap gap-2.5">
-        {SHELVES.map((name) => (
-          <Link
-            key={name}
-            href={profilePath(slug, name)}
-            prefetch={false}
-            aria-current={name === shelf ? 'page' : undefined}
-            className={`rounded-control border px-4.5 leading-[50px] font-extrabold no-underline ${name === shelf ? 'border-petrol bg-petrol text-white hover:text-white' : 'border-field bg-paper'}`}
-          >
-            {shelfLabel(name)} {counts[name]}
-          </Link>
-        ))}
-      </nav>
+      <ChoiceLinks
+        label={t('shelves')}
+        choices={SHELVES.map((name) => ({
+          href: profilePath(slug, name),
+          text: `${shelfLabel(name)} ${counts[name]}`,
+          isCurrent: name === shelf,
+        }))}
+      />
     </div>
   );
 }

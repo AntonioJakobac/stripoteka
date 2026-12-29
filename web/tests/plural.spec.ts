@@ -5,21 +5,24 @@ const COUNTS = [0, 1, 2, 4, 5, 11, 12, 21, 22, 25, 111, 1000];
 
 test('rule 8: the noun agrees with the number, which has no dot', () => {
   expect(
-    COUNTS.map((count) => translate('SeriesCard.issueCount', { count })),
+    COUNTS.map((count) => translate('SeriesCard.editionCount', { count })),
   ).toEqual([
-    '0 brojeva',
-    '1 broj',
-    '2 broja',
-    '4 broja',
-    '5 brojeva',
-    '11 brojeva',
-    '12 brojeva',
-    '21 broj',
-    '22 broja',
-    '25 brojeva',
-    '111 brojeva',
-    '1000 brojeva',
+    '0 izdanja',
+    '1 izdanje',
+    '2 izdanja',
+    '4 izdanja',
+    '5 izdanja',
+    '11 izdanja',
+    '12 izdanja',
+    '21 izdanje',
+    '22 izdanja',
+    '25 izdanja',
+    '111 izdanja',
+    '1000 izdanja',
   ]);
+  expect(
+    [1, 3, 5, 12, 21].map((count) => translate('Home.ratingCount', { count })),
+  ).toEqual(['1 ocena', '3 ocene', '5 ocena', '12 ocena', '21 ocena']);
   expect(
     [1, 2, 5].map((count) => translate('Publisher.seriesLabel', { count })),
   ).toEqual(['serijal', 'serijala', 'serijala']);

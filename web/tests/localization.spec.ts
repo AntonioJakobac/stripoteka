@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { createAccount, createEditor } from './account';
+import { createAccount, createEditor, header } from './account';
 import { main, rowNames } from './admin';
 import { NAMESPACES } from './messages';
 
@@ -30,11 +30,9 @@ test.describe('with a browser in English', () => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'sr-Latn');
     await expect(
-      page.getByRole('heading', { name: 'Serijali', level: 1 }),
+      page.getByRole('heading', { name: 'Svi serijali' }),
     ).toBeVisible();
-    await expect(page.getByText(/^\d+ (broj|broja|brojeva)$/)).not.toHaveCount(
-      0,
-    );
+    await expect(page.getByText(/^\d+ (izdanje|izdanja)$/)).not.toHaveCount(0);
   });
 });
 
@@ -55,7 +53,7 @@ test('rule 16: no page shows a key instead of a text', async ({ page }) => {
   const { shelfName } = await createAccount(page.request);
   await page.goto('/');
   await expect(page.getByText(shelfName)).toBeVisible();
-  await page.getByRole('link', { name: 'Moje police' }).click();
+  await header(page).getByRole('link', { name: 'Moje police' }).click();
   await expect(
     page.getByRole('heading', { name: 'Moje police' }),
   ).toBeVisible();

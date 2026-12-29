@@ -4,6 +4,7 @@ import { Container } from '@/components/container';
 import { EmptyList } from '@/components/empty-list';
 import { Pager } from '@/components/pager';
 import { FoundEditions } from '@/components/search/found-editions';
+import { SearchOrder } from '@/components/search/search-order';
 import { SearchHeader } from '@/components/search/search-header';
 import { pageData } from '@/lib/page-data';
 import {
@@ -12,10 +13,15 @@ import {
   pageFrom,
   searchFrom,
 } from '@/lib/search-query';
-import { searchApi, type SearchPage as Result } from '@/services/http/search';
+import { sortFrom } from '@/lib/search-sort';
+import {
+  searchApi,
+  type SearchPage as Result,
+  type SearchSort,
+} from '@/services/http/search';
 
-const find = pageData((search: string, page?: string) =>
-  searchApi.find(search, page),
+const find = pageData((search: string, page?: string, sort?: SearchSort) =>
+  searchApi.find(search, page, sort),
 );
 
 /** By letters, because slice() on the text could cut one in half. */
@@ -53,9 +59,10 @@ export async function generateMetadata({
 export default async function SearchPage({
   searchParams,
 }: PageProps<'/pretraga'>) {
-  const { q, strana } = await searchParams;
+  const { q, strana, poredaj } = await searchParams;
   const search = shortened(searchFrom(q));
-  const result = await find(search, pageFrom(strana));
+  const order = sortFrom(poredaj);
+  const result = await find(search, pageFrom(strana), order.sort);
   const { items, total, page, lastPage } = result;
   const t = await getTranslations('Search');
 
@@ -73,6 +80,7 @@ export default async function SearchPage({
             >
               {await resultTitle(search, result)}
             </h2>
+            {total > 1 && <SearchOrder search={search} current={order} />}
             {total > 0 ? (
               <FoundEditions editions={items} />
             ) : (
@@ -83,7 +91,9 @@ export default async function SearchPage({
         <Pager
           page={page}
           lastPage={lastPage}
-          pathOf={(target) => listPath('/pretraga', search, String(target))}
+          pathOf={(target) =>
+            listPath('/pretraga', search, String(target), order.name)
+          }
         />
       </Container>
     </>

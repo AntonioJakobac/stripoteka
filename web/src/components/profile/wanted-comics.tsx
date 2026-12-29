@@ -1,11 +1,9 @@
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
 import { Cover } from '@/components/cover';
+import { IssueLine } from '@/components/issue-line';
 import type { Profile } from '@/services/http/profiles';
 
 export function WantedComics({ editions }: Pick<Profile, 'editions'>) {
-  const common = useTranslations('Common');
-
   return (
     <ul className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-6 gap-y-7">
       {editions.map(({ slug, title, number, seriesName, cover }) => (
@@ -19,11 +17,11 @@ export function WantedComics({ editions }: Pick<Profile, 'editions'>) {
               cropped
               frameClass="shadow-cover"
             />
-            <span className="mt-4 block text-[15px] leading-snug font-extrabold text-petrol">
-              {number === null
-                ? seriesName
-                : common('issue', { series: seriesName, number })}
-            </span>
+            <IssueLine
+              seriesName={seriesName}
+              number={number}
+              className="mt-4 leading-snug"
+            />
             <span className="block leading-tight font-extrabold">{title}</span>
           </Link>
         </li>

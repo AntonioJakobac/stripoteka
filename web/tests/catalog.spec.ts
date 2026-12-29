@@ -147,9 +147,9 @@ test.describe('publisher page', () => {
       'Orbita 9',
     ]);
     await expect(series.nth(0)).toContainText('Izlazi');
-    await expect(series.nth(0)).toContainText('1 broj');
+    await expect(series.nth(0)).toContainText('1 izdanje');
     await expect(series.nth(1)).toContainText('Završen');
-    await expect(series.nth(1)).toContainText('4 broja');
+    await expect(series.nth(1)).toContainText('4 izdanja');
   });
 });
 
@@ -158,7 +158,9 @@ test('rule 10: the home page lists all series with their publishers', async ({
 }) => {
   await page.goto('/');
 
-  const series = main(page).getByRole('listitem');
+  const series = main(page)
+    .getByRole('region', { name: 'Svi serijali' })
+    .getByRole('listitem');
   await expect(series.getByRole('heading')).toHaveText([
     'Crni Potok',
     'Dvojka ne staje',
@@ -177,6 +179,7 @@ test('the button on a series card opens the series', async ({ page }) => {
   await page.goto('/');
 
   const button = page.getByText('Otvori serijal').first();
+  await button.scrollIntoViewIfNeeded();
   const box = (await button.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();

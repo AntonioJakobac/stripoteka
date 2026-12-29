@@ -4,13 +4,13 @@ import { getTranslations } from 'next-intl/server';
 import { Container } from '@/components/container';
 import { EmptyList } from '@/components/empty-list';
 import { Pager } from '@/components/pager';
-import { ClosestSeries } from '@/components/profile/closest-series';
+import { ClosestSeries } from '@/components/shelves/closest-series';
 import { LastRatings } from '@/components/profile/last-ratings';
 import {
   ProfileHeader,
   type Viewer,
 } from '@/components/profile/profile-header';
-import { RefreshAfterChange } from '@/components/profile/refresh-after-change';
+import { RefreshAfterChange } from '@/components/shelves/refresh-after-change';
 import { SeriesShelves } from '@/components/profile/series-shelves';
 import { WantedComics } from '@/components/profile/wanted-comics';
 import { orNotFound, pageData } from '@/lib/page-data';
