@@ -932,3 +932,55 @@ test.describe('rule 27: on a phone', () => {
     }
   });
 });
+
+// The numbers of the rules are from docs/specs/pocetna.md.
+test.describe('home page', () => {
+  const best = (page: Page) =>
+    main(page).getByRole('region', { name: 'Najjači prasak' });
+  const latest = (page: Page) =>
+    main(page).getByRole('region', { name: 'Šta kažu čitaoci' });
+
+  test('rules 12, 16, 17 and 24: shows the best and the newest, also after an editor deletes a review', async ({
+    page,
+  }) => {
+    addStory([
+      ...Array.from({ length: 7 }, () => ({ value: 5 })),
+      { value: 5, review: 'Najnoviji utisak' },
+    ]);
+    // Newer than what other tests write in the meantime.
+    runSql(
+      `UPDATE "Rating" SET "reviewedAt" = TIMESTAMP '2999-01-01' WHERE "review" IS NOT NULL AND "workId" IN (SELECT "id" FROM "Work" WHERE "title" = 'Priča ${id}');`,
+    );
+    setRole(await createAccount(page.request), true);
+    await page.goto('/');
+
+    const row = best(page).getByRole('listitem').filter({ hasText: id });
+    await expect(row).toContainText('8 ocena');
+    await expect(row).toContainText('Prosečna ocena 5,0 od 5');
+    const bubble = latest(page).getByRole('listitem').filter({ hasText: id });
+    await expect(bubble).toContainText('Najnoviji utisak');
+    await expect(bubble).toContainText(
+      `o stripu Serija ${id}, Priča ${id} meki`,
+    );
+    await expect(
+      bubble.getByRole('link', { name: `Čitač ${id} 7` }),
+    ).toHaveAttribute('href', `/korisnik/citac-${id}-7`);
+    await expect(latest(page).getByRole('button')).toHaveCount(0);
+
+    await bubble.getByRole('link', { name: `Priča ${id} meki` }).click();
+    await expect(page).toHaveURL(comic);
+    await button(page, 'Obriši utisak').click();
+    await page.getByRole('button', { name: 'Da, obriši' }).click();
+    await expect(reviews(page)).toContainText(NONE);
+    await page.goBack();
+    await expect(page).toHaveURL('/');
+    await expect(row).toContainText('8 ocena');
+    await expect(main(page)).not.toContainText('Najnoviji utisak');
+
+    await row.getByRole('link').click();
+    await star(page, 1).click();
+    await expect(average(page)).toContainText('4,6');
+    await page.goBack();
+    await expect(row).toContainText('9 ocena');
+  });
+});

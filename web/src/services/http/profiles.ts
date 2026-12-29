@@ -6,10 +6,10 @@ export type ShelfSeries = Schemas['ShelfSeriesDto'];
 export type Spine = Schemas['SpineDto'];
 
 class ProfilesApi extends ApiBase {
-  getShelf(slug: string, shelf: Shelf, page?: string) {
+  getShelf(slug: string, shelf: Shelf, page?: string, timeoutMs?: number) {
     return this.get<Profile>(
       `/users/${encodeURIComponent(slug)}/shelves/${shelf}`,
-      { params: { page } },
+      { timeoutMs, params: { page } },
     );
   }
 }

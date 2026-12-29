@@ -1,5 +1,5 @@
 import { createServer, type RequestListener } from 'node:http';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import {
   BROKEN,
   expectGuest,
@@ -10,6 +10,7 @@ import {
   header,
   INVITATION,
   newAccount,
+  tabTo,
 } from './account';
 
 // This site reads from port 3103, where nothing runs until a test starts a fake API.
@@ -37,6 +38,19 @@ const replyWith =
     reply
       .setHeader('Content-Type', 'application/json')
       .end(JSON.stringify(body));
+  };
+
+const home = { asOf: 1, newest: [], topRated: [], reviews: [] };
+
+const replyWithEach =
+  (answers: Record<string, unknown>): RequestListener =>
+  (request, reply) => {
+    const body = answers[request.url ?? ''];
+    if (body === undefined) {
+      reply.writeHead(500).end('{}');
+    } else {
+      replyWith(body)(request, reply);
+    }
   };
 
 const BROKEN_TITLE = 'Nešto je puklo | Stripoteka';
@@ -75,11 +89,16 @@ test('rule 13: says something broke, and recovers on retry', async ({
     /fetch|localhost|error|digest/i,
   );
 
-  await withFakeApi(replyWith([]), async () => {
+  const empty = replyWithEach({ '/home': home, '/series': [] });
+  await withFakeApi(empty, async () => {
     await page.getByRole('button', { name: 'Probaj ponovo' }).click();
     await expect(page.getByRole('main')).toContainText(
       'U katalogu još nema serijala.',
     );
+    // Home page, rule 1: a part with nothing to show has no title either.
+    await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+      'Svi serijali',
+    ]);
     await expect(page).toHaveTitle('Stripoteka');
   });
 });
@@ -207,6 +226,20 @@ test.describe('search', () => {
         expect(requests.filter((url) => url?.startsWith('/search'))).toEqual([
           '/search?q=na+i%26b',
         ]);
+
+        // Home page, rule 23: the order stays on the next page, and a new order opens the first.
+        await page.getByRole('link', { name: 'Najnoviji' }).click();
+        await expect(page).toHaveURL('/pretraga?q=na+i%26b&poredaj=godina');
+        await page.getByRole('link', { name: 'Sledeća' }).click();
+        await expect(page).toHaveURL(
+          '/pretraga?q=na+i%26b&poredaj=godina&strana=2',
+        );
+        expect(requests).toContain('/search?q=na+i%26b&page=2&sort=year');
+        // There is only one comic on this page, but more were found.
+        await page.getByRole('link', { name: 'Najbolje ocenjeni' }).click();
+        await expect(page).toHaveURL('/pretraga?q=na+i%26b&poredaj=ocena');
+        await page.getByRole('link', { name: 'Po serijalu i broju' }).click();
+        await expect(page).toHaveURL('/pretraga?q=na+i%26b');
 
         await page.getByRole('link', { name: 'Sledeća' }).click();
         await expect(page).toHaveURL('/pretraga?q=na+i%26b&strana=2');
@@ -666,7 +699,6 @@ test.describe('on a phone', () => {
   const edition = { ...link, title: word, number: 1234, year: 2024 };
   const series = { ...link, finished: true, editionCount: 1, publisher: link };
   const pages = {
-    '/': [series],
     '/serijal/x': { ...series, description: word, editions: [edition] },
     '/izdavac/x': {
       ...link,
@@ -703,6 +735,159 @@ test.describe('on a phone', () => {
         await expect(page.getByRole('main')).toContainText(word);
       });
       await expectNoSidewaysScroll(page);
+    });
+  }
+});
+
+// The numbers of the rules are from docs/specs/pocetna.md.
+test.describe('home page', () => {
+  const word = 'Najnesrazmernodugačkijiizmišljeninaslov'.repeat(3);
+  const account = { shelfName: 'Jelena', slug: 'jelena', isEditor: false };
+  const comic = {
+    slug: 'x',
+    title: word,
+    number: null,
+    seriesName: word,
+    cover: null,
+  };
+  const full = {
+    asOf: 1,
+    newest: [{ ...comic, publisherName: word }],
+    topRated: [{ ...comic, rating: { average: 4.7, count: 1000 } }],
+    reviews: [
+      {
+        id: 1,
+        shelfName: word,
+        slug: 'jelena',
+        value: 4,
+        review: `${word}\n`.repeat(9),
+        edition: comic,
+      },
+    ],
+  };
+  const series = [
+    {
+      slug: 'x',
+      name: word,
+      finished: true,
+      editionCount: 1,
+      publisher: { slug: 'x', name: word },
+    },
+  ];
+  const spine = { onShelf: true, lastNumber: null, count: 1, title: word };
+  const shelf = {
+    asOf: 1,
+    ...account,
+    counts: { owned: 61, read: 61, wanted: 0 },
+    unread: 0,
+    closest: [{ id: 1, slug: 'x', name: word, owned: 1, total: 2 }],
+    series: [1, 2, 3, 4, 5, 6].map((id) => ({
+      id,
+      slug: `s${id}`,
+      name: `Serijal ${id}`,
+      owned: 10,
+      total: 10,
+      spines: Array.from({ length: 10 }, (_, index) => ({
+        ...spine,
+        number: index + 1,
+        slug: `s${id}-${index}`,
+      })),
+    })),
+  };
+  const SHELF = '/users/jelena/shelves/owned';
+  const answers = { '/home': full, '/series': series, '/me': account };
+  const main = (page: Page) => page.getByRole('main');
+  const mine = (page: Page) =>
+    main(page).getByRole('link', { name: 'Moje police' });
+  const start = (page: Page) =>
+    main(page).getByRole('link', { name: 'Napravi svoju policu' });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test('rules 2, 5, 7, 16 and 26: long content, with and without a shelf', async ({
+      page,
+      context,
+    }) => {
+      await context.addCookies([SESSION]);
+      const all = replyWithEach({ ...answers, [SHELF]: shelf });
+      await withFakeApi(all, async () => {
+        await page.goto('/');
+        await expect(main(page)).toContainText('61 strip na polici.');
+        // Nothing waits to be read.
+        await expect(main(page)).not.toContainText('Na čitanje čeka');
+        await expect(main(page).locator('svg:has-text("Prrr…")')).toBeHidden();
+        await expectNoSidewaysScroll(page);
+        const names = page.getByRole('list', { name: /^Serijal \d$/ });
+        await expect(names).toHaveCount(5);
+        await expect(
+          main(page).getByRole('region', { name: 'Najbliže celoj slici' }),
+        ).toBeVisible();
+        await expect(
+          page.getByRole('link', { name: `${word}, ${word}` }),
+        ).toBeVisible();
+
+        const review = page
+          .getByRole('region', { name: 'Šta kažu čitaoci' })
+          .getByRole('paragraph')
+          .first();
+        const lines = await review.evaluate(
+          (element) =>
+            element.clientHeight /
+            parseFloat(getComputedStyle(element).lineHeight),
+        );
+        expect(Math.round(lines)).toBe(6);
+
+        await tabTo(page.getByRole('link', { name: 'Preskoči policu' }));
+        await page.keyboard.press('Enter');
+        await page.keyboard.press('Tab');
+        await expect(
+          page
+            .getByRole('region', { name: 'Napravi mesto na polici' })
+            .getByRole('link'),
+        ).toBeFocused();
+      });
+    });
+  });
+
+  test('rule 7: without the shelf or the visitor, the rest is there', async ({
+    page,
+    context,
+  }) => {
+    await context.addCookies([SESSION]);
+    const { '/me': _me, ...unknown } = answers;
+    for (const known of [answers, unknown, { ...answers, [SHELF]: {} }]) {
+      await withFakeApi(replyWithEach(known), async () => {
+        const response = await page.goto('/');
+        expect(response?.status()).toBe(200);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          'Svi tvoji stripovi na jednoj polici',
+        );
+        await expect(main(page).locator('svg:has-text("Prrr…")')).toBeVisible();
+        await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+          'Napravi mesto na polici',
+          'Najjači prasak',
+          'Šta kažu čitaoci',
+          'Svi serijali',
+        ]);
+        await expect(mine(page)).toHaveCount(0);
+        await expect(start(page)).toHaveCount(0);
+      });
+    }
+  });
+
+  for (const missing of ['/home', '/series']) {
+    test(`rule 27: without ${missing} the whole page is broken`, async ({
+      page,
+    }) => {
+      const rest = { ...answers, [missing]: undefined };
+      await withFakeApi(replyWithEach(rest), async () => {
+        const response = await page.goto('/');
+        expect(response?.status()).toBe(500);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+          BROKEN,
+        );
+      });
     });
   }
 });

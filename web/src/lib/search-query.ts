@@ -16,9 +16,15 @@ export const pageFrom = (strana: Param) =>
   typeof strana === 'string' ? strana : undefined;
 
 /** The address of one page of a list with a search. */
-export function listPath(path: string, search: string, page?: string) {
+export function listPath(
+  path: string,
+  search: string,
+  page?: string,
+  sort?: string,
+) {
   const query = new URLSearchParams({
     ...(search && { q: search }),
+    ...(sort && { poredaj: sort }),
     ...(page && page !== '1' && { strana: page }),
   }).toString();
   return query ? `${path}?${query}` : path;

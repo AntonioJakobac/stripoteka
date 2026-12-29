@@ -43,7 +43,7 @@ Svako, i bez naloga, iz polja u zaglavlju traži stripove po naslovu, serijalu, 
 **Stranica**, `/pretraga?q=…`
 
 12. Pokazuje polje sa upitom, broj rezultata („13 stripova za „Lukin““) i stripove: koricu, serijal i broj, naslov, izdavača, godinu i autore. Važi pravilo 3 iz [kataloga](prikaz-kataloga.md): što nije upisano, ne prikazuje se. Ceo red je link ka stripu.
-13. Prvo idu stripovi kod kojih svaka reč odgovara naslovu, nazivu ili drugom nazivu serijala, ili broju, čak i kad odgovara još nečemu. Ostali idu za njima. U obe grupe red je po serijalu (azbučni red iz pravila 9 kataloga), pa po izdavaču kad se serijali isto zovu, pa po broju (pravilo 6 kataloga), a na kraju po redosledu unosa. Isto važi i za rezultate po pravilu 10. Bez upita nema grupa.
+13. Prvo idu stripovi kod kojih svaka reč odgovara naslovu, nazivu ili drugom nazivu serijala, ili broju, čak i kad odgovara još nečemu. Ostali idu za njima. U obe grupe red je po serijalu (azbučni red iz pravila 9 kataloga), pa po izdavaču kad se serijali isto zovu, pa po broju (pravilo 6 kataloga), a na kraju po redosledu unosa. Isto važi i za rezultate po pravilu 10. Bez upita nema grupa. Ovo je podrazumevani red; „Najbolje ocenjeni“ i „Najnoviji“ opisuju pravila od 20 do 23 [početne](pocetna.md).
 14. Na strani je 50 stripova, a strane se menjaju kao u admin delu (`&strana=2`). Neispravan ili prevelik broj strane otvara prvu.
 15. Bez upita prikazuju se svi stripovi i njihov broj: „13 stripova u katalogu“. Isto važi kad u upitu nema nijednog slova ni cifre, samo što upit ostaje u polju, i kad se `q` u adresi ponovi. Prazan katalog kaže „Još nema nijednog stripa.“
 16. Kad nema rezultata ni sa greškom u slovu, piše „Hm… ništa.“ i „Probaj kraće ime ili drugo slovo.“
