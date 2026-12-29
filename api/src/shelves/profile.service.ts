@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { ourDate } from '../common/our-date.js';
 import { pageAt } from '../common/paging.js';
 import { compareEditions, compareText } from '../common/sorting.js';
 import { withVisibleCover } from '../covers/cover-fields.js';
@@ -181,8 +182,4 @@ const closestToWhole = (series: Progress[]) =>
     )
     .slice(0, MAX_CLOSEST);
 
-/** By our clock, because the last evening of a month is already the next one elsewhere. */
-const monthOf = (date: Date) =>
-  date
-    .toLocaleDateString('sv-SE', { timeZone: 'Europe/Belgrade' })
-    .slice(0, 'yyyy-mm'.length);
+const monthOf = (date: Date) => ourDate(date).slice(0, 'yyyy-mm'.length);

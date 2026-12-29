@@ -487,6 +487,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/home': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['HomeController_find'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -898,6 +914,48 @@ export interface components {
       closest: components['schemas']['SeriesProgressDto'][];
       /** @description The ratings that the user changed last, at most three. */
       lastRatings: components['schemas']['RatedEditionDto'][];
+    };
+    NewestEditionDto: {
+      slug: string;
+      title: string;
+      number: number | null;
+      seriesName: string;
+      cover: components['schemas']['CoverDto'] | null;
+      publisherName: string;
+    };
+    TopRatedEditionDto: {
+      slug: string;
+      title: string;
+      number: number | null;
+      seriesName: string;
+      cover: components['schemas']['CoverDto'] | null;
+      rating: components['schemas']['RatingSummaryDto'];
+    };
+    ReviewedEditionDto: {
+      slug: string;
+      title: string;
+      number: number | null;
+      seriesName: string;
+    };
+    HomeReviewDto: {
+      id: number;
+      shelfName: string;
+      /** @description The page address of the profile. */
+      slug: string;
+      value: number;
+      review: string;
+      /** @description The oldest edition of the story. */
+      edition: components['schemas']['ReviewedEditionDto'];
+    };
+    HomeDto: {
+      /** @description Just before everything was read, in milliseconds. */
+      asOf: number;
+      /** @description The newest comics, at most five and one per series. */
+      newest: components['schemas']['NewestEditionDto'][];
+      /** @description The best rated stories, at most four. */
+      topRated: components['schemas']['TopRatedEditionDto'][];
+      /** @description The newest reviews, at most three and one per reader. */
+      reviews: components['schemas']['HomeReviewDto'][];
     };
   };
   responses: never;
@@ -2768,6 +2826,7 @@ export interface operations {
       query?: {
         q?: string;
         page?: number;
+        sort?: 'rating' | 'year';
       };
       header?: never;
       path?: never;
@@ -2946,6 +3005,25 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  HomeController_find: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HomeDto'];
+        };
       };
     };
   };

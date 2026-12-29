@@ -169,6 +169,7 @@ src/publishers  series  editions  works  authors
 src/auth                  registracija, prijava, sesije
 src/shelves  ratings      police, ocene i utisci
 src/search  import  covers
+src/home                  sve za početnu, u jednom zahtevu
 test/                     testovi celog servera
 ```
 

@@ -3,6 +3,8 @@ import { defineConfig } from 'vitest/config';
 
 // These save the search text of every row, also of rows that other files are deleting.
 const FILL_SEARCH_TEXT = ['**/search.e2e-spec.ts', '**/seed.e2e-spec.ts'];
+// The home page shows the newest of the whole database, so other files would get in the way.
+const ALONE = [...FILL_SEARCH_TEXT, '**/home.e2e-spec.ts'];
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -16,11 +18,7 @@ export default defineConfig({
         test: {
           name: 'e2e',
           include: ['**/*.e2e-spec.ts'],
-          exclude: [
-            '**/node_modules/**',
-            '**/import.e2e-spec.ts',
-            ...FILL_SEARCH_TEXT,
-          ],
+          exclude: ['**/node_modules/**', '**/import.e2e-spec.ts', ...ALONE],
         },
       },
       {
@@ -34,8 +32,8 @@ export default defineConfig({
       {
         extends: true,
         test: {
-          name: 'search text',
-          include: FILL_SEARCH_TEXT,
+          name: 'alone',
+          include: ALONE,
           sequence: { groupOrder: 2 },
           maxWorkers: 1,
         },
